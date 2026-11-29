@@ -6,3 +6,5 @@ ground_grass.png: baldosa de césped 32x32 generada en PixelLab (variante nº 14
 pj_terrain.png: recortes de "Tileset Village Top Down" de Pixeljad (https://pixeljad.itch.io/villagetopdown), uso comercial permitido con crédito a Pixeljad; no se redistribuye el pack, solo estos recortes (césped, tierra, detalles y borde de camino).
 
 cx_props.png: recortes de "Free Village Pixel Tileset for Top-Down Defense" de CraftPix.net (https://craftpix.net/freebies/free-village-pixel-tileset-for-top-down-defense/), licencia gratuita de CraftPix (uso sin regalías en proyectos ilimitados). No se redistribuye el pack, solo estos recortes (barriles, cajas, puestos, pozo, farol, carretas, leña).
+
+cx_home.png: recortes de "Main Character's Home" de CraftPix.net (https://craftpix.net/freebies/main-characters-home-free-top-down-pixel-art-asset/), licencia gratuita de CraftPix (uso sin regalías). No se redistribuye el pack, solo estos recortes (cama, estanterías, cajas, mesa, barril, alfombra).

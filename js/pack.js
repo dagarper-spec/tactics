@@ -3,7 +3,7 @@
 window.TT = window.TT || {};
 (function () {
   var N = { tree: 4, bush: 4, flower: 4 }, SC = { tree: 1 / 48, bush: 1 / 34 }, cv = {};
-  var EXTRA = ['ground_grass', 'pj_terrain', 'cx_props'];                                  // suelos hechos en PixelLab (32 px por casilla)
+  var EXTRA = ['ground_grass', 'pj_terrain', 'cx_props', 'cx_home'];                                  // suelos hechos en PixelLab (32 px por casilla)
   var K = TT.Pack = { ready: false };
 
   // load(cb): descarga las imágenes y llama a cb (siempre, aunque alguna falle).

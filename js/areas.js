@@ -14,8 +14,8 @@ window.TT = window.TT || {};
       spawn: 'h', npcs: []
     },
     house: {
-      name: 'Casa de David', kind: 'room', solid: 'cktopsa', theme: { wall: '#C4A678', floor: '#8A6038' }, spots: { a: 'chest' },
-      rows: ['kkkkkkkkk', '.p......a', '.........', '..rrr.t..', '..rrr.s..', '.........', '....e....'],
+      name: 'Casa de David', kind: 'room', px: true, solid: 'cktopsab', theme: { wall: '#C4A678', floor: '#8A6038' }, spots: { a: 'chest' },
+      rows: ['kkkkkkkkk', '.p....b.a', '.........', '..rrr.t..', '..rrr.s..', '.........', '....e....'],
       doors: { e: { to: 'village', at: 'h', out: [0, -1] } }, spawn: 'e',
       npcs: [{ id: 'madre', type: 'cleric', x: 3, y: 1, face: 2, name: 'Madre', line: 'Ten cuidado, hijo.' }]
     },
