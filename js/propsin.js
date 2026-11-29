@@ -30,8 +30,8 @@ window.TT = window.TT || {};
   function table(X, x, z) {
     var cv = img('table'); if (!cv) return false;
     if (!mats.table) { var wd = plain('#7a4f2c'); mats.table = [wd, wd, lam(cv), wd, wd, wd]; mats.leg = wd; }
-    X.mesh(new THREE.BoxGeometry(0.9, 0.07, 0.8), mats.table, x, 0.76, z);
-    [[-0.38, -0.32], [0.38, -0.32], [-0.38, 0.32], [0.38, 0.32]].forEach(function (p) { X.mesh(new THREE.BoxGeometry(0.07, 0.72, 0.07), mats.leg, x + p[0], 0.36, z + p[1], false); });
+    X.mesh(new THREE.BoxGeometry(0.9, 0.07, 0.8), mats.table, x, 0.56, z);
+    [[-0.38, -0.32], [0.38, -0.32], [-0.38, 0.32], [0.38, 0.32]].forEach(function (p) { X.mesh(new THREE.BoxGeometry(0.07, 0.52, 0.07), mats.leg, x + p[0], 0.26, z + p[1], false); });
     return true;
   }
   // Cama de 2 casillas en vertical, con el costado pegado al muro este: marco, colchón con el dibujo en la tapa, cabecero al norte y pie.
@@ -85,8 +85,8 @@ window.TT = window.TT || {};
   // Objetos sobre la mesa: jarra y planta como carteles pequeños.
   function onTable(X, x, z) {
     var j = img('jug'), p = img('plant'); if (!j || !p) return;
-    X.billboard(j, 1 / 44, x - 0.2, z - 0.05).position.y = 0.8;
-    X.billboard(p, 1 / 48, x + 0.22, z + 0.1).position.y = 0.8;
+    X.billboard(j, 1 / 44, x - 0.2, z - 0.05).position.y = 0.6;
+    X.billboard(p, 1 / 48, x + 0.22, z + 0.1).position.y = 0.6;
   }
   // Ventanas en el muro oeste (hijas del muro: se ocultan con él cuando la cámara lo tapa).
   P.decor = function (X, a, walls) {

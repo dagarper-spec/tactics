@@ -38,3 +38,8 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 
 ## Taberna y tienda v1 (px)
 - Ambas `px: true`: muro/suelo de piedra de la casa, muebles de pared (`furn` por columna en areas.js), mostrador 'c' y barril 'o' como cajas/cilindros 3D con textura propia (propsin.js). Tienda 7x6, taberna 9x7 con chimenea en el muro O.
+
+## Cambios 29-nov (v1128q)
+- Ballestero PixelLab (`img/crossbow.png`, `sheet_crossbow.js`) vía make_pl.py (el script falla al añadir el tag si index.html lleva `?v=`: añadirlo a mano).
+- NPC del pack Guild Hall (`tools/make_npc.py`: solo idle, 4 direcciones; ~24 px, sc para 1.0 casilla): `aldeana` (tabernera), `aldeano` (mercader), `guardia`; 3 NPC por el pueblo (pozo, este, salida sur).
+- Casa: sin madre y sin sus diálogos (flujo: armadura → taberna → salida; hecho `mother` eliminado); cofre en (0,3) junto a la chimenea; mesa más baja (0.56).
