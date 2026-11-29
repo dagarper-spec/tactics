@@ -57,7 +57,7 @@ window.TT = window.TT || {};
       // Suelo
       var fl;
       if (out) fl = new THREE.Mesh(new THREE.PlaneGeometry(a.W + 2 * MARGIN, a.H + 2 * MARGIN), lam(AT.ground(a, MARGIN)));
-      else fl = new THREE.Mesh(new THREE.PlaneGeometry(a.W, a.H), lam(AT.floor(a)));
+      else fl = new THREE.Mesh(new THREE.PlaneGeometry(a.W, a.H), lam((a.def.px && TT.PropsIN.floorTex(a)) || AT.floor(a)));
       fl.rotation.x = -Math.PI / 2; fl.position.set(cx, 0, cz); fl.receiveShadow = sh; group.add(fl);
       fl.material.map.repeat.set(1, 1); fl.material.map.wrapS = fl.material.map.wrapT = THREE.ClampToEdgeWrapping;
       picks.push(fl);
@@ -106,11 +106,11 @@ window.TT = window.TT || {};
       } else {
         // Interior: cuatro paredes (las que dan a la cámara se ocultan), muebles y luz cálida.
         scene.background = new THREE.Color(0x120c08); scene.fog = null;
-        scene.children.forEach(function (o) { if (o.isAmbientLight) { o.color.set(0xffd9a8); o.intensity = 1.25; } if (o.isDirectionalLight) o.intensity = 0.3; });
+        scene.children.forEach(function (o) { if (o.isAmbientLight) { o.color.set(0xffd9a8); o.intensity = a.def.px ? 0.95 : 1.25; } if (o.isDirectionalLight) o.intensity = 0.3; });
         var lamp = new THREE.PointLight(0xffb866, 1.2, 16); lamp.position.set(cx, 2.1, cz); group.add(lamp);
         var wc = a.def.theme.wall, ex = Ar.doorByCh(a, 'e');
         function wall(name, x, z, len, alongX, test) {
-          var m = lam(AT.plaster(wc), len, 1);
+          var m = lam((a.def.px && TT.PropsIN.wallTex()) || AT.plaster(wc), len, 1);
           var w = mesh(new THREE.BoxGeometry(alongX ? len : 0.2, WALL_H, alongX ? 0.2 : len), m, x, WALL_H / 2, z, false);
           walls.push({ m: w, test: test }); return w;
         }
@@ -131,7 +131,7 @@ window.TT = window.TT || {};
           else if (c2 === 't') { mesh(new THREE.CylinderGeometry(0.07, 0.09, 0.75, 6), wood, gx, 0.37, gy); mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.07, 12), wood, gx, 0.78, gy); }
           else if (c2 === 'o') mesh(new THREE.CylinderGeometry(0.34, 0.3, 0.75, 10), wood, gx, 0.37, gy);
         }
-        glow(1, 1.8, 0.2, 1.8, 0xffa850); glow(a.W - 2, 1.8, 0.2, 1.8, 0xffa850);
+        if (!a.def.px) { glow(1, 1.8, 0.2, 1.8, 0xffa850); glow(a.W - 2, 1.8, 0.2, 1.8, 0xffa850); }
         var sun2 = scene.userData.sun; sun2.target.position.set(cx, 0, cz); sun2.position.set(cx + 3, 8, cz + 11);
         var sc2 = sun2.shadow.camera; if (sc2) { var r3 = Math.max(a.W, a.H) / 2 + 2; sc2.left = -r3; sc2.right = r3; sc2.top = r3; sc2.bottom = -r3; sc2.updateProjectionMatrix(); }
       }
