@@ -13,7 +13,7 @@ window.TT = window.TT || {};
         x: { story: 'exit', out: [0, -1], msg: '' } },
       spawn: 'h', npcs: [
         { type: 'aldeano', x: 8, y: 8, face: 2, name: 'Aldeano', line: 'Buen día. El pozo nunca se seca, ni en verano.' },
-        { type: 'aldeana', x: 12, y: 4, face: 6, name: 'Aldeana', line: 'Hoy hay poca gente. Todos se han ido a la feria de caballos.' },
+        { type: 'aldeana', x: 12, y: 4, face: 3, name: 'Aldeana', line: 'Hoy hay poca gente. Todos se han ido a la feria de caballos.' },
         { type: 'guardia', x: 8, y: 10, face: 2, name: 'Guardia', line: 'Vigilo el camino del sur. Si sales del pueblo, ve con cuidado.' }
       ]
     },
