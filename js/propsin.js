@@ -34,19 +34,33 @@ window.TT = window.TT || {};
     [[-0.38, -0.32], [0.38, -0.32], [-0.38, 0.32], [0.38, 0.32]].forEach(function (p) { X.mesh(new THREE.BoxGeometry(0.07, 0.72, 0.07), mats.leg, x + p[0], 0.36, z + p[1], false); });
     return true;
   }
-  // Cama: base con el colchón dibujado en la tapa y cabecero detrás.
-  function bed(X, x, z) {
+  // Cama de 2 casillas contra el muro este (cabecero pegado): marco, colchón con el dibujo girado en la tapa, cabecero y pie.
+  function bed(X, a, x, z) {
     var cv = img('bed'); if (!cv) return false;
-    if (!mats.bed) { var wd = plain('#8a5a30'); mats.bed = [wd, wd, lam(cv), wd, wd, wd]; mats.bedw = wd; }
-    X.mesh(new THREE.BoxGeometry(0.78, 0.4, 1.3), mats.bed, x, 0.2, z + 0.15);
-    X.mesh(new THREE.BoxGeometry(0.82, 0.75, 0.08), mats.bedw, x, 0.37, z - 0.52);
+    if (TT.Areas.ch(a, x - 1, z) === 'b') return true;
+    if (!mats.bed) {
+      var c = TT.PX.canvas(cv.height, cv.width), g = c.getContext('2d'); g.imageSmoothingEnabled = false;
+      g.translate(cv.height / 2, cv.width / 2); g.rotate(Math.PI / 2); g.drawImage(cv, -cv.width / 2, -cv.height / 2);   // la almohada queda a la derecha (+x)
+      var wd = plain('#8a5a30'); mats.bed = { top: [wd, wd, lam(c), wd, wd, wd], wood: wd, dark: plain('#5e3a1e') };
+    }
+    var cx = x + 0.5 - 0.25;                                       // centro de la cama (ocupa x-0.5 .. x+0.9)
+    X.mesh(new THREE.BoxGeometry(1.3, 0.2, 0.8), mats.bed.dark, cx, 0.1, z);
+    X.mesh(new THREE.BoxGeometry(1.24, 0.14, 0.72), mats.bed.top, cx, 0.27, z);
+    X.mesh(new THREE.BoxGeometry(0.08, 0.72, 0.84), mats.bed.wood, cx + 0.67, 0.36, z);
+    X.mesh(new THREE.BoxGeometry(0.06, 0.34, 0.84), mats.bed.wood, cx - 0.65, 0.17, z);
     return true;
   }
-  // Cofre: caja con el cofre dibujado en la cara frontal.
+  // Cofre: cuerpo y tapa como dos cajas (cada una con su mitad del dibujo en la cara frontal) y dos flejes dorados en la tapa.
+  function half(cv, y0, h) { var c = TT.PX.canvas(cv.width, h); c.getContext('2d').drawImage(cv, 0, y0, cv.width, h, 0, 0, cv.width, h); return c; }
   function chest(X, x, z) {
     var cv = img('chest'); if (!cv) return false;
-    if (!mats.chest) { var wd = plain('#4a2a1c'); mats.chest = [wd, wd, plain('#5a3422'), wd, lam(cv), wd]; }
-    X.mesh(new THREE.BoxGeometry(0.72, 0.62, 0.5), mats.chest, x, 0.31, z);
+    if (!mats.chest) {
+      var wd = plain('#4a2a1c'), hh = cv.height >> 1;
+      mats.chest = { body: [wd, wd, wd, wd, lam(half(cv, hh, cv.height - hh)), wd], lid: [wd, wd, plain('#5a3422'), wd, lam(half(cv, 0, hh)), wd], gold: plain('#d89a2a') };
+    }
+    X.mesh(new THREE.BoxGeometry(0.72, 0.3, 0.5), mats.chest.body, x, 0.15, z);
+    X.mesh(new THREE.BoxGeometry(0.72, 0.28, 0.46), mats.chest.lid, x, 0.44, z - 0.01);
+    [-0.24, 0.24].forEach(function (dx) { X.mesh(new THREE.BoxGeometry(0.07, 0.3, 0.48), mats.chest.gold, x + dx, 0.44, z - 0.01, false); });
     return true;
   }
   // Taburete: asiento con patas de la madera del pack.
@@ -56,7 +70,7 @@ window.TT = window.TT || {};
     [[-0.17, -0.17], [0.17, -0.17], [-0.17, 0.17], [0.17, 0.17]].forEach(function (p) { X.mesh(new THREE.BoxGeometry(0.06, 0.44, 0.06), mats.stoolLeg, x + p[0], 0.22, z + p[1], false); });
     return true;
   }
-  // Chimenea: bloque con la piedra del muro, hueco oscuro, llama dibujada y un solo brillo cálido.
+  // Chimenea pegada al muro (norte, o oeste si está en la columna 0): piedra del muro, hueco, llama del pack y un brillo cálido.
   function fireplace(X, x, z) {
     var at = atlas(), cv = img('flame'); if (!at || !cv) return false;
     if (!mats.stone) {
@@ -64,11 +78,12 @@ window.TT = window.TT || {};
       g.drawImage(at, r[0], r[1], 32, 24, 0, 0, 32, 24); g.drawImage(at, r[0], r[1], 32, 16, 0, 24, 32, 16);
       mats.stone = lam(c); mats.hole = new THREE.MeshBasicMaterial({ color: 0x140a06 });
     }
-    X.mesh(new THREE.BoxGeometry(1, 1.3, 0.5), mats.stone, x, 0.65, z - 0.25);
-    X.mesh(new THREE.BoxGeometry(1.1, 0.08, 0.58), mats.stone, x, 1.34, z - 0.22, false);
-    X.mesh(new THREE.BoxGeometry(0.6, 0.55, 0.1), mats.hole, x, 0.35, z + 0.01, false);
-    var f = X.billboard(cv, 1 / 44, x, z + 0.05); f.position.y = 0.1;
-    X.glow(x, 0.4, z + 0.1, 1.0, 0xff8a30);
+    var w = x === 0;                                              // oeste: gira 90 grados
+    X.mesh(new THREE.BoxGeometry(w ? 0.5 : 1, 1.3, w ? 1 : 0.5), mats.stone, w ? x - 0.25 : x, 0.65, w ? z : z - 0.25);
+    X.mesh(new THREE.BoxGeometry(w ? 0.58 : 1.1, 0.08, w ? 1.1 : 0.58), mats.stone, w ? x - 0.22 : x, 1.34, w ? z : z - 0.22, false);
+    X.mesh(new THREE.BoxGeometry(w ? 0.1 : 0.6, 0.55, w ? 0.6 : 0.1), mats.hole, w ? x + 0.01 : x, 0.35, w ? z : z + 0.01, false);
+    var f = X.billboard(cv, 1 / 44, w ? x + 0.05 : x, w ? z : z + 0.05); f.position.y = 0.1;
+    X.glow(w ? x + 0.1 : x, 0.4, w ? z : z + 0.1, 1.0, 0xff8a30);
     return true;
   }
   // Objetos sobre la mesa: jarra y planta como carteles pequeños.
@@ -119,7 +134,7 @@ window.TT = window.TT || {};
   P.cell = function (X, c, x, y) {
     var a = X.area; if (!a || !a.def.px || !atlas()) return false;
     if (c === 'k') return furniture(X, WALL[x % WALL.length], x, y - 0.25, Math.min(0.95, R[WALL[x % WALL.length]][2] / 28));
-    if (c === 'b') return bed(X, x, y);
+    if (c === 'b') return bed(X, a, x, y);
     if (c === 't') { var ok = table(X, x, y); if (ok) onTable(X, x, y); return ok; }
     if (c === 'a') return chest(X, x, y);
     if (c === 's') return stool(X, x, y);
