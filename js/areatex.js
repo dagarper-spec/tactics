@@ -9,12 +9,19 @@ window.TT = window.TT || {};
   }
   function ctx(w, h) { var c = PX.canvas(w, h); return { c: c, g: c.getContext('2d') }; }
 
-  // Suelo del pueblo: hierba y caminos en un solo lienzo de 16 px por casilla (con margen de hierba alrededor).
+  // Suelo del pueblo: hierba y caminos en un solo lienzo (con margen de hierba alrededor). 32 px por casilla si está la hierba de PixelLab
+  // (los caminos y adoquines, aún dibujados a 16 px, se amplían al doble hasta tener los suyos); si no, 16 px por casilla.
   T.ground = function (a, M) {
-    var W = a.W + 2 * M, H = a.H + 2 * M, o = ctx(W * 16, H * 16), gr = [PX.topTile(P.terrain[0].top, 3), PX.topTile(P.terrain[0].top, 9)], pa = [PX.topTile('#8A6A44', 4), PX.topTile('#7C5E3C', 8)], co = [PX.stoneTile('#9A9488', 2), PX.stoneTile('#8A8478', 6)];
+    var pg = TT.Pack && TT.Pack.img('ground_grass'), S = pg ? 32 : 16;
+    var W = a.W + 2 * M, H = a.H + 2 * M, o = ctx(W * S, H * S), gr = [PX.topTile(P.terrain[0].top, 3), PX.topTile(P.terrain[0].top, 9)], pa = [PX.topTile('#8A6A44', 4), PX.topTile('#7C5E3C', 8)], co = [PX.stoneTile('#9A9488', 2), PX.stoneTile('#8A8478', 6)];
+    o.g.imageSmoothingEnabled = false;
     for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
       var c = TT.Areas.ch(a, x - M, y - M), path = c === ',' || (a.def.doors[c] && c !== 'x') || c === 'x';
-      o.g.drawImage((c === ':' ? co : path ? pa : gr)[(x * 7 + y * 3) % 2], x * 16, y * 16);
+      if (c !== ':' && !path && pg) {                                       // hierba de PixelLab: cada casilla girada/espejada al azar para que no se vea la repetición
+        var h = Math.imul(x + 1, 374761393) ^ Math.imul(y + 1, 668265263); h = Math.imul(h ^ (h >>> 13), 1274126177); var k = (h >>> 16) & 7;
+        o.g.save(); o.g.translate(x * S + S / 2, y * S + S / 2); o.g.rotate((k & 3) * Math.PI / 2); if (k & 4) o.g.scale(-1, 1);
+        o.g.drawImage(pg, -S / 2, -S / 2, S, S); o.g.restore();
+      } else o.g.drawImage((c === ':' ? co : path ? pa : gr)[(x * 7 + y * 3) % 2], x * S, y * S, S, S);
     }
     return o.c;
   };

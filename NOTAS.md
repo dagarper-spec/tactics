@@ -19,6 +19,7 @@ XP fija por batalla igual para todos, nivel máx. 8, tabla de crecimiento por cl
 - Casas del pueblo: texturas nuevas en `areatex.js` (entramado, ventanas con luz, tejas redondeadas, tejadillo en la puerta, hastial con ventana), 32 px/casilla. Árboles, suelo y props siguen con el estilo antiguo (pendiente si se quiere unificar).
 - Pack externo "Pixel Crawler - Free Pack" (Anokolisa; uso comercial OK, no redistribuir el pack): solo se suben recortes usados en `img/env/` (árboles, arbustos, flores), cargados por `js/pack.js` (`canvas.sc` = escala). Siguiente: mobiliario de casa/taberna, NPC (aldeanos, camarero, caballero, mago, pícaro), fachadas y suelos. Densidad: pack 16 px/tile vs PixelLab celda 88.
 - David civil: hoja PixelLab convertida con tools/make_pl.py como `traveler` (img/traveler.png, js/sheet_traveler.js); es el protagonista hasta ponerse la armadura (entonces `warrior`). Los interiores siguen 3D como antes; los muebles del pack se descartaron (no mezclaban).
+- RECONSTRUCCIÓN DEL PUEBLO CON PIXELLAB (exterior sin casas; lista y prompts en el artefacto "Pueblo en PixelLab"): 1 casilla ≈ 32 px. HECHO: césped base (`img/env/ground_grass.png`, usado en `AreaTex.ground`, girado/espejado al azar por casilla; caminos y adoquines siguen procedurales ampliados x2). La tanda 1 trajo además decals con transparencia (flores, piedras, trigo, hojas) aún sin usar. Pendiente: resto de la lista.
 - SIGUE: probar 10b → **11** XP/niveles → **12** equipo/tienda/herrería.
 
 ## Pendiente del usuario
