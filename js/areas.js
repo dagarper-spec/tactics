@@ -6,7 +6,7 @@ window.TT = window.TT || {};
   var DEF = {
     village: {
       name: 'Aldea del Paso', kind: 'out', solid: 'TfwlHSBMNuqovcg',
-      rows: ['TTTTTTTTTTTTTTTTTT', 'T..T.............T', 'T.HHH...SSSS.BBBBT', 'T.HHH.u.SSSS.BBBBT', 'T..h..q..s.o..bv.T', 'T.,,,,,,,,,,,,,,.T', 'T.f..,..:::...,.lT', 'T.fMM,..:w:NNN,..T', 'T..MM,..:::NNN,..T', 'T..Tm,,,,,,,n,,..T', 'T....,...c...Tg..T', 'T.l..,..T.....T..T', 'TTTTTTTTTxTTTTTTTT'],
+      rows: ['TTTTTTTTTTTTTTTTTT', 'T..T.............T', 'T.HHH...SSSS.BBBBT', 'T.HHH.u.SSSS.BBBBT', 'T..h..q..s.o..b..T', 'T.,,,,,,,,,,,,,,.T', 'T.f..,..:::...,.lT', 'T.fMM,..:w:NNN,..T', 'T..MM,..:::NNN,..T', 'T..Tm,,,,,,,n,,..T', 'T....,...c...Tg..T', 'T.l..,..T.....T..T', 'TTTTTTTTTxTTTTTTTT'],
       b: { H: { door: 'h', wall: '#E8D9B8', roof: '#9C4A3A', label: '' }, S: { door: 's', wall: '#D9C7A0', roof: '#3F6FA8', label: 'TIENDA' }, B: { door: 'b', wall: '#C9A98A', roof: '#8A3A2A', label: 'TABERNA' },
         M: { door: 'm', wall: '#C8B890', roof: '#5A7A4A', label: '' }, N: { door: 'n', wall: '#E0C8A0', roof: '#7A4A6A', label: '' } },
       doors: { h: { to: 'house', at: 'e' }, s: { to: 'shop', at: 'e' }, b: { to: 'bar', at: 'e' }, m: { msg: 'La puerta está cerrada con llave.' }, n: { msg: 'Nadie contesta. Parece que no hay nadie en casa.' },
