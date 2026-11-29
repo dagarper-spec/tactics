@@ -4,7 +4,7 @@ window.TT = window.TT || {};
 (function () {
   // Recortes del atlas: [x, y, ancho, alto]
   var R = { rug: [0, 0, 52, 62], shelfVeg: [96, 0, 51, 55], shelfA: [0, 63, 46, 52], books: [47, 63, 26, 44], bed: [74, 63, 23, 39], table: [125, 63, 25, 22], crate2: [151, 63, 19, 27], cabinet: [17, 116, 13, 19], wall: [0, 142, 32, 30], floor: [40, 142, 32, 32], chest: [0, 178, 23, 20], jug: [25, 178, 14, 16], plant: [41, 178, 16, 17], window: [59, 178, 17, 20], flame: [78, 178, 22, 24] };
-  var WALL = ['books', 'shelfA', 'shelfVeg', 'crate2', 'shelfA', 'cabinet', 'books'];   // muebles del fondo de la sala
+  var WALL = ['books', 'shelfA', 'shelfVeg', 'crate2', 'shelfA', 'books'];   // muebles del fondo de la sala
   var cvs = {}, mats = {}, P = TT.PropsIN = {};
 
   function atlas() { return TT.Pack && TT.Pack.img('cx_home'); }
@@ -95,8 +95,8 @@ window.TT = window.TT || {};
     [-1.2, 1.2].forEach(function (dz) {
       var m = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.74), mat); m.rotation.y = Math.PI / 2; m.position.set(0.11, 0.35, dz); w.add(m);
     });
-    var n = walls[0].m, mid = (a.W - 1) / 2;                        // muro norte: ventanas en las columnas 1 y 5
-    [1, 5].forEach(function (cx) { var m = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.74), mat); m.position.set(cx - mid, 0.35, 0.11); n.add(m); });
+    var n = walls[0].m, mid = (a.W - 1) / 2;                        // muro norte: ventanas en la segunda columna y la penúltima
+    [1, a.W - 2].forEach(function (cx) { var m = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.74), mat); m.position.set(cx - mid, 0.35, 0.11); n.add(m); });
   };
 
   // Alfombra: un solo plano que cubre el bloque de casillas 'r' (girada para que quede apaisada).

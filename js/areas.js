@@ -15,9 +15,9 @@ window.TT = window.TT || {};
     },
     house: {
       name: 'Casa de David', kind: 'room', px: true, solid: 'cktopsab', theme: { wall: '#C4A678', floor: '#8A6038' }, spots: { a: 'chest' },
-      rows: ['k.k.k.k', '......a', '.......', 'prr.t.b', '.rr.s.b', '.......', '...e...'],
+      rows: ['k.k..k', '.....a', 'prrt.b', '.rrs.b', '..e...'],
       doors: { e: { to: 'village', at: 'h', out: [0, -1] } }, spawn: 'e',
-      npcs: [{ id: 'madre', type: 'cleric', x: 3, y: 1, face: 2, name: 'Madre', line: 'Ten cuidado, hijo.' }]
+      npcs: [{ id: 'madre', type: 'cleric', x: 2, y: 1, face: 2, name: 'Madre', line: 'Ten cuidado, hijo.' }]
     },
     shop: {
       name: 'Tienda', kind: 'room', solid: 'cktops', theme: { wall: '#B89868', floor: '#7A5634' },
