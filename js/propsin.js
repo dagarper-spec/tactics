@@ -13,7 +13,7 @@ window.TT = window.TT || {};
     if (!cvs[id]) { var r = R[id], c = TT.PX.canvas(r[2], r[3]); c.getContext('2d').drawImage(at, r[0], r[1], r[2], r[3], 0, 0, r[2], r[3]); cvs[id] = c; }
     return cvs[id];
   }
-  function lam(c) { return new THREE.MeshLambertMaterial({ map: TT.PX.tex(c) }); }
+  function lam(c) { return new THREE.MeshLambertMaterial({ map: TT.PX.tex(c), color: 0xc8beb2 }); }   // color: baja el brillo naranja de la luz cálida
   function plain(col) { var c = TT.PX.canvas(2, 2), g = c.getContext('2d'); g.fillStyle = col; g.fillRect(0, 0, 2, 2); return lam(c); }
   function avg(cv, x, y) { var d = cv.getContext('2d').getImageData(x, y, 1, 1).data; return 'rgb(' + d[0] + ',' + d[1] + ',' + d[2] + ')'; }
   function shade(cv, x, y, k) { var d = cv.getContext('2d').getImageData(x, y, 1, 1).data; return 'rgb(' + (d[0] * k | 0) + ',' + (d[1] * k | 0) + ',' + (d[2] * k | 0) + ')'; }
@@ -22,7 +22,7 @@ window.TT = window.TT || {};
   function furniture(X, id, x, z, w) {
     var cv = img(id); if (!cv) return false;
     var h = w * cv.height / cv.width, d = 0.45, k = 'f' + id;
-    if (!mats[k]) { var side = plain(shade(cv, cv.width >> 1, 3, 0.8)), top = plain(shade(cv, cv.width >> 1, 3, 1.05)); mats[k] = [side, side, top, side, lam(cv), side]; }
+    if (!mats[k]) { var side = plain(shade(cv, cv.width >> 1, 3, 0.7)), top = plain(shade(cv, cv.width >> 1, 3, 0.85)); mats[k] = [side, side, top, side, lam(cv), side]; }
     X.mesh(new THREE.BoxGeometry(w, h, d), mats[k], x, h / 2, z);
     return true;
   }

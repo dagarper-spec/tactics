@@ -106,7 +106,7 @@ window.TT = window.TT || {};
       } else {
         // Interior: cuatro paredes (las que dan a la cámara se ocultan), muebles y luz cálida.
         scene.background = new THREE.Color(0x120c08); scene.fog = null;
-        scene.children.forEach(function (o) { if (o.isAmbientLight) { o.color.set(0xffd9a8); o.intensity = a.def.px ? 0.95 : 1.25; } if (o.isDirectionalLight) o.intensity = 0.3; });
+        scene.children.forEach(function (o) { if (o.isAmbientLight) { o.color.set(a.def.px ? 0xfff0dc : 0xffd9a8); o.intensity = a.def.px ? 0.95 : 1.25; } if (o.isDirectionalLight) o.intensity = 0.3; });
         var lamp = new THREE.PointLight(0xffb866, 1.2, 16); lamp.position.set(cx, 2.1, cz); group.add(lamp);
         var wc = a.def.theme.wall, ex = Ar.doorByCh(a, 'e');
         function wall(name, x, z, len, alongX, test) {
