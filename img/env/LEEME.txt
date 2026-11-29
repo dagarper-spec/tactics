@@ -4,3 +4,5 @@ Aquí solo se incluyen los recortes que usa el juego: árboles, arbustos y flore
 ground_grass.png: baldosa de césped 32x32 generada en PixelLab (variante nº 14 de la primera tanda).
 
 pj_terrain.png: recortes de "Tileset Village Top Down" de Pixeljad (https://pixeljad.itch.io/villagetopdown), uso comercial permitido con crédito a Pixeljad; no se redistribuye el pack, solo estos recortes (césped, tierra, detalles y borde de camino).
+
+cx_props.png: recortes de "Free Village Pixel Tileset for Top-Down Defense" de CraftPix.net (https://craftpix.net/freebies/free-village-pixel-tileset-for-top-down-defense/), licencia gratuita de CraftPix (uso sin regalías en proyectos ilimitados). No se redistribuye el pack, solo estos recortes (barriles, cajas, puestos, pozo, farol, carretas, leña).

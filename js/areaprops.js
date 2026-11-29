@@ -27,6 +27,7 @@ window.TT = window.TT || {};
   // Devuelve true si el carácter c de la casilla (x, y) es una pieza de este archivo.
   P.cell = function (X, c, x, y, out) {
     if (out) {
+      if (TT.PropsPX && TT.PropsPX.cell(X, c, x, y)) return true;   // objetos de pixel art si están cargados
       if (c === 'q') { X.mesh(new B.BoxGeometry(0.7, 0.6, 0.7), X.wood, x, 0.3, y); X.mesh(new B.BoxGeometry(0.72, 0.08, 0.72), X.stone, x, 0.62, y, false); return true; }
       if (c === 'o') { X.mesh(new B.CylinderGeometry(0.34, 0.3, 0.75, 10), X.wood, x, 0.37, y); X.mesh(new B.CylinderGeometry(0.35, 0.35, 0.06, 10), X.stone, x, 0.55, y, false); return true; }
       if (c === 'v') { X.mesh(new B.BoxGeometry(0.95, 0.08, 0.36), X.wood, x, 0.4, y); X.mesh(new B.BoxGeometry(0.95, 0.3, 0.06), X.wood, x, 0.62, y - 0.17); X.mesh(new B.BoxGeometry(0.08, 0.4, 0.3), X.wood, x - 0.4, 0.2, y); X.mesh(new B.BoxGeometry(0.08, 0.4, 0.3), X.wood, x + 0.4, 0.2, y); return true; }

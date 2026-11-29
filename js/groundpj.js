@@ -24,11 +24,11 @@ window.TT = window.TT || {};
     var co = [PX.stoneTile('#9A9488', 2), PX.stoneTile('#8A8478', 6)];
     g.imageSmoothingEnabled = false;
     function ch(sx, sy) { return TT.Areas.ch(a, (sx >> 1) - M, (sy >> 1) - M); }
-    function dirt(sx, sy) { if (sx < 0 || sy < 0 || sx >= SW || sy >= SH) return false; var c = ch(sx, sy); return c === ':' || isPath(a, c); }
+    function dirt(sx, sy) { if (sx < 0 || sy < 0 || sx >= SW || sy >= SH) return false; var c = ch(sx, sy); return c === ':' || c === 'w' || isPath(a, c); }
     function put(cx, cy, x, y) { g.drawImage(atlas, cx * B, cy * B, B, B, x * B, y * B, B, B); }
     for (var y = 0; y < SH; y++) for (var x = 0; x < SW; x++) {
       var c = ch(x, y), h = hash(x, y, 1), k = h % 100;
-      if (c === ':') { g.drawImage(co[(x + y) % 2], x * B, y * B, B, B); continue; }
+      if (c === ':' || c === 'w') { g.drawImage(co[(x + y) % 2], x * B, y * B, B, B); continue; }
       if (!dirt(x, y)) { var d = k < 9 ? GD[(h >>> 8) % GD.length] : 0; put(d, 0, x, y); continue; }
       var n = dirt(x, y - 1), e = dirt(x + 1, y), s = dirt(x, y + 1), w = dirt(x - 1, y), tx = 1, ty = 1;
       if (!n) ty = 0; else if (!s) ty = 2;
