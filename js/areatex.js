@@ -12,6 +12,7 @@ window.TT = window.TT || {};
   // Suelo del pueblo: hierba y caminos en un solo lienzo (con margen de hierba alrededor). 32 px por casilla si está la hierba de PixelLab
   // (los caminos y adoquines, aún dibujados a 16 px, se amplían al doble hasta tener los suyos); si no, 16 px por casilla.
   T.ground = function (a, M) {
+    var pj = TT.Pack && TT.Pack.img('pj_terrain'); if (pj && TT.GroundPJ) return TT.GroundPJ.build(a, M, pj);   // suelo de Pixeljad si está cargado
     var pg = TT.Pack && TT.Pack.img('ground_grass'), S = pg ? 32 : 16;
     var W = a.W + 2 * M, H = a.H + 2 * M, o = ctx(W * S, H * S), gr = [PX.topTile(P.terrain[0].top, 3), PX.topTile(P.terrain[0].top, 9)], pa = [PX.topTile('#8A6A44', 4), PX.topTile('#7C5E3C', 8)], co = [PX.stoneTile('#9A9488', 2), PX.stoneTile('#8A8478', 6)];
     o.g.imageSmoothingEnabled = false;
