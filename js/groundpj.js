@@ -21,14 +21,21 @@ window.TT = window.TT || {};
   // build(a, M, atlas): lienzo de (W+2M)x(H+2M) casillas a 32 px. La plaza ':' lleva adoquines; ',' y puertas, camino de tierra con borde.
   G.build = function (a, M, atlas) {
     var W = a.W + 2 * M, H = a.H + 2 * M, SW = W * 2, SH = H * 2, PX = TT.PX, o = PX.canvas(W * 32, H * 32), g = o.getContext('2d');
-    var co = [PX.stoneTile('#9A9488', 2), PX.stoneTile('#8A8478', 6)];
+    var cb = TT.Pack && TT.Pack.img('cx_cobble'), vars = [], co = [PX.stoneTile('#9A9488', 2), PX.stoneTile('#8A8478', 6)];
     g.imageSmoothingEnabled = false;
+    if (cb) for (var v = 0; v < 4; v++) {                         // 2 baldosas de adoquín x (normal, espejada) = 4 variantes de 32 px
+      var vc = PX.canvas(32, 32), vg = vc.getContext('2d'); if (v & 1) { vg.translate(32, 0); vg.scale(-1, 1); }
+      vg.drawImage(cb, (v >> 1) * 32, 0, 32, 32, 0, 0, 32, 32); vars.push(vc);
+    }
     function ch(sx, sy) { return TT.Areas.ch(a, (sx >> 1) - M, (sy >> 1) - M); }
     function dirt(sx, sy) { if (sx < 0 || sy < 0 || sx >= SW || sy >= SH) return false; var c = ch(sx, sy); return c === ':' || c === 'w' || isPath(a, c); }
     function put(cx, cy, x, y) { g.drawImage(atlas, cx * B, cy * B, B, B, x * B, y * B, B, B); }
     for (var y = 0; y < SH; y++) for (var x = 0; x < SW; x++) {
       var c = ch(x, y), h = hash(x, y, 1), k = h % 100;
-      if (c === ':' || c === 'w') { g.drawImage(co[(x + y) % 2], x * B, y * B, B, B); continue; }
+      if (c === ':' || c === 'w') {
+        if (vars.length) { var hv = hash(x >> 1, y >> 1, 3) & 3; g.drawImage(vars[hv], (x & 1) * B, (y & 1) * B, B, B, x * B, y * B, B, B); } else g.drawImage(co[(x + y) % 2], x * B, y * B, B, B);
+        continue;
+      }
       if (!dirt(x, y)) { var d = k < 9 ? GD[(h >>> 8) % GD.length] : 0; put(d, 0, x, y); continue; }
       var n = dirt(x, y - 1), e = dirt(x + 1, y), s = dirt(x, y + 1), w = dirt(x - 1, y), tx = 1, ty = 1;
       if (!n) ty = 0; else if (!s) ty = 2;

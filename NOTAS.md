@@ -30,6 +30,7 @@ XP fija por batalla igual para todos, nivel máx. 8, tabla de crecimiento por cl
 - Casa v4: chimenea 'p' en el muro oeste entre las dos ventanas (col 0, fila 3; orientable: columna 0 = oeste), cofre en dos cajas con flejes dorados, cama de 2 casillas ('bb') contra el muro este con cabecero y pie. Mapa casa: filas 1-3 cambiadas. propsin.js ~10 KB. Caché `?v=1128l`.
 - Casa v5 (más acogedora): sala 7x7 en vez de 9x7 (`k.k.k.k`, cofre (6,1), cama vertical 'b' (6,3)-(6,4) con el costado contra el muro este, chimenea (0,3), alfombra 2x2 junto al fuego, mesa (4,3), puerta 'e' (3,6)); 4 muebles en el muro norte con 2 ventanas entre ellos (cols 1 y 5) + 2 ventanas en el oeste. area_test.js actualizado a esas coordenadas. Caché `?v=1128m`.
 - Casa v6 (aún más pequeña): sala 6x5 (`k.k..k`, cofre (5,1), cama vertical (5,2)-(5,3), chimenea (0,2), alfombra 2x2 (1..2,2..3), mesa (3,2) + taburete (3,3), puerta 'e' (2,4), madre en (2,1)); ventanas N en columnas 1 y W-2. story_test.js/area_test.js actualizados. Caché `?v=1128n`.
+- Pueblo v2: adoquines de la plaza = 2 baldosas de CraftPix (`img/env/cx_cobble.png`, recoloreadas a gris cálido; 4 variantes con espejo; `groundpj.js`); camino de tierra hasta la salida sur (col 9, filas 10-11), quitado el ramal sin salida de la col 5 y la carreta movida a (11,10). Casa de David: cerrada, no tocar más. Siguiente: taberna y tienda (activar `px` y reusar `propsin.js`). Caché `?v=1128o`.
 - SIGUE: probar 10b → **11** XP/niveles → **12** equipo/tienda/herrería.
 
 ## Pendiente del usuario
