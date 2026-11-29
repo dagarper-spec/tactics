@@ -4,7 +4,7 @@ window.TT = window.TT || {};
 (function () {
   // Recortes del atlas: [x, y, ancho, alto]
   var R = { rug: [0, 0, 52, 62], shelfVeg: [96, 0, 51, 55], shelfA: [0, 63, 46, 52], books: [47, 63, 26, 44], bed: [74, 63, 23, 39], table: [125, 63, 25, 22], crate2: [151, 63, 19, 27], cabinet: [17, 116, 13, 19], wall: [0, 142, 32, 30], floor: [40, 142, 32, 32], chest: [0, 178, 23, 20], jug: [25, 178, 14, 16], plant: [41, 178, 16, 17], window: [59, 178, 17, 20], flame: [78, 178, 22, 24] };
-  var WALL = ['books', 'shelfA', 'crate2', 'shelfVeg', 'books', 'shelfA', 'crate2', 'books', 'shelfA', 'cabinet', 'books'];   // muebles del fondo de la sala
+  var WALL = ['books', 'shelfA', 'shelfVeg', 'crate2', 'shelfA', 'cabinet', 'books'];   // muebles del fondo de la sala
   var cvs = {}, mats = {}, P = TT.PropsIN = {};
 
   function atlas() { return TT.Pack && TT.Pack.img('cx_home'); }
@@ -34,20 +34,16 @@ window.TT = window.TT || {};
     [[-0.38, -0.32], [0.38, -0.32], [-0.38, 0.32], [0.38, 0.32]].forEach(function (p) { X.mesh(new THREE.BoxGeometry(0.07, 0.72, 0.07), mats.leg, x + p[0], 0.36, z + p[1], false); });
     return true;
   }
-  // Cama de 2 casillas contra el muro este (cabecero pegado): marco, colchón con el dibujo girado en la tapa, cabecero y pie.
+  // Cama de 2 casillas en vertical, con el costado pegado al muro este: marco, colchón con el dibujo en la tapa, cabecero al norte y pie.
   function bed(X, a, x, z) {
     var cv = img('bed'); if (!cv) return false;
-    if (TT.Areas.ch(a, x - 1, z) === 'b') return true;
-    if (!mats.bed) {
-      var c = TT.PX.canvas(cv.height, cv.width), g = c.getContext('2d'); g.imageSmoothingEnabled = false;
-      g.translate(cv.height / 2, cv.width / 2); g.rotate(Math.PI / 2); g.drawImage(cv, -cv.width / 2, -cv.height / 2);   // la almohada queda a la derecha (+x)
-      var wd = plain('#8a5a30'); mats.bed = { top: [wd, wd, lam(c), wd, wd, wd], wood: wd, dark: plain('#5e3a1e') };
-    }
-    var cx = x + 0.5 - 0.25;                                       // centro de la cama (ocupa x-0.5 .. x+0.9)
-    X.mesh(new THREE.BoxGeometry(1.3, 0.2, 0.8), mats.bed.dark, cx, 0.1, z);
-    X.mesh(new THREE.BoxGeometry(1.24, 0.14, 0.72), mats.bed.top, cx, 0.27, z);
-    X.mesh(new THREE.BoxGeometry(0.08, 0.72, 0.84), mats.bed.wood, cx + 0.67, 0.36, z);
-    X.mesh(new THREE.BoxGeometry(0.06, 0.34, 0.84), mats.bed.wood, cx - 0.65, 0.17, z);
+    if (TT.Areas.ch(a, x, z - 1) === 'b') return true;
+    if (!mats.bed) { var wd = plain('#8a5a30'); mats.bed = { top: [wd, wd, lam(cv), wd, wd, wd], wood: wd, dark: plain('#5e3a1e') }; }
+    var cz = z + 0.5;                                              // centro de la cama (ocupa z-0.25 .. z+1.25)
+    X.mesh(new THREE.BoxGeometry(0.9, 0.2, 1.5), mats.bed.dark, x, 0.1, cz);
+    X.mesh(new THREE.BoxGeometry(0.84, 0.14, 1.42), mats.bed.top, x, 0.27, cz);
+    X.mesh(new THREE.BoxGeometry(0.92, 0.72, 0.08), mats.bed.wood, x, 0.36, cz - 0.77);
+    X.mesh(new THREE.BoxGeometry(0.92, 0.34, 0.06), mats.bed.wood, x, 0.17, cz + 0.75);
     return true;
   }
   // Cofre: cuerpo y tapa como dos cajas (cada una con su mitad del dibujo en la cara frontal) y dos flejes dorados en la tapa.
@@ -99,6 +95,8 @@ window.TT = window.TT || {};
     [-1.2, 1.2].forEach(function (dz) {
       var m = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.74), mat); m.rotation.y = Math.PI / 2; m.position.set(0.11, 0.35, dz); w.add(m);
     });
+    var n = walls[0].m, mid = (a.W - 1) / 2;                        // muro norte: ventanas en las columnas 1 y 5
+    [1, 5].forEach(function (cx) { var m = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.74), mat); m.position.set(cx - mid, 0.35, 0.11); n.add(m); });
   };
 
   // Alfombra: un solo plano que cubre el bloque de casillas 'r' (girada para que quede apaisada).
