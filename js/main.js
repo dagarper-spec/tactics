@@ -32,6 +32,10 @@ window.TT = window.TT || {};
       TT.Quality.save(k); location.reload();
     });
 
+    var pb = $('pix'), pv = TT.Quality.pix();
+    pb.textContent = 'Pixelado: ' + TT.Quality.pixLevels[pv].name;
+    pb.addEventListener('click', function () { TT.Quality.savePix((pv + 1) % TT.Quality.pixLevels.length); location.reload(); });
+
     // Bucle con delta time (limitado para no dar saltos tras una pausa).
     var last = performance.now(), fpsAcc = 0, fpsN = 0, fpsEl = $('fps');
     function frameLoop(now) {

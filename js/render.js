@@ -16,12 +16,17 @@ window.TT = window.TT || {};
     var mobile = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) || (window.matchMedia && matchMedia('(pointer:coarse)').matches);
     return mobile ? 'medium' : 'high';
   };
+  // Pixelado: baja la resolución interna del render y la amplía sin suavizar (0 = nítido, 1 = suave, 2 = fuerte).
+  Q.pixLevels = [{ name: 'No', f: 0 }, { name: 'Suave', f: 0.67 }, { name: 'Fuerte', f: 0.5 }];
+  Q.pix = function () { var v = 0; try { v = +localStorage.getItem('tt_pix') || 0; } catch (e) {} return Q.pixLevels[v] ? v : 0; };
+  Q.savePix = function (v) { try { localStorage.setItem('tt_pix', v); } catch (e) {} };
   Q.save = function (k) { try { localStorage.setItem('tt_quality', k); } catch (e) {} };
 
   TT.Render = {
     init: function (canvas, qKey) {
       var q = Q[qKey], w = window.innerWidth, h = window.innerHeight;
-      var pr = Math.min(window.devicePixelRatio || 1, q.pr);
+      var pr = Math.min(window.devicePixelRatio || 1, q.pr), pl = Q.pixLevels[Q.pix()];
+      if (pl.f) { pr = pl.f; canvas.style.imageRendering = 'pixelated'; }   // render a baja resolución, ampliado con píxeles duros
       var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: false, powerPreference: 'high-performance' });
       renderer.setPixelRatio(pr); renderer.setSize(w, h, false);
       if (q.shadows) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; }
