@@ -23,12 +23,32 @@ window.TT = window.TT || {};
         var m = new THREE.Mesh(g, mat || new THREE.MeshBasicMaterial({ map: PX.tex(canvas), transparent: true, alphaTest: 0.4, color: 0xe8e2f2 }));
         m.position.set(x, 0, z); group.add(m); bills.push(m); return m;
       }
-      function blob(x, z, r) {
-        var m = new THREE.Mesh(new THREE.PlaneGeometry(r * 2, r * 2), new THREE.MeshBasicMaterial({ map: shadowTex, color: 0x000000, transparent: true, opacity: 0.4, depthWrite: false }));
-        m.rotation.x = -Math.PI / 2; m.position.set(x, 0.02, z); group.add(m);
+      // Sombra de suelo: elipse oscura de borde duro (pixel art, 32 px por casilla). rz por defecto = 0,6 de rx.
+      var shCache = {};
+      function pxShadow(rx, rz) {
+        var w = Math.max(4, Math.round(rx * 64)), h = Math.max(3, Math.round(rz * 64)), k = w + 'x' + h;
+        if (!shCache[k]) {
+          var c = PX.canvas(w, h), g = c.getContext('2d'), d = g.createImageData(w, h), i, j, u, v;
+          for (j = 0; j < h; j++) for (i = 0; i < w; i++) { u = (i + 0.5) / w * 2 - 1; v = (j + 0.5) / h * 2 - 1; if (u * u + v * v <= 1) { d.data[(j * w + i) * 4 + 3] = 255; } }
+          g.putImageData(d, 0, 0); shCache[k] = PX.tex(c);
+        }
+        return shCache[k];
+      }
+      function blob(x, z, rx, rz) {
+        rz = rz || rx * 0.6;
+        var m = new THREE.Mesh(new THREE.PlaneGeometry(rx * 2, rz * 2), new THREE.MeshBasicMaterial({ map: pxShadow(rx, rz), color: 0x1a2a10, transparent: true, opacity: 0.32, depthWrite: false }));
+        m.rotation.x = -Math.PI / 2; m.position.set(x, 0.02, z + rz * 0.25); group.add(m);
+      }
+      var pixGlow = null;                                          // brillo exterior: 3 anillos escalonados, sin degradado
+      function stepGlow() {
+        if (pixGlow) return pixGlow;
+        var c = PX.canvas(16, 16), g = c.getContext('2d'), i, j, r, al;
+        for (j = 0; j < 16; j++) for (i = 0; i < 16; i++) { r = Math.sqrt((i - 7.5) * (i - 7.5) + (j - 7.5) * (j - 7.5)); al = r < 2.5 ? 0.5 : r < 5 ? 0.25 : r < 7.5 ? 0.1 : 0; if (al) { g.fillStyle = 'rgba(255,255,255,' + al + ')'; g.fillRect(i, j, 1, 1); } }
+        return (pixGlow = PX.tex(c));
       }
       function glow(x, y, z, size, col) {
-        var m = new THREE.Mesh(new THREE.PlaneGeometry(size, size), new THREE.MeshBasicMaterial({ map: glowTex, color: col, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+        if (out) size *= 0.6;
+        var m = new THREE.Mesh(new THREE.PlaneGeometry(size, size), new THREE.MeshBasicMaterial({ map: out ? stepGlow() : glowTex, color: col, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
         m.position.set(x, y, z); group.add(m); bills.push(m); glows.push(m);
       }
       var cx = a.W / 2 - 0.5, cz = a.H / 2 - 0.5, smokes = [];
@@ -58,7 +78,6 @@ window.TT = window.TT || {};
           mesh(new THREE.BoxGeometry(0.34, 1.3, 0.34), stone, chx, WALL_H + 0.95, chz);                       // chimenea y humo
           smokes.push(TT.AreaProps.smoke(X, chx, WALL_H + 1.7, chz));
           if (b.door) mesh(new THREE.BoxGeometry(0.9, 0.1, 0.45), stone, b.door.x, 0.05, b.door.y - 0.25, false);   // peldaño
-          if (b.door) glow(b.door.x, 1.1, b.door.y + 0.2, 1.1, 0xffb868);
         });
         var seed = 11, tc = [], tm = [];
         for (gy = 0; gy < a.H; gy++) for (gx = 0; gx < a.W; gx++) {

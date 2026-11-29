@@ -18,8 +18,8 @@ window.TT = window.TT || {};
   P.cell = function (X, c, x, y) {
     var m = MAP[c]; if (!m) return false;
     var id = m[0][(x * 5 + y * 3) % m[0].length], cv = img(id); if (!cv) return false;
-    X.billboard(cv, 1 / m[1], x, y); X.blob(x, y, m[2]);
-    if (c === 'l') X.glow(x, 1.35, y, 1.6, 0xff9a40);
+    X.billboard(cv, 1 / m[1], x, y); var rx = Math.max(0.2, cv.width / m[1] * 0.45); X.blob(x, y, rx, rx * (c === 'l' ? 0.7 : 0.5));
+    if (c === 'l') X.glow(x, 1.35, y, 1.4, 0xff9a40);
     return true;
   };
 })();
