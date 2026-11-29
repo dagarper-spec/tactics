@@ -99,6 +99,31 @@ window.TT = window.TT || {};
     [1, a.W - 2].forEach(function (cx) { var m = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.74), mat); m.position.set(cx - mid, 0.35, 0.11); n.add(m); });
   };
 
+  // Mostrador: cajas de tablones con tapa clara; algunas casillas llevan una jarra encima.
+  function counter(X, x, z) {
+    if (!mats.counter) {
+      var c = TT.PX.canvas(32, 24), g = c.getContext('2d'), i;
+      g.fillStyle = '#8a5a30'; g.fillRect(0, 0, 32, 24); g.fillStyle = '#6a4224';
+      for (i = 8; i < 32; i += 8) g.fillRect(i, 2, 1, 22);
+      g.fillRect(0, 22, 32, 2); g.fillStyle = '#a87440'; g.fillRect(0, 0, 32, 2);
+      var wd = plain('#7a4f2c'); mats.counter = [wd, wd, plain('#b88450'), wd, lam(c), wd];
+    }
+    X.mesh(new THREE.BoxGeometry(1.02, 0.74, 0.6), mats.counter, x, 0.37, z);
+    if ((x * 7 + z * 3) % 3 === 0 && img('jug')) X.billboard(img('jug'), 1 / 48, x, z).position.y = 0.76;
+    return true;
+  }
+  // Barril de duelas con dos aros de hierro (textura propia, sin degradados).
+  function barrel(X, x, z) {
+    if (!mats.barrel) {
+      var c = TT.PX.canvas(32, 24), g = c.getContext('2d'), i;
+      g.fillStyle = '#8a5a30'; g.fillRect(0, 0, 32, 24); g.fillStyle = '#6a4224';
+      for (i = 0; i < 32; i += 4) g.fillRect(i, 0, 1, 24);
+      g.fillStyle = '#3a3a44'; g.fillRect(0, 4, 32, 2); g.fillRect(0, 18, 32, 2);
+      mats.barrel = [lam(c), plain('#5a3a20'), plain('#3a2414')];
+    }
+    X.mesh(new THREE.CylinderGeometry(0.34, 0.3, 0.75, 12), mats.barrel, x, 0.37, z);
+    return true;
+  }
   // Alfombra: un solo plano que cubre el bloque de casillas 'r' (girada para que quede apaisada).
   function rug(X, a, x, y) {
     var Ar = TT.Areas, at = atlas(); if (!at) return false;
@@ -131,7 +156,9 @@ window.TT = window.TT || {};
   // Devuelve true si dibujó la casilla (si no, se usa el dibujo 3D de siempre).
   P.cell = function (X, c, x, y) {
     var a = X.area; if (!a || !a.def.px || !atlas()) return false;
-    if (c === 'k') return furniture(X, WALL[x % WALL.length], x, y - 0.25, Math.min(0.95, R[WALL[x % WALL.length]][2] / 28));
+    if (c === 'k') { var id = (a.def.furn && a.def.furn[x]) || WALL[x % WALL.length]; return furniture(X, id, x, y - 0.25, Math.min(0.95, R[id][2] / 28)); }
+    if (c === 'c') return counter(X, x, y);
+    if (c === 'o') return barrel(X, x, y);
     if (c === 'b') return bed(X, a, x, y);
     if (c === 't') { var ok = table(X, x, y); if (ok) onTable(X, x, y); return ok; }
     if (c === 'a') return chest(X, x, y);

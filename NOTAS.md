@@ -35,3 +35,6 @@ XP fija por batalla igual para todos, nivel máx. 8, tabla de crecimiento por cl
 
 ## Pendiente del usuario
 Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC familiar, enemigos soldier/crossbow/captain, animaciones del hechicero. Confirmar defaults del prólogo.
+
+## Taberna y tienda v1 (px)
+- Ambas `px: true`: muro/suelo de piedra de la casa, muebles de pared (`furn` por columna en areas.js), mostrador 'c' y barril 'o' como cajas/cilindros 3D con textura propia (propsin.js). Tienda 7x6, taberna 9x7 con chimenea en el muro O.
