@@ -122,6 +122,7 @@ window.TT = window.TT || {};
         wall('S2', (rs + a.W - 0.3) / 2, a.H - 0.4, a.W - 0.3 - rs, true, function (p) { return p.z < cz; });
         var mat = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.9), new THREE.MeshBasicMaterial({ map: PX.tex(AT.mat()) }));
         mat.rotation.x = -Math.PI / 2; mat.position.set(ex.x, 0.02, ex.y); group.add(mat);
+        if (a.def.px) TT.PropsIN.decor(X, a, walls);
         var shelf = lam(AT.shelf());
         for (gy = 0; gy < a.H; gy++) for (gx = 0; gx < a.W; gx++) {
           var c2 = Ar.ch(a, gx, gy);
