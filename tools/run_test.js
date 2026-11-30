@@ -1,0 +1,15 @@
+global.window=global;var st={};global.localStorage={getItem:k=>st[k]||null,setItem:(k,v)=>st[k]=v,removeItem:k=>delete st[k]};
+global.TT={Defs:{warrior:{hp:1,at:1,mg:1,df:1,rs:1,vl:1,mv:1},archer:{hp:1,at:1,mg:1,df:1,rs:1,vl:1,mv:1},mage:{hp:1,at:1,mg:1,df:1,rs:1,vl:1,mv:1},cleric:{hp:1,at:1,mg:1,df:1,rs:1,vl:1,mv:1}}};
+['party','save','run'].forEach(f=>require(__dirname+'/../js/'+f+'.js'));
+var a=require('assert');
+st.tt_save=JSON.stringify({v:2,flags:{x:1},battles:{},skills:{},party:null});
+TT.Save.load();a.equal(TT.Save.data.v,3);a.equal(TT.Save.data.flags.x,1);a.equal(TT.Save.data.meta.deaths,0);
+TT.Run.start('mage');a.deepEqual(TT.Run.party(),['warrior','mage']);
+TT.Run.addGold(300);a.equal(TT.Run.gold(),300);a.ok(TT.Run.spend(100));a.ok(!TT.Run.spend(999));
+a.ok(TT.Run.canRecruit('cleric'));a.ok(!TT.Run.canRecruit('mage'));TT.Run.recruit('cleric');TT.Run.recruit('archer');a.ok(!TT.Run.canRecruit('x'));a.equal(TT.Run.party().length,4);
+TT.Items.sw={slot:'weapon',mod:{at:2}};TT.Items.sw2={slot:'weapon',mod:{at:3}};
+TT.Run.addItem('sw');TT.Run.addItem('sw2');a.ok(TT.Run.equip('warrior','sw'));a.ok(TT.Run.equip('warrior','sw2'));a.deepEqual(TT.Run.bag(),['sw']);
+a.equal(TT.Party.stats(TT.Party.get('warrior')).at,4);
+var r=TT.Run.end(false);a.equal(r.seed,60);a.equal(r.memory,1);a.ok(!TT.Run.active());a.equal(TT.Party.get('warrior').equip.weapon,null);
+TT.Save.load();a.equal(TT.Save.data.meta.seedGold,60);TT.Run.start('archer');a.equal(TT.Run.gold(),60);a.equal(TT.Save.data.meta.seedGold,0);
+console.log('TODO OK');

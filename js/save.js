@@ -7,12 +7,14 @@ window.TT = window.TT || {};
     var d = null;
     try { var t = localStorage.getItem(KEY); d = t ? JSON.parse(t) : null; } catch (e) { d = null; }
     if (d && d.v === 1) { d.v = 2; d.party = null; }          // migra el formato anterior (sin grupo guardado)
-    S.data = d && d.v === 2 ? d : null;
+    if (d && d.v === 2) { d.v = 3; d.run = null; d.meta = S.meta0(); }   // v3: run activa + progreso permanente
+    S.data = d && d.v === 3 ? d : null;
     return S.data;
   };
+  S.meta0 = function () { return { memories: 0, seedGold: 0, deaths: 0, wins: 0, seen: {} }; };
   S.exists = function () { return !!S.data; };
   S.commit = function () { try { localStorage.setItem(KEY, JSON.stringify(S.data)); } catch (e) {} };
-  S.fresh = function () { S.data = { v: 2, flags: {}, battles: {}, skills: {}, party: null, t: Date.now() }; S.commit(); return S.data; };
+  S.fresh = function () { S.data = { v: 3, flags: {}, battles: {}, skills: {}, party: null, run: null, meta: S.meta0(), t: Date.now() }; S.commit(); return S.data; };
   S.wipe = function () { S.data = null; try { localStorage.removeItem(KEY); } catch (e) {} };
 
   // Hechos de la historia: flag('x') lee, flag('x', valor) escribe.
