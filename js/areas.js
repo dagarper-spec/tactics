@@ -11,10 +11,7 @@ window.TT = window.TT || {};
         M: { door: 'm', wall: '#C8B890', roof: '#5A7A4A', label: '' }, N: { door: 'n', wall: '#E0C8A0', roof: '#7A4A6A', label: '' } },
       doors: { h: { to: 'house', at: 'e' }, s: { to: 'shop', at: 'e' }, b: { to: 'bar', at: 'e' }, m: { msg: 'La puerta está cerrada con llave.' }, n: { msg: 'Nadie contesta. Parece que no hay nadie en casa.' },
         x: { story: 'exit', out: [0, -1], msg: '' } },
-      spawn: 'h', npcs: [
-        { type: 'herrero', x: 8, y: 8, face: 2, name: 'Herrero', line: 'El mejor acero del paso sale de mi fragua. Vuelve cuando tengas monedas.' },
-        { type: 'posadera', x: 12, y: 4, face: 3, name: 'Posadera', line: 'Hoy hay poca gente. Todos se han ido a la feria de caballos.' }
-      ]
+      spawn: 'h', npcs: []
     },
     house: {
       name: 'Casa de David', kind: 'room', px: true, solid: 'cktopsab', theme: { wall: '#C4A678', floor: '#8A6038' }, spots: { a: 'chest' },
@@ -30,7 +27,7 @@ window.TT = window.TT || {};
     },
     bar: {
       name: 'Taberna', kind: 'room', px: true, solid: 'cktopsab', theme: { wall: '#8E6A4A', floor: '#5E3E26' }, furn: { 0: 'shelfA', 3: 'shelfVeg', 5: 'shelfVeg', 8: 'crate2' },
-      rows: ['k..k.k..k', '.........', '..ccccc..', 'p......ts', '..t...t..', '.........', 'o...e...o'],
+      rows: ['k..k.k..k', '.........', '..ccccc..', 'p......t.', '..t...t..', '.........', 'o...e...o'],
       doors: { e: { to: 'village', at: 'b', out: [0, -1] } }, spawn: 'e',
       npcs: [
         { id: 'tabernera', type: 'posadera', x: 4, y: 1, face: 2, name: 'Tabernera', line: 'La mejor sidra del paso. Hoy hay poca gente, siéntete como en casa.' },

@@ -56,3 +56,4 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - Para gastar menos tokens: no releer archivos que funcionan; cambios con python/sed; no volcar tests largos; commits cortos.
 - Pueblo: solo el herrero como NPC exterior. Segundo NPC: `posadera` (PixelLab) en (12,4). Interiores: tienda = herrero; taberna = posadera tras la barra + Helen (2,5), Marta (6,5) y Clara (8,3, mesa nueva (7,3)) como NPC 'de pie' en el sitio de los taburetes (sin pose sentada; taburetes quitados). Caché `?v=1130c`. Sin probar en navegador.
 - Siguiente: hito A (`run.js` + Save v3). Antes, probar en navegador pueblo/taberna/tienda con los NPC nuevos.
+- v1130d: pueblo sin NPC exteriores; quitado el taburete de Clara (taberna (8,3)). Pendiente: menús de inventario/equipo por personaje y selección de grupo para batalla (hito D).
