@@ -26,13 +26,18 @@ window.TT = window.TT || {};
       name: 'Tienda', kind: 'room', px: true, solid: 'cktopsab', theme: { wall: '#B89868', floor: '#7A5634' }, furn: { 0: 'shelfA', 2: 'shelfVeg', 4: 'crate2', 6: 'shelfA' },
       rows: ['k.k.k.k', '.......', '.ccccc.', '..rr...', 'o.rr..o', '...e...'],
       doors: { e: { to: 'village', at: 's', out: [0, -1] } }, spawn: 'e',
-      npcs: [{ type: 'aldeano', x: 3, y: 1, face: 2, name: 'Mercader', line: 'Bienvenido. De momento no tengo nada a la venta; vuelve pronto.' }]
+      npcs: [{ type: 'herrero', x: 3, y: 1, face: 2, name: 'Herrero', line: 'Bienvenido. De momento no tengo nada a la venta; vuelve pronto.' }]
     },
     bar: {
       name: 'Taberna', kind: 'room', px: true, solid: 'cktopsab', theme: { wall: '#8E6A4A', floor: '#5E3E26' }, furn: { 0: 'shelfA', 3: 'shelfVeg', 5: 'shelfVeg', 8: 'crate2' },
-      rows: ['k..k.k..k', '.........', '..ccccc..', 'p........', '..t...t..', '..s...s..', 'o...e...o'],
+      rows: ['k..k.k..k', '.........', '..ccccc..', 'p......ts', '..t...t..', '.........', 'o...e...o'],
       doors: { e: { to: 'village', at: 'b', out: [0, -1] } }, spawn: 'e',
-      npcs: [{ id: 'tabernera', type: 'aldeana', x: 4, y: 1, face: 2, name: 'Tabernera', line: 'La mejor sidra del paso. Hoy hay poca gente, siéntete como en casa.' }]
+      npcs: [
+        { id: 'tabernera', type: 'posadera', x: 4, y: 1, face: 2, name: 'Tabernera', line: 'La mejor sidra del paso. Hoy hay poca gente, siéntete como en casa.' },
+        { type: 'archer', x: 2, y: 5, face: 0, name: 'Helen', line: 'Esta sidra no está mal. Dicen que hay bandidos en el camino del sur.' },
+        { type: 'mage', x: 6, y: 5, face: 0, name: 'Marta', line: 'Descanso un rato. Los libros pesan más que la espada.' },
+        { type: 'cleric', x: 8, y: 3, face: 3, name: 'Clara', line: 'Qué paz se respira aquí... aunque no durará mucho, me temo.' }
+      ]
     }
   };
   var DIRS = [[0, -1], [1, 0], [0, 1], [-1, 0]], cache = {};

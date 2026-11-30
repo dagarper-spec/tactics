@@ -2,7 +2,7 @@
 // Líneas: ['Quién', 'texto'] · ['', 'narración']. Hechos: intro, armor, rumor, b1, b2, river.
 window.TT = window.TT || {};
 (function () {
-  var TYPE = { David: 'warrior', Helen: 'archer', Marta: 'mage', Clara: 'cleric', Tabernera: 'aldeana' };
+  var TYPE = { David: 'warrior', Helen: 'archer', Marta: 'mage', Clara: 'cleric', Tabernera: 'posadera' };
   var Sy = TT.Story = {};
 
   var T = {
