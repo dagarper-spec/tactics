@@ -56,6 +56,11 @@ window.TT = window.TT || {};
 
   // Salida del pueblo hacia el río: devuelve un mensaje si aún no se puede; si no, empieza la batalla que toque.
   Sy.exit = function () {
+    // Roguelike: salir del pueblo empieza la run (compañero por defecto hasta el hito D) o vuelve al mapa.
+    if (!TT.Run.active()) TT.Run.start('archer');
+    TT.Scenes.go('map'); return null;
+  };
+  Sy.exitOld = function () {
     if (!F('armor')) return 'Aún no estoy listo. Debería ponerme la armadura de mi padre.';
     if (!F('rumor')) return 'Antes de partir debería preguntar en la taberna si saben algo del camino.';
     if (!F('b1')) { play('pre1', function () { go('ambush1'); }); return null; }
