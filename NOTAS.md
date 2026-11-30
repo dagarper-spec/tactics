@@ -48,8 +48,11 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 ## Cambios 30-nov (v1130a)
 - Pueblo: quitados los 3 NPC (aldeano, aldeana, guardia). Único NPC exterior: `herrero` (PixelLab, `tools/make_pl.py` → `img/herrero.png`, `js/sheet_herrero.js`, solo idle 5 dirs) en (8,8). Los dos adjuntos eran el mismo archivo: falta el segundo NPC. Interiores (mercader, tabernera) intactos. Sin probar en navegador. Caché `?v=1130a`.
 
+## NUEVO RUMBO (30-nov): roguelike — ver DISENO_ROGUELIKE.md (hitos A-G, sustituye hitos 11-12 y el prólogo lineal).
+
 ## ESTADO ACTUAL (30-nov) — por dónde vamos
 - Interiores casa/taberna/tienda en pixel art hechos; falta que el usuario confirme con capturas la taberna y la tienda (mostrador y barriles con textura por código: pueden desentonar) y los NPC del pack (24 px, solo idle).
 - Pendiente: probar 10b en navegador, equilibrar ambush1/2, hito 11 (XP/niveles) → 12 (equipo/tienda/herrería). Assets del usuario: poses de disparo/daño del ballestero, soldier, captain, sorcerer.
 - Para gastar menos tokens: no releer archivos que funcionan; cambios con python/sed; no volcar tests largos; commits cortos.
 - Pueblo: solo el herrero como NPC exterior. Segundo NPC: `posadera` (PixelLab) en (12,4). Interiores: tienda = herrero; taberna = posadera tras la barra + Helen (2,5), Marta (6,5) y Clara (8,3, mesa nueva (7,3)) como NPC 'de pie' en el sitio de los taburetes (sin pose sentada; taburetes quitados). Caché `?v=1130c`. Sin probar en navegador.
+- Siguiente: hito A (`run.js` + Save v3). Antes, probar en navegador pueblo/taberna/tienda con los NPC nuevos.
