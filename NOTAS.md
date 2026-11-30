@@ -43,3 +43,9 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - Ballestero PixelLab (`img/crossbow.png`, `sheet_crossbow.js`) vía make_pl.py (el script falla al añadir el tag si index.html lleva `?v=`: añadirlo a mano).
 - NPC del pack Guild Hall (`tools/make_npc.py`: solo idle, 4 direcciones; ~24 px, sc para 1.0 casilla): `aldeana` (tabernera), `aldeano` (mercader), `guardia`; 3 NPC por el pueblo (pozo, este, salida sur).
 - Casa: sin madre y sin sus diálogos (flujo: armadura → taberna → salida; hecho `mother` eliminado); cofre en (0,3) junto a la chimenea; mesa más baja (0.56).
+- Fix v1128r: la aldeana tenía `face: 6`; las caras válidas son 0-3 (N,E,S,O) y rompía la carga del pueblo.
+
+## ESTADO ACTUAL (30-nov) — por dónde vamos
+- Interiores casa/taberna/tienda en pixel art hechos; falta que el usuario confirme con capturas la taberna y la tienda (mostrador y barriles con textura por código: pueden desentonar) y los NPC del pack (24 px, solo idle).
+- Pendiente: probar 10b en navegador, equilibrar ambush1/2, hito 11 (XP/niveles) → 12 (equipo/tienda/herrería). Assets del usuario: poses de disparo/daño del ballestero, soldier, captain, sorcerer.
+- Para gastar menos tokens: no releer archivos que funcionan; cambios con python/sed; no volcar tests largos; commits cortos.
