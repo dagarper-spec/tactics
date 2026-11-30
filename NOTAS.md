@@ -52,4 +52,4 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - Interiores casa/taberna/tienda en pixel art hechos; falta que el usuario confirme con capturas la taberna y la tienda (mostrador y barriles con textura por código: pueden desentonar) y los NPC del pack (24 px, solo idle).
 - Pendiente: probar 10b en navegador, equilibrar ambush1/2, hito 11 (XP/niveles) → 12 (equipo/tienda/herrería). Assets del usuario: poses de disparo/daño del ballestero, soldier, captain, sorcerer.
 - Para gastar menos tokens: no releer archivos que funcionan; cambios con python/sed; no volcar tests largos; commits cortos.
-- Pueblo: solo el herrero como NPC exterior. Falta el segundo NPC (los dos adjuntos eran idénticos).
+- Pueblo: solo el herrero como NPC exterior. Segundo NPC: `posadera` (PixelLab) en (12,4). Caché `?v=1130b`. Sin probar en navegador.

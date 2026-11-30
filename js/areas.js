@@ -12,7 +12,8 @@ window.TT = window.TT || {};
       doors: { h: { to: 'house', at: 'e' }, s: { to: 'shop', at: 'e' }, b: { to: 'bar', at: 'e' }, m: { msg: 'La puerta está cerrada con llave.' }, n: { msg: 'Nadie contesta. Parece que no hay nadie en casa.' },
         x: { story: 'exit', out: [0, -1], msg: '' } },
       spawn: 'h', npcs: [
-        { type: 'herrero', x: 8, y: 8, face: 2, name: 'Herrero', line: 'El mejor acero del paso sale de mi fragua. Vuelve cuando tengas monedas.' }
+        { type: 'herrero', x: 8, y: 8, face: 2, name: 'Herrero', line: 'El mejor acero del paso sale de mi fragua. Vuelve cuando tengas monedas.' },
+        { type: 'posadera', x: 12, y: 4, face: 3, name: 'Posadera', line: 'Hoy hay poca gente. Todos se han ido a la feria de caballos.' }
       ]
     },
     house: {
