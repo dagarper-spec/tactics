@@ -45,10 +45,11 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - Casa: sin madre y sin sus diálogos (flujo: armadura → taberna → salida; hecho `mother` eliminado); cofre en (0,3) junto a la chimenea; mesa más baja (0.56).
 - Fix v1128r: la aldeana tenía `face: 6`; las caras válidas son 0-3 (N,E,S,O) y rompía la carga del pueblo.
 
+## Cambios 30-nov (v1130a)
+- Pueblo: quitados los 3 NPC (aldeano, aldeana, guardia). Único NPC exterior: `herrero` (PixelLab, `tools/make_pl.py` → `img/herrero.png`, `js/sheet_herrero.js`, solo idle 5 dirs) en (8,8). Los dos adjuntos eran el mismo archivo: falta el segundo NPC. Interiores (mercader, tabernera) intactos. Sin probar en navegador. Caché `?v=1130a`.
+
 ## ESTADO ACTUAL (30-nov) — por dónde vamos
 - Interiores casa/taberna/tienda en pixel art hechos; falta que el usuario confirme con capturas la taberna y la tienda (mostrador y barriles con textura por código: pueden desentonar) y los NPC del pack (24 px, solo idle).
 - Pendiente: probar 10b en navegador, equilibrar ambush1/2, hito 11 (XP/niveles) → 12 (equipo/tienda/herrería). Assets del usuario: poses de disparo/daño del ballestero, soldier, captain, sorcerer.
 - Para gastar menos tokens: no releer archivos que funcionan; cambios con python/sed; no volcar tests largos; commits cortos.
-
-## Cambios 30-nov (v1130a)
-- Pueblo: quitados los 3 NPC (aldeano, aldeana, guardia). Único NPC exterior: `herrero` (PixelLab, `tools/make_pl.py` → `img/herrero.png`, `js/sheet_herrero.js`, solo idle 5 dirs) en (8,8). Los dos adjuntos eran el mismo archivo: falta el segundo NPC. Interiores (mercader, tabernera) intactos. Sin probar en navegador. Caché `?v=1130a`.
+- Pueblo: solo el herrero como NPC exterior. Falta el segundo NPC (los dos adjuntos eran idénticos).
