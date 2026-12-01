@@ -53,7 +53,8 @@ window.TT = window.TT || {};
           player.look(n.x - player.pos.x, n.y - player.pos.z); w.look(player.pos.x - n.x, player.pos.z - n.y);
           if (TT.Save.exists() && n.id && TT.Story.talk(n, function () { say(hint()); })) return;
           A.play('ui_select');
-          if (n.recruit && !TT.Run.active()) return TT.Story.recruitMenu(n, function () { say(hint()); });
+          if (n.recruit && TT.Run.canPick()) return TT.Story.recruitMenu(n, function () { say(hint()); });
+          if (n.shop && TT.Run.active()) return TT.ShopUI.open(function () { say(hint()); });
           say('<b>' + n.name + '</b><br>' + n.line);
         });
       }

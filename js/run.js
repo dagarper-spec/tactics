@@ -26,11 +26,27 @@ window.TT = window.TT || {};
   R.canRecruit = function (id) { var r = R.cur(); return !!r && r.party.length < MAXGROUP && r.party.indexOf(id) < 0; };
   R.recruit = function (id) { if (!R.canRecruit(id)) return false; var r = R.cur(); r.party.push(id); TT.Save.data.meta.seen[id] = true; R.save(); return true; };
 
+  // Elegir compañero antes de salir: empieza la run o, si aún no se ha salido, cambia al compañero.
+  R.canPick = function () { var r = R.cur(); return !r || (r.floor === 0 && !r.node); };
+  R.begin = function (id) { var r = R.cur(); if (!r) return R.start(id); if (r.floor === 0 && !r.node) { r.party[1] = id; TT.Save.data.meta.seen[id] = true; R.save(); } return r; };
+  R.unequip = function (hero, slot) { var r = R.cur(), h = TT.Party.get(hero); if (!r || !h.equip[slot]) return false; r.bag.push(h.equip[slot]); h.equip[slot] = null; TT.Party.commit(); return true; };
+  // Mejora +1..+3 de un objeto (en la mochila o equipado) pagando oro de la run.
+  R.upCost = function (s) { var it = TT.Item(s); return it.plus >= TT.MAXPLUS ? 0 : Math.round(it.price * 0.6 * (it.plus + 1)); };
+  R.upgrade = function (where, key) {              // where: 'bag' (key = posición) o 'hero:weapon' / 'hero:armor' (key = id del héroe)
+    var r = R.cur(), s, c, t; if (!r) return false;
+    s = where === 'bag' ? r.bag[key] : TT.Party.get(key).equip[where.split(':')[1]]; if (!s) return false;
+    c = R.upCost(s); if (!c || r.gold < c) return false;
+    t = TT.Item(s); t = t.id + ':' + (t.plus + 1); r.gold -= c;
+    if (where === 'bag') r.bag[key] = t; else TT.Party.get(key).equip[where.split(':')[1]] = t;
+    TT.Party.commit(); R.save(); return true;
+  };
+  R.buy = function (id) { var p = TT.Items[id] && TT.Items[id].price; if (!p || !R.spend(p)) return false; R.addItem(id); return true; };
+
   // Mochila compartida (ids de TT.Items sin equipar).
   R.bag = function () { var r = R.cur(); return r ? r.bag : []; };
   R.addItem = function (id) { var r = R.cur(); if (r) { r.bag.push(id); R.save(); } };
   R.equip = function (hero, itemId) {            // equipa desde la mochila; lo que había vuelve a la mochila
-    var r = R.cur(), it = TT.Items[itemId], h = TT.Party.get(hero), i = r ? r.bag.indexOf(itemId) : -1;
+    var r = R.cur(), it = TT.Item(itemId), h = TT.Party.get(hero), i = r ? r.bag.indexOf(itemId) : -1;
     if (i < 0 || !it || r.party.indexOf(hero) < 0) return false;
     r.bag.splice(i, 1); if (h.equip[it.slot]) r.bag.push(h.equip[it.slot]);
     h.equip[it.slot] = itemId; TT.Party.commit(); return true;

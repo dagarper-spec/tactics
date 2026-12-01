@@ -1,6 +1,6 @@
 global.window=global;var st={};global.localStorage={getItem:k=>st[k]||null,setItem:(k,v)=>st[k]=v,removeItem:k=>delete st[k]};
 global.TT={Defs:{warrior:{hp:1,at:1,mg:1,df:1,rs:1,vl:1,mv:1},archer:{hp:1,at:1,mg:1,df:1,rs:1,vl:1,mv:1},mage:{hp:1,at:1,mg:1,df:1,rs:1,vl:1,mv:1},cleric:{hp:1,at:1,mg:1,df:1,rs:1,vl:1,mv:1}}};
-['party','save','run'].forEach(f=>require(__dirname+'/../js/'+f+'.js'));
+['party','save','items','run'].forEach(f=>require(__dirname+'/../js/'+f+'.js'));
 var a=require('assert');
 st.tt_save=JSON.stringify({v:2,flags:{x:1},battles:{},skills:{},party:null});
 TT.Save.load();a.equal(TT.Save.data.v,3);a.equal(TT.Save.data.flags.x,1);a.equal(TT.Save.data.meta.deaths,0);
@@ -14,3 +14,9 @@ var r=TT.Run.end(false);a.equal(r.seed,60);a.equal(r.memory,1);a.ok(!TT.Run.acti
 TT.Save.load();a.equal(TT.Save.data.meta.seedGold,60);TT.Run.start('archer');a.equal(TT.Run.gold(),60);a.equal(TT.Save.data.meta.seedGold,0);
 console.log('TODO OK');
 TT.Run.end(false);TT.Save.fresh();TT.Party.load();a.equal(TT.Party.addXp('warrior',40),1);a.equal(TT.Party.get('warrior').level,2);a.equal(TT.Party.addXp('warrior',50+60),2);a.equal(TT.Party.get('warrior').level,4);console.log('XP OK');
+TT.Run.start('mage');TT.Run.addGold(500);a.ok(TT.Run.canPick());TT.Run.begin('cleric');a.deepEqual(TT.Run.party(),['warrior','cleric']);
+a.ok(TT.Run.buy('sword1'));a.equal(TT.Run.gold(),460);a.ok(TT.Run.equip('warrior','sword1'));a.equal(TT.Party.stats(TT.Party.get('warrior')).at,TT.Defs.warrior.at+3);
+a.equal(TT.Run.upCost('sword1'),24);a.ok(TT.Run.upgrade('warrior:weapon','warrior'));a.equal(TT.Party.get('warrior').equip.weapon,'sword1:1');a.equal(TT.Item('sword1:1').mod.at,4);a.equal(TT.Item('sword1:3').mod.at,6);a.equal(TT.Run.gold(),436);
+TT.Run.upgrade('warrior:weapon','warrior');TT.Run.upgrade('warrior:weapon','warrior');a.equal(TT.Run.upCost('sword1:3'),0);a.ok(!TT.Run.upgrade('warrior:weapon','warrior'));
+TT.Run.addItem('axe1');a.ok(TT.Run.upgrade('bag',0));a.equal(TT.Run.bag()[0],'axe1:1');a.ok(TT.Run.unequip('warrior','weapon'));a.equal(TT.Run.bag().length,2);
+TT.Run.setNode(1,'1.0');TT.Run.begin('mage');a.deepEqual(TT.Run.party(),['warrior','cleric']);console.log('SHOP OK');

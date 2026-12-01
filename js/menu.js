@@ -11,7 +11,7 @@ window.TT = window.TT || {};
       var x = document.createElement('button'); x.className = 'plank' + (d.main ? ' main' : ''); x.textContent = d.label;
       x.onclick = function () { TT.Audio.play('ui_select'); if (!d.fn || d.fn() !== false) M.close(); }; b.appendChild(x);
     });
-    el.hidden = false; M.open = true;
+    el.hidden = false; M.open = true; if (o.after) o.after($('menuBody'));
   };
   M.close = function () { $('menu').hidden = true; M.open = false; };
   // Ficha de un héroe: nombre, nivel y estadísticas.

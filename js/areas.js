@@ -23,7 +23,7 @@ window.TT = window.TT || {};
       name: 'Tienda', kind: 'room', px: true, solid: 'cktopsab', theme: { wall: '#B89868', floor: '#7A5634' }, furn: { 0: 'shelfA', 2: 'shelfVeg', 4: 'crate2', 6: 'shelfA' },
       rows: ['k.k.k.k', '.......', '.ccccc.', '..rr...', 'o.rr..o', '...e...'],
       doors: { e: { to: 'village', at: 's', out: [0, -1] } }, spawn: 'e',
-      npcs: [{ type: 'herrero', x: 3, y: 1, face: 2, name: 'Herrero', line: 'Bienvenido. De momento no tengo nada a la venta; vuelve pronto.' }]
+      npcs: [{ type: 'herrero', shop: true, x: 3, y: 1, face: 2, name: 'Herrero', line: 'Bienvenido. Elige primero con quién viajas; luego hablamos de acero.' }]
     },
     bar: {
       name: 'Taberna', kind: 'room', px: true, solid: 'cktopsab', theme: { wall: '#8E6A4A', floor: '#5E3E26' }, furn: { 0: 'shelfA', 3: 'shelfVeg', 5: 'shelfVeg', 8: 'crate2' },

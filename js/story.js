@@ -31,7 +31,7 @@ window.TT = window.TT || {};
   // Texto de objetivo actual (se muestra bajo el nombre de la zona).
   Sy.goal = function () {
     if (!F('armor')) return 'Objetivo: ponte la armadura de tu padre (cofre de casa).';
-    if (!F('companion')) return 'Objetivo: elige un compañero en la taberna.';
+    if (!TT.Run.active()) return 'Objetivo: elige un compañero en la taberna.';
     return 'Objetivo: sal del pueblo por el sur.';
   };
 
@@ -57,18 +57,15 @@ window.TT = window.TT || {};
   Sy.exit = function () {
     // Roguelike: salir del pueblo empieza la run (compañero por defecto hasta el hito D) o vuelve al mapa.
     if (!F('armor')) return 'Aún no estoy listo. Debería ponerme la armadura de mi padre.';
-    if (!TT.Run.active()) {
-      if (!F('companion')) return 'Antes de partir debería elegir un compañero en la taberna.';
-      TT.Run.start(F('companion')); F('companion', 0);
-    }
+    if (!TT.Run.active()) return 'Antes de partir debería elegir un compañero en la taberna.';
     TT.Scenes.go('map'); return null;
   };
 
   // Elegir compañero de la run al hablar con Helen, Marta o Clara en la taberna.
   Sy.recruitMenu = function (n, done) {
-    var cur = F('companion');
+    var cur = TT.Run.active() ? TT.Run.cur().party[1] : null;
     TT.Menu.show({ title: n.name, html: '<p>' + n.line + '</p><p class="dim">' + n.role + '</p>' + TT.Menu.card(n.recruit) + (cur ? '<p class="dim">Compañero elegido: ' + TT.Party.get(cur).name + '</p>' : ''),
-      buttons: [{ label: cur === n.recruit ? 'Ya viaja contigo' : 'Viajar con ' + n.name, main: cur !== n.recruit, fn: function () { F('companion', n.recruit); if (done) done(); } }, { label: 'Cerrar', fn: function () { if (done) done(); } }] });
+      buttons: [{ label: cur === n.recruit ? 'Ya viaja contigo' : 'Viajar con ' + n.name, main: cur !== n.recruit, fn: function () { TT.Run.begin(n.recruit); if (done) done(); } }, { label: 'Cerrar', fn: function () { if (done) done(); } }] });
   };
   Sy.exitOld = function () {
     if (!F('armor')) return 'Aún no estoy listo. Debería ponerme la armadura de mi padre.';

@@ -42,7 +42,7 @@ window.TT = window.TT || {};
     var d = TT.Defs[r.cls], g = TT.Growth[r.cls], n = r.level - 1, s = {};
     KEYS.forEach(function (k) { s[k] = d[k] + (g[k] || 0) * n; });
     ['weapon', 'armor'].forEach(function (slot) {
-      var it = r.equip[slot] && TT.Items[r.equip[slot]];
+      var it = r.equip[slot] && TT.Item(r.equip[slot]);
       if (it) KEYS.forEach(function (k) { s[k] += (it.mod && it.mod[k]) || 0; });
     });
     return s;
