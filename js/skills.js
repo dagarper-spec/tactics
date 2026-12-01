@@ -25,6 +25,9 @@ window.TT = window.TT || {};
     heal:    { name: 'Curar',           kind: 'heal',   stat: 'mag',  pot: 1.4, range: 3 },
     bless:   { name: 'Bendición',       kind: 'bless',  range: 3, cd: 3 },
     holy:    { name: 'Luz sagrada',     kind: 'mix',    type: 'light', stat: 'mag', pot: 0.8, range: 3, shape: 'burst', cd: 4 },
+    // Consumibles (de la run; daño/curación fija, no se potencian)
+    potion:  { name: 'Poción',          kind: 'heal',  flat: 45, range: 2, item: 'potion' },
+    bomb:    { name: 'Explosivo',       type: 'fire',   stat: 'phys', flat: 40, range: 3, shape: 'burst', item: 'bomb' },
     // Enemigos
     stab:    { name: 'Lanzada',         type: 'pierce', stat: 'phys', pot: 1.0, range: 1, melee: true },
     bolt:    { name: 'Virote',          type: 'pierce', stat: 'phys', pot: 1.0, range: 4 },
@@ -36,6 +39,8 @@ window.TT = window.TT || {};
     var s = S[id];
     s.id = id; s.kind = s.kind || 'dmg'; s.shape = s.shape || 'single'; s.cd = s.cd || 0; s.len = s.len || 3;
   });
+
+  TT.Cons = { potion: { name: 'Poción', price: 25, desc: 'Cura 45 PV a un aliado cercano.' }, bomb: { name: 'Explosivo', price: 35, desc: 'Daño de fuego 40 en área 3×3.' } };
 
   // El primero de cada kit es el ataque básico.
   TT.Kit = {

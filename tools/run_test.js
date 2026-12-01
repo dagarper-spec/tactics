@@ -20,3 +20,4 @@ a.equal(TT.Run.upCost('sword1'),24);a.ok(TT.Run.upgrade('warrior:weapon','warrio
 TT.Run.upgrade('warrior:weapon','warrior');TT.Run.upgrade('warrior:weapon','warrior');a.equal(TT.Run.upCost('sword1:3'),0);a.ok(!TT.Run.upgrade('warrior:weapon','warrior'));
 TT.Run.addItem('axe1');a.ok(TT.Run.upgrade('bag',0));a.equal(TT.Run.bag()[0],'axe1:1');a.ok(TT.Run.unequip('warrior','weapon'));a.equal(TT.Run.bag().length,2);
 TT.Run.setNode(1,'1.0');TT.Run.begin('mage');a.deepEqual(TT.Run.party(),['warrior','cleric']);console.log('SHOP OK');
+global.TT.Cons={potion:{name:'P',price:25},bomb:{name:'B',price:35}};TT.Run.addGold(100);var g=TT.Run.gold();a.ok(TT.Run.buyCons('potion'));a.equal(TT.Run.gold(),g-25);a.equal(TT.Run.cons('potion'),1);a.equal(TT.Run.consTotal(),1);a.ok(TT.Run.useCons('potion'));a.ok(!TT.Run.useCons('potion'));console.log('CONS OK');

@@ -10,11 +10,11 @@ window.TT = window.TT || {};
       function later(sec, fn) { timers.push({ t: sec, fn: fn }); }
       var ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
 
-      function potenciable(s) { return s.kind === 'dmg' || s.kind === 'heal' || s.kind === 'mix'; }
+      function potenciable(s) { return !s.item && (s.kind === 'dmg' || s.kind === 'heal' || s.kind === 'mix'); }
       function back() {                                  // a dónde vuelve "Cancelar"
         var basic = sk === A.kit(T.cur)[0];
         S.play('ui_cancel');
-        mode = (sk.shape !== 'self' && sk.shape !== 'around' && mode === 'preview') ? 'aim' : (basic ? 'move' : 'menu');
+        mode = (sk.shape !== 'self' && sk.shape !== 'around' && mode === 'preview') ? 'aim' : (sk.item ? 'items' : basic ? 'move' : 'menu');
         refresh();
       }
       function choose(s) {
@@ -48,6 +48,7 @@ window.TT = window.TT || {};
           HUD.text(head + '<br>' + HUD.card(insp || cur) + (cur.moved ? '' : '<br><span class="dim">Toca una casilla azul para moverte.</span>'));
           btn.push({ label: 'Atacar', sub: TT.TypeNames[kit[0].type] || '', fn: function () { choose(kit[0]); } });
           if (kit.length > 1) btn.push({ label: 'Habilidades', sub: (kit.length - 1) + ' disponibles', fn: function () { mode = 'menu'; refresh(); } });
+          if (TT.Run.active() && TT.Run.consTotal() > 0) btn.push({ label: 'Objetos', sub: TT.Run.consTotal() + ' en la mochila', fn: function () { mode = 'items'; refresh(); } });
           btn.push({ label: 'Esperar', sys: 1, fn: function () { T.wait(); mode = 'face'; refresh(); } });
           if (cur.moved) btn.push({ label: 'Deshacer', sys: 1, fn: function () { S.play('ui_cancel'); U.undoMove(cur); view.snap(cur); refresh(); } });
         } else if (mode === 'menu') {
@@ -56,6 +57,11 @@ window.TT = window.TT || {};
             var cd = A.cd(cur, s);
             return { label: s.name, sub: (TT.TypeNames[s.type] || (s.kind === 'heal' ? 'Curación' : 'Apoyo')) + (cd ? ' · ⟳' + cd : ''), off: !A.available(cur, s), fn: function () { choose(s); } };
           });
+          btn.push({ label: 'Atrás', sys: 1, fn: function () { mode = 'move'; refresh(); } });
+        } else if (mode === 'items') {
+          HUD.text(head + '<br><span class="dim">Elige un objeto (gasta el turno).</span>');
+          btn = Object.keys(TT.Cons).map(function (id) { var s = TT.Skills[id];
+            return { label: s.name + ' ×' + TT.Run.cons(id), sub: TT.Cons[id].desc, off: !A.available(cur, s), fn: function () { choose(s); } }; });
           btn.push({ label: 'Atrás', sys: 1, fn: function () { mode = 'move'; refresh(); } });
         } else if (mode === 'aim') {
           var aims = A.aims(cur, sk), single = sk.shape === 'single';

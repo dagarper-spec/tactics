@@ -40,7 +40,7 @@ window.TT = window.TT || {};
     sk = sk || C.skill(att); opts = opts || {};
     var atk = sk.stat === 'phys' ? att.st.at : att.st.mg;
     var def = sk.stat === 'phys' ? tgt.st.df : tgt.st.rs;
-    var base = sk.pot * atk * 100 / (100 + def);
+    var base = sk.flat ? sk.flat * 100 / (100 + def) : sk.pot * atk * 100 / (100 + def);
     var dl = C.level(att) - C.level(tgt);
     var mH = 1 + B.heightDmg * dl;
     var orient = C.orientation(att, tgt);

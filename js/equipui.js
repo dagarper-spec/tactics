@@ -43,6 +43,7 @@ window.TT = window.TT || {};
       var it = TT.Item(id);
       return '<div>' + it.name + ' <span class="dim">' + mods(it.mod) + '</span> ' + btn('buy', id, it.price + ' ◎', r.gold >= it.price) + '</div>';
     }).join('');
+    var cons = Object.keys(TT.Cons).map(function (id) { var c = TT.Cons[id]; return '<div>' + c.name + ' ×' + TT.Run.cons(id) + ' <span class="dim">' + c.desc + '</span> ' + btn('cb', id, c.price + ' ◎', r.gold >= c.price) + '</div>'; }).join('');
     var own = [];
     r.party.forEach(function (id) { ['weapon', 'armor'].forEach(function (sl) { var s = TT.Party.get(id).equip[sl]; if (s) own.push([TT.Party.get(id).name + ' · ', s, id + ':' + sl]); }); });
     r.bag.forEach(function (s, i) { own.push(['Mochila · ', s, 'bag:' + i]); });
@@ -50,10 +51,10 @@ window.TT = window.TT || {};
       var c = TT.Run.upCost(o[1]);
       return '<div>' + o[0] + nm(o[1]) + ' ' + (c ? btn('up', o[2], 'Mejorar ' + c + ' ◎', r.gold >= c) : '<span class="dim">al máximo</span>') + '</div>';
     }).join('') || '<p class="dim">Aún no tienes objetos.</p>';
-    TT.Menu.show({ title: 'Herrería · ' + r.gold + ' monedas', html: '<b>Comprar</b>' + buy + '<br><b>Mejorar</b>' + up,
+    TT.Menu.show({ title: 'Herrería · ' + r.gold + ' monedas', html: '<b>Consumibles</b> <span class="dim">(se usan en batalla)</span>' + cons + '<br><b>Comprar equipo</b>' + buy + '<br><b>Mejorar</b>' + up,
       buttons: [{ label: 'Salir', fn: function () { if (done) done(); } }],
       after: function (el) {
-        wire(el, { buy: function (id) { TT.Run.buy(id); S.open(done); },
+        wire(el, { buy: function (id) { TT.Run.buy(id); S.open(done); }, cb: function (id) { TT.Run.buyCons(id); S.open(done); },
           up: function (v) { var p = v.split(':'); TT.Run.upgrade(p[0] === 'bag' ? 'bag' : p[0] + ':' + p[1], p[0] === 'bag' ? +p[1] : p[0]); S.open(done); } });
       } });
   };

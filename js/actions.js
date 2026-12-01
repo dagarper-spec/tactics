@@ -41,6 +41,7 @@ window.TT = window.TT || {};
   // Disponible: sin recarga y, si hace falta apuntar, con algún objetivo posible.
   A.available = function (att, sk) {
     if (A.cd(att, sk) > 0) return false;
+    if (sk.item && !(TT.Run && TT.Run.cons(sk.item) > 0)) return false;
     if (sk.shape === 'single') return A.aims(att, sk).length > 0;
     return true;
   };
@@ -59,7 +60,7 @@ window.TT = window.TT || {};
     return t;
   };
 
-  A.healAmt = function (att, sk, spend) { return Math.round(sk.pot * att.st.mg * (1 + B.boostPer * (spend || 0))); };
+  A.healAmt = function (att, sk, spend) { if (sk.flat) return sk.flat; return Math.round(sk.pot * att.st.mg * (1 + B.boostPer * (spend || 0))); };
   A.tauntTargets = function (att, sk) {
     return U.list.filter(function (u) { return u.hp > 0 && u.side !== att.side && dist(att, u.x, u.y) <= sk.radius; });
   };
@@ -97,6 +98,7 @@ window.TT = window.TT || {};
     if (sk.kind === 'taunt') { att.taunt = sk.turns; res.push({ u: att, kind: 'taunt', n: A.tauntTargets(att, sk).length }); }
     att.boost -= spend;
     if (sk.cd) att.cd[sk.id] = sk.cd;
+    if (sk.item) TT.Run.useCons(sk.item);
     return res;
   };
 })();
