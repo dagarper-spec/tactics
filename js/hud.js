@@ -63,8 +63,9 @@ window.TT = window.TT || {};
   // Pantalla de fin de batalla.
   H.end = function (winner, rounds, alive) {
     var el = $('end'), win = winner === 'hero';
+    var extra = TT.Encounters.cur.fromRun ? TT.Run.summaryHtml(TT.Run.finish(win)) : '';
     el.innerHTML = '<h2 class="' + (win ? 'win' : 'lose') + '">' + (win ? '¡Victoria!' : 'Derrota') + '</h2>' +
-      '<p>' + (win ? 'Los enemigos han caído.' : 'Los héroes han caído.') + '</p>' +
+      '<p>' + (win ? 'Los enemigos han caído.' : 'Los héroes han caído.') + '</p>' + extra +
       '<p>Rondas: <b>' + rounds + '</b> · Héroes en pie: <b>' + alive + '/' + TT.Encounters.cur.heroes.length + '</b></p>' +
       '<button id="again">' + ((TT.Encounters.cur.fromStory || TT.Encounters.cur.fromRun) ? (win ? 'Continuar' : 'Volver al pueblo') : 'Jugar de nuevo') + '</button>';
     el.hidden = false;

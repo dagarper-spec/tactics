@@ -7,10 +7,10 @@ window.TT = window.TT || {};
 
   // Encuentro de un nodo: héroes = grupo de la run; enemigos según piso y tipo (batalla / élite / jefe).
   R.makeEnc = function (n) {
-    var f = n.floor, m = 0.75 + 0.06 * f, list = [];
+    var f = n.floor, m = 0.65 + 0.05 * f, list = [];
     if (n.type === 'boss') list = [['captain', sc(m, { hp: 2, at: 1.25 })], ['sorcerer', sc(m, { hp: 1.3 })], ['crossbow', sc(m, { hp: 1.3 })], ['crossbow', sc(m, { hp: 1.3 })]];
     else {
-      var pool = f >= 3 ? ['soldier', 'crossbow', 'sorcerer'] : ['soldier', 'crossbow'], c = f <= 2 ? 2 : f <= 5 ? 3 : 4, i;
+      var pool = f >= 3 ? ['soldier', 'crossbow', 'sorcerer'] : ['soldier', 'crossbow'], c = f <= 3 ? 2 : f <= 6 ? 3 : 4, i;
       for (i = 0; i < c; i++) list.push([rnd(pool), sc(m)]);
       if (n.type === 'elite') list.push(['captain', sc(m, { hp: 1.1 })]);
     }
@@ -39,18 +39,30 @@ window.TT = window.TT || {};
     return 'La hoguera (el campamento llega en un hito posterior).';
   };
 
-  // Botón del panel de fin de batalla en la run: guarda la vida de cada héroe, da el botín y sigue o termina.
+  // Fin de una batalla de la run (la llama HUD.end): vida que pasa a la siguiente, XP, oro y subidas. Devuelve el resumen para mostrarlo.
+  R.finish = function (win) {
+    var run = R.cur(), node = run.map.nodes[run.pending], res = { win: win, gold: 0, xp: 0, ups: [], boss: node.type === 'boss' };
+    TT.Units.list.forEach(function (u) { if (u.side === 'hero') { var f = u.hp > 0 ? u.hp / u.maxHp : 0; run.hp[u.id] = win ? Math.min(1, Math.max(0.4, f + 0.4)) : f; } });   // al ganar se recuperan 40 % (los caídos vuelven al 40 %)
+    if (win) {
+      res.gold = node.type === 'boss' ? 100 : node.type === 'elite' ? 30 + 6 * node.floor : 10 + 4 * node.floor + Math.floor(Math.random() * 6);
+      res.xp = node.type === 'elite' ? 45 : 15 + 3 * node.floor; R.addGold(res.gold);
+      R.party().forEach(function (id) { if (TT.Party.addXp(id, res.xp)) res.ups.push(TT.Party.get(id).name + ' sube a nivel ' + TT.Party.get(id).level); });
+      if (!res.boss) run.pending = null;
+    }
+    res.total = run.earned; res.seed = Math.min(100, Math.floor(run.earned * 0.2)); R.save(); return res;
+  };
+  R.summaryHtml = function (r) {
+    return (r.win ? '<p>Botín: <b>+' + r.gold + '</b> monedas · <b>+' + r.xp + '</b> XP para todo el grupo</p>' + (r.ups.length ? '<p class="win">' + r.ups.join('<br>') + '</p>' : '') : '') +
+      '<p class="dim">Oro ganado en esta run: ' + r.total + '. Si caes, conservarás ' + r.seed + ' monedas (20 %, máx. 100) para la próxima.</p>';
+  };
+
+  // Botón del panel de fin de batalla en la run.
   R.after = function (win) {
-    var run = R.cur(), node = run.map.nodes[run.pending], g;
+    var run = R.cur(), node = run.map.nodes[run.pending];
     document.getElementById('end').hidden = true;
-    TT.Units.list.forEach(function (u) { if (u.side === 'hero') run.hp[u.id] = u.hp > 0 ? Math.max(0.1, u.hp / u.maxHp) : 0.35; });
     if (!win) { R.end(false); R.toast = ''; return TT.Scenes.go('area', { id: 'house' }); }
-    g = node.type === 'boss' ? 100 : node.type === 'elite' ? 30 + 6 * node.floor : 10 + 4 * node.floor + Math.floor(Math.random() * 6);
-    R.addGold(g); run.pending = null; R.save();
-    var xp = node.type === 'elite' ? 45 : 15 + 3 * node.floor, ups = [];
-    R.party().forEach(function (id) { if (TT.Party.addXp(id, xp)) ups.push(TT.Party.get(id).name + ' sube a nivel ' + TT.Party.get(id).level); });
-    if (node.type === 'boss') { R.end(true); return TT.Scenes.go('area', { id: 'village', spawn: 'x' }); }
-    R.toast = 'Victoria. +' + g + ' monedas, +' + xp + ' XP.' + (ups.length ? ' ' + ups.join('. ') + '.' : ''); TT.Scenes.go('map');
+    if (node && node.type === 'boss') { R.end(true); return TT.Scenes.go('area', { id: 'village', spawn: 'x' }); }
+    R.toast = 'Seguís adelante. Elige tu próximo camino.'; TT.Scenes.go('map');
   };
 })();
 // FIN DE ARCHIVO

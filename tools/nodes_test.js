@@ -9,12 +9,12 @@ var n=TT.RunMap.choose(run,'1.0');a.equal(TT.Run.onNode(n),null);a.deepEqual(go.
 var e=TT.Encounters.list.run;a.equal(e.heroes.length,2);a.equal(e.enemies.length,2);a.ok(e.run);
 // victoria: vida guardada y oro
 TT.Units={list:[{side:'hero',id:'warrior',hp:30,maxHp:120},{side:'hero',id:'archer',hp:0,maxHp:80}]};
-var g0=TT.Run.gold();TT.Run.after(true);a.ok(TT.Run.gold()>g0);a.equal(run.hp.warrior,0.25);a.equal(run.hp.archer,0.35);a.equal(go.pop()[0],'map');a.ok(TT.Run.toast.indexOf('Victoria')==0);
+var g0=TT.Run.gold();var rs=TT.Run.finish(true);a.ok(TT.Run.gold()>g0);a.ok(rs.xp>0);a.equal(run.hp.warrior,0.65);a.equal(run.hp.archer,0.4);a.equal(run.pending,null);a.ok(TT.Run.summaryHtml(rs).indexOf('Botín')>0);TT.Run.after(true);a.equal(go.pop()[0],'map');
 // descanso cura, cofre da algo
 TT.Run.onNode({type:'rest',floor:3});a.equal(run.hp.warrior,1);var b=TT.Run.bag().length,gg=TT.Run.gold();TT.Run.onNode({type:'chest',floor:3,id:'3.0'});a.ok(TT.Run.bag().length>b||TT.Run.gold()>gg);
 // elite y jefe
 var el=TT.Run.makeEnc({type:'elite',floor:6,id:'6.0'});a.ok(el.enemies.some(x=>x.type==='captain'));var bo=TT.Run.makeEnc({type:'boss',floor:8,id:'8.0'});a.equal(bo.enemies.length,4);
 // jefe vencido termina la run; derrota también
-run.pending='8.0';TT.Units={list:[]};TT.Run.after(true);a.ok(!TT.Run.active());a.equal(TT.Save.data.meta.wins,1);a.equal(go.pop()[1].id,'village');
-TT.Run.start('mage');run=TT.Run.cur();run.map=TT.RunMap.gen(9);run.pending='1.0';TT.Run.after(false);a.ok(!TT.Run.active());a.equal(TT.Save.data.meta.deaths,1);a.equal(go.pop()[1].id,'house');
+run.pending='8.0';TT.Units={list:[]};TT.Run.finish(true);a.equal(run.pending,'8.0');TT.Run.after(true);a.ok(!TT.Run.active());a.equal(TT.Save.data.meta.wins,1);a.equal(go.pop()[1].id,'village');
+TT.Run.start('mage');run=TT.Run.cur();run.map=TT.RunMap.gen(9);run.pending='1.0';TT.Run.finish(false);TT.Run.after(false);a.ok(!TT.Run.active());a.equal(TT.Save.data.meta.deaths,1);a.equal(go.pop()[1].id,'house');
 console.log('TODO OK');
