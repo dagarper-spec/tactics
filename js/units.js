@@ -38,7 +38,9 @@ window.TT = window.TT || {};
     enc = enc || TT.Encounters.get(); TT.Encounters.cur = enc; U.list = [];
     enc.heroes.forEach(function (h) {
       var r = TT.Party.get(h.id);
-      U.list.push(make(r.id, r.cls, r.name, 'hero', TT.Party.stats(r), [], h.x, h.y, 0, r.level));
+      var u = make(r.id, r.cls, r.name, 'hero', TT.Party.stats(r), [], h.x, h.y, 0, r.level);
+      if (enc.run) u.hp = Math.max(1, Math.round(u.maxHp * TT.Run.hpFrac(r.id)));       // en la run la vida pasa de una batalla a otra
+      U.list.push(u);
     });
     enc.enemies.forEach(function (e) {
       var d = TT.Defs[e.type], m = e.mod || {}, s = { hp: Math.round(d.hp * (m.hp || 1)) };

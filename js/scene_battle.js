@@ -11,7 +11,7 @@ window.TT = window.TT || {};
       var scenery = TT.Scenery.build(R.scene, R.q);
       var parts = TT.Particles.build(R.scene, R.q);
 
-      TT.Units.init(TT.Encounters.get(arg && arg.enc)); TT.Encounters.cur.fromStory = !!(arg && arg.story);
+      TT.Units.init(TT.Encounters.get(arg && arg.enc)); TT.Encounters.cur.fromStory = !!(arg && arg.story); TT.Encounters.cur.fromRun = !!(arg && arg.run);
       $('end').hidden = true;
       var view = TT.UnitView.build(R.scene);
       var fx = TT.FX.build(R.scene);

@@ -11,7 +11,7 @@ window.TT = window.TT || {};
       var cont = $('hCont'), nw = $('hNew');
       cont.disabled = !S.exists(); nw.textContent = 'Nueva partida';
       $('hSave').textContent = S.summary();
-      cont.onclick = function () { TT.Audio.unlock(); TT.Audio.play('ui_confirm'); TT.Scenes.go('area', { id: S.flag('area') || 'village' }); };
+      cont.onclick = function () { TT.Audio.unlock(); TT.Audio.play('ui_confirm'); TT.Scenes.go(TT.Run.active() ? 'map' : 'area', { id: S.flag('area') || 'village' }); };
       nw.onclick = function () {
         TT.Audio.unlock();
         if (S.exists() && !armed) { armed = true; nw.textContent = 'Pulsa otra vez: se borra la partida'; return; }

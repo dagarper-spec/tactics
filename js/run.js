@@ -14,7 +14,7 @@ window.TT = window.TT || {};
   R.start = function (companion) {
     var d = D(), m = meta();
     TT.Party.roster = TT.Party.defaults(); d.party = TT.Party.roster;
-    d.run = { gold: m.seedGold, earned: 0, floor: 0, node: null, map: null, party: ['warrior', companion], bag: [], flags: {}, quests: [] };
+    d.run = { gold: m.seedGold, earned: 0, floor: 0, node: null, map: null, party: ['warrior', companion], bag: [], hp: {}, pending: null, flags: {}, quests: [] };
     m.seedGold = 0; m.seen[companion] = true; TT.Save.commit(); return d.run;
   };
   R.gold = function () { var r = R.cur(); return r ? r.gold : 0; };

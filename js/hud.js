@@ -66,9 +66,10 @@ window.TT = window.TT || {};
     el.innerHTML = '<h2 class="' + (win ? 'win' : 'lose') + '">' + (win ? '¡Victoria!' : 'Derrota') + '</h2>' +
       '<p>' + (win ? 'Los enemigos han caído.' : 'Los héroes han caído.') + '</p>' +
       '<p>Rondas: <b>' + rounds + '</b> · Héroes en pie: <b>' + alive + '/' + TT.Encounters.cur.heroes.length + '</b></p>' +
-      '<button id="again">' + (TT.Encounters.cur.fromStory ? (win ? 'Continuar' : 'Reintentar') : 'Jugar de nuevo') + '</button>';
+      '<button id="again">' + ((TT.Encounters.cur.fromStory || TT.Encounters.cur.fromRun) ? (win ? 'Continuar' : 'Volver al pueblo') : 'Jugar de nuevo') + '</button>';
     el.hidden = false;
     $('again').addEventListener('click', function () {
+      if (TT.Encounters.cur.fromRun) return TT.Run.after(win);
       if (TT.Encounters.cur.fromStory) return TT.Story.after(TT.Encounters.cur.id, win);
       try { sessionStorage.setItem('tt_retry', '1'); } catch (e) {} location.reload();
     });
