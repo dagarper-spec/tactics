@@ -35,8 +35,9 @@ window.TT = window.TT || {};
       if (Math.random() < 0.6) { var ids = Object.keys(TT.Items), it = rnd(ids); R.addItem(it); return 'El cofre guarda: ' + TT.Items[it].name + ' (a la mochila).'; }
       g = 20 + 6 * n.floor; R.addGold(g); return 'El cofre guarda ' + g + ' monedas.';
     }
-    if (n.type === 'shop') return 'Un mercader ambulante (la tienda llega en el siguiente hito).';
-    return 'La hoguera (el campamento llega en un hito posterior).';
+    if (n.type === 'shop') { TT.ShopUI.open(); return 'Mercader ambulante: compra y mejora lo que necesites.'; }
+    R.party().forEach(function (id) { run.hp[id] = 1; }); R.save();             // Hoguera: por ahora solo cura todo (el pueblo intermedio llegará más adelante)
+    return 'Descansáis en la hoguera: el grupo recupera toda la vida.';
   };
 
   // Fin de una batalla de la run (la llama HUD.end): vida que pasa a la siguiente, XP, oro y subidas. Devuelve el resumen para mostrarlo.
