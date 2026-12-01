@@ -23,10 +23,30 @@ window.TT = window.TT || {};
 
   function lam(c) { return new B.MeshLambertMaterial({ map: PX.tex(c) }); }
 
+  // Cartel de madera sobre un poste (se ve siempre de frente). Lleva el texto t.
+  function signCanvas(t) {
+    var cv = PX.canvas(48, 46), g = cv.getContext('2d');
+    g.fillStyle = '#3B2214'; g.fillRect(22, 16, 4, 30); g.fillStyle = '#5E3A22'; g.fillRect(23, 16, 1, 30); g.fillStyle = '#3B2214'; g.fillRect(2, 2, 44, 16);
+    g.fillStyle = '#8A5A32'; g.fillRect(3, 3, 42, 14); g.fillStyle = '#A8723F'; g.fillRect(3, 3, 42, 1); g.fillStyle = '#6A4224'; g.fillRect(3, 16, 42, 1);
+    g.fillStyle = '#F2E0A8'; g.font = 'bold 9px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, 24, 10.5);
+    return cv;
+  }
+  // Arco de madera de la salida del pueblo: dos postes, dintel y tornapuntas.
+  function arch(X, x, y) {
+    var z = y - 0.15, m;
+    X.mesh(new B.BoxGeometry(0.22, 2.2, 0.22), X.wood, x - 0.6, 1.1, z); X.mesh(new B.BoxGeometry(0.22, 2.2, 0.22), X.wood, x + 0.6, 1.1, z);
+    X.mesh(new B.BoxGeometry(1.7, 0.24, 0.32), X.wood, x, 2.25, z); X.mesh(new B.BoxGeometry(1.9, 0.08, 0.38), X.stone, x, 2.4, z, false);
+    m = X.mesh(new B.BoxGeometry(0.5, 0.1, 0.1), X.wood, x - 0.42, 1.98, z); m.rotation.z = -0.8;
+    m = X.mesh(new B.BoxGeometry(0.5, 0.1, 0.1), X.wood, x + 0.42, 1.98, z); m.rotation.z = 0.8;
+    X.glow(x - 0.6, 1.6, z + 0.2, 0.9, 0xffb050); X.glow(x + 0.6, 1.6, z + 0.2, 0.9, 0xffb050);
+  }
+
   // X = { mesh(geo, mat, x, y, z, cast), billboard(canvas, scale, x, z, mat), blob(x, z, r), glow(x, y, z, size, color), wood, stone, group }
   // Devuelve true si el carácter c de la casilla (x, y) es una pieza de este archivo.
   P.cell = function (X, c, x, y, out) {
     if (out) {
+      var sg = X.area.def.signs && X.area.def.signs[x + ',' + y]; if (sg) { X.billboard(signCanvas(sg), 1 / 32, x, y); X.blob(x, y, 0.25, 0.15); }
+      if (c === 'x') { arch(X, x, y); return false; }
       if (TT.PropsPX && TT.PropsPX.cell(X, c, x, y)) return true;   // objetos de pixel art si están cargados
       if (c === 'q') { X.mesh(new B.BoxGeometry(0.7, 0.6, 0.7), X.wood, x, 0.3, y); X.mesh(new B.BoxGeometry(0.72, 0.08, 0.72), X.stone, x, 0.62, y, false); return true; }
       if (c === 'o') { X.mesh(new B.CylinderGeometry(0.34, 0.3, 0.75, 10), X.wood, x, 0.37, y); X.mesh(new B.CylinderGeometry(0.35, 0.35, 0.06, 10), X.stone, x, 0.55, y, false); return true; }

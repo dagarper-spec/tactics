@@ -48,6 +48,20 @@ window.TT = window.TT || {};
         if (!dirt(x + 1, y + 1)) notch(g, x * B, y * B, 3);
       } else put(tx, 2 + ty, x, y);
     }
+    // Relieve: borde claro arriba/izquierda y oscuro abajo/derecha en la plaza, y sombra sobre lo que la rodea (luz desde el noroeste).
+    function plz(sx, sy) { if (sx < 0 || sy < 0 || sx >= SW || sy >= SH) return false; var c = ch(sx, sy); return c === ':' || c === 'w'; }
+    for (y = 0; y < SH; y++) for (x = 0; x < SW; x++) {
+      var px = x * B, py = y * B;
+      if (plz(x, y)) {
+        if (!plz(x, y - 1)) { g.fillStyle = 'rgba(245,235,205,.55)'; g.fillRect(px, py, B, 2); }
+        if (!plz(x - 1, y)) { g.fillStyle = 'rgba(245,235,205,.35)'; g.fillRect(px, py, 2, B); }
+        if (!plz(x, y + 1)) { g.fillStyle = 'rgba(35,24,14,.6)'; g.fillRect(px, py + B - 3, B, 3); g.fillStyle = 'rgba(35,24,14,.3)'; g.fillRect(px, py + B - 5, B, 2); }
+        if (!plz(x + 1, y)) { g.fillStyle = 'rgba(35,24,14,.5)'; g.fillRect(px + B - 3, py, 3, B); }
+      } else {
+        if (plz(x, y - 1)) { g.fillStyle = 'rgba(15,10,5,.35)'; g.fillRect(px, py, B, 4); g.fillStyle = 'rgba(15,10,5,.18)'; g.fillRect(px, py + 4, B, 3); }
+        if (plz(x - 1, y)) { g.fillStyle = 'rgba(15,10,5,.3)'; g.fillRect(px, py, 4, B); }
+      }
+    }
     return o;
   };
 })();
