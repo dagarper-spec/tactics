@@ -61,8 +61,8 @@ window.TT = window.TT || {};
   R.after = function (win) {
     var run = R.cur(), node = run.map.nodes[run.pending];
     document.getElementById('end').hidden = true;
-    if (!win) { R.end(false); R.toast = ''; R.wake = true; return TT.Scenes.go('area', { id: 'house' }); }
-    if (node && node.type === 'boss') { R.end(true); return TT.Scenes.go('area', { id: 'village', spawn: 'x' }); }
+    if (!win) { R.lastEnd = R.end(false); R.toast = ''; R.wake = true; return TT.Scenes.go('area', { id: 'house' }); }
+    if (node && node.type === 'boss') { R.end(true); R.finale = true; return TT.Scenes.go('area', { id: 'village', spawn: 'x' }); }
     R.toast = 'Seguís adelante. Elige tu próximo camino.'; TT.Scenes.go('map');
   };
 })();

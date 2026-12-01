@@ -50,6 +50,7 @@ window.TT = window.TT || {};
 
   // Hablar con un NPC: true si el guion se encarga (si no, se usa su frase de siempre).
   Sy.talk = function (n, done, dress) {
+    if (F('armor') && TT.Memories && TT.Memories.react(n, done)) return true;
     function gift(then) { if (TT.Run.active()) { TT.Run.giveCons('potion'); TT.Run.flag('potion', 1); } else F('potionPending', 1); if (then) then(); }
     if (n.id === 'herrero' && !F('armor')) { F('armor', 1); F('amulet', 1); play('smith', function () { dress(); if (done) done(); }); return true; }
     if (n.id === 'tabernera') {

@@ -31,7 +31,10 @@ window.TT = window.TT || {};
       say(hint());
       if (TT.Save.exists()) TT.Save.flag('area', a.id);
       A.list = false;
-      if (TT.Run.wake) { TT.Run.wake = false; A.playThen('music_defeat', 'music_town'); } else A.playMusic('music_town', true);
+      var wakeRes = null, finale = false;                                   // vuelta tras caer (recuerdo) o tras vencer al jefe (final)
+      if (TT.Run.wake) { wakeRes = TT.Run.lastEnd; TT.Run.wake = false; A.playThen('music_defeat', 'music_town'); }
+      else if (TT.Run.finale) { finale = true; TT.Run.finale = false; A.playThen('music_victory', 'music_town'); }
+      else A.playMusic('music_town', true);
       player.walk([{ x: door.x + step[0], y: door.y + step[1] }]);          // acaba de salir por la puerta
 
       function arrive(cell) {
@@ -72,7 +75,7 @@ window.TT = window.TT || {};
         });
       }
       C.bind($('game'), function (cx, cy) {
-        if (entering || TT.Scenes.busy || TT.Dialog.open || TT.Menu.open) return;
+        if (entering || TT.Scenes.busy || TT.Dialog.open || TT.Menu.open || TT.Cine.open) return;
         var r = $('game').getBoundingClientRect();
         ray.setFromCamera({ x: ((cx - r.left) / r.width) * 2 - 1, y: -((cy - r.top) / r.height) * 2 + 1 }, C.camera);
         var h = ray.intersectObjects(picks, false)[0], o = h && h.object;
@@ -85,6 +88,7 @@ window.TT = window.TT || {};
       });
 
       if (TT.Save.exists()) TT.Story.enter(a.id, function () { say(hint()); });
+      if (wakeRes) TT.Memories.wake(wakeRes, function () { say(hint()); }); else if (finale) TT.Memories.finale(function () { say(hint()); });
 
       return function (raw) {
         time += raw;
