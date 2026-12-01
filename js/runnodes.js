@@ -7,10 +7,10 @@ window.TT = window.TT || {};
 
   // Encuentro de un nodo: héroes = grupo de la run; enemigos según piso y tipo (batalla / élite / jefe).
   R.makeEnc = function (n) {
-    var f = n.floor, m = 0.65 + 0.05 * f, list = [];
+    var f = n.floor, m = 0.5 + 0.04 * f, list = [];
     if (n.type === 'boss') list = [['captain', sc(m, { hp: 2, at: 1.25 })], ['sorcerer', sc(m, { hp: 1.3 })], ['crossbow', sc(m, { hp: 1.3 })], ['crossbow', sc(m, { hp: 1.3 })]];
     else {
-      var pool = f >= 3 ? ['soldier', 'crossbow', 'sorcerer'] : ['soldier', 'crossbow'], c = f <= 3 ? 2 : f <= 6 ? 3 : 4, i;
+      var pool = f >= 3 ? ['soldier', 'crossbow', 'sorcerer'] : ['soldier', 'crossbow'], c = f <= 4 ? 2 : 3, i;
       for (i = 0; i < c; i++) list.push([rnd(pool), sc(m)]);
       if (n.type === 'elite') list.push(['captain', sc(m, { hp: 1.1 })]);
     }
@@ -33,7 +33,7 @@ window.TT = window.TT || {};
     if (n.type === 'rest') { R.party().forEach(function (id) { run.hp[id] = 1; }); R.save(); return 'Descansáis junto al fuego: el grupo se recupera por completo.'; }
     if (n.type === 'chest') {
       if (Math.random() < 0.6) { var ids = Object.keys(TT.Items), it = rnd(ids); R.addItem(it); return 'El cofre guarda: ' + TT.Items[it].name + ' (a la mochila).'; }
-      g = 20 + 6 * n.floor; R.addGold(g); return 'El cofre guarda ' + g + ' monedas.';
+      g = 40 + 10 * n.floor; R.addGold(g); return 'El cofre guarda ' + g + ' monedas.';
     }
     if (n.type === 'shop') { TT.ShopUI.open(); return 'Mercader ambulante: compra y mejora lo que necesites.'; }
     R.party().forEach(function (id) { run.hp[id] = 1; }); R.save();             // Hoguera: por ahora solo cura todo (el pueblo intermedio llegará más adelante)
@@ -45,15 +45,15 @@ window.TT = window.TT || {};
     var run = R.cur(), node = run.map.nodes[run.pending], res = { win: win, gold: 0, xp: 0, ups: [], boss: node.type === 'boss' };
     TT.Units.list.forEach(function (u) { if (u.side === 'hero') { var f = u.hp > 0 ? u.hp / u.maxHp : 0; run.hp[u.id] = win ? Math.min(1, Math.max(0.4, f + 0.4)) : f; } });   // al ganar se recuperan 40 % (los caídos vuelven al 40 %)
     if (win) {
-      res.gold = node.type === 'boss' ? 100 : node.type === 'elite' ? 30 + 6 * node.floor : 10 + 4 * node.floor + Math.floor(Math.random() * 6);
-      res.xp = node.type === 'elite' ? 45 : 15 + 3 * node.floor; R.addGold(res.gold);
-      R.party().forEach(function (id) { if (TT.Party.addXp(id, res.xp)) res.ups.push(TT.Party.get(id).name + ' sube a nivel ' + TT.Party.get(id).level); });
+      res.gold = node.type === 'boss' ? 250 : node.type === 'elite' ? 50 + 10 * node.floor : 20 + 8 * node.floor + Math.floor(Math.random() * 10);
+      res.xp = node.type === 'elite' ? 60 : 20 + 4 * node.floor; R.addGold(res.gold);
+      R.party().forEach(function (id) { if (TT.Party.addXp(id, res.xp)) res.ups.push(TT.Party.get(id).name + ' sube a nivel ' + TT.Party.get(id).level + ' (+1 punto de habilidad)'); });
       if (!res.boss) run.pending = null;
     }
     res.total = run.earned; res.seed = Math.floor(run.earned * R.SEED_PCT); R.save(); return res;
   };
   R.summaryHtml = function (r) {
-    return (r.win ? '<p>Botín: <b>+' + r.gold + '</b> monedas · <b>+' + r.xp + '</b> XP para todo el grupo</p>' + (r.ups.length ? '<p class="win">' + r.ups.join('<br>') + '</p>' : '') : '') +
+    return (r.win ? '<p>Botín: <b>+' + r.gold + '</b> monedas · <b>+' + r.xp + '</b> XP para todo el grupo</p>' + (r.ups.length ? '<p class="win">' + r.ups.join('<br>') + '</p><p class="dim">Abre «Equipo» para activar habilidades.</p>' : '') : '') +
       '<p class="dim">Oro ganado en esta run: ' + r.total + '. Si caes, conservarás ' + r.seed + ' monedas (50 %) para la próxima.</p>';
   };
 
@@ -61,7 +61,7 @@ window.TT = window.TT || {};
   R.after = function (win) {
     var run = R.cur(), node = run.map.nodes[run.pending];
     document.getElementById('end').hidden = true;
-    if (!win) { R.end(false); R.toast = ''; return TT.Scenes.go('area', { id: 'house' }); }
+    if (!win) { R.end(false); R.toast = ''; R.wake = true; return TT.Scenes.go('area', { id: 'house' }); }
     if (node && node.type === 'boss') { R.end(true); return TT.Scenes.go('area', { id: 'village', spawn: 'x' }); }
     R.toast = 'Seguís adelante. Elige tu próximo camino.'; TT.Scenes.go('map');
   };

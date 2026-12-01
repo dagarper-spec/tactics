@@ -4,7 +4,12 @@ window.TT = window.TT || {};
   var M = TT.Map, U = TT.Units, C = TT.Combat, B = TT.Bal;
   var A = TT.Actions = {};
 
-  A.kit = function (u) { return TT.Kit[u.type].map(function (id) { return TT.Skills[id]; }); };
+  // Kit de una unidad. Los héroes en una run solo tienen el ataque básico y las habilidades activadas con puntos de nivel.
+  A.kit = function (u) {
+    var ids = TT.Kit[u.type];
+    if (u.side === 'hero' && TT.Run && TT.Run.active()) { var on = TT.Party.get(u.id).skills || []; ids = ids.filter(function (id, i) { return i === 0 || on.indexOf(id) >= 0; }); }
+    return ids.map(function (id) { return TT.Skills[id]; });
+  };
   A.cd = function (u, sk) { return u.cd[sk.id] || 0; };
   A.needsAim = function (sk) { return sk.shape !== 'self' && sk.shape !== 'around'; };
   A.isAlly = function (sk) { return sk.kind === 'heal' || sk.kind === 'bless'; };

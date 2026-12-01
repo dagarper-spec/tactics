@@ -78,6 +78,11 @@ window.TT = window.TT || {};
     s.connect(g); g.connect(A.gM); s.start();
     A.cur = { s: s, g: g };
   };
+  // Pista que suena una vez y después pasa a otra en bucle (p. ej. derrota → música del pueblo). Si ya suena, solo encadena.
+  A.playThen = function (name, next) {
+    A.playMusic(name, false); var c = A.cur; if (!c) return;
+    c.s.onended = function () { if (A.cur === c) A.playMusic(next, true); };
+  };
   // Lista de pistas de batalla: empieza por una al azar y van alternando sin cortes bruscos.
   A.playList = function (names) {
     if (names) { A.names = names; A.k = Math.floor(Math.random() * names.length) - 1; }

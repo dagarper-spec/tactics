@@ -17,13 +17,14 @@ window.TT = window.TT || {};
     var r = TT.Run.cur(); if (!r) return;
     var h = r.party.map(function (id) {
       var q = TT.Party.get(id);
-      return '<div class="eqh">' + TT.Menu.card(id) + ['weapon', 'armor'].map(function (sl) {
+      var sk = (q.skills || []).map(function (s) { return TT.Skills[s].name; }).join(', ') || 'ninguna', lk = TT.Party.locked(id).map(function (s) { return TT.Skills[s].name + ' ' + btn('sk', id + ':' + s, 'Activar', (q.sp || 0) > 0); }).join(' · ');
+      return '<div class="eqh">' + TT.Menu.card(id) + '<div>Habilidades: ' + sk + ' <span class="dim">(puntos: ' + (q.sp || 0) + ')</span></div>' + (lk ? '<div class="dim">Por activar: ' + lk + '</div>' : '') + ['weapon', 'armor'].map(function (sl) {
         return '<div>' + SL[sl] + ': ' + nm(q.equip[sl]) + ' ' + btn('sl', id + ':' + sl, 'Cambiar') + '</div>';
       }).join('') + '</div>';
     }).join('');
-    TT.Menu.show({ title: 'Equipo', html: '<p class="dim">Mochila: ' + (r.bag.length ? r.bag.map(nm).join(', ') : 'vacía') + '</p>' + h,
+    TT.Menu.show({ title: 'Equipo', html: (TT.Save.flag('amulet') ? '<p class="dim">Amuleto del renacer: si el grupo cae, despertáis en el pueblo.</p>' : '') + '<p class="dim">Mochila: ' + (r.bag.length ? r.bag.map(nm).join(', ') : 'vacía') + '</p>' + h,
       buttons: [{ label: 'Cerrar', fn: function () { if (done) done(); } }],
-      after: function (el) { wire(el, { sl: function (v) { E.slot(v.split(':')[0], v.split(':')[1], done); } }); } });
+      after: function (el) { wire(el, { sl: function (v) { E.slot(v.split(':')[0], v.split(':')[1], done); }, sk: function (v) { TT.Party.unlock(v.split(':')[0], v.split(':')[1]); E.open(done); } }); } });
   };
   E.slot = function (hero, sl, done) {
     var r = TT.Run.cur(), q = TT.Party.get(hero), seen = {};

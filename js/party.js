@@ -16,7 +16,7 @@ window.TT = window.TT || {};
 
   var P = TT.Party = { roster: {} };
 
-  function fresh(id, name) { return { id: id, cls: id, name: name, level: 1, xp: 0, equip: { weapon: null, armor: null }, skills: null, joined: true }; }
+  function fresh(id, name) { return { id: id, cls: id, name: name, level: 1, xp: 0, equip: { weapon: null, armor: null }, skills: [], sp: 0, joined: true }; }
   P.defaults = function () {
     return { warrior: fresh('warrior', 'David'), archer: fresh('archer', 'Helen'), mage: fresh('mage', 'Marta'), cleric: fresh('cleric', 'Clara') };
   };
@@ -34,8 +34,13 @@ window.TT = window.TT || {};
   P.addXp = function (id, n) {
     var r = P.get(id), up = 0; if (r.level >= TT.MAXLV) return 0; r.xp += n;
     while (r.level < TT.MAXLV && r.xp >= P.need(r.level)) { r.xp -= P.need(r.level); r.level++; up++; }
+    r.sp = (r.sp || 0) + up;                         // cada nivel da 1 punto para activar una habilidad
     P.commit(); return up;
   };
+
+  // Habilidades del kit (sin la básica) y activación con puntos.
+  P.locked = function (id) { var r = P.get(id), a = r.skills || []; return TT.Kit[r.cls].slice(1).filter(function (s) { return a.indexOf(s) < 0; }); };
+  P.unlock = function (id, sk) { var r = P.get(id); if (!(r.sp > 0) || P.locked(id).indexOf(sk) < 0) return false; (r.skills = r.skills || []).push(sk); r.sp--; P.commit(); return true; };
 
   // Estadísticas = base de la clase + mejora por nivel + modificadores del equipo.
   P.stats = function (r) {

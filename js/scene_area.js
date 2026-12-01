@@ -30,7 +30,8 @@ window.TT = window.TT || {};
       }
       say(hint());
       if (TT.Save.exists()) TT.Save.flag('area', a.id);
-      A.list = false; A.playMusic('music_town', true);
+      A.list = false;
+      if (TT.Run.wake) { TT.Run.wake = false; A.playThen('music_defeat', 'music_town'); } else A.playMusic('music_town', true);
       player.walk([{ x: door.x + step[0], y: door.y + step[1] }]);          // acaba de salir por la puerta
 
       function arrive(cell) {
@@ -51,7 +52,7 @@ window.TT = window.TT || {};
         var n = w.npc, t = Ar.beside(a, n.x, n.y, player.cell());
         goTo(t || player.cell(), function () {
           player.look(n.x - player.pos.x, n.y - player.pos.z); w.look(player.pos.x - n.x, player.pos.z - n.y);
-          if (TT.Save.exists() && n.id && TT.Story.talk(n, function () { say(hint()); })) return;
+          if (TT.Save.exists() && n.id && TT.Story.talk(n, function () { say(hint()); }, dress)) return;
           A.play('ui_select');
           if (n.recruit && TT.Run.canPick()) return TT.Story.recruitMenu(n, function () { say(hint()); });
           if (n.shop && TT.Run.active()) return TT.ShopUI.open(function () { say(hint()); });

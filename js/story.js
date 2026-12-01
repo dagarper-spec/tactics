@@ -2,18 +2,26 @@
 // Líneas: ['Quién', 'texto'] · ['', 'narración']. Hechos: intro, armor, rumor, b1, b2, river.
 window.TT = window.TT || {};
 (function () {
-  var TYPE = { David: 'warrior', Helen: 'archer', Marta: 'mage', Clara: 'cleric', Tabernera: 'posadera' };
+  var TYPE = { Herrero: 'herrero', David: 'warrior', Helen: 'archer', Marta: 'mage', Clara: 'cleric', Tabernera: 'posadera' };
   var Sy = TT.Story = {};
 
   var T = {
     intro: [['', 'Una mañana tranquila en la Aldea del Paso.'], ['David', 'Hoy es la feria de caballos, al otro lado del río. Siempre he querido verla.'],
-      ['David', 'El camino no es seguro. Quizá debería llevar la armadura de mi padre: está en el cofre del rincón.'], ['David', 'Y antes de partir preguntaré en la taberna: allí se enteran de todo.']],
-    chest: [['', 'David abre el cofre. Dentro está la armadura de su padre, limpia y bien cuidada.'], ['David', 'Pesa más de lo que recordaba... pero me queda bien. Gracias, papá.'], ['', 'David se pone la armadura.']],
+      ['David', 'El camino no es seguro. Mi padre dejó su armadura en la herrería, creo: iré a ver al herrero.']],
+    smith: [['', 'El herrero se seca las manos en el delantal y sonríe al ver a David.'], ['Herrero', 'David, hijo de mi viejo amigo. Tu padre dejó su armadura en mi fragua y me pidió que te la diera cuando la necesitaras.'],
+      ['', 'David se pone la armadura de su padre.'], ['David', 'Pesa más de lo que recordaba... pero me queda bien.'],
+      ['Herrero', 'Y llévate esto: un amuleto antiguo. Dicen que mientras lo lleves la muerte no será el final. Si caes tú y los tuyos, despertarás aquí, en tu casa.'],
+      ['David', 'Gracias, herrero. Cuidaré de los dos.']],
+    chest: [['David', 'El cofre de mi padre está vacío. Se lo dejaría todo al herrero.']],
     chest2: [['David', 'Ya llevo la armadura de mi padre.']],
     bar1: [['Tabernera', 'Vaya, el hijo de la casa del camino, con la armadura de su padre.'], ['David', 'Voy a la feria de caballos. ¿Sabes algo del camino?'],
       ['Tabernera', 'Mala cosa. Unos bandidos asaltan a los viajeros en el bosque, antes del río. Los manda un capitán, dicen.'],
       ['Tabernera', 'Ve con cuidado, y no vayas solo si puedes evitarlo.'], ['David', 'Gracias. Estaré atento.']],
-    bar2: [['Tabernera', 'Cuidado con el camino del río. Los bandidos no perdonan.']],
+    bar2: [['Tabernera', 'Cuidado en el camino, David. Y vuelve de una pieza.']],
+    bar_tax: [['Tabernera', 'David, ven un momento. Toma, una poción de vida. Te hará falta.'], ['', 'La tabernera le entrega a David una poción de vida.'],
+      ['David', 'Gracias. Pero... el pueblo está muy callado hoy.'], ['Tabernera', 'Tranquilo por fuera, hijo. El malvado rey no deja de subir los impuestos: cada mes piden más y apenas nos queda para comer.'],
+      ['Tabernera', 'Casi nadie viene ya a beber. Con lo poco que nos dejan, esta aldea no puede sobrevivir.'], ['David', 'Eso no puede seguir así.'], ['Tabernera', 'Si cruzas el paso, acuérdate de esta gente.']],
+    bar_potion: [['Tabernera', 'Toma, otra poción para el camino. Que no te falte.'], ['', 'La tabernera le entrega a David una poción de vida.']],
     pre1: [['', 'Al llegar al bosque, David oye gritos y el choque de las armas.'], ['Helen', '¡Atrás! ¡Una flecha más y os arrepentiréis!'], ['Marta', '¡Helen, son demasiados!'], ['David', '¡Aguantad! ¡Voy a ayudaros!']],
     post1: [['Helen', 'Gracias, forastero. Nos habrían desplumado. Me llamo Helen.'], ['Marta', 'Y yo Marta. Algo de magia y poca suerte, hoy.'], ['David', 'Soy David. Voy a la feria de caballos, al otro lado del río.'],
       ['Helen', 'Nosotras también. Mejor ir juntos, ¿no?'], ['Marta', 'Más seguros, sí. Vamos.']],
@@ -30,7 +38,7 @@ window.TT = window.TT || {};
 
   // Texto de objetivo actual (se muestra bajo el nombre de la zona).
   Sy.goal = function () {
-    if (!F('armor')) return 'Objetivo: ponte la armadura de tu padre (cofre de casa).';
+    if (!F('armor')) return 'Objetivo: habla con el herrero en la tienda.';
     if (!TT.Run.active()) return 'Objetivo: elige un compañero en la taberna.';
     return 'Objetivo: sal del pueblo por el sur.';
   };
@@ -41,22 +49,28 @@ window.TT = window.TT || {};
   };
 
   // Hablar con un NPC: true si el guion se encarga (si no, se usa su frase de siempre).
-  Sy.talk = function (n, done) {
-    if (n.id === 'tabernera' && F('armor')) { if (!F('rumor')) { F('rumor', 1); play('bar1', done); } else play('bar2', done); return true; }
+  Sy.talk = function (n, done, dress) {
+    function gift(then) { if (TT.Run.active()) { TT.Run.giveCons('potion'); TT.Run.flag('potion', 1); } else F('potionPending', 1); if (then) then(); }
+    if (n.id === 'herrero' && !F('armor')) { F('armor', 1); F('amulet', 1); play('smith', function () { dress(); if (done) done(); }); return true; }
+    if (n.id === 'tabernera') {
+      if (!F('tax')) { F('tax', 1); play('bar_tax', function () { gift(done); }); }
+      else if (TT.Run.active() && !TT.Run.flag('potion')) play('bar_potion', function () { gift(done); });
+      else play('bar2', done);
+      return true;
+    }
     return false;
   };
 
   // Objetos de la casa. dress() se llama cuando David se pone la armadura.
   Sy.spot = function (id, done, dress) {
     if (id !== 'chest') return done && done();
-    if (F('armor')) return play('chest2', done);
-    F('armor', 1); play('chest', function () { dress(); if (done) done(); });
+    play(F('armor') ? 'chest2' : 'chest', done);
   };
 
   // Salida del pueblo hacia el río: devuelve un mensaje si aún no se puede; si no, empieza la batalla que toque.
   Sy.exit = function () {
     // Roguelike: salir del pueblo empieza la run (compañero por defecto hasta el hito D) o vuelve al mapa.
-    if (!F('armor')) return 'Aún no estoy listo. Debería ponerme la armadura de mi padre.';
+    if (!F('armor')) return 'Aún no estoy listo. Debería ir a ver al herrero.';
     if (!TT.Run.active()) return 'Antes de partir debería elegir un compañero en la taberna.';
     TT.Scenes.go('map'); return null;
   };

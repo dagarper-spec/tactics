@@ -15,6 +15,7 @@ window.TT = window.TT || {};
     var d = D(), m = meta();
     TT.Party.roster = TT.Party.defaults(); d.party = TT.Party.roster;
     d.run = { gold: m.seedGold, earned: 0, floor: 0, node: null, map: null, party: ['warrior', companion], bag: [], hp: {}, pending: null, cons: {}, flags: {}, quests: [] };
+    if (d.flags.potionPending) { d.run.cons.potion = 1; d.run.flags.potion = 1; d.flags.potionPending = 0; }          // regalo de la tabernera antes de salir
     m.seedGold = 0; m.seen[companion] = true; TT.Save.commit(); return d.run;
   };
   R.gold = function () { var r = R.cur(); return r ? r.gold : 0; };
@@ -45,6 +46,7 @@ window.TT = window.TT || {};
   // Consumibles de la run (pociones, explosivos): cantidades por id de TT.Cons.
   R.cons = function (id) { var r = R.cur(); return r && r.cons ? r.cons[id] || 0 : 0; };
   R.consTotal = function () { return Object.keys(TT.Cons || {}).reduce(function (t, k) { return t + R.cons(k); }, 0); };
+  R.giveCons = function (id) { var r = R.cur(); if (!r) return; r.cons = r.cons || {}; r.cons[id] = R.cons(id) + 1; R.save(); };
   R.useCons = function (id) { var r = R.cur(); if (!r || R.cons(id) <= 0) return false; r.cons[id]--; R.save(); return true; };
   R.buyCons = function (id) { var r = R.cur(), c = TT.Cons[id]; if (!r || !c || !R.spend(c.price)) return false; r.cons = r.cons || {}; r.cons[id] = R.cons(id) + 1; R.save(); return true; };
 
