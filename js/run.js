@@ -1,8 +1,8 @@
 // Estado de la run roguelike: oro, grupo, piso, mochila. Datos puros (se guardan en Save.data.run); el progreso permanente va en Save.data.meta. Sin vista.
 window.TT = window.TT || {};
 (function () {
-  var MAXGROUP = 4, SEED_PCT = 0.2, SEED_MAX = 100, FLOORS = 8, CAMP = 4;
-  var R = TT.Run = { FLOORS: FLOORS, CAMP: CAMP, MAXGROUP: MAXGROUP };
+  var MAXGROUP = 4, SEED_PCT = 0.5, FLOORS = 8, CAMP = 4;
+  var R = TT.Run = { SEED_PCT: SEED_PCT, FLOORS: FLOORS, CAMP: CAMP, MAXGROUP: MAXGROUP };
 
   function D() { if (!TT.Save.data) TT.Save.fresh(); return TT.Save.data; }
   function meta() { return D().meta; }
@@ -62,12 +62,12 @@ window.TT = window.TT || {};
   R.setNode = function (floor, node) { var r = R.cur(); if (r) { r.floor = floor; r.node = node; R.save(); } };
   R.flag = function (k, v) { var r = R.cur(); if (!r) return; if (v === undefined) return r.flags[k]; r.flags[k] = v; R.save(); };
 
-  // Fin de la run. Muerte: oro semilla (20 %, máx. 100) y un Recuerdo nuevo. Victoria: cuenta la victoria.
+  // Fin de la run. Muerte: oro semilla (50 % del oro ganado) y un Recuerdo nuevo. Victoria: cuenta la victoria.
   R.end = function (won) {
     var d = D(), m = meta(), r = d.run; if (!r) return null;
     var res = { won: !!won, earned: r.earned, floor: r.floor, memory: null, seed: 0 };
     if (won) m.wins++; else { m.deaths++; m.memories++; res.memory = m.memories; }
-    res.seed = Math.min(SEED_MAX, Math.floor(r.earned * SEED_PCT)); m.seedGold = res.seed;
+    res.seed = Math.floor(r.earned * SEED_PCT); m.seedGold = res.seed;
     d.run = null; TT.Party.roster = TT.Party.defaults(); d.party = TT.Party.roster; TT.Save.commit(); return res;
   };
 })();

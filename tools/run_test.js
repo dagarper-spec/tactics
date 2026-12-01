@@ -10,8 +10,8 @@ a.ok(TT.Run.canRecruit('cleric'));a.ok(!TT.Run.canRecruit('mage'));TT.Run.recrui
 TT.Items.sw={slot:'weapon',mod:{at:2}};TT.Items.sw2={slot:'weapon',mod:{at:3}};
 TT.Run.addItem('sw');TT.Run.addItem('sw2');a.ok(TT.Run.equip('warrior','sw'));a.ok(TT.Run.equip('warrior','sw2'));a.deepEqual(TT.Run.bag(),['sw']);
 a.equal(TT.Party.stats(TT.Party.get('warrior')).at,4);
-var r=TT.Run.end(false);a.equal(r.seed,60);a.equal(r.memory,1);a.ok(!TT.Run.active());a.equal(TT.Party.get('warrior').equip.weapon,null);
-TT.Save.load();a.equal(TT.Save.data.meta.seedGold,60);TT.Run.start('archer');a.equal(TT.Run.gold(),60);a.equal(TT.Save.data.meta.seedGold,0);
+var r=TT.Run.end(false);a.equal(r.seed,150);a.equal(r.memory,1);a.ok(!TT.Run.active());a.equal(TT.Party.get('warrior').equip.weapon,null);
+TT.Save.load();a.equal(TT.Save.data.meta.seedGold,150);TT.Run.start('archer');a.equal(TT.Run.gold(),150);a.equal(TT.Save.data.meta.seedGold,0);
 console.log('TODO OK');
 TT.Run.end(false);TT.Save.fresh();TT.Party.load();a.equal(TT.Party.addXp('warrior',40),1);a.equal(TT.Party.get('warrior').level,2);a.equal(TT.Party.addXp('warrior',50+60),2);a.equal(TT.Party.get('warrior').level,4);console.log('XP OK');
 TT.Run.start('mage');TT.Run.addGold(500);a.ok(TT.Run.canPick());TT.Run.begin('cleric');a.deepEqual(TT.Run.party(),['warrior','cleric']);

@@ -50,11 +50,11 @@ window.TT = window.TT || {};
       R.party().forEach(function (id) { if (TT.Party.addXp(id, res.xp)) res.ups.push(TT.Party.get(id).name + ' sube a nivel ' + TT.Party.get(id).level); });
       if (!res.boss) run.pending = null;
     }
-    res.total = run.earned; res.seed = Math.min(100, Math.floor(run.earned * 0.2)); R.save(); return res;
+    res.total = run.earned; res.seed = Math.floor(run.earned * R.SEED_PCT); R.save(); return res;
   };
   R.summaryHtml = function (r) {
     return (r.win ? '<p>Botín: <b>+' + r.gold + '</b> monedas · <b>+' + r.xp + '</b> XP para todo el grupo</p>' + (r.ups.length ? '<p class="win">' + r.ups.join('<br>') + '</p>' : '') : '') +
-      '<p class="dim">Oro ganado en esta run: ' + r.total + '. Si caes, conservarás ' + r.seed + ' monedas (20 %, máx. 100) para la próxima.</p>';
+      '<p class="dim">Oro ganado en esta run: ' + r.total + '. Si caes, conservarás ' + r.seed + ' monedas (50 %) para la próxima.</p>';
   };
 
   // Botón del panel de fin de batalla en la run.

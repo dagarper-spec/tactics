@@ -7,7 +7,7 @@
 4. Victoria = derrotar al jefe del acto 1 (más actos más adelante).
 
 ## Qué se conserva al morir
-- Se conserva: Recuerdos (historia), 20 % del oro ganado en la run (máx. 100) como "oro semilla", compañeros ya vistos.
+- Se conserva: Recuerdos (historia), 50 % del oro ganado en la run (sin tope) como "oro semilla", compañeros ya vistos.
 - Se pierde: niveles, equipo comprado/mejorado, objetos, compañeros contratados. (Las armas se mejoran con oro de la run, así que son de la run.)
 
 ## Nodos del mapa
