@@ -47,8 +47,10 @@ window.TT = window.TT || {};
     if (!win) { R.end(false); R.toast = ''; return TT.Scenes.go('area', { id: 'house' }); }
     g = node.type === 'boss' ? 100 : node.type === 'elite' ? 30 + 6 * node.floor : 10 + 4 * node.floor + Math.floor(Math.random() * 6);
     R.addGold(g); run.pending = null; R.save();
+    var xp = node.type === 'elite' ? 45 : 15 + 3 * node.floor, ups = [];
+    R.party().forEach(function (id) { if (TT.Party.addXp(id, xp)) ups.push(TT.Party.get(id).name + ' sube a nivel ' + TT.Party.get(id).level); });
     if (node.type === 'boss') { R.end(true); return TT.Scenes.go('area', { id: 'village', spawn: 'x' }); }
-    R.toast = 'Victoria. Botín: ' + g + ' monedas.'; TT.Scenes.go('map');
+    R.toast = 'Victoria. +' + g + ' monedas, +' + xp + ' XP.' + (ups.length ? ' ' + ups.join('. ') + '.' : ''); TT.Scenes.go('map');
   };
 })();
 // FIN DE ARCHIVO

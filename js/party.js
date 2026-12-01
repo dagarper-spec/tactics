@@ -29,6 +29,14 @@ window.TT = window.TT || {};
   P.commit = function () { if (TT.Save && TT.Save.data) { TT.Save.data.party = P.roster; TT.Save.commit(); } };
   P.get = function (id) { if (!P.roster[id]) P.roster = P.roster && Object.keys(P.roster).length ? P.roster : P.defaults(); return P.roster[id]; };
 
+  // Experiencia: cuesta 30 + 10 por nivel. Devuelve los niveles ganados.
+  P.need = function (lv) { return 30 + 10 * lv; };
+  P.addXp = function (id, n) {
+    var r = P.get(id), up = 0; if (r.level >= TT.MAXLV) return 0; r.xp += n;
+    while (r.level < TT.MAXLV && r.xp >= P.need(r.level)) { r.xp -= P.need(r.level); r.level++; up++; }
+    P.commit(); return up;
+  };
+
   // Estadísticas = base de la clase + mejora por nivel + modificadores del equipo.
   P.stats = function (r) {
     var d = TT.Defs[r.cls], g = TT.Growth[r.cls], n = r.level - 1, s = {};

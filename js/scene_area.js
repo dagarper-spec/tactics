@@ -52,7 +52,9 @@ window.TT = window.TT || {};
         goTo(t || player.cell(), function () {
           player.look(n.x - player.pos.x, n.y - player.pos.z); w.look(player.pos.x - n.x, player.pos.z - n.y);
           if (TT.Save.exists() && n.id && TT.Story.talk(n, function () { say(hint()); })) return;
-          A.play('ui_select'); say('<b>' + n.name + '</b><br>' + n.line);
+          A.play('ui_select');
+          if (n.recruit && !TT.Run.active()) return TT.Story.recruitMenu(n, function () { say(hint()); });
+          say('<b>' + n.name + '</b><br>' + n.line);
         });
       }
       // David se pone la armadura: su sprite pasa de civil a guerrero.
@@ -68,7 +70,7 @@ window.TT = window.TT || {};
         });
       }
       C.bind($('game'), function (cx, cy) {
-        if (entering || TT.Scenes.busy || TT.Dialog.open) return;
+        if (entering || TT.Scenes.busy || TT.Dialog.open || TT.Menu.open) return;
         var r = $('game').getBoundingClientRect();
         ray.setFromCamera({ x: ((cx - r.left) / r.width) * 2 - 1, y: -((cy - r.top) / r.height) * 2 + 1 }, C.camera);
         var h = ray.intersectObjects(picks, false)[0], o = h && h.object;
