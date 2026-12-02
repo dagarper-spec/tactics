@@ -72,3 +72,8 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 ## v1130q — XP visible
 - Botón "Equipo ★n" brillante cuando hay puntos de habilidad; panel de Equipo con filas "Activar (1 punto)" por habilidad.
 - Kit UI Craftpix evaluado: paneles Equipment/Inventory/Craft, botones, iconos usables; sin árbol de habilidades (se puede hacer con círculos/candado/estrellas del panel Levels). Pendiente de decidir.
+
+## v1130r — Menú Equipo con kit Craftpix
+- `img/ui/` (panel.png 9-slice, nodes.png circulos+candado, icons.png): recortes del kit gratis Craftpix "Basic Pixel Art UI for RPG" (revisar licencia en su License.txt; no redistribuir el pack).
+- #menuBox usa border-image (panel verde/pergamino) en TODOS los menús. `E.open`: pestañas por héroe, ranuras arma/armadura con icono, árbol de habilidades (nodos: oscuro=activa, claro brillante=disponible, candado=sin puntos; click activa). Icono por habilidad en `skIcon`.
+- Pendiente: árbol con ramas/dependencias reales y más habilidades por clase; tienda con el mismo estilo (iconos).

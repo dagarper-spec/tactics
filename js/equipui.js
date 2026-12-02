@@ -12,20 +12,28 @@ window.TT = window.TT || {};
   }
 
   var E = TT.EquipUI = {};
-  // Equipo de cada héroe del grupo; "Cambiar" abre la mochila filtrada por ranura.
+  // Icono del kit (hoja 16 px, ampliada x2): [columna, fila].
+  function ic(c, r, cls) { return '<span class="kic ' + (cls || '') + '" style="background-position:-' + c * 32 + 'px -' + r * 32 + 'px"></span>'; }
+  function skIcon(id) { var k = TT.Skills[id] || {}; return k.kind === 'taunt' || id === 'shield' ? [1, 8] : k.heal || k.kind === 'heal' ? [4, 7] : k.type === 'pierce' ? [3, 8] : k.stat === 'mag' || k.type === 'fire' || k.type === 'ice' ? [4, 8] : [0, 8]; }
+  var SEL = null;
+  // Menú Equipo: pestañas por héroe, ranuras de arma/armadura y árbol de habilidades (nodos del kit: oscuro = activa, claro = disponible, candado = sin puntos).
   E.open = function (done) {
     var r = TT.Run.cur(); if (!r) return;
-    var h = r.party.map(function (id) {
-      var q = TT.Party.get(id);
-      var sk = (q.skills || []).map(function (s) { return TT.Skills[s].name; }).join(', ') || 'ninguna', n = q.sp || 0;
-      var lk = TT.Party.locked(id).map(function (s) { return '<div class="skr">' + TT.Skills[s].name + ' ' + btn('sk', id + ':' + s, n > 0 ? 'Activar (1 punto)' : 'Sin puntos', n > 0) + '</div>'; }).join('');
-      return '<div class="eqh">' + TT.Menu.card(id) + '<div>Habilidades activas: ' + sk + '</div><div class="skp">' + (n > 0 ? '★ ' + n + ' punto' + (n > 1 ? 's' : '') + ' de habilidad disponible' + (n > 1 ? 's' : '') : 'Puntos de habilidad: 0 (1 por nivel)') + '</div>' + (lk ? '<div class="dim">Por activar:</div>' + lk : '') + ['weapon', 'armor'].map(function (sl) {
-        return '<div>' + SL[sl] + ': ' + nm(q.equip[sl]) + ' ' + btn('sl', id + ':' + sl, 'Cambiar') + '</div>';
-      }).join('') + '</div>';
-    }).join('');
-    TT.Menu.show({ title: 'Equipo', html: (TT.Save.flag('amulet') ? '<p class="dim">Amuleto del renacer: si el grupo cae, despertáis en el pueblo.</p>' : '') + '<p class="dim">Mochila: ' + (r.bag.length ? r.bag.map(nm).join(', ') : 'vacía') + '</p>' + h,
+    if (!SEL || r.party.indexOf(SEL) < 0) SEL = r.party[0];
+    var id = SEL, q = TT.Party.get(id), n = q.sp || 0;
+    var tabs = '<div class="eqtabs">' + r.party.map(function (h) { var x = TT.Party.get(h); return '<button class="mini' + (h === id ? ' on' : '') + '" data-hr="' + h + '">' + x.name + ((x.sp || 0) ? ' ★' + x.sp : '') + '</button>'; }).join('') + '</div>';
+    var slots = '<div class="eqslots">' + ['weapon', 'armor'].map(function (sl) {
+      return '<button class="eqslot" data-sl="' + id + ':' + sl + '">' + (sl === 'weapon' ? ic(0, 8) : ic(5, 6)) + '<b>' + SL[sl] + '</b><span class="dim">' + nm(q.equip[sl]) + '</span></button>';
+    }).join('') + '</div>';
+    var act = q.skills || [], lk = TT.Party.locked(id), all = act.map(function (k) { return [k, 1]; }).concat(lk.map(function (k) { return [k, 0]; }));
+    var tree = '<div class="sktree">' + all.map(function (o, i) {
+      var can = !o[1] && n > 0, st = o[1] ? 'on' : can ? 'can' : 'lock', nd = '<button class="node ' + st + '"' + (can ? ' data-sk="' + id + ':' + o[0] + '"' : '') + '>' + ic(skIcon(o[0])[0], skIcon(o[0])[1]) + (st === 'lock' ? '<span class="klock"></span>' : '') + '</button>';
+      return (i ? '<i class="link' + (o[1] ? ' on' : '') + '"></i>' : '') + '<div class="nw">' + nd + '<small>' + TT.Skills[o[0]].name + '</small></div>';
+    }).join('') + '</div>';
+    TT.Menu.show({ title: 'Equipo', html: (TT.Save.flag('amulet') ? '<p class="dim">Amuleto del renacer: si el grupo cae, despertáis en el pueblo.</p>' : '') + '<p class="dim">Mochila: ' + (r.bag.length ? r.bag.map(nm).join(', ') : 'vacía') + '</p>' + tabs + '<div class="eqh">' + TT.Menu.card(id) + '</div>' + slots +
+      '<div class="skp">' + (n > 0 ? '★ ' + n + ' punto' + (n > 1 ? 's' : '') + ' de habilidad: toca un nodo claro' : 'Puntos de habilidad: 0 (1 por nivel)') + '</div>' + tree,
       buttons: [{ label: 'Cerrar', fn: function () { if (done) done(); } }],
-      after: function (el) { wire(el, { sl: function (v) { E.slot(v.split(':')[0], v.split(':')[1], done); }, sk: function (v) { TT.Party.unlock(v.split(':')[0], v.split(':')[1]); E.open(done); } }); } });
+      after: function (el) { wire(el, { hr: function (v) { SEL = v; E.open(done); }, sl: function (v) { E.slot(v.split(':')[0], v.split(':')[1], done); }, sk: function (v) { TT.Party.unlock(v.split(':')[0], v.split(':')[1]); E.open(done); } }); } });
   };
   E.slot = function (hero, sl, done) {
     var r = TT.Run.cur(), q = TT.Party.get(hero), seen = {};
