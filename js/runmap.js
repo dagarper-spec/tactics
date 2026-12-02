@@ -29,6 +29,7 @@ window.TT = window.TT || {};
     }
     return { seed: seed, nodes: nodes, floors: F };
   };
+  M.rng = rng;
   M.node = function (map, id) { return map.nodes[id]; };
   // Nodos elegibles ahora: piso 1 al empezar; después, los siguientes del nodo actual.
   M.avail = function (run) {

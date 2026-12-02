@@ -1,13 +1,27 @@
 /* Escenas de recuerdo */
 #cine { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; font-family: var(--serif); cursor: pointer; user-select: none; }
 #cine[hidden] { display: none; }
-#cineChars { flex: 1; display: flex; align-items: flex-end; justify-content: center; gap: 28px; padding-bottom: 14px; width: 100%; }
+#cineChars { position: relative; flex: 1; display: flex; align-items: flex-end; justify-content: center; gap: 28px; padding-bottom: 14px; width: 100%; }
 #cineChars canvas { image-rendering: pixelated; filter: drop-shadow(0 6px 8px rgba(0,0,0,.6)); }
-#cineBox { width: min(640px, 94vw); margin-bottom: max(14px, env(safe-area-inset-bottom)); min-height: 96px; background: var(--parch); color: var(--ink); padding: 6px 12px; }
+#cineBox { position: relative; z-index: 2; width: min(640px, 94vw); margin-bottom: max(14px, env(safe-area-inset-bottom)); min-height: 96px; background: var(--parch); color: var(--ink); padding: 6px 12px; }
 #cineName { font-weight: bold; font-size: 16px; color: #7a4b00; min-height: 1.2em; }
 #cineText { font-size: 16px; line-height: 1.4; margin-top: 2px; }
 #cineText.narr { font-style: italic; color: var(--ink2); }
 #cineSkip { position: absolute; top: max(10px, env(safe-area-inset-top)); right: 12px; font: inherit; font-size: 13px; padding: 4px 10px; color: #e8d9b8; background: rgba(0,0,0,.45); border: 1px solid #8a6a3a; border-radius: 8px; }
-#cine.in #cineChars canvas { animation: cfade .7s both; }
+#cine.in #cineChars canvas { animation: cfade .7s both, cbob 2.6s ease-in-out .7s infinite alternate; }
+#cine.in #cineChars { animation: czoom 9s ease-out both; }
 #cine.in #cineBox { animation: cfade .5s both; }
 @keyframes cfade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes cbob { from { transform: translateY(0); } to { transform: translateY(-4px); } }
+@keyframes czoom { from { transform: scale(1); } to { transform: scale(1.07); } }
+#cineFx { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+#cineFx i { position: absolute; border-radius: 50%; opacity: 0; animation: cfloat linear infinite; }
+#cineFx.fx-ember i { bottom: -6px; background: #ff9a40; box-shadow: 0 0 6px #ff7a20; --dx: 24px; }
+#cineFx.fx-dust i { bottom: -6px; background: #f0d890; --dx: -18px; }
+#cineFx.fx-mote i { bottom: -6px; background: #b8a0f0; box-shadow: 0 0 6px #8a6ae0; --dx: 14px; }
+#cineFx.fx-snow i { top: -6px; background: #f2f6ff; animation-name: csnow; --dx: -22px; }
+@keyframes cfloat { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: .9; } 100% { transform: translate(var(--dx), -95vh); opacity: 0; } }
+@keyframes csnow { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: .9; } 100% { transform: translate(var(--dx), 95vh); opacity: 0; } }
+#cineFlash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+#cine.flash #cineFlash { animation: cflash 1.6s ease-out; }
+@keyframes cflash { 0% { opacity: 1; } 100% { opacity: 0; } }

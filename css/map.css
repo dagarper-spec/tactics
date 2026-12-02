@@ -8,13 +8,19 @@ body.scene-map #top { justify-content: flex-end; z-index: 6; }
 #mapMsg { font-size: 18px; color: #e8c868; letter-spacing: .06em; }
 #mapGold, #mapParty { font-size: 13px; color: #cdb68a; }
 #mapScroll { flex: 1; overflow-y: auto; padding: 8px 0 24px; }
-#mapBox { position: relative; width: min(340px, 92vw); margin: 0 auto; }
+#mapBox { position: relative; width: min(340px, 92vw); margin: 0 auto; border: 3px solid #4b2e1b; border-radius: 10px; overflow: hidden; box-shadow: 0 6px 16px rgba(0,0,0,.5); }
 #mapBox svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-#mapBox line { stroke: #6a5f8a; stroke-width: 2; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; }
-#mapBox line.on { stroke: #e8c868; }
 .mn { position: absolute; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; border: 2px solid #4b2e1b; background: #3a3354; color: #9a92a8; font-size: 22px; padding: 0; opacity: .55; }
 .mn.elite { color: #d86a5a; } .mn.boss { color: #e8c868; width: 56px; height: 56px; margin: -28px 0 0 -28px; font-size: 28px; } .mn.camp { color: #f0a050; }
 .mn.av { opacity: 1; color: #fff3d0; background: #7a5a28; border-color: #e8c868; box-shadow: 0 0 10px #e8c868aa; animation: mnp 1.2s infinite; }
 .mn.cur { opacity: 1; background: #a97f2a; }
 .mn.past { opacity: .3; }
 @keyframes mnp { 50% { transform: scale(1.1); } }
+#mapBox .flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flk .45s infinite alternate; }
+@keyframes flk { from { transform: scale(.85, .9); } to { transform: scale(1.1, 1.25); } }
+#mapBox .rv { animation: rvf 3s linear infinite; }
+@keyframes rvf { to { stroke-dashoffset: -40; } }
+#mapBox .hot { animation: hotf 1.2s linear infinite; }
+@keyframes hotf { to { stroke-dashoffset: -20; } }
+.mn { background: #2c2740; color: #cfc6e0; opacity: .8; box-shadow: 0 2px 4px rgba(0,0,0,.5); }
+.mn.past { opacity: .5; }

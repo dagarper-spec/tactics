@@ -8,14 +8,11 @@ window.TT = window.TT || {};
   var note = '';
   function draw() {
     var run = TT.Run.cur(), m = run.map, av = TT.RunMap.avail(run).map(function (n) { return n.id; }), box = $('mapBox'), F = m.floors;
-    var W = 300, H = F * 74, X = [60, 150, 240], svg = '', html = '', id, n;
-    function pos(n) { return { x: X[n.col], y: H - (n.floor - 0.5) * 74 }; }
-    for (id in m.nodes) { n = m.nodes[id]; n.next.forEach(function (t) { var a = pos(n), b = pos(m.nodes[t]);
-      svg += '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '" class="' + (run.node === id ? 'on' : '') + '"/>'; }); }
-    for (id in m.nodes) { n = m.nodes[id]; var p = pos(n), cls = 'mn ' + n.type + (av.indexOf(id) >= 0 ? ' av' : '') + (run.node === id ? ' cur' : '') + (n.floor < run.floor || (run.node && n.floor === run.floor && run.node !== id) ? ' past' : '');
-      html += '<button class="' + cls + '" data-id="' + id + '" style="left:' + (p.x / W * 100) + '%;top:' + p.y + 'px" title="' + NAME[n.type] + '">' + ICON[n.type] + '</button>'; }
-    box.style.height = H + 'px';
-    box.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none">' + svg + '</svg>' + html;
+    var MA = TT.MapArt, W = MA.W, H = F * MA.STEP + MA.PAD, html = '', id, n;
+    for (id in m.nodes) { n = m.nodes[id]; var p = MA.pos(n, F), cls = 'mn ' + n.type + (av.indexOf(id) >= 0 ? ' av' : '') + (run.node === id ? ' cur' : '') + (n.floor < run.floor || (run.node && n.floor === run.floor && run.node !== id) ? ' past' : '');
+      html += '<button class="' + cls + '" data-id="' + id + '" style="left:' + (p.x / W * 100).toFixed(2) + '%;top:' + (p.y / H * 100).toFixed(2) + '%" title="' + NAME[n.type] + '">' + ICON[n.type] + '</button>'; }
+    box.style.aspectRatio = W + ' / ' + H;
+    box.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '">' + MA.svg(m, F, run.node) + '</svg>' + html;
     $('mapGold').textContent = TT.Run.gold() + ' monedas';
     $('mapParty').textContent = TT.Run.party().map(function (i) { return TT.Party.get(i).name; }).join(' · ');
     $('mapMsg').textContent = note || (run.node ? 'Piso ' + run.floor + ' de ' + F : 'Elige tu primer camino');

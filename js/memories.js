@@ -23,7 +23,7 @@ window.TT = window.TT || {};
 
   // Escena al caer en la run: el amuleto, el resumen y, si toca, el recuerdo nuevo.
   M.wake = function (res, done) {
-    var fr = [{ bg: DARK, who: ['warrior'], s: 'El amuleto brilla y todo se vuelve blanco. Caes en el piso ' + res.floor + '; conservas ' + res.seed + ' monedas.' }];
+    var fr = [{ bg: DARK, who: ['warrior'], flash: true, s: 'El amuleto brilla y todo se vuelve blanco. Caes en el piso ' + res.floor + '; conservas ' + res.seed + ' monedas.' }];
     if (res.memory && MEM[res.memory - 1]) fr = fr.concat(MEM[res.memory - 1]);
     TT.Cine.play(fr, done);
   };
