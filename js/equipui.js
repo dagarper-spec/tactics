@@ -51,17 +51,17 @@ window.TT = window.TT || {};
     var r = TT.Run.cur(); if (!r) return;
     var buy = Object.keys(TT.Items).map(function (id) {
       var it = TT.Item(id);
-      return '<div>' + it.name + ' <span class="dim">' + mods(it.mod) + '</span> ' + btn('buy', id, it.price + ' ◎', r.gold >= it.price) + '</div>';
+      return '<div class="shr">' + (it.slot === 'armor' ? ic(5, 6) : ic(0, 8)) + '<span>' + it.name + '<br><span class="dim">' + mods(it.mod) + '</span></span>' + btn('buy', id, it.price + ' ◎', r.gold >= it.price) + '</div>';
     }).join('');
-    var cons = Object.keys(TT.Cons).map(function (id) { var c = TT.Cons[id]; return '<div>' + c.name + ' ×' + TT.Run.cons(id) + ' <span class="dim">' + c.desc + '</span> ' + btn('cb', id, c.price + ' ◎', r.gold >= c.price) + '</div>'; }).join('');
+    var cons = Object.keys(TT.Cons).map(function (id) { var c = TT.Cons[id]; return '<div class="shr">' + (id === 'potion' ? ic(4, 7) : ic(0, 9)) + '<span>' + c.name + ' ×' + TT.Run.cons(id) + '<br><span class="dim">' + c.desc + '</span></span>' + btn('cb', id, c.price + ' ◎', r.gold >= c.price) + '</div>'; }).join('');
     var own = [];
     r.party.forEach(function (id) { ['weapon', 'armor'].forEach(function (sl) { var s = TT.Party.get(id).equip[sl]; if (s) own.push([TT.Party.get(id).name + ' · ', s, id + ':' + sl]); }); });
     r.bag.forEach(function (s, i) { own.push(['Mochila · ', s, 'bag:' + i]); });
     var up = own.map(function (o) {
       var c = TT.Run.upCost(o[1]);
-      return '<div>' + o[0] + nm(o[1]) + ' ' + (c ? btn('up', o[2], 'Mejorar ' + c + ' ◎', r.gold >= c) : '<span class="dim">al máximo</span>') + '</div>';
+      return '<div class="shr">' + (TT.Item(o[1]).slot === 'armor' ? ic(5, 6) : ic(0, 8)) + '<span>' + o[0] + nm(o[1]) + '</span> ' + (c ? btn('up', o[2], 'Mejorar ' + c + ' ◎', r.gold >= c) : '<span class="dim">al máximo</span>') + '</div>';
     }).join('') || '<p class="dim">Aún no tienes objetos.</p>';
-    TT.Menu.show({ title: 'Herrería · ' + r.gold + ' monedas', html: '<b>Consumibles</b> <span class="dim">(se usan en batalla)</span>' + cons + '<br><b>Comprar equipo</b>' + buy + '<br><b>Mejorar</b>' + up,
+    TT.Menu.show({ title: 'Herrería · ' + r.gold + ' monedas', html: '<div class="skp">Consumibles <span class="dim">(se usan en batalla)</span></div>' + cons + '<div class="skp">Comprar equipo</div>' + buy + '<div class="skp">Mejorar</div>' + up,
       buttons: [{ label: 'Salir', fn: function () { if (done) done(); } }],
       after: function (el) {
         wire(el, { buy: function (id) { TT.Run.buy(id); S.open(done); }, cb: function (id) { TT.Run.buyCons(id); S.open(done); },

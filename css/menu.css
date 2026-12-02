@@ -35,3 +35,6 @@ body.scene-area #eqBtn, body.scene-map #eqBtn { display: block; }
 .klock { position: absolute; width: 32px; height: 34px; background: url(../img/ui/nodes.png) -128px 0 / 160px 64px no-repeat; image-rendering: pixelated; }
 .link { width: 16px; height: 4px; background: #6b4a2a; margin-top: 30px; }
 .link.on { background: #2f7a4a; }
+.shr { display: flex; align-items: center; gap: 8px; }
+.shr > span { flex: 1; }
+.shr .kic { flex: none; }
