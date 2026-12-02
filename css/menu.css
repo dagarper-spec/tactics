@@ -13,3 +13,8 @@ body.scene-area #eqBtn, body.scene-map #eqBtn { display: block; }
 #menuBody .mini:disabled { opacity: .4; }
 #menuBody > div { padding: 3px 0; border-bottom: 1px solid rgba(75,46,27,.2); }
 #menuBody .eqh { margin-bottom: 8px; }
+
+#eqBtn.pts { color: #ffe27a; box-shadow: 0 0 8px 2px #ffd34a; animation: eqp 1.2s infinite alternate; }
+@keyframes eqp { to { box-shadow: 0 0 2px 0 #ffd34a; } }
+.skp { color: #7a4a00; font-weight: bold; margin: 2px 0; }
+.skr { margin: 3px 0 3px 10px; }

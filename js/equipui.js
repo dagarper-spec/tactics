@@ -17,8 +17,9 @@ window.TT = window.TT || {};
     var r = TT.Run.cur(); if (!r) return;
     var h = r.party.map(function (id) {
       var q = TT.Party.get(id);
-      var sk = (q.skills || []).map(function (s) { return TT.Skills[s].name; }).join(', ') || 'ninguna', lk = TT.Party.locked(id).map(function (s) { return TT.Skills[s].name + ' ' + btn('sk', id + ':' + s, 'Activar', (q.sp || 0) > 0); }).join(' · ');
-      return '<div class="eqh">' + TT.Menu.card(id) + '<div>Habilidades: ' + sk + ' <span class="dim">(puntos: ' + (q.sp || 0) + ')</span></div>' + (lk ? '<div class="dim">Por activar: ' + lk + '</div>' : '') + ['weapon', 'armor'].map(function (sl) {
+      var sk = (q.skills || []).map(function (s) { return TT.Skills[s].name; }).join(', ') || 'ninguna', n = q.sp || 0;
+      var lk = TT.Party.locked(id).map(function (s) { return '<div class="skr">' + TT.Skills[s].name + ' ' + btn('sk', id + ':' + s, n > 0 ? 'Activar (1 punto)' : 'Sin puntos', n > 0) + '</div>'; }).join('');
+      return '<div class="eqh">' + TT.Menu.card(id) + '<div>Habilidades activas: ' + sk + '</div><div class="skp">' + (n > 0 ? '★ ' + n + ' punto' + (n > 1 ? 's' : '') + ' de habilidad disponible' + (n > 1 ? 's' : '') : 'Puntos de habilidad: 0 (1 por nivel)') + '</div>' + (lk ? '<div class="dim">Por activar:</div>' + lk : '') + ['weapon', 'armor'].map(function (sl) {
         return '<div>' + SL[sl] + ': ' + nm(q.equip[sl]) + ' ' + btn('sl', id + ':' + sl, 'Cambiar') + '</div>';
       }).join('') + '</div>';
     }).join('');
@@ -63,6 +64,8 @@ window.TT = window.TT || {};
   // Botón "Equipo" de la barra superior (pueblo y mapa, con run activa).
   window.addEventListener('load', function () {
     var b = document.getElementById('eqBtn'); if (!b) return;
+    function badge() { var r = TT.Run.cur(), n = 0; if (r && TT.Run.active()) r.party.forEach(function (id) { n += TT.Party.get(id).sp || 0; }); var t = n ? 'Equipo ★' + n : 'Equipo'; if (b.textContent !== t) b.textContent = t; b.classList.toggle('pts', n > 0); }
+    setInterval(badge, 400); badge();
     b.addEventListener('click', function () { if (TT.Run.active() && !TT.Menu.open && !TT.Dialog.open) E.open(); });
   });
 })();
