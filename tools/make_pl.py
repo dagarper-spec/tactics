@@ -12,7 +12,7 @@ NCOL, COLS = 64, 16
 DIRS = {'south': 'F', 'south-east': 'FS', 'east': 'S', 'north-east': 'BS', 'north': 'B'}
 ORDER = ['south', 'south-east', 'east', 'north-east', 'north', 'north-west', 'west', 'south-west']
 # palabra del nombre de la animación (minúsculas) -> secuencia. La primera que coincida gana.
-KEYS = [('remolino', 'whirl'), ('whirl', 'whirl'), ('escudo', 'shield'), ('shield', 'shield'),
+KEYS = [('golpeando', 'sword'), ('remolino', 'whirl'), ('whirl', 'whirl'), ('escudo', 'shield'), ('shield', 'shield'),
         ('walk', 'walk'), ('camin', 'walk'), ('andar', 'walk'), ('marcha', 'walk'),
         ('idle', 'idle'), ('repos', 'idle'), ('hurt', 'hurt'), ('herid', 'hurt'), ('daño', 'hurt'),
         ('die', 'die'), ('death', 'die'), ('muert', 'die'), ('dead', 'die'),
