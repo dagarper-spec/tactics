@@ -79,3 +79,4 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - Pendiente: árbol con ramas/dependencias reales y más habilidades por clase; tienda con el mismo estilo (iconos).
 - v1130s: tienda con filas de icono (arma/armadura/poción/explosivo) y títulos de sección.
 - v1130t: css/skin.css (cargado el último): paneles pergamino/madera (paper.png, wood.png) y botones verdes (btn.png, btn_main.png) para .panel, #hud, #end, #dlg, #title/#queue/#cfg, .plank y botones de acción. Probado solo en maqueta (menú); revisar batalla/título/diálogo en el juego real (posible ajuste de padding/tamaños).
+- v1130u: menús vuelven al estilo anterior (skin.css quitado, copia en scratch; los marcos del kit solo quedan en Equipo/tienda). Soldado enemigo PixelLab (img/soldier.png, js/sheet_soldier.js, solo idle) vía make_pl.py; tag añadido a mano. Faltan sus poses de ataque/daño/muerte.
