@@ -1,5 +1,5 @@
 global.window=global;var st={};global.localStorage={getItem:k=>st[k]||null,setItem:(k,v)=>st[k]=v,removeItem:k=>delete st[k]};global.document={getElementById:()=>({})};global.THREE={};
-['palette','mapdata','balance','skills','units','party','save','encounters','combat','actions','items','run','runmap','runnodes'].forEach(f=>require(__dirname+'/../js/'+f+'.js'));var a=require('assert');
+['palette','mapdata','balance','skills','units','party','perks','save','encounters','combat','actions','items','run','runmap','runnodes'].forEach(f=>require(__dirname+'/../js/'+f+'.js'));var a=require('assert');
 TT.Save.fresh();TT.Party.load();var hero={side:'hero',type:'cleric',id:'cleric'},foe={side:'enemy',type:'captain',id:'captain'};
 a.equal(TT.Actions.kit(hero).length,4);                       // sin run: kit completo (batalla de prueba)
 TT.Run.start('cleric');a.deepEqual(TT.Actions.kit(hero).map(s=>s.id),['ray']);a.equal(TT.Actions.kit(foe).length,1);

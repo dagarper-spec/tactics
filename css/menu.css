@@ -38,3 +38,6 @@ body.scene-area #eqBtn, body.scene-map #eqBtn { display: block; }
 .shr { display: flex; align-items: center; gap: 8px; }
 .shr > span { flex: 1; }
 .shr .kic { flex: none; }
+.perk { display: flex; flex-direction: column; width: 100%; text-align: left; margin: 4px 0; padding: 6px 8px; font: inherit; border: 2px solid #7a4a00; border-radius: 4px; background: #f3d98a; color: #2a1a08; }
+.perk:hover { background: #ffe9a8; }
+.perk .dim { font-size: 12px; }

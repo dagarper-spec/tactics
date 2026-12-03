@@ -47,7 +47,7 @@ window.TT = window.TT || {};
     if (win) {
       res.gold = node.type === 'boss' ? 250 : node.type === 'elite' ? 50 + 10 * node.floor : 20 + 8 * node.floor + Math.floor(Math.random() * 10);
       res.xp = node.type === 'elite' ? 60 : 20 + 4 * node.floor; R.addGold(res.gold);
-      R.party().forEach(function (id) { if (TT.Party.addXp(id, res.xp)) res.ups.push(TT.Party.get(id).name + ' sube a nivel ' + TT.Party.get(id).level + ' (+1 punto de habilidad)'); });
+      R.party().forEach(function (id) { if (TT.Party.addXp(id, res.xp)) res.ups.push(TT.Party.get(id).name + ' sube a nivel ' + TT.Party.get(id).level + ' (+1 punto de habilidad y 1 don)'); });
       if (!res.boss) run.pending = null;
     }
     res.total = run.earned; res.seed = Math.floor(run.earned * R.SEED_PCT); R.save(); return res;

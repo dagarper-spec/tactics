@@ -34,7 +34,7 @@ window.TT = window.TT || {};
   P.addXp = function (id, n) {
     var r = P.get(id), up = 0; if (r.level >= TT.MAXLV) return 0; r.xp += n;
     while (r.level < TT.MAXLV && r.xp >= P.need(r.level)) { r.xp -= P.need(r.level); r.level++; up++; }
-    r.sp = (r.sp || 0) + up;                         // cada nivel da 1 punto para activar una habilidad
+    r.sp = (r.sp || 0) + up; r.pk = (r.pk || 0) + up;   // cada nivel: 1 punto de habilidad y 1 don a elegir                         // cada nivel da 1 punto para activar una habilidad
     P.commit(); return up;
   };
 
@@ -50,6 +50,7 @@ window.TT = window.TT || {};
       var it = r.equip[slot] && TT.Item(r.equip[slot]);
       if (it) KEYS.forEach(function (k) { s[k] += (it.mod && it.mod[k]) || 0; });
     });
+    var pm = TT.Perks ? TT.Perks.mods(r) : {}; KEYS.forEach(function (k) { s[k] += pm[k] || 0; });
     return s;
   };
 })();

@@ -81,3 +81,8 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - v1130t: css/skin.css (cargado el último): paneles pergamino/madera (paper.png, wood.png) y botones verdes (btn.png, btn_main.png) para .panel, #hud, #end, #dlg, #title/#queue/#cfg, .plank y botones de acción. Probado solo en maqueta (menú); revisar batalla/título/diálogo en el juego real (posible ajuste de padding/tamaños).
 - v1130u: menús vuelven al estilo anterior (skin.css quitado, copia en scratch; los marcos del kit solo quedan en Equipo/tienda). Soldado enemigo PixelLab (img/soldier.png, js/sheet_soldier.js, solo idle) vía make_pl.py; tag añadido a mano. Faltan sus poses de ataque/daño/muerte.
 - v1130v: soldado: reconocidas sus animaciones reales (golpe de lanza=sword 9 fotogramas, Walking). make_pl.py: 'golpeando' antes de 'lanz' (antes se tomaba como cast). Faltan hurt/die del soldado.
+
+## v1130w — Dones de nivel (decisiones)
+- `js/perks.js` (`TT.Perks`): cada nivel da 1 punto de habilidad (`sp`) Y 1 don (`pk`) a elegir entre 3 con contrapartida (12 dones, 4 por clase). Oferta determinista guardada en `r.offer`; elegidos en `r.perks`; `Party.stats` suma sus mods. Menú Equipo: bloque «✦ Don de nivel» arriba; badge «Equipo ★n» cuenta sp+pk. Test: tools/perks_test.js.
+- Ya existían hit-stop, temblor, números y SFX de impacto (playfx.js/impact.js): no hace falta rehacerlos.
+- Siguiente según análisis de producto: reliquias/eventos en el mapa, más tipos de enemigo + telegrafiar su acción, tutorial/previsión de daño, más contenido (2º escenario), unificar estilo artístico.
