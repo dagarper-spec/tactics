@@ -78,3 +78,4 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - #menuBox usa border-image (panel verde/pergamino) en TODOS los menús. `E.open`: pestañas por héroe, ranuras arma/armadura con icono, árbol de habilidades (nodos: oscuro=activa, claro brillante=disponible, candado=sin puntos; click activa). Icono por habilidad en `skIcon`.
 - Pendiente: árbol con ramas/dependencias reales y más habilidades por clase; tienda con el mismo estilo (iconos).
 - v1130s: tienda con filas de icono (arma/armadura/poción/explosivo) y títulos de sección.
+- v1130t: css/skin.css (cargado el último): paneles pergamino/madera (paper.png, wood.png) y botones verdes (btn.png, btn_main.png) para .panel, #hud, #end, #dlg, #title/#queue/#cfg, .plank y botones de acción. Probado solo en maqueta (menú); revisar batalla/título/diálogo en el juego real (posible ajuste de padding/tamaños).

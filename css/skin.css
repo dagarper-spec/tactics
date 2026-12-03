@@ -1,0 +1,15 @@
+/* Aspecto pixel art con el kit Craftpix (img/ui): paneles de pergamino/madera y botones verdes. Se carga el último. */
+.panel, #hud, #end, #dlg { background: none; border-style: solid; border-width: 14px; border-image: url(../img/ui/paper.png) 7 fill stretch; image-rendering: pixelated; box-shadow: none; }
+#title, #queue, #cfg { background: none; border-style: solid; border-width: 10px; border-image: url(../img/ui/wood.png) 5 fill stretch; image-rendering: pixelated; box-shadow: none; }
+#top .panel, #top #title { border-width: 10px; }
+#dlg { padding: 0 4px; }
+.plank, #actions .grid button, #actions .sys button, #menuBody .mini { background: none; border-style: solid; border-width: 12px; border-image: url(../img/ui/btn.png) 6 fill stretch; border-radius: 0; image-rendering: pixelated; color: #123d26; text-shadow: 0 1px 0 #bdf5c9; font-weight: bold; margin-left: 0; }
+.plank::before, .plank::after { display: none; }
+.plank, #actions .grid button { min-height: 44px; padding: 0 6px; }
+.plank small, #actions .grid button small { color: #2f6b47; }
+.plank.main, #actions .grid .main { background: none; border-image: url(../img/ui/btn_main.png) 6 fill stretch; color: #0c3320; }
+#menuBody .mini { padding: 0 2px; font-size: 13px; border-width: 9px; }
+#menuBody .mini.on { filter: brightness(1.25) saturate(1.3); }
+.plank:active, #actions .grid button:active, #menuBody .mini:active { filter: brightness(1.2); }
+.plank:disabled, #actions .grid button:disabled, #menuBody .mini:disabled { filter: grayscale(.8) brightness(.8); opacity: .8; }
+#menuBtns { gap: 8px; margin: 10px 4px 4px; }
