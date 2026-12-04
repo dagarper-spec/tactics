@@ -117,7 +117,7 @@ window.TT = window.TT || {};
     },
     leave: function () {
       if (!S) return;
-      var C = TT.Cam; C.camera.fov = S.fov; C.camera.updateProjectionMatrix(); C.minDist = 8; C.maxDist = 26;
+      var C = TT.Cam; C.camera.fov = S.fov; C.camera.updateProjectionMatrix(); C.minDist = 8; C.maxDist = 26; C.yaw = C.yawGoal = Math.PI / 4; C.step = 0;
       if (S.lbl.parentNode) S.lbl.parentNode.removeChild(S.lbl);
       S.scene.traverse(function (o) {
         if (o.geometry) o.geometry.dispose();
