@@ -9,6 +9,7 @@ window.TT = window.TT || {};
 
   // go('batalla', arg, instantaneo)
   Sc.go = function (name, arg, instant) {
+    if (name === 'area' && TT.Hub && TT.Hub.handles((arg && arg.id) || 'village')) name = 'hub';   // low poly: el pueblo es el hub
     var def = Sc.defs[name];
     if (!def || Sc.busy) return false;
     var fade = document.getElementById('fade');

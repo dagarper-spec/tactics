@@ -14,7 +14,9 @@ window.TT = window.TT || {};
     crossbow: { armor: 0x6b7a3a, pants: 0x4a3a28, trim: 0xb89a5a, scale: 1.08 },
     sorcerer: { armor: 0x3a2a55, pants: 0x241a38, trim: 0xd9453a, scale: 1.1, h: 0.12 },
     captain:  { armor: 0x7a2330, pants: 0x2f2a30, trim: 0xe8bd5a, scale: 1.38 },
-    traveler: { armor: 0x8a6a48, pants: 0x4a3a28, trim: 0xc9a46a, scale: 1.1 }
+    traveler: { armor: 0x8a6a48, pants: 0x4a3a28, trim: 0xc9a46a, scale: 1.1 },
+    herrero:  { armor: 0x7a5a3a, pants: 0x3a3028, trim: 0x9a9aa8, scale: 1.22 },
+    posadera: { armor: 0xb0503f, pants: 0x5a3a2a, trim: 0xf0e8d0, scale: 1.08 }
   };
   var cache = {};
   function mat(c, em) { return new THREE.MeshStandardMaterial({ color: c, flatShading: true, roughness: 0.92, metalness: 0, emissive: em || 0, emissiveIntensity: em ? 0.9 : 0 }); }
@@ -69,6 +71,14 @@ window.TT = window.TT || {};
       } else if (type === 'traveler') {
         head.add(mesh(Cy(0.25, 0.25, 0.03, 8), M(0x8a6a48), 0, 0.1, 0)); head.add(mesh(Cy(0.15, 0.17, 0.12, 8), M(0x8a6a48), 0, 0.16, 0));
         body.add(mesh(B(0.22, 0.3, 0.12), M(0x6b4a2a), 0, 0.22, -0.2));
+      } else if (type === 'herrero') {
+        head.add(mesh(B(0.26, 0.14, 0.14), M(0x5a3a22), 0, -0.1, 0.1)); head.add(mesh(Cy(0.19, 0.2, 0.06, 7), M(0x6a4a30), 0, 0.12, 0));   // barba y cinta
+        body.add(mesh(B(0.4, 0.36, 0.04), M(0x4a3626), 0, 0.14, 0.16));                                                                         // delantal
+        hold.add(mesh(Cy(0.03, 0.03, 0.4, 5), M(0x6b4a2a), 0, 0.15, 0.1), mesh(B(0.2, 0.12, 0.12), M(0x8a8d99), 0, 0.38, 0.1));              // martillo
+      } else if (type === 'posadera') {
+        head.add(mesh(geo('kc', function () { return new THREE.SphereGeometry(0.19, 7, 5, 0, Math.PI * 2, 0, Math.PI * 0.5); }), M(0xf0e8d0), 0, 0.03, -0.01));   // pañuelo
+        body.add(mesh(Co(0.3, 0.38, 7), M(c.armor), 0, -0.02, 0)); body.add(mesh(B(0.4, 0.3, 0.04), M(0xf0e8d0), 0, 0.12, 0.16));          // falda y delantal
+        hold.add(mesh(Cy(0.07, 0.06, 0.12, 6), M(0xc9a46a), 0, 0.04, 0.12));                                                                 // jarra
       } else {
         head.add(mesh(Cy(0.19, 0.2, 0.2, 7), M(0x9a9aa8), 0, 0.06, 0)); head.add(mesh(Co(0.19, 0.12, 7), M(0x9a9aa8), 0, 0.2, 0));
         hold.add(mesh(Cy(0.02, 0.025, 1.1, 5), M(0x6b4a2a), 0, 0.3, 0.14), mesh(Co(0.06, 0.22, 5), M(0xdfe4ee), 0, 0.96, 0.14)); armL.add(disc(0xe8e0c8, -0.08, -0.2, 0.05, 0.18));
