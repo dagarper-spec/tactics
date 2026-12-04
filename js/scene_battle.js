@@ -5,7 +5,7 @@ window.TT = window.TT || {};
     three: true,
     enter: function (arg) {
       var R = TT.R, A = TT.Audio, time = 0;
-      R.use(R.makeScene()); TT.Cam.noPan = false; TT.Cam.dist = TT.Cam.distGoal = TT.LP ? 15 : 23; TT.Cam.minDist = TT.LP ? 6 : 8;
+      R.use(R.makeScene()); TT.Cam.noPan = false; TT.Cam.dist = TT.Cam.distGoal = TT.LP ? 21 : 23; TT.Cam.minDist = 8; TT.Cam.maxDist = TT.LP ? 30 : 26; TT.Cam.pitch = TT.LP ? 0.92 : 0.82;   // low poly: empieza más lejos y algo más cenital para ver todo el tablero
       $('title').textContent = TT.Encounters.get(arg && arg.enc).name;
       var terrain = TT.Terrain.build(R.scene, R.q);
       var scenery = TT.Scenery.build(R.scene, R.q);
