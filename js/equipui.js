@@ -30,10 +30,10 @@ window.TT = window.TT || {};
       var can = !o[1] && n > 0, st = o[1] ? 'on' : can ? 'can' : 'lock', nd = '<button class="node ' + st + '"' + (can ? ' data-sk="' + id + ':' + o[0] + '"' : '') + '>' + ic(skIcon(o[0])[0], skIcon(o[0])[1]) + (st === 'lock' ? '<span class="klock"></span>' : '') + '</button>';
       return (i ? '<i class="link' + (o[1] ? ' on' : '') + '"></i>' : '') + '<div class="nw">' + nd + '<small>' + TT.Skills[o[0]].name + '</small></div>';
     }).join('') + '</div>';
-    var pk = q.pk || 0, PD = TT.Perks.pool;
+    var pk = q.pk || 0, PD = TT.Perks.pool, rl = (r.relics || []).length ? '<p class="dim">Reliquias: ' + r.relics.map(function (x) { return TT.Relics.defs[x].name; }).join(', ') + '</p>' : '';
     var gift = pk > 0 ? '<div class="skp">✦ Don de nivel: elige 1 de 3</div>' + TT.Perks.offer(q).map(function (pid) { return '<button class="perk" data-pk="' + id + ':' + pid + '"><b>' + PD[pid].name + '</b><span class="dim">' + PD[pid].desc + '</span></button>'; }).join('') : '';
     var own = (q.perks || []).length ? '<p class="dim">Dones: ' + q.perks.map(function (pid) { return PD[pid].name; }).join(', ') + '</p>' : '';
-    TT.Menu.show({ title: 'Equipo', html: gift + own + (TT.Save.flag('amulet') ? '<p class="dim">Amuleto del renacer: si el grupo cae, despertáis en el pueblo.</p>' : '') + '<p class="dim">Mochila: ' + (r.bag.length ? r.bag.map(nm).join(', ') : 'vacía') + '</p>' + tabs + '<div class="eqh">' + TT.Menu.card(id) + '</div>' + slots +
+    TT.Menu.show({ title: 'Equipo', html: gift + own + rl + (TT.Save.flag('amulet') ? '<p class="dim">Amuleto del renacer: si el grupo cae, despertáis en el pueblo.</p>' : '') + '<p class="dim">Mochila: ' + (r.bag.length ? r.bag.map(nm).join(', ') : 'vacía') + '</p>' + tabs + '<div class="eqh">' + TT.Menu.card(id) + '</div>' + slots +
       '<div class="skp">' + (n > 0 ? '★ ' + n + ' punto' + (n > 1 ? 's' : '') + ' de habilidad: toca un nodo claro' : 'Puntos de habilidad: 0 (1 por nivel)') + '</div>' + tree,
       buttons: [{ label: 'Cerrar', fn: function () { if (done) done(); } }],
       after: function (el) { wire(el, { hr: function (v) { SEL = v; E.open(done); }, sl: function (v) { E.slot(v.split(':')[0], v.split(':')[1], done); }, pk: function (v) { TT.Perks.pick(v.split(':')[0], v.split(':')[1]); E.open(done); }, sk: function (v) { TT.Party.unlock(v.split(':')[0], v.split(':')[1]); E.open(done); } }); } });
@@ -54,9 +54,9 @@ window.TT = window.TT || {};
     var r = TT.Run.cur(); if (!r) return;
     var buy = Object.keys(TT.Items).map(function (id) {
       var it = TT.Item(id);
-      return '<div class="shr">' + (it.slot === 'armor' ? ic(5, 6) : ic(0, 8)) + '<span>' + it.name + '<br><span class="dim">' + mods(it.mod) + '</span></span>' + btn('buy', id, it.price + ' ◎', r.gold >= it.price) + '</div>';
+      return '<div class="shr">' + (it.slot === 'armor' ? ic(5, 6) : ic(0, 8)) + '<span>' + it.name + '<br><span class="dim">' + mods(it.mod) + '</span></span>' + btn('buy', id, TT.Run.price(it.price) + ' ◎', r.gold >= TT.Run.price(it.price)) + '</div>';
     }).join('');
-    var cons = Object.keys(TT.Cons).map(function (id) { var c = TT.Cons[id]; return '<div class="shr">' + (id === 'potion' ? ic(4, 7) : ic(0, 9)) + '<span>' + c.name + ' ×' + TT.Run.cons(id) + '<br><span class="dim">' + c.desc + '</span></span>' + btn('cb', id, c.price + ' ◎', r.gold >= c.price) + '</div>'; }).join('');
+    var cons = Object.keys(TT.Cons).map(function (id) { var c = TT.Cons[id]; return '<div class="shr">' + (id === 'potion' ? ic(4, 7) : ic(0, 9)) + '<span>' + c.name + ' ×' + TT.Run.cons(id) + '<br><span class="dim">' + c.desc + '</span></span>' + btn('cb', id, TT.Run.price(c.price) + ' ◎', r.gold >= TT.Run.price(c.price)) + '</div>'; }).join('');
     var own = [];
     r.party.forEach(function (id) { ['weapon', 'armor'].forEach(function (sl) { var s = TT.Party.get(id).equip[sl]; if (s) own.push([TT.Party.get(id).name + ' · ', s, id + ':' + sl]); }); });
     r.bag.forEach(function (s, i) { own.push(['Mochila · ', s, 'bag:' + i]); });

@@ -32,6 +32,7 @@ window.TT = window.TT || {};
     }
     if (n.type === 'rest') { R.party().forEach(function (id) { run.hp[id] = 1; }); R.save(); return 'Descansáis junto al fuego: el grupo se recupera por completo.'; }
     if (n.type === 'chest') {
+      if (Math.random() < 0.25 && TT.Relics.offer(run).length) { var rid = TT.Relics.offer(run)[0]; TT.Relics.take(run, rid); R.save(); return 'El cofre guarda una reliquia: ' + TT.Relics.defs[rid].name + ' (' + TT.Relics.defs[rid].desc + ').'; }
       if (Math.random() < 0.6) { var ids = Object.keys(TT.Items), it = rnd(ids); R.addItem(it); return 'El cofre guarda: ' + TT.Items[it].name + ' (a la mochila).'; }
       g = 40 + 10 * n.floor; R.addGold(g); return 'El cofre guarda ' + g + ' monedas.';
     }
@@ -43,11 +44,13 @@ window.TT = window.TT || {};
   // Fin de una batalla de la run (la llama HUD.end): vida que pasa a la siguiente, XP, oro y subidas. Devuelve el resumen para mostrarlo.
   R.finish = function (win) {
     var run = R.cur(), node = run.map.nodes[run.pending], res = { win: win, gold: 0, xp: 0, ups: [], boss: node.type === 'boss' };
-    TT.Units.list.forEach(function (u) { if (u.side === 'hero') { var f = u.hp > 0 ? u.hp / u.maxHp : 0; run.hp[u.id] = win ? Math.min(1, Math.max(0.4, f + 0.4)) : f; } });   // al ganar se recuperan 40 % (los caídos vuelven al 40 %)
+    TT.Units.list.forEach(function (u) { if (u.side === 'hero') { var f = u.hp > 0 ? u.hp / u.maxHp : 0; run.hp[u.id] = win ? Math.min(1, Math.max(0.4, f + 0.4 + TT.Relics.sum('heal'))) : f; } });   // al ganar se recuperan 40 % (los caídos vuelven al 40 %)
     if (win) {
       res.gold = node.type === 'boss' ? 250 : node.type === 'elite' ? 50 + 10 * node.floor : 20 + 8 * node.floor + Math.floor(Math.random() * 10);
-      res.xp = node.type === 'elite' ? 60 : 20 + 4 * node.floor; R.addGold(res.gold);
+      res.xp = node.type === 'elite' ? 60 : 20 + 4 * node.floor;
+      res.gold = Math.round(res.gold * (1 + TT.Relics.sum('gold'))); res.xp = Math.round(res.xp * (1 + TT.Relics.sum('xp'))); R.addGold(res.gold);
       R.party().forEach(function (id) { if (TT.Party.addXp(id, res.xp)) res.ups.push(TT.Party.get(id).name + ' sube a nivel ' + TT.Party.get(id).level + ' (+1 punto de habilidad y 1 don)'); });
+      if (node.type === 'elite') TT.Relics.offer(run);   // la élite da a elegir 1 de 3 reliquias al continuar
       if (!res.boss) run.pending = null;
     }
     res.total = run.earned; res.seed = Math.floor(run.earned * R.SEED_PCT); R.save(); return res;
@@ -57,13 +60,22 @@ window.TT = window.TT || {};
       '<p class="dim">Oro ganado en esta run: ' + r.total + '. Si caes, conservarás ' + r.seed + ' monedas (50 %) para la próxima.</p>';
   };
 
+  // Menú de elección de reliquia (tras una élite): 1 de 3.
+  R.relicPick = function (next) {
+    var run = R.cur(), D = TT.Relics.defs;
+    TT.Menu.show({ title: 'Botín de élite', html: '<p>Entre los restos encontráis reliquias. Elige <b>una</b>:</p><p class="dim">Duran toda la run.</p>',
+      buttons: TT.Relics.offer(run).map(function (id) { return { label: D[id].name + ' — ' + D[id].desc, fn: function () { TT.Relics.take(run, id); R.save(); next(); } }; }) });
+  };
+
   // Botón del panel de fin de batalla en la run.
   R.after = function (win) {
     var run = R.cur(), node = run.map.nodes[run.pending];
     document.getElementById('end').hidden = true;
     if (!win) { R.lastEnd = R.end(false); R.toast = ''; R.wake = true; return TT.Scenes.go('area', { id: 'house' }); }
     if (node && node.type === 'boss') { R.end(true); R.finale = true; return TT.Scenes.go('area', { id: 'village', spawn: 'x' }); }
-    R.toast = 'Seguís adelante. Elige tu próximo camino.'; TT.Scenes.go('map');
+    var go = function () { R.toast = 'Seguís adelante. Elige tu próximo camino.'; TT.Scenes.go('map'); };
+    if (run.relicOffer) return R.relicPick(go);
+    go();
   };
 })();
 // FIN DE ARCHIVO

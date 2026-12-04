@@ -1,5 +1,5 @@
 global.window = global; global.TT = {}; try { global.localStorage = { getItem() { return null; }, setItem() {} }; } catch (e) {}
-['palette','mapdata','balance','skills','units','party','perks','save','run'].forEach(f => require(__dirname + '/../js/' + f + '.js'));
+['palette','mapdata','balance','skills','units','party','perks','relics','relics','save','run'].forEach(f => require(__dirname + '/../js/' + f + '.js'));
 var a = require('assert'), P = TT.Party, K = TT.Perks;
 P.roster = P.defaults(); var r = P.get('warrior'), base = P.stats(r).df;
 assert = a; a.equal(P.addXp('warrior', 80) >= 1, true); a.ok(r.pk >= 1);

@@ -86,3 +86,7 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - `js/perks.js` (`TT.Perks`): cada nivel da 1 punto de habilidad (`sp`) Y 1 don (`pk`) a elegir entre 3 con contrapartida (12 dones, 4 por clase). Oferta determinista guardada en `r.offer`; elegidos en `r.perks`; `Party.stats` suma sus mods. Menú Equipo: bloque «✦ Don de nivel» arriba; badge «Equipo ★n» cuenta sp+pk. Test: tools/perks_test.js.
 - Ya existían hit-stop, temblor, números y SFX de impacto (playfx.js/impact.js): no hace falta rehacerlos.
 - Siguiente según análisis de producto: reliquias/eventos en el mapa, más tipos de enemigo + telegrafiar su acción, tutorial/previsión de daño, más contenido (2º escenario), unificar estilo artístico.
+
+## v1130x — Reliquias
+- `js/relics.js` (`TT.Relics`): 9 reliquias pasivas de run (`run.relics`, oferta guardada en `run.relicOffer`): stats de grupo (df/at/hp/rs+mg/vl), +25 % oro, +25 % XP, +20 % curación tras victoria, -20 % precios (`Run.price`, usado en tienda/mejoras/consumibles). Ganar una élite deja a elegir 1 de 3 al pulsar Continuar (`R.relicPick`); cofres: 25 % reliquia directa. Equipo muestra «Reliquias:». Test: tools/relics_test.js.
+- Pendiente: eventos con dilema en el mapa; enemigos nuevos con acción anunciada; tutorial/previsión de daño.

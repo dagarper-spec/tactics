@@ -50,7 +50,7 @@ window.TT = window.TT || {};
       var it = r.equip[slot] && TT.Item(r.equip[slot]);
       if (it) KEYS.forEach(function (k) { s[k] += (it.mod && it.mod[k]) || 0; });
     });
-    var pm = TT.Perks ? TT.Perks.mods(r) : {}; KEYS.forEach(function (k) { s[k] += pm[k] || 0; });
+    var pm = TT.Perks ? TT.Perks.mods(r) : {}, rm = TT.Relics ? TT.Relics.mods() : {}; KEYS.forEach(function (k) { s[k] += (pm[k] || 0) + (rm[k] || 0); });
     return s;
   };
 })();

@@ -1,7 +1,7 @@
 global.window=global;var st={};global.localStorage={getItem:k=>st[k]||null,setItem:(k,v)=>st[k]=v,removeItem:k=>delete st[k]};
 global.document={getElementById:()=>({hidden:false})};
 var D={hp:100,at:10,mg:10,df:10,rs:10,vl:10,mv:3};global.TT={Defs:{warrior:D,archer:D,mage:D,cleric:D,soldier:D,crossbow:D,sorcerer:D,captain:D}};
-['party','perks','save','encounters','run','items','runmap','runnodes'].forEach(f=>require(__dirname+'/../js/'+f+'.js'));var a=require('assert');
+['party','perks','relics','relics','save','encounters','run','items','runmap','runnodes'].forEach(f=>require(__dirname+'/../js/'+f+'.js'));var a=require('assert');
 var go=[];TT.Scenes={go:function(n,x){go.push([n,x])}};
 TT.Save.fresh();TT.Party.load();TT.Run.start('archer');var run=TT.Run.cur();run.map=TT.RunMap.gen(5);
 // batalla del piso 1

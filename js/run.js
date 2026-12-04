@@ -14,7 +14,7 @@ window.TT = window.TT || {};
   R.start = function (companion) {
     var d = D(), m = meta();
     TT.Party.roster = TT.Party.defaults(); d.party = TT.Party.roster;
-    d.run = { gold: m.seedGold, earned: 0, floor: 0, node: null, map: null, party: ['warrior', companion], bag: [], hp: {}, pending: null, cons: {}, flags: {}, quests: [] };
+    d.run = { gold: m.seedGold, earned: 0, floor: 0, node: null, map: null, party: ['warrior', companion], bag: [], hp: {}, pending: null, cons: {}, flags: {}, quests: [], relics: [], relicOffer: null };
     if (d.flags.potionPending) { d.run.cons.potion = 1; d.run.flags.potion = 1; d.flags.potionPending = 0; }          // regalo de la tabernera antes de salir
     m.seedGold = 0; m.seen[companion] = true; TT.Save.commit(); return d.run;
   };
@@ -32,7 +32,9 @@ window.TT = window.TT || {};
   R.begin = function (id) { var r = R.cur(); if (!r) return R.start(id); if (r.floor === 0 && !r.node) { r.party[1] = id; TT.Save.data.meta.seen[id] = true; R.save(); } return r; };
   R.unequip = function (hero, slot) { var r = R.cur(), h = TT.Party.get(hero); if (!r || !h.equip[slot]) return false; r.bag.push(h.equip[slot]); h.equip[slot] = null; TT.Party.commit(); return true; };
   // Mejora +1..+3 de un objeto (en la mochila o equipado) pagando oro de la run.
-  R.upCost = function (s) { var it = TT.Item(s); return it.plus >= TT.MAXPLUS ? 0 : Math.round(it.price * 0.6 * (it.plus + 1)); };
+  // Precio final tras descuentos de reliquias.
+  R.price = function (p) { return Math.max(1, Math.round(p * (1 - (TT.Relics ? TT.Relics.sum('disc') : 0)))); };
+  R.upCost = function (s) { var it = TT.Item(s); return it.plus >= TT.MAXPLUS ? 0 : R.price(it.price * 0.6 * (it.plus + 1)); };
   R.upgrade = function (where, key) {              // where: 'bag' (key = posición) o 'hero:weapon' / 'hero:armor' (key = id del héroe)
     var r = R.cur(), s, c, t; if (!r) return false;
     s = where === 'bag' ? r.bag[key] : TT.Party.get(key).equip[where.split(':')[1]]; if (!s) return false;
@@ -41,14 +43,14 @@ window.TT = window.TT || {};
     if (where === 'bag') r.bag[key] = t; else TT.Party.get(key).equip[where.split(':')[1]] = t;
     TT.Party.commit(); R.save(); return true;
   };
-  R.buy = function (id) { var p = TT.Items[id] && TT.Items[id].price; if (!p || !R.spend(p)) return false; R.addItem(id); return true; };
+  R.buy = function (id) { var p = TT.Items[id] && R.price(TT.Items[id].price); if (!p || !R.spend(p)) return false; R.addItem(id); return true; };
 
   // Consumibles de la run (pociones, explosivos): cantidades por id de TT.Cons.
   R.cons = function (id) { var r = R.cur(); return r && r.cons ? r.cons[id] || 0 : 0; };
   R.consTotal = function () { return Object.keys(TT.Cons || {}).reduce(function (t, k) { return t + R.cons(k); }, 0); };
   R.giveCons = function (id) { var r = R.cur(); if (!r) return; r.cons = r.cons || {}; r.cons[id] = R.cons(id) + 1; R.save(); };
   R.useCons = function (id) { var r = R.cur(); if (!r || R.cons(id) <= 0) return false; r.cons[id]--; R.save(); return true; };
-  R.buyCons = function (id) { var r = R.cur(), c = TT.Cons[id]; if (!r || !c || !R.spend(c.price)) return false; r.cons = r.cons || {}; r.cons[id] = R.cons(id) + 1; R.save(); return true; };
+  R.buyCons = function (id) { var r = R.cur(), c = TT.Cons[id]; if (!r || !c || !R.spend(R.price(c.price))) return false; r.cons = r.cons || {}; r.cons[id] = R.cons(id) + 1; R.save(); return true; };
 
   // Mochila compartida (ids de TT.Items sin equipar).
   R.bag = function () { var r = R.cur(); return r ? r.bag : []; };
