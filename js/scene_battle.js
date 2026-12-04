@@ -5,7 +5,7 @@ window.TT = window.TT || {};
     three: true,
     enter: function (arg) {
       var R = TT.R, A = TT.Audio, time = 0;
-      R.use(R.makeScene()); TT.Cam.noPan = false; TT.Cam.dist = TT.Cam.distGoal = 23;
+      R.use(R.makeScene()); TT.Cam.noPan = false; TT.Cam.dist = TT.Cam.distGoal = TT.LP ? 15 : 23; TT.Cam.minDist = TT.LP ? 6 : 8;
       $('title').textContent = TT.Encounters.get(arg && arg.enc).name;
       var terrain = TT.Terrain.build(R.scene, R.q);
       var scenery = TT.Scenery.build(R.scene, R.q);
@@ -13,7 +13,7 @@ window.TT = window.TT || {};
 
       TT.Units.init(TT.Encounters.get(arg && arg.enc)); TT.Encounters.cur.fromStory = !!(arg && arg.story); TT.Encounters.cur.fromRun = !!(arg && arg.run);
       $('end').hidden = true;
-      var view = TT.UnitView.build(R.scene);
+      var view = (TT.LP ? TT.UnitView3D : TT.UnitView).build(R.scene);
       var fx = TT.FX.build(R.scene);
       TT.Impact.build(R.scene);
       TT.QueueUI.init($('queue'));

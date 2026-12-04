@@ -4,6 +4,10 @@ window.TT = window.TT || {};
   var P = TT.PAL, PX = TT.PX, M = TT.Map, LV = M.LV, hex = TT.hex;
   var BED_Y = -0.45, WATER_Y = 0.3, BASE_Y = -0.5;
 
+  // Low poly: color liso con variación leve por casilla (sin texturas pixel).
+  function shade(c, k) { var r = Math.min(255, Math.round(((c >> 16) & 255) * k)), g = Math.min(255, Math.round(((c >> 8) & 255) * k)), b = Math.min(255, Math.round((c & 255) * k)); return (r << 16) | (g << 8) | b; }
+  function flat(c, k) { return new THREE.MeshLambertMaterial({ color: shade(typeof c === 'string' ? hex(c) : c, k || 1) }); }
+
   function lambert(canvas, repeatY) {
     var t = PX.tex(canvas, !!repeatY);
     if (repeatY) t.repeat.set(1, repeatY);
@@ -20,15 +24,16 @@ window.TT = window.TT || {};
       for (var h = 0; h < 3; h++) {
         topM[h] = []; sideM[h] = [];
         for (var v = 0; v < 2; v++) {
+          if (TT.LP) { topM[h][v] = flat(P.terrain[h].top, v ? 0.93 : 1.06); sideM[h][v] = flat(P.terrain[h].side, v ? 0.93 : 1.0); continue; }
           topM[h][v] = lambert(PX.topTile(P.terrain[h].top, 11 + h * 7 + v));
           sideM[h][v] = lambert(PX.sideTile(P.terrain[h].top, P.terrain[h].side, 31 + h * 5 + v));
         }
       }
       var dirtCanvas = PX.sideTile(P.dirt, P.dirt, 77);
-      var sandTop = lambert(PX.topTile('#8C7A55', 5)), sandSide = lambert(PX.sideTile('#8C7A55', P.dirt, 6));
+      var sandTop = TT.LP ? flat('#B09A6A') : lambert(PX.topTile('#8C7A55', 5)), sandSide = TT.LP ? flat('#7A6646') : lambert(PX.sideTile('#8C7A55', P.dirt, 6));
 
       function baseMat(n) {
-        if (!baseM[n]) baseM[n] = lambert(dirtCanvas, n);
+        if (!baseM[n]) baseM[n] = TT.LP ? flat(P.dirt, 0.85) : lambert(dirtCanvas, n);
         return baseM[n];
       }
       function addMesh(geo, mat, x, y, z, cell, isPick) {
@@ -69,7 +74,7 @@ window.TT = window.TT || {};
       // Agua: un solo plano animado por desplazamiento de textura.
       var wt = PX.tex(PX.waterTile(P.water.deep, P.water.foam, 9), true);
       wt.repeat.set(M.N / 2, M.N / 2);
-      var wmat = new THREE.MeshBasicMaterial({ map: wt, color: 0xc8c8c8, transparent: true, opacity: 0.8 });
+      var wmat = TT.LP ? new THREE.MeshStandardMaterial({ color: 0x3f7fb8, transparent: true, opacity: 0.82, roughness: 0.25, metalness: 0.1, emissive: 0x1a4a7a, emissiveIntensity: 0.35 }) : new THREE.MeshBasicMaterial({ map: wt, color: 0xc8c8c8, transparent: true, opacity: 0.8 });
       var water = new THREE.Mesh(new THREE.PlaneGeometry(M.N, M.N), wmat);
       water.rotation.x = -Math.PI / 2; water.position.set(M.N / 2 - 0.5, WATER_Y, M.N / 2 - 0.5);
       water.userData.water = true;
@@ -82,13 +87,14 @@ window.TT = window.TT || {};
         update: function (dt) {
           acc += dt * 0.6;
           var q = Math.floor(acc * 8) / 8; // pasos discretos: aspecto pixel
+          if (TT.LP) { wmat.emissiveIntensity = 0.35 + 0.12 * Math.sin(acc * 3); wmat.opacity = 0.8 + 0.04 * Math.sin(acc * 2.1); return; }
           wt.offset.set(q * 0.12, q * 0.05);
         }
       };
     },
 
     _bridge: function (group, x, y, top, shadows, pick, cell) {
-      var plank = new THREE.MeshLambertMaterial({ map: (function () {
+      var plank = TT.LP ? flat(P.wood.light) : new THREE.MeshLambertMaterial({ map: (function () {
         var t = PX.tex(PX.plankTile(P.wood, 3), true); t.repeat.set(1, 1); return t;
       })() });
       var dark = new THREE.MeshLambertMaterial({ color: hex(P.wood.dark) });

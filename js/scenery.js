@@ -7,7 +7,7 @@ window.TT = window.TT || {};
 
   TT.Scenery = {
     build: function (scene, quality) {
-      var bills = [], flames = [], flags = [], glows = [];
+      var bills = [], flames = [], flags = [], glows = [], lpflames = [];
       var shadowTex = S.shadow(), glowTex = PX.glowTex(64);
       var group = new THREE.Group();
       var tint = 0xe8e2f2;
@@ -34,7 +34,9 @@ window.TT = window.TT || {};
       for (var y = 0; y < M.N; y++) {
         for (var x = 0; x < M.N; x++) {
           var c = M.cells[y][x], ty = M.topY(x, y);
-          if (c.type === 'tree') {
+          if (TT.LP && (c.type === 'tree' || c.type === 'rock')) {
+            var lp = c.type === 'tree' ? TT.LPProps.tree(seed++) : TT.LPProps.rock(seed++); lp.position.set(x, ty, y); group.add(lp);
+          } else if (c.type === 'tree') {
             billboard(S.tree(seed++), 1 / 20, x, ty, y);
             blobShadow(x, ty, y, 0.55);
           } else if (c.type === 'rock') {
@@ -48,6 +50,11 @@ window.TT = window.TT || {};
       var tc = S.torch(), f0 = texOf(S.flame(0)), f1 = texOf(S.flame(1));
       TT.Props.torches.forEach(function (t, i) {
         var px = t[0] + t[2], pz = t[1] + t[3], py = M.topY(t[0], t[1]) + (t[4] || 0);
+        if (TT.LP) {                                          // antorcha low poly: poste 3D, llama cónica y brillo aditivo
+          var lt = TT.LPProps.torch(); lt.g.position.set(px, py, pz); group.add(lt.g); lpflames.push({ m: lt.flame, phase: i * 0.7 });
+          var gl0 = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: TT.hex(P.flame.edge), transparent: true, opacity: 0.26, blending: THREE.AdditiveBlending, depthWrite: false }));
+          gl0.scale.set(0.8, 0.8, 1); gl0.position.set(px, py + 0.95, pz); group.add(gl0); glows.push({ s: gl0, phase: i * 1.3 }); return;
+        }
         billboard(tc, 1 / 16, px, py, pz);
         var fm = new THREE.MeshBasicMaterial({ map: f0, transparent: true, alphaTest: 0.3, color: 0xe0e0e0 });
         var fg = new THREE.PlaneGeometry(0.34, 0.4); fg.translate(0, 0.2, 0);
@@ -69,7 +76,7 @@ window.TT = window.TT || {};
       TT.Props.flags.forEach(function (f, i) {
         var w = fc.width / 14, h = fc.height / 14;
         var g = new THREE.PlaneGeometry(w, h, 6, 1); g.translate(w / 2, h / 2, 0);
-        var m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: ftx, transparent: true, alphaTest: 0.4, side: THREE.DoubleSide, color: tint }));
+        var m = new THREE.Mesh(g, TT.LP ? new THREE.MeshBasicMaterial({ color: 0xc0392b, side: THREE.DoubleSide }) : new THREE.MeshBasicMaterial({ map: ftx, transparent: true, alphaTest: 0.4, side: THREE.DoubleSide, color: tint }));
         m.position.set(f[0] + f[2], M.topY(f[0], f[1]) + (f[4] || 0.3), f[1] + f[3]);
         group.add(m); bills.push(m);
         flags.push({ mesh: m, base: g.attributes.position.array.slice(), phase: i * 1.1, w: w });
@@ -89,6 +96,7 @@ window.TT = window.TT || {};
             var k = 1 + 0.12 * Math.sin(time * 14 + f.phase);
             f.mesh.scale.set(k, 1.05 - (k - 1), 1);
           }
+          for (i = 0; i < lpflames.length; i++) { var lf = lpflames[i], kk = 1 + 0.18 * Math.sin(time * 13 + lf.phase) + 0.08 * Math.sin(time * 29 + lf.phase); lf.m.scale.set(kk, 1.1 - (kk - 1) * 1.2, kk); }
           for (i = 0; i < glows.length; i++) {
             var gl = glows[i];
             gl.s.material.opacity = 0.24 + 0.06 * Math.sin(time * 9 + gl.phase) + 0.03 * Math.sin(time * 23 + gl.phase);
