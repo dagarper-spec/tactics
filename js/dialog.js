@@ -9,6 +9,8 @@ window.TT = window.TT || {};
   function portrait(cv, type) {
     var x = cv.getContext('2d'); x.clearRect(0, 0, cv.width, cv.height);
     if (!type) return;
+    var lp = TT.LPPortrait && TT.LPPortrait.get(type, 96); cv.className = lp ? 'lp' : '';
+    if (lp) { x.imageSmoothingEnabled = true; x.drawImage(lp, 0, 0, cv.width, cv.height); return; }
     var src = TT.UnitArt.canvas(type, false), k = Math.min(cv.width / src.width, cv.height / src.height);
     x.imageSmoothingEnabled = false;
     x.drawImage(src, (cv.width - src.width * k) / 2, cv.height - src.height * k, src.width * k, src.height * k);
