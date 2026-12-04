@@ -90,3 +90,7 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 ## v1130x — Reliquias
 - `js/relics.js` (`TT.Relics`): 9 reliquias pasivas de run (`run.relics`, oferta guardada en `run.relicOffer`): stats de grupo (df/at/hp/rs+mg/vl), +25 % oro, +25 % XP, +20 % curación tras victoria, -20 % precios (`Run.price`, usado en tienda/mejoras/consumibles). Ganar una élite deja a elegir 1 de 3 al pulsar Continuar (`R.relicPick`); cofres: 25 % reliquia directa. Equipo muestra «Reliquias:». Test: tools/relics_test.js.
 - Pendiente: eventos con dilema en el mapa; enemigos nuevos con acción anunciada; tutorial/previsión de daño.
+
+## Prototipo low poly (4-dic) — `proto/lowpoly.html` (abrir en .../tactics/proto/lowpoly.html)
+- Archivo único independiente (three r128 + bloom + FXAA): tablero diorama 8x8, héroes David/Helen/Marta y enemigos soldado x2 + capitán procedurales con rig de piezas (idle, caminar, ataque con embestida, golpe/parpadeo, caída), números y partículas con pools, hit-stop, temblor, cámara orbital (botones ⟲⟳ o arrastrar), HUD oscuro. Tocar héroe → tile azul (mover) o enemigo (atacar); «Fin de turno» ejecuta la IA enemiga.
+- Probado solo con THREE falso en Node (sin excepciones en turnos); el aspecto real lo juzga el usuario. Decisión pendiente: migrar todo a low poly (orden: batalla, mapa, pueblo-diorama, recuerdos) o descartar.
