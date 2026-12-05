@@ -23,8 +23,11 @@ window.TT = window.TT || {};
     at = performance.now(); if (idle) { clearInterval(idle); idle = null; }
     el.style.background = 'radial-gradient(ellipse at 50% 35%, ' + c[1] + ', ' + c[0] + ' 75%)';
     box.innerHTML = '';
-    (f.who || []).forEach(function (t, i) {                           // sprites ampliados sin suavizar; dos fotogramas de reposo alternados
-      var a = TT.UnitArt.canvas(t, false, 'idle0'), b = TT.UnitArt.canvas(t, false, 'idle1'), cv = document.createElement('canvas');
+    var who = f.who || [], lp = [];
+    who.forEach(function (t, i) {
+      var yaw = who.length < 2 ? -0.25 : (i - (who.length - 1) / 2) * -0.35, L = TT.LP && TT.LPPortrait && TT.LPPortrait.full(t, yaw);        // low poly: cuerpo entero girado hacia el centro
+      if (L) { L.style.width = '170px'; L.style.height = '255px'; L.style.animationDelay = (i * 0.35) + 's'; box.appendChild(L); lp.push(1); return; }
+      var a = TT.UnitArt.canvas(t, false, 'idle0'), b = TT.UnitArt.canvas(t, false, 'idle1'), cv = document.createElement('canvas');     // pixel art: sprites ampliados, dos fotogramas de reposo
       cv.width = a.width; cv.height = a.height; cv.getContext('2d').drawImage(a, 0, 0);
       cv.style.width = a.width * (200 / a.height) + 'px'; cv.style.height = '200px'; cv.style.animationDelay = (i * 0.35) + 's'; box.appendChild(cv); pair.push([cv, a, b]);
     });

@@ -2,6 +2,7 @@
 #cine { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; font-family: var(--serif); cursor: pointer; user-select: none; }
 #cine[hidden] { display: none; }
 #cineChars { position: relative; flex: 1; display: flex; align-items: flex-end; justify-content: center; gap: 28px; padding-bottom: 14px; width: 100%; }
+#cineChars canvas.lp { image-rendering: auto; margin: 0 -22px; }
 #cineChars canvas { image-rendering: pixelated; filter: drop-shadow(0 6px 8px rgba(0,0,0,.6)); }
 #cineBox { position: relative; z-index: 2; width: min(640px, 94vw); margin-bottom: max(14px, env(safe-area-inset-bottom)); min-height: 96px; background: var(--parch); color: var(--ink); padding: 6px 12px; }
 #cineName { font-weight: bold; font-size: 16px; color: #7a4b00; min-height: 1.2em; }

@@ -9,7 +9,31 @@ window.TT = window.TT || {};
     sc.add(new THREE.HemisphereLight(0xe8eeff, 0x6a5a4a, 1.0)); var sun = new THREE.DirectionalLight(0xffe0b0, 1.1); sun.position.set(1.5, 2.5, 3); sc.add(sun);
     rig = { cv: cv, r: r, sc: sc, cam: cam, size: size };
   }
+  // Cuerpo entero (para las escenas de recuerdo): lienzo w x h con el modelo girado yaw; renderer propio y caché.
+  var rigF = null, cacheF = {};
+  function initFull(w, h) {
+    var cv = document.createElement('canvas'), r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, preserveDrawingBuffer: true });
+    r.setSize(w, h, false); r.setPixelRatio(1);
+    var sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(28, w / h, 0.1, 30);
+    sc.add(new THREE.HemisphereLight(0xe8eeff, 0x6a5a4a, 1.0)); var sun = new THREE.DirectionalLight(0xffe0b0, 1.1); sun.position.set(1.5, 2.5, 3); sc.add(sun);
+    rigF = { cv: cv, r: r, sc: sc, cam: cam, w: w, h: h };
+  }
   TT.LPPortrait = {
+    full: function (type, yaw, w, h) {
+      w = w || 200; h = h || 300; yaw = yaw || 0;
+      if (failed || !TT.LP || !TT.LPChar || !TT.LPChar.types[type]) return null;
+      try {
+        var key = type + '|' + yaw.toFixed(2);
+        if (!cacheF[key]) {
+          if (!rigF) initFull(w, h);
+          var ch = TT.LPChar.make(type), s = ch.scale, g = ch.g; g.rotation.y = yaw; rigF.sc.add(g);
+          rigF.cam.position.set(0.5 * s, 1.15 * s, 4.1 * s); rigF.cam.lookAt(0, 0.82 * s, 0);
+          rigF.r.render(rigF.sc, rigF.cam); rigF.sc.remove(g);
+          var c0 = document.createElement('canvas'); c0.width = w; c0.height = h; c0.getContext('2d').drawImage(rigF.cv, 0, 0, w, h); cacheF[key] = c0;
+        }
+        var c = document.createElement('canvas'); c.width = w; c.height = h; c.className = 'lp'; c.getContext('2d').drawImage(cacheF[key], 0, 0); return c;
+      } catch (e) { failed = true; return null; }
+    },
     // Devuelve un lienzo nuevo (size x size) con el busto del tipo, o null si no hay modelo o falla WebGL (entonces se usa el retrato pixel).
     get: function (type, size) {
       size = size || 96;
