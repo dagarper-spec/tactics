@@ -41,7 +41,7 @@ window.TT = window.TT || {};
   function crate(g, x, z, r) { var o = box(g, 0.42, 0.42, 0.42, 0xa8783c, x, 0.21, z); o.rotation.y = r || 0; box(g, 0.44, 0.06, 0.44, 0x6b4a2a, x, 0.41, z).rotation.y = r || 0; }
 
   TT.LPHub = {
-    L: L,
+    L: L, kit: { mat: mat, put: put, box: box, cyl: cyl, cone: cone, geo: geo, building: building, seg: seg },
     // Construye el diorama dentro de scene. Devuelve { list: {house, smith, bar, gate}, update(dt, time), bump(id) }.
     build: function (scene) {
       var root = new THREE.Group(), list = {}, anim = { smoke: [], flames: [], glows: [] }, bumps = {};
@@ -83,7 +83,8 @@ window.TT = window.TT || {};
       // Puerta de salida: dos postes, dintel con tejadillo, antorchas y camino.
       var G = new THREE.Group(); G.position.set(L.gate.x, 0, L.gate.z); root.add(G);
       box(G, 0.34, 1.9, 0.34, 0x6b4a2a, -1.15, 0.95, 0); box(G, 0.34, 1.9, 0.34, 0x6b4a2a, 1.15, 0.95, 0); box(G, 2.9, 0.26, 0.4, 0x7a5232, 0, 1.85, 0); box(G, 2.5, 0.14, 0.3, 0x4a3a2a, 0, 1.62, 0);
-      var gr = cone(G, 1.7, 0.55, 4, 0x9a6a3a, 0, 2.25, 0); gr.rotation.y = Math.PI / 4; gr.scale.set(1, 1, 0.3);
+      [-1, 1].forEach(function (sd) { var sl = box(G, 1.75, 0.09, 0.62, 0x9a6a3a, sd * 0.78, 2.22, 0); sl.rotation.z = -sd * 0.38; });           // tejadillo a dos aguas
+      box(G, 0.1, 0.1, 0.66, 0x6b4a2a, 0, 2.5, 0);
       box(G, 0.4, 0.28, 0.06, 0xe8bd5a, 0, 1.2, 0.2, 0x5a3a08);                                        // placa
       [-1.7, 1.7].forEach(function (x) { var t = TT.LPProps.torch(); t.g.position.set(x, 0, 0.5); root.add(t.g); t.g.position.x += L.gate.x; t.g.position.z += L.gate.z; anim.flames.push(t.flame); });
       var lamp = TT.LPProps.torch(); lamp.g.position.set(P.x + 1.55, 0, P.z - 0.9); root.add(lamp.g); anim.flames.push(lamp.flame);

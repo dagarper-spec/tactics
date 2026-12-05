@@ -109,7 +109,7 @@ window.TT = window.TT || {};
         C.update(raw);
         var gid = goalId(), W = window.innerWidth, H = window.innerHeight, pulse = 1 + 0.08 * Math.sin(time * 5);
         Object.keys(labels).forEach(function (k) {
-          var b = hub.list[k]; v.set(b.g.position.x + (k === 'smith' ? 0.5 : 0), b.top + 0.55, b.g.position.z).project(C.camera);
+          var b = hub.list[k]; v.set(b.g.position.x + (k === 'smith' ? 0.5 : 0), b.top - 0.05, b.g.position.z).project(C.camera);
           var e = labels[k]; e.style.transform = 'translate(' + ((v.x * 0.5 + 0.5) * W).toFixed(1) + 'px,' + ((-v.y * 0.5 + 0.5) * H).toFixed(1) + 'px) translate(-50%,-100%)' + (k === gid ? ' scale(' + pulse.toFixed(3) + ')' : '');
           e.className = k === gid && TT.Save.exists() ? 'goal' : '';
         });

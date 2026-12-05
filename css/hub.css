@@ -2,3 +2,6 @@
 #hubLbl { position: fixed; inset: 0; z-index: 4; pointer-events: none; overflow: hidden; }
 #hubLbl div { position: absolute; left: 0; top: 0; padding: 3px 10px; font: 700 13px/1.2 var(--serif); letter-spacing: .04em; color: #fff3d0; background: rgba(42,26,12,.82); border: 2px solid #8a6232; border-radius: 12px; box-shadow: 0 2px 4px rgba(0,0,0,.5); white-space: nowrap; will-change: transform; }
 #hubLbl div.goal { color: #2a1706; background: linear-gradient(#ffe08a, #e8bd5a); border-color: #fff0b8; box-shadow: 0 0 12px 3px rgba(255,210,94,.8); }
+#m3 { position: fixed; left: 0; right: 0; top: 64px; z-index: 4; text-align: center; pointer-events: none; font-family: var(--serif); text-shadow: 0 2px 3px #000; }
+#m3Msg { font-size: 18px; color: #f0d27a; letter-spacing: .06em; }
+#m3Sub { font-size: 13px; color: #e8d9b8; margin-top: 2px; }
