@@ -78,6 +78,12 @@ window.TT = window.TT || {};
             B.legL.rotation.x = sw * 0.7; B.legR.rotation.x = -sw * 0.7;
             B.armL.rotation.x = ar - sw * 0.6 + (walk ? 0 : Math.sin(v.clock * 2) * 0.05); B.armR.rotation.x = ar + sw * 0.6 - (walk ? 0 : Math.sin(v.clock * 2) * 0.05);
             B.armL.rotation.z = B.armR.rotation.z = 0; B.body.rotation.x = 0; B.body.position.y = 0.34 + bob; B.head.rotation.y = walk ? 0 : Math.sin(v.clock * 0.9 + k) * 0.2;
+            if (B.kneeL) {                                       // modelos con rodillas y codos (David)
+              var cw = walk ? Math.cos(v.clock * 12) : 0;
+              B.kneeL.rotation.x = 0.7 * Math.max(0, -cw); B.kneeR.rotation.x = 0.7 * Math.max(0, cw);
+              B.ankleL.rotation.x = -(B.legL.rotation.x + B.kneeL.rotation.x) * 0.9; B.ankleR.rotation.x = -(B.legR.rotation.x + B.kneeR.rotation.x) * 0.9;
+              B.elbowL.rotation.x = walk ? -0.15 - 0.2 * Math.max(0, sw) : 0; B.elbowR.rotation.x = walk ? -0.15 - 0.2 * Math.max(0, -sw) : 0;
+            }
             var spin = 0, fwd = 0, up = 0, an = null;
             if (v.atk > 0) {                                       // animación de la habilidad
               v.atk -= dt; var p = 1 - Math.max(0, v.atk) / v.adur; an = TT.Anim.sample(v.anim, p); fwd = an.fwd; up = an.up;

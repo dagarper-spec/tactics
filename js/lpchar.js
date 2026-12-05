@@ -30,6 +30,7 @@ window.TT = window.TT || {};
     types: K,
     // Devuelve { g: Group, mats: [materiales propios], P: partes animables }.
     make: function (type) {
+      if (TT.LPDavid && (type === 'warrior' || type === 'traveler')) return TT.LPDavid.make(type === 'warrior');
       var c = K[type] || K.soldier, g = new THREE.Group(), mats = [], P = {};
       function M(col, em) { var m = mat(col, em); mats.push(m); return m; }
       function mesh(geom, m, x, y, z) { var o = new THREE.Mesh(geom, m); o.position.set(x || 0, y || 0, z || 0); o.castShadow = true; o.receiveShadow = true; return o; }

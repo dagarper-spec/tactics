@@ -42,7 +42,8 @@ window.TT = window.TT || {};
         if (!cache[type]) {
           if (!rig) init(size);
           var ch = TT.LPChar.make(type), s = ch.scale, g = ch.g; rig.sc.add(g);
-          rig.cam.position.set(0.55 * s, 1.0 * s, 1.95 * s); rig.cam.lookAt(0, 0.93 * s, 0);
+          var z = ch.zoom || 1, fy = ch.faceY || 0.93 * s;
+          rig.cam.position.set(0.55 * s * z, fy + 0.07 * s * z, 1.95 * s * z); rig.cam.lookAt(0, fy, 0);
           rig.r.render(rig.sc, rig.cam); rig.sc.remove(g);
           var c0 = document.createElement('canvas'); c0.width = c0.height = size; c0.getContext('2d').drawImage(rig.cv, 0, 0, size, size); cache[type] = c0;
         }
