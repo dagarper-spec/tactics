@@ -51,8 +51,8 @@ window.TT = window.TT || {};
         K.seg(dyn, { x: 0, z: 3 }, { x: 0, z: 2.2 }, 0.7, dirt);
         for (id in m.nodes) {
           n = m.nodes[id]; var p = at(n);
-          if (n.floor === 1) K.seg(dyn, { x: 0, z: 3 }, p, 0.7, run.node ? 0x8a7450 : 0xe8bd5a);
-          n.next.forEach(function (nx) { var q = at(m.nodes[nx]), hot = run.node === id && av.indexOf(nx) >= 0, past = n.floor < run.floor; K.seg(dyn, p, q, hot ? 0.8 : 0.6, hot ? 0xe8bd5a : past ? 0x8a7450 : dirt); });
+          if (n.floor === 1) K.seg(dyn, { x: 0, z: 3 }, p, 0.7, run.node ? 0x8a7450 : 0xc99a3e);
+          n.next.forEach(function (nx) { var q = at(m.nodes[nx]), hot = run.node === id && av.indexOf(nx) >= 0, past = n.floor < run.floor; K.seg(dyn, p, q, hot ? 0.8 : 0.6, hot ? 0xc99a3e : past ? 0x8a7450 : dirt); });
         }
         for (id in m.nodes) {
           n = m.nodes[id]; var q = at(n), isAv = av.indexOf(id) >= 0, past = n.floor < run.floor || (run.node && n.floor === run.floor && run.node !== id);
@@ -61,7 +61,7 @@ window.TT = window.TT || {};
           var pk = new THREE.Mesh(new THREE.BoxGeometry(1.8, 1.6, 1.8), new THREE.MeshBasicMaterial({ visible: false })); pk.position.set(q.x, 0.8, q.z); pk.userData.node = id; dyn.add(pk);
           if (isAv) {
             picks.push(pk); bobs.push(pr.p);
-            var rg = K.put(pr.g, K.geo('rg', function () { return new THREE.TorusGeometry(0.95, 0.05, 4, 20); }), 0xffe27a, 0, 0.2, 0, 0xffc040); rg.rotation.x = Math.PI / 2; rg.castShadow = false; rings.push(rg);
+            var rg = K.put(pr.g, K.geo('rg', function () { return new THREE.TorusGeometry(0.95, 0.07, 4, 20); }), 0xe8bd5a, 0, 0.2, 0, 0x6a4a10); rg.rotation.x = Math.PI / 2; rg.castShadow = false; rings.push(rg);
             var e = document.createElement('div'); e.textContent = NAME[n.type]; lbl.appendChild(e); labels.push({ e: e, x: q.x, z: q.z, h: n.type === 'boss' ? 3.3 : 1.7 });
           }
         }

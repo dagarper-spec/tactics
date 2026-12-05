@@ -15,7 +15,7 @@ window.TT = window.TT || {};
     [-XS, 0, XS].forEach(function (x) { box(g, 1.3, 0.14, 2.5, 0x8a5a2a, x, 0.12, zr); [-1, 1].forEach(function (sd) { box(g, 0.08, 0.3, 2.5, 0x6b4a2a, x + sd * 0.6, 0.3, zr); }); });
     for (i = 0; i < 18; i++) {                                           // montañas a los lados y al fondo
       var sd = i % 2 ? 1 : -1, mz = z0 - 1 - (i >> 1) * (L / 9.2), h = 2 + rnd(i) * 2.4, r = 1.3 + rnd(i + 9) * 0.9, mx = sd * (6.2 + rnd(i + 3) * 1.4);
-      cone(g, r, h, 5, 0x8a8d99, mx, h / 2 - 0.3, mz); cone(g, r * 0.42, h * 0.3, 5, 0xf0f2f8, mx, h - 0.3 - h * 0.12, mz);
+      cone(g, r, h, 5, 0x8a8d99, mx, h / 2 - 0.3, mz); cone(g, r * 0.42, h * 0.3, 5, 0xc6cad6, mx, h - 0.3 - h * 0.12, mz);
     }
     for (i = 0; i < 46; i++) {                                           // árboles en los bordes, lejos de los caminos
       var side = i % 2 ? 1 : -1, tx = side * (4.2 + rnd(i + 20) * 1.5), tz = z0 - 0.5 - rnd(i + 40) * (L - 1);
@@ -29,13 +29,13 @@ window.TT = window.TT || {};
   // Maqueta del nodo según su tipo; devuelve { g, flame? }. state: 'av' disponible, 'past' ya pasado, '' lejano.
   LM.prop = function (type, state) {
     var g = new THREE.Group(), o = { g: g }, big = type === 'boss', pr = big ? 1.5 : 0.8;
-    cyl(g, pr, pr + 0.1, 0.14, 10, state === 'av' ? 0xe8bd5a : state === 'past' ? 0x55555e : 0x8a8d99, 0, 0.07, 0, state === 'av' ? 0x5a3a08 : 0);
+    cyl(g, pr, pr + 0.1, 0.14, 10, state === 'past' ? 0x55555e : 0x7a7d89, 0, 0.07, 0);
     var p = new THREE.Group(); p.position.y = 0.14; g.add(p); o.p = p;
     if (type === 'battle') {
-      [-1, 1].forEach(function (s) { var b = box(p, 0.1, 1.1, 0.06, 0xdfe4ee, 0, 0.62, 0); b.rotation.z = s * 0.7; var h = box(p, 0.3, 0.07, 0.08, 0xe8bd5a, s * -0.3, 0.18, 0.02); h.rotation.z = s * 0.7; });
+      [-1, 1].forEach(function (s) { var b = box(p, 0.1, 1.1, 0.06, 0xa9b0bf, 0, 0.62, 0); b.rotation.z = s * 0.7; var h = box(p, 0.3, 0.07, 0.08, 0xe8bd5a, s * -0.3, 0.18, 0.02); h.rotation.z = s * 0.7; });
       cyl(p, 0.22, 0.22, 0.05, 6, 0x4a6fcf, 0, 0.62, 0.1).rotation.x = Math.PI / 2;
     } else if (type === 'elite') {
-      var sk = K.put(p, K.geo('ski', function () { return new THREE.IcosahedronGeometry(0.34, 0); }), 0xeee8d8, 0, 0.7, 0); box(p, 0.3, 0.14, 0.26, 0xeee8d8, 0, 0.42, 0.04);
+      var sk = K.put(p, K.geo('ski', function () { return new THREE.IcosahedronGeometry(0.34, 0); }), 0xc9c2b0, 0, 0.7, 0); box(p, 0.3, 0.14, 0.26, 0xc9c2b0, 0, 0.42, 0.04);
       box(p, 0.1, 0.1, 0.05, 0x1a1210, -0.12, 0.72, 0.3); box(p, 0.1, 0.1, 0.05, 0x1a1210, 0.12, 0.72, 0.3);
       box(p, 0.06, 1.3, 0.06, 0x4a3a2a, 0.55, 0.65, 0); box(p, 0.4, 0.3, 0.04, 0xd9453a, 0.75, 1.1, 0);
     } else if (type === 'rest') {
@@ -44,7 +44,7 @@ window.TT = window.TT || {};
       box(p, 0.7, 0.4, 0.45, 0x8a5a2a, 0, 0.2, 0); box(p, 0.72, 0.16, 0.47, 0xa8783c, 0, 0.48, 0); box(p, 0.1, 0.5, 0.5, 0xe8bd5a, 0, 0.28, 0); box(p, 0.1, 0.12, 0.06, 0xe8bd5a, 0, 0.42, 0.26);
     } else if (type === 'shop') {
       [-0.45, 0.45].forEach(function (x) { box(p, 0.07, 0.9, 0.07, 0x6b4a2a, x, 0.45, -0.3); box(p, 0.07, 0.7, 0.07, 0x6b4a2a, x, 0.35, 0.3); });
-      box(p, 0.9, 0.3, 0.4, 0xa8783c, 0, 0.15, 0.3); for (var i = 0; i < 4; i++) { var st = box(p, 0.24, 0.05, 0.85, i % 2 ? 0xf0e8d0 : 0xd9453a, -0.36 + i * 0.24, 0.84 - 0.03 * (i % 2), 0); st.rotation.x = 0.28; }
+      box(p, 0.9, 0.3, 0.4, 0xa8783c, 0, 0.15, 0.3); for (var i = 0; i < 4; i++) { var st = box(p, 0.24, 0.05, 0.85, i % 2 ? 0xc9c0a8 : 0xc8453a, -0.36 + i * 0.24, 0.84 - 0.03 * (i % 2), 0); st.rotation.x = 0.28; }
     } else if (type === 'camp') {
       [0, 1, 2].forEach(function (k) { var lg = box(p, 0.5, 0.08, 0.08, 0x5a3a22, 0, 0.1 + k * 0.04, 0); lg.rotation.y = k * 1.05; });
       o.flame = cone(p, 0.2, 0.5, 5, 0xffb23d, 0, 0.42, 0); o.flame.material = K.mat(0xffb23d, 0xff8a1f); o.flame.castShadow = false;
