@@ -109,7 +109,9 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - v1132d: mapa 3D: menos brillo (pedestal disponible sin emisión, aro dorado con emisión baja, blancos de espadas/calavera/cimas apagados, caminos dorados más oscuros).
 - v1132e: escenas de recuerdo/final (cine.js) con modelos low poly de cuerpo entero (`TT.LPPortrait.full(tipo, yaw, w, h)`: renderer propio con caché, giro de tres cuartos hacia el centro); sin low poly o si falla WebGL, vuelven los sprites pixel. Fondo en degradado y partículas DOM sin cambios. Sin ver renderizado.
 
-## v1205a — David nuevo (diseño del usuario)
-- `js/lpdavid.js` (`TT.LPDavid.make(armado)`): David con el modelo «aldeano» del usuario. `traveler` = civil tal cual (cabeza x1.15); `warrior` = misma cara y pelo + armadura (peto, sobrevesta azul, hombreras, brazales, grebas, espada y escudo), sin casco ni zurrón. `LPChar.make` delega en él. Rig con rodillas y codos (animados en `unitview3d.js`). Retrato encuadrado con `faceY`/`zoom`.
-- Sin ver con three.js real (solo visor aproximado). Unas 90 mallas: si el resto de personajes pasa a este detalle, fusionar mallas por material.
-- Siguiente propuesto: Helen, Marta, Clara y enemigos con el mismo estilo.
+## v1205b — Personajes del usuario y pueblo caminando
+- Modelos del usuario, código original en `js/lpm_*.js` (`TT.LPModels`): traveler = David civil (Tomás), warrior = David con armadura de milicia, archer = Bruno (Helen ahora es chico), mage = Lía, cleric = Nerea. Asignación Lía/Nerea decidida por Claude: confirmar. Los nombres e historia del juego aún NO se han cambiado (los cambiará con el usuario). `js/lpdavid.js` eliminado.
+- `js/lpfolk.js`: adapta al contrato de `LPChar.make(tipo, combate)`; en combate añade armas (escudo al brazo y daga, arco y carcaj, báculos); fusiona mallas por material (40-54 por personaje).
+- Pueblo: David empieza en el centro y camina al destino tocado (`js/hubwalk.js` rutas y paradas, `js/hubmove.js` pasos/seguimiento); la acción ocurre al llegar. El compañero elegido le sigue; si se cambia, el anterior vuelve a su sitio.
+- Sin ver con three.js real (visor aproximado). `tools/three_extra.js` amplía el THREE falso de las pruebas.
+- PENDIENTE del usuario: HTML con animaciones de habilidades (funciones sobre pivotes, progreso 0..1, ids de `skills.js`). Enemigos aún con el modelo antiguo.

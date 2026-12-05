@@ -6,13 +6,10 @@ class Mat { constructor(o = {}) { Object.assign(this, o); this.emissive = { h: o
 const G = class { constructor() {} };
 global.THREE = { Vector3: V, Group: O, Mesh: class extends O { constructor(g, m) { super(); this.geometry = g; this.material = m; } }, MeshStandardMaterial: Mat, MeshBasicMaterial: Mat, MeshLambertMaterial: Mat,
   BoxGeometry: G, CylinderGeometry: G, ConeGeometry: G, SphereGeometry: G, IcosahedronGeometry: G, TorusGeometry: G, RingGeometry: G, PlaneGeometry: G };
-['palette', 'mapdata', 'balance', 'skills', 'party', 'perks', 'relics', 'save', 'encounters', 'units', 'anim', 'lpdavid', 'lpchar', 'lpprops', 'lphub', 'unitview3d'].forEach(f => require('../js/' + f + '.js'));
-// David usa orientación por cuaternión y base: se amplía el THREE falso.
-Object.assign(V.prototype, { sub() { return this; }, addScaledVector() { return this; }, normalize() { return this; }, length() { return 1; }, crossVectors() { return this; } });
-var q0 = Object.getOwnPropertyDescriptor(O.prototype, 'quaternion') || { get() { return this._q || (this._q = { setFromUnitVectors() {}, setFromRotationMatrix() {} }); } };
-Object.defineProperty(O.prototype, 'quaternion', q0); THREE.Matrix4 = class { makeBasis() { return this; } };
+['palette', 'mapdata', 'balance', 'skills', 'party', 'perks', 'relics', 'save', 'encounters', 'units', 'anim', 'lpm_tomas', 'lpm_guerrero', 'lpm_base', 'lpm_amigos', 'lpm_lia', 'lpfolk', 'lpchar', 'lpprops', 'lphub', 'unitview3d'].forEach(f => require('../js/' + f + '.js'));
+require('./three_extra.js')(THREE);
 var a = require('assert');
-['warrior', 'traveler'].forEach(t => { var P = TT.LPChar.make(t).P; ['legL', 'legR', 'body', 'head', 'armL', 'armR', 'hold', 'kneeL', 'kneeR', 'elbowL', 'elbowR'].forEach(k => a.ok(P[k], t + ' ' + k)); });
+['warrior', 'traveler', 'archer', 'mage', 'cleric'].forEach(t => [false, true].forEach(f => { var P = TT.LPChar.make(t, f).P; ['legL', 'legR', 'body', 'head', 'armL', 'armR', 'hold', 'kneeL', 'kneeR', 'elbowL', 'elbowR'].forEach(k => a.ok(P[k], t + ' ' + k)); }));
 TT.Sprites = { shadow() { return {}; } }; TT.Audio = { play() {} }; TT.Impact = { burst() {} };
 a.equal(TT.LP, true);
 Object.keys(TT.LPChar.types).forEach(t => { var c = TT.LPChar.make(t); a.ok(c.g.children.length >= 3 && c.mats.length > 4, t); });

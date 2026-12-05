@@ -11,7 +11,8 @@ global.THREE = { Vector3: V, Group: O, Scene, Mesh: class extends O { constructo
 var els = {}, el = id => els[id] || (els[id] = { id, style: {}, textContent: '', innerHTML: '', appendChild(c) { }, parentNode: null, getBoundingClientRect() { return { left: 0, top: 0, width: 400, height: 800 }; } });
 global.document = { getElementById: el, createElement: () => ({ style: {}, appendChild() {}, parentNode: null }), body: { appendChild(c) { c.parentNode = { removeChild() {} }; } } };
 global.window.innerWidth = 400; global.window.innerHeight = 800;
-['palette', 'mapdata', 'balance', 'skills', 'party', 'perks', 'relics', 'save', 'encounters', 'units', 'lpchar', 'lpprops', 'lphub', 'areas', 'scenes', 'story', 'scene_hub'].forEach(f => { try { require('../js/' + f + '.js'); } catch (e) { console.log('carga', f, e.message); throw e; } });
+['palette', 'mapdata', 'balance', 'skills', 'party', 'perks', 'relics', 'save', 'encounters', 'units', 'lpm_tomas', 'lpm_guerrero', 'lpm_base', 'lpm_amigos', 'lpm_lia', 'lpfolk', 'lpchar', 'lpprops', 'lphub', 'areas', 'scenes', 'story', 'hubwalk', 'hubmove', 'scene_hub'].forEach(f => { try { require('../js/' + f + '.js'); } catch (e) { console.log('carga', f, e.message); throw e; } });
+require('./three_extra.js')(THREE);
 var a = require('assert'), log = [], tap = null;
 TT.Sprites = { shadow() { return { dispose() {} }; } }; TT.Audio = { play(n) { log.push(n); }, playMusic() {}, playThen() {} }; TT.HUD = { text(h) { log.push('hud'); }, buttons() {} };
 TT.Cam = { camera: { fov: 30, aspect: 0.5, updateProjectionMatrix() {} }, goal: new V(), target: new V(), bind(e, f) { tap = f; }, update() {}, minDist: 8, maxDist: 26 };
@@ -26,8 +27,18 @@ var root = TT.Scenes.defs.hub, find = null;
 // busca las cajas de toque en la escena para simularlas
 var sc = new Scene(); TT.R.makeScene = () => sc; upd = root.enter({}); var all = []; sc.traverse(o => { if (o.userData.hub || o.userData.person) all.push(o); });
 a.equal(all.filter(o => o.userData.hub).length, 4); a.equal(all.filter(o => o.userData.person).length, 6);
-all.forEach(o => { pick(o); upd(0.5); });
+var run = n => { for (var i = 0; i < n; i++) upd(0.05); };
+all.forEach(o => { pick(o); run(120); });
 a.ok(log.some(l => l.indexOf('dlg:') === 0), 'hay diálogos');
 console.log(log.filter(l => l !== 'hud' && l !== 'ui_select').join(' | '));
+// Con compañero elegido: David anda hasta la salida y el compañero le sigue.
+TT.Run = { active: () => true, canPick: () => true, cur: () => ({ party: ['warrior', 'mage'] }), flag: () => 1 }; var out = 0; TT.Story.exit = () => { out++; return 'x'; };
+sc = new Scene(); upd = root.enter({}); var ppl = [], gate; sc.traverse(o => { if (o.userData.person) ppl.push(o.userData.person); if (o.userData.hub === 'gate') gate = o; });
+var dv = ppl[0], mt = ppl.find(p => p.npc && p.npc.recruit === 'mage'); pick(gate); upd(0.05); a.equal(out, 0, 'primero camina'); run(160);
+a.equal(out, 1); a.ok(dv.g.position.z > 10.5, 'David en la salida'); var d = Math.hypot(mt.g.position.x - dv.g.position.x, mt.g.position.z - dv.g.position.z); a.ok(d < 1, 'compañero cerca ' + d);
+// Los caminos no atraviesan obstáculos.
+var pts = [{ x: 4, z: 6.4 }, { x: 1.8, z: 3.8 }, { x: 3.75, z: 9.3 }, { x: 4.85, z: 3.7 }, { x: 4, z: 10.85 }, { x: 4.9, z: 4.9 }, { x: 7.45, z: 5.35 }, { x: 6.3, z: 6.5 }];
+pts.forEach(p => a.ok(TT.HubWalk.free(p.x, p.z), 'destino libre ' + p.x + ',' + p.z));
+pts.forEach(f => pts.forEach(t => { if (f === t) return; var from = f; TT.HubWalk.path(f, t).forEach(q => { for (var i = 0; i <= 20; i++) a.ok(TT.HubWalk.free(from.x + (q.x - from.x) * i / 20, from.z + (q.z - from.z) * i / 20) || Math.hypot(from.x - q.x, from.z - q.z) < 0.35, 'atraviesa'); from = q; }); }));
 scene.leave();
 console.log('HUB OK');

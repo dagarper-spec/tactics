@@ -16,7 +16,7 @@ window.TT = window.TT || {};
       var scene = R.makeScene(); R.use(scene); scene.fog.near = 60; scene.fog.far = 140;
       var sun = scene.userData.sun; sun.position.set(L.center.x + 6, 11, L.center.z + 9); sun.target.position.set(L.center.x, 0, L.center.z);
       if (sun.castShadow) { var sc = sun.shadow.camera; sc.left = sc.bottom = -11; sc.right = sc.top = 11; sc.far = 50; sc.updateProjectionMatrix(); }
-      var hub = LH.build(scene), people = [], picks = [];
+      var hub = LH.build(scene), people = [], picks = [], goal = null, trail = [], follower = null, SPEED = 2.6;
       var shadowTex = TT.Sprites.shadow(), shGeo = new THREE.PlaneGeometry(0.95, 0.95);
       var shopNpc = Ar.get('shop').npcs[0], barNpcs = Ar.get('bar').npcs, byName = {}; barNpcs.forEach(function (n) { byName[n.name] = n; });
 
@@ -31,9 +31,24 @@ window.TT = window.TT || {};
       function drop(p) { scene.remove(p.g); people.splice(people.indexOf(p), 1); picks.splice(picks.indexOf(p.pick), 1); }
       var david = person(TT.Save.flag('armor') ? 'warrior' : 'traveler', L.david, null);
       var smith = person('herrero', L.herrero, shopNpc), inn = person('posadera', L.tabernera, byName.Tabernera);
-      person('archer', L.helen, byName.Helen); person('mage', L.marta, byName.Marta); person('cleric', L.clara, byName.Clara);
+      var mates = { archer: person('archer', L.helen, byName.Helen), mage: person('mage', L.marta, byName.Marta), cleric: person('cleric', L.clara, byName.Clara) };
+      var homes = { archer: L.helen, mage: L.marta, cleric: L.clara };
+      var STOP = TT.HubWalk.STOP;
       Object.keys(hub.list).forEach(function (k) { picks.push(hub.list[k].pick); });
       function dress() { var spot = { x: david.g.position.x, z: david.g.position.z, yaw: david.m.rotation.y }; drop(david); david = person('warrior', spot, null); }   // David se pone la armadura
+
+      var HM = TT.HubMove, at = HM.at, face = HM.face, step = HM.step;
+      // David camina hasta el destino y al llegar ejecuta la acción. Tocar otro destino cambia el rumbo.
+      function walkTo(key, look, then) { goal = { queue: TT.HubWalk.path(at(david), STOP[key]), look: look, then: then }; }
+      // El compañero elegido en la taberna sigue a David; el anterior vuelve a su sitio.
+      function companion() {
+        var id = TT.Run.active() && TT.Run.cur ? TT.Run.cur().party[1] : null, p = mates[id] || null;
+        if (p === follower) return;
+        if (follower) { follower.back = TT.HubWalk.path(at(follower), follower.home); }
+        follower = p; if (p) { p.back = null; trail = TT.HubWalk.path(at(p), at(david)); }
+      }
+      Object.keys(mates).forEach(function (id) { mates[id].home = homes[id]; });
+      if (TT.Run.active() && TT.Run.cur) { var f0 = mates[TT.Run.cur().party[1]]; if (f0) { f0.g.position.set(L.david.x - 0.75, 0, L.david.z); f0.m.rotation.y = 0; follower = f0; } }
 
       // Cámara fija de diorama: el encuadre se ajusta al ancho de la pantalla (en vertical hay que alejarse más).
       var oldFov = C.camera.fov, fit = 20;
@@ -63,7 +78,7 @@ window.TT = window.TT || {};
       else A.playMusic('music_town', true);
       S = { scene: scene, lbl: lbl, fov: oldFov };
 
-      function after() { busy = false; say(hint()); }
+      function after() { busy = false; companion(); say(hint()); }
       // Hablar con una persona: guion de historia, elegir compañero, tienda o su frase.
       function talk(p) {
         var n = p.npc; busy = true; p.hop = 0.4;
@@ -77,10 +92,21 @@ window.TT = window.TT || {};
       function chest() { if (TT.Save.exists()) TT.Story.spot('chest', after, dress); else after(); }
       function building(id) {
         hub.bump(id); A.play('ui_select');
-        if (id === 'house') { busy = true; return chest(); }
-        if (id === 'smith') return talk(smith);
-        if (id === 'bar') return talk(inn);
-        var m = TT.Story.exit(); if (m) say('<b>Aldea del Paso</b><br>' + m); else busy = true;       // Story.exit cambia de escena si se puede salir
+        var b = hub.list[id], look = id === 'smith' ? at(smith) : id === 'bar' ? at(inn) : { x: b.g.position.x, z: id === 'gate' ? 12 : b.g.position.z };
+        walkTo(id, look, function () {
+          if (id === 'house') { busy = true; return chest(); }
+          if (id === 'smith') return talk(smith);
+          if (id === 'bar') return talk(inn);
+          var m = TT.Story.exit(); if (m) say('<b>Aldea del Paso</b><br>' + m); else busy = true;     // Story.exit cambia de escena si se puede salir
+        });
+      }
+      // Tocar a alguien: David se acerca primero (salvo que sea él mismo o quien le sigue).
+      function approach(p) {
+        if (p === david || p === follower) return talk(p);
+        if (p === smith || p === inn) return building(p === smith ? 'smith' : 'bar');
+        var id = Object.keys(mates).filter(function (k) { return mates[k] === p; })[0];
+        if (!id) return talk(p);
+        A.play('ui_select'); walkTo(id, at(p), function () { face(p, at(david)); talk(p); });
       }
       var ray = new THREE.Raycaster();
       C.bind($('game'), function (cx, cy) {
@@ -89,7 +115,7 @@ window.TT = window.TT || {};
         ray.setFromCamera({ x: ((cx - r.left) / r.width) * 2 - 1, y: -((cy - r.top) / r.height) * 2 + 1 }, C.camera);
         var h = ray.intersectObjects(picks, false)[0], o = h && h.object;
         if (!o) return;
-        if (o.userData.person) return talk(o.userData.person);
+        if (o.userData.person) return approach(o.userData.person);
         if (o.userData.hub) building(o.userData.hub);
       });
 
@@ -99,10 +125,18 @@ window.TT = window.TT || {};
       return function (raw) {
         time += raw;
         if (C.camera.aspect !== lastAsp) { lastAsp = C.camera.aspect; frame(); }
+        var dt = Math.min(raw, 0.1), davidMoves = false, mateMoves = null;
+        if (goal && !busy && !TT.Dialog.open && !TT.Menu.open) {
+          davidMoves = step(david, goal.queue, SPEED * dt);
+          if (!goal.queue.length) { var g = goal; goal = null; face(david, g.look); g.then(); }
+        }
+        if (follower && HM.follow(follower, david, trail, SPEED * 1.1 * dt)) mateMoves = follower;
         people.forEach(function (p) {                                                                  // reposo: respira, mira alrededor y rebota al ser tocado
-          var B = p.ch.P, t = time + p.k;
+          var B = p.ch.P, t = time + p.k, on = (p === david && davidMoves) || p === mateMoves;
+          if (p.back) { on = step(p, p.back, SPEED * dt); if (!p.back.length) { p.back = null; p.m.rotation.y = p.home.yaw; } }
           B.body.position.y = 0.34 + Math.sin(t * 2.4) * 0.012; B.head.rotation.y = Math.sin(t * 0.9) * 0.25;
           B.armL.rotation.x = Math.sin(t * 2) * 0.05; B.armR.rotation.x = -Math.sin(t * 2) * 0.05;
+          HM.pose(p, on, t);
           if (p.hop > 0) { p.hop -= raw; p.g.position.y = Math.sin(Math.PI * (1 - p.hop / 0.4)) * 0.15; if (p.hop <= 0) p.g.position.y = 0; }
         });
         hub.update(raw, time);

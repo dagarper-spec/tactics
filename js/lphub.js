@@ -11,7 +11,7 @@ window.TT = window.TT || {};
 
   // Casas y objetos viven en un plano 8 x 12 (x a la derecha, z hacia la cámara). Las puertas miran a +z.
   var L = { house: { x: 1.8, z: 1.8 }, bar: { x: 5.6, z: 1.7 }, smith: { x: 1.5, z: 7.7 }, gate: { x: 4, z: 10.4 }, plaza: { x: 3.2, z: 5.4 }, center: { x: 4, z: 5.4 },
-    david: { x: 1.8, z: 3.5, yaw: 0 }, tabernera: { x: 5.6, z: 3.6, yaw: 0 }, herrero: { x: 2.9, z: 9.2, yaw: 0.3 },
+    david: { x: 4, z: 6.4, yaw: 0 }, tabernera: { x: 5.6, z: 3.6, yaw: 0 }, herrero: { x: 2.9, z: 9.2, yaw: 0.3 },
     helen: { x: 5.6, z: 4.8, yaw: Math.PI / 2 }, marta: { x: 7.2, z: 4.6, yaw: -Math.PI / 2 }, clara: { x: 6.4, z: 5.9, yaw: Math.PI } };
 
   // Edificio con cimiento, vigas, tejado a cuatro aguas, puerta, ventanas y chimenea. o: w,d,h,wall,roof,roofH,beam
