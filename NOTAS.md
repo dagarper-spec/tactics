@@ -120,3 +120,8 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - `css/lowpoly.css` (paneles, botones, ficha, cola), `lowpoly2.css` (ventanas, diálogo, rótulos) y `lowpoly3.css` (iconos y paisaje del título). Solo con `html.lp` (lo pone `lpchar.js`); `?lp=0` vuelve al aspecto anterior. Marcos = SVG facetado como border-image.
 - Probado en Chromium móvil (390x780) con el HTML/CSS/JS reales sin three.js. Quedan en pixel los iconos de tipo de daño de la ficha (`TT.Icons`).
 - El mapa SVG y el kit Craftpix solo se usan ya con `?lp=0`.
+
+## v1206a — Escena Cero (clip inicial)
+- Al pulsar «Nueva partida» (tras confirmar el borrado) se reproduce el clip del usuario (`js/intro_scene.js` mundo 3D con render propio, `js/intro.js` guion/cámara/subtítulos, `css/intro.css`, `#intro` en index.html) y luego se abre la casa. Botón pequeño «Saltar» arriba a la derecha (fundido a negro de 0,3 s). Dura 39,6 s; libera el render al acabar. Si no hay WebGL o falla, pasa directo.
+- Usa el modelo del aldeano del juego (`TT.LPModels.traveler`). Subtítulos con los nombres del clip (TOM, MALAKOR): cambiar con el resto de la historia. Sonido del clip original desactivado (su `sound()` empezaba con `return`): sin audio hasta que haya.
+- Test: `node tools/intro_test.js` (THREE falso: fin natural, saltar, done una sola vez). Sin ver renderizado 3D real (three no carga en la nube); UI comprobada en Chromium.

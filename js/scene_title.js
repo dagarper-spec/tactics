@@ -15,7 +15,9 @@ window.TT = window.TT || {};
       nw.onclick = function () {
         TT.Audio.unlock();
         if (S.exists() && !armed) { armed = true; nw.textContent = 'Pulsa otra vez: se borra la partida'; return; }
-        S.fresh(); TT.Party.load(); TT.Audio.play('ui_confirm'); TT.Scenes.go('area', { id: 'house' });
+        S.fresh(); TT.Party.load(); TT.Audio.play('ui_confirm');
+        var go = function () { TT.Scenes.go('area', { id: 'house' }); };
+        if (TT.Intro && TT.Intro.available()) TT.Intro.play(go); else go();             // Escena Cero (con botón Saltar); sin WebGL pasa directo
       };
       $('hBat').onclick = function () { TT.Audio.unlock(); TT.Audio.play('ui_confirm'); TT.Scenes.go('battle'); };
     }
