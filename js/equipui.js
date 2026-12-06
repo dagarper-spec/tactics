@@ -77,7 +77,7 @@ window.TT = window.TT || {};
     var b = document.getElementById('eqBtn'); if (!b) return;
     function badge() { var r = TT.Run.cur(), n = 0; if (r && TT.Run.active()) r.party.forEach(function (id) { n += (TT.Party.get(id).sp || 0) + (TT.Party.get(id).pk || 0); }); var t = n ? 'Equipo ★' + n : 'Equipo'; if (b.textContent !== t) b.textContent = t; b.classList.toggle('pts', n > 0); }
     setInterval(badge, 400); badge();
-    b.addEventListener('click', function () { if (TT.Run.active() && !TT.Menu.open && !TT.Dialog.open) E.open(); });
+    b.addEventListener('click', function () { if (TT.Run.active() && !TT.Menu.open && !TT.VN.open) E.open(); });
   });
 })();
 // FIN DE ARCHIVO

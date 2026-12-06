@@ -16,7 +16,7 @@ require('./three_extra.js')(THREE);
 var a = require('assert'), log = [], tap = null;
 TT.Sprites = { shadow() { return { dispose() {} }; } }; TT.Audio = { play(n) { log.push(n); }, playMusic() {}, playThen() {} }; TT.HUD = { text(h) { log.push('hud'); }, buttons() {} };
 TT.Cam = { camera: { fov: 30, aspect: 0.5, updateProjectionMatrix() {} }, goal: new V(), target: new V(), bind(e, f) { tap = f; }, update() {}, minDist: 8, maxDist: 26 };
-TT.R = { makeScene: () => new Scene(), use() {} }; TT.Dialog = { play(l, done) { log.push('dlg:' + l[0].s.slice(0, 12)); done && done(); } }; TT.Menu = { card: () => '', show(o) { log.push('menu:' + o.title); o.buttons[o.buttons.length - 1].fn(); } }; TT.Cine = {}; TT.ShopUI = { open(cb) { log.push('shop'); cb(); } };
+TT.R = { makeScene: () => new Scene(), use() {} }; TT.VN = { open: false, play(id, l, done) { log.push('vn:' + id + ':' + l.length + ':' + l.map(x => x[0]).join('/')); done && done(); } }; TT.Menu = { card: () => '', show(o) { log.push('menu:' + o.title); o.buttons[o.buttons.length - 1].fn(); } }; TT.Cine = {}; TT.ShopUI = { open(cb) { log.push('shop'); cb(); } };
 TT.Run = { active: () => false, canPick: () => true, wake: false, finale: false }; TT.Memories = { react: () => false };
 a.ok(TT.Hub.handles('house') && TT.Hub.handles('bar') && TT.Hub.handles('village') && !TT.Hub.handles('map'));
 TT.Save.fresh && TT.Save.fresh();
@@ -29,7 +29,7 @@ var sc = new Scene(); TT.R.makeScene = () => sc; upd = root.enter({}); var all =
 a.equal(all.filter(o => o.userData.hub).length, 4); a.equal(all.filter(o => o.userData.person).length, 6);
 var run = n => { for (var i = 0; i < n; i++) upd(0.05); };
 all.forEach(o => { pick(o); run(120); });
-a.ok(log.some(l => l.indexOf('dlg:') === 0), 'hay diálogos');
+a.ok(log.indexOf('vn:forge:4:Tom/Joseph/Tom/Joseph') >= 0, 'escena de la herrería con 4 diálogos'); a.equal(log.filter(l => l.indexOf('vn:') === 0).length, 1, 'solo una vez');
 console.log(log.filter(l => l !== 'hud' && l !== 'ui_select').join(' | '));
 // Con compañero elegido: David anda hasta la salida y el compañero le sigue.
 TT.Run = { active: () => true, canPick: () => true, cur: () => ({ party: ['warrior', 'mage'] }), flag: () => 1 }; var out = 0; TT.Story.exit = () => { out++; return 'x'; };

@@ -15,7 +15,7 @@ global.window.innerWidth = 400; global.window.innerHeight = 800;
 var a = require('assert'), tap = null, goes = [];
 TT.Sprites = { shadow() { return { dispose() {} }; } }; TT.Audio = { play() {}, playMusic() {}, playThen() {} }; TT.HUD = { text() {}, buttons() {} };
 TT.Cam = { camera: { fov: 30, aspect: 0.5, updateProjectionMatrix() {} }, goal: new V(), target: new V(), bind(e, f) { tap = f; }, update() {}, pan() {}, minDist: 8, maxDist: 26 };
-var sc = new Scene(); TT.R = { makeScene: () => sc, use() {} }; TT.Dialog = {}; TT.Menu = {}; TT.Cine = {};
+var sc = new Scene(); TT.R = { makeScene: () => sc, use() {} }; TT.VN = {}; TT.Menu = {}; TT.Cine = {};
 TT.Save.fresh(); TT.Party.load(); TT.Run.start('archer'); var run = TT.Run.cur(); run.map = TT.RunMap.gen(5);
 var def = TT.Scenes.defs.map3d, upd = def.enter({}); a.equal(typeof upd, 'function'); upd(0.016);
 var picks = []; sc.traverse(o => { if (o.userData.node) picks.push(o); }); a.equal(picks.length, 20);

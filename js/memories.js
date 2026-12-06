@@ -38,22 +38,6 @@ window.TT = window.TT || {};
     ], done);
   };
 
-  // Frases nuevas de los NPC según los recuerdos que ya tienes: [recuerdos mínimos, nombre, tipo, texto].
-  var REACT = {
-    herrero: [[2, 'Herrero', 'herrero', 'Muchacho, esa armadura late. Mi padre decía que el acero forjado con un juramento no descansa.'],
-              [5, 'Herrero', 'herrero', 'Ya no tengo dudas. Ayudé a tu padre con el pacto y debí pararlo. Perdóname, David.']],
-    tabernera: [[3, 'Tabernera', 'posadera', 'Tu padre se sentaba en esa mesa. A veces juraría que sigue allí cuando cierro.'],
-                [6, 'Tabernera', 'posadera', 'Si es cierto lo que dices del paso... trae a tu padre a casa, hijo.']]
-  };
-  // Devuelve true si el NPC dice algo nuevo (una vez por recuerdo).
-  M.react = function (n, done) {
-    var m = TT.Save.data && TT.Save.data.meta ? TT.Save.data.meta.memories : 0, l = REACT[n.id], pick = null;
-    (l || []).forEach(function (r) { if (m >= r[0] && !F(n.id + '_' + r[0])) pick = r; });
-    if (!pick) return false;
-    F(n.id + '_' + pick[0], 1);
-    TT.Dialog.play([{ w: pick[1], t: pick[2], s: pick[3] }], done);
-    return true;
-  };
   M.count = MEM.length;
 })();
 // FIN DE ARCHIVO

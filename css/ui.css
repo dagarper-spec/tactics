@@ -80,4 +80,4 @@ body.scene-title #top { justify-content: flex-end; z-index: 6; }
 #fade.on { opacity: 1; pointer-events: auto; }
 /* FIN DE ARCHIVO */
 
-.qi canvas.lp, #dlgPic.lp { image-rendering: auto; }
+.qi canvas.lp { image-rendering: auto; }

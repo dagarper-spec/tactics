@@ -110,7 +110,7 @@ window.TT = window.TT || {};
       }
       var ray = new THREE.Raycaster();
       C.bind($('game'), function (cx, cy) {
-        if (busy || TT.Scenes.busy || TT.Dialog.open || TT.Menu.open || TT.Cine.open) return;
+        if (busy || TT.Scenes.busy || TT.VN.open || TT.Menu.open || TT.Cine.open) return;
         var r = $('game').getBoundingClientRect();
         ray.setFromCamera({ x: ((cx - r.left) / r.width) * 2 - 1, y: -((cy - r.top) / r.height) * 2 + 1 }, C.camera);
         var h = ray.intersectObjects(picks, false)[0], o = h && h.object;
@@ -126,7 +126,7 @@ window.TT = window.TT || {};
         time += raw;
         if (C.camera.aspect !== lastAsp) { lastAsp = C.camera.aspect; frame(); }
         var dt = Math.min(raw, 0.1), davidMoves = false, mateMoves = null;
-        if (goal && !busy && !TT.Dialog.open && !TT.Menu.open) {
+        if (goal && !busy && !TT.VN.open && !TT.Menu.open) {
           davidMoves = step(david, goal.queue, SPEED * dt);
           if (!goal.queue.length) { var g = goal; goal = null; face(david, g.look); g.then(); }
         }

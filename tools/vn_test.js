@@ -1,0 +1,39 @@
+// Prueba de las escenas de diálogo (js/vn.js) y de la herrería (js/vn_forge.js) con DOM, reloj y THREE simulados.
+global.window = global; global.TT = { Audio: { play() {} } };
+const deep = () => new Proxy(function () {}, { get: (t, k) => k === Symbol.toPrimitive ? () => 0 : deep(), apply: () => deep(), construct: () => deep(), set: () => true });
+global.THREE = new Proxy({}, { get: (t, k) => k === 'AdditiveBlending' ? 1 : function () { return deep(); } });
+const els = {}, el = id => els[id] || (els[id] = { id, style: {}, hidden: true, className: '', textContent: '', offsetWidth: 1, width: 128, height: 128, cls: new Set(),
+  classList: { add(c) { els[id].cls.add(c); }, remove(c) { els[id].cls.delete(c); }, toggle(c, on) { on ? els[id].cls.add(c) : els[id].cls.delete(c); } },
+  getContext: () => ({ clearRect() {}, drawImage() {} }), addEventListener(t, f) { els[id][t] = f; } });
+global.document = { getElementById: el }; global.innerWidth = 844; global.innerHeight = 390; global.devicePixelRatio = 2;
+let clock = 0, q = null; global.performance = { now: () => clock };
+global.requestAnimationFrame = f => { q = f; return 1; }; global.cancelAnimationFrame = () => { q = null; };
+const timers = []; global.setTimeout = (f, ms) => timers.push([clock + ms, f]);
+const a = require('assert'), fs = require('fs');
+['vn', 'vn_forge'].forEach(f => new Function(fs.readFileSync(__dirname + '/../js/' + f + '.js', 'utf8')).call(global));
+['vn', 'vnCv', 'vnPic', 'vnPicCv', 'vnRow', 'vnName', 'vnText', 'vnFade', 'vnAuto', 'vnSkip'].forEach(el);
+TT.VN.init();
+const tick = ms => { for (let t = 0; t < ms; t += 33) { clock += 33; if (q) { const f = q; q = null; f(clock); } timers.filter(x => x[0] <= clock).forEach(x => { timers.splice(timers.indexOf(x), 1); x[1](); }); } };
+const log = []; let disposed = 0;
+TT.LPPortrait = { get: t => { log.push('pic:' + t); return {}; } };
+TT.VNScenes.fake = { cast: { Tom: { type: 'traveler', side: 'L' }, Joseph: { type: 'herrero', side: 'R' } }, build: () => ({ w: 0, h: 0, resize() {}, update(t, who) { log.push('who:' + who); }, render() {}, dispose() { disposed++; } }) };
+
+// Flujo: 4 líneas, el cuadro salta de lado al cambiar de hablante, tocar completa el texto y luego avanza.
+let done = 0; TT.VN.play('fake', [['Tom', 'xxxxxx'], ['Joseph', 'xxxxxx'], ['Joseph', 'otra línea'], ['Tom', 'xxxxxx']], () => done++);
+a.equal(TT.VN.open, true); a.equal(els.vn.hidden, false); a.equal(els.vnName.textContent, 'Tom'); a.ok(/sideL/.test(els.vnRow.className) && /pop/.test(els.vnRow.className));
+els.vnText.textContent = ''; tick(100); a.ok(els.vnText.textContent.length > 0 && els.vnText.textContent.length < 6, 'escribe poco a poco: ' + els.vnText.textContent);
+const part = els.vnText.textContent; els.vn.click(); a.equal(els.vnText.textContent, part, 'un toque nada más empezar se ignora');
+tick(200); a.ok(els.vn.cls.has('full')); els.vn.click(); a.equal(els.vnName.textContent, 'Joseph'); a.ok(/sideR/.test(els.vnRow.className) && /pop/.test(els.vnRow.className), 'salta al otro lado');
+tick(1000); els.vn.click(); tick(200); a.ok(els.vnText.textContent.length < 10); els.vn.click(); a.equal(els.vnText.textContent, 'otra línea', 'un toque completa el texto'); a.ok(els.vn.cls.has('full')); a.ok(!/pop/.test(els.vnRow.className), 'mismo hablante: sin salto');
+tick(1000); els.vn.click(); a.equal(els.vnName.textContent, 'Tom'); a.ok(/sideL/.test(els.vnRow.className));
+tick(1000); els.vn.click(); a.equal(done, 0, 'aún con el fundido'); tick(400); a.equal(done, 1, 'done una vez'); a.equal(TT.VN.open, false); a.equal(disposed, 1, 'libera el render');
+tick(1000); a.equal(els.vn.hidden, true); a.ok(log.indexOf('who:Joseph') >= 0 && log.indexOf('pic:herrero') >= 0);
+// Saltar corta la escena y también avisa una sola vez.
+done = 0; TT.VN.play('fake', [['Tom', 'xxxxxx'], ['Joseph', 'xxxxxx']], () => done++); tick(100); els.vnSkip.click({ stopPropagation() {} }); els.vnSkip.click({ stopPropagation() {} }); tick(500); a.equal(done, 1); a.equal(disposed, 2);
+// Sin escena registrada (o si falla WebGL) se ven igualmente los diálogos; una narración no tiene lado.
+done = 0; TT.VN.play('no_existe', [['', 'Narración']], () => done++); a.equal(els.vnRow.className.indexOf('narr'), 0); tick(100); els.vn.click(); tick(100); els.vn.click(); tick(500); a.equal(done, 1);
+// La herrería real: se construye, anima y libera con el THREE simulado.
+TT.LPChar = { make: () => ({ g: {}, mats: [], P: { body: { position: {} }, head: { rotation: {} }, armL: { rotation: {} }, armR: { rotation: {} } } }) };
+const F = TT.VNScenes.forge, can = {}; a.deepEqual(Object.keys(F.cast), ['Tom', 'Joseph']); a.equal(F.cast.Tom.side, 'L'); a.equal(F.cast.Joseph.side, 'R');
+const S = F.build(can); S.resize(844, 390); for (let t = 0; t < 5; t += 0.1) { S.update(t, t < 2 ? 'Tom' : 'Joseph'); S.render(); } S.dispose();
+console.log('VN OK');

@@ -76,7 +76,7 @@ window.TT = window.TT || {};
       }
       var ray = new THREE.Raycaster();
       C.bind($('game'), function (cx, cy) {
-        if (busy || TT.Scenes.busy || TT.Menu.open || TT.Dialog.open || TT.Cine.open) return;
+        if (busy || TT.Scenes.busy || TT.Menu.open || TT.VN.open || TT.Cine.open) return;
         var r = $('game').getBoundingClientRect();
         ray.setFromCamera({ x: ((cx - r.left) / r.width) * 2 - 1, y: -((cy - r.top) / r.height) * 2 + 1 }, C.camera);
         var h = ray.intersectObjects(picks, false)[0]; if (h) pick(h.object.userData.node);

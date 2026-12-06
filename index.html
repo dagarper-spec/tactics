@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#14121F">
 <title>Tactics — El paso del río</title>
-<link rel="stylesheet" href="css/style.css?v=1206b">
-<link rel="stylesheet" href="css/ui.css?v=1206b">
-<link rel="stylesheet" href="css/dialog.css?v=1206b">
-<link rel="stylesheet" href="css/map.css?v=1206b">
-<link rel="stylesheet" href="css/menu.css?v=1206b">
-<link rel="stylesheet" href="css/hub.css?v=1206b">
-<link rel="stylesheet" href="css/cine.css?v=1206b">
-<link rel="stylesheet" href="css/intro.css?v=1206b">
-<link rel="stylesheet" href="css/lowpoly.css?v=1206b">
-<link rel="stylesheet" href="css/lowpoly2.css?v=1206b">
-<link rel="stylesheet" href="css/lowpoly3.css?v=1206b">
+<link rel="stylesheet" href="css/style.css?v=1206c">
+<link rel="stylesheet" href="css/ui.css?v=1206c">
+<link rel="stylesheet" href="css/vn.css?v=1206c">
+<link rel="stylesheet" href="css/map.css?v=1206c">
+<link rel="stylesheet" href="css/menu.css?v=1206c">
+<link rel="stylesheet" href="css/hub.css?v=1206c">
+<link rel="stylesheet" href="css/cine.css?v=1206c">
+<link rel="stylesheet" href="css/intro.css?v=1206c">
+<link rel="stylesheet" href="css/lowpoly.css?v=1206c">
+<link rel="stylesheet" href="css/lowpoly2.css?v=1206c">
+<link rel="stylesheet" href="css/lowpoly3.css?v=1206c">
 </head>
 <body>
 <canvas id="game"></canvas>
@@ -51,7 +51,7 @@
 </div>
 <div class="panel" id="queue"></div>
 <div class="panel" id="end" hidden></div>
-<div class="panel" id="dlg" hidden><canvas id="dlgPic" width="72" height="72"></canvas><div><div id="dlgName"></div><div id="dlgText"></div></div></div>
+<div id="vn" hidden><canvas id="vnCv"></canvas><div id="vnVig"></div><div class="vbar" id="vnTop"></div><div class="vbar" id="vnBot"></div><div id="vnRow"><div id="vnPic"><canvas id="vnPicCv" width="128" height="128"></canvas></div><div id="vnBox"><div id="vnName"></div><div id="vnText"></div><i id="vnGem"></i></div></div><div id="vnBtns"><button id="vnAuto">Auto</button><button id="vnSkip">Saltar</button></div><div id="vnFade"></div></div>
 <div class="panel" id="hud">
   <div id="info">Toca una unidad para seleccionarla. Arrastra para mover la cámara; pellizca o usa la rueda para el zoom.</div>
   <div class="btns" id="actions"></div>
@@ -66,103 +66,104 @@
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
 
-<script src="js/palette.js?v=1206b"></script>
-<script src="js/pack.js?v=1206b"></script>
-<script src="js/audio.js?v=1206b"></script>
-<script src="js/mapdata.js?v=1206b"></script>
-<script src="js/pixelart.js?v=1206b"></script>
-<script src="js/sprites.js?v=1206b"></script>
-<script src="js/terrain.js?v=1206b"></script>
-<script src="js/scenery.js?v=1206b"></script>
-<script src="js/particles.js?v=1206b"></script>
-<script src="js/balance.js?v=1206b"></script>
-<script src="js/skills.js?v=1206b"></script>
-<script src="js/units.js?v=1206b"></script>
-<script src="js/party.js?v=1206b"></script>
-<script src="js/perks.js?v=1206b"></script>
-<script src="js/relics.js?v=1206b"></script>
-<script src="js/run.js?v=1206b"></script>
-<script src="js/items.js?v=1206b"></script>
-<script src="js/runnodes.js?v=1206b"></script>
-<script src="js/encounters.js?v=1206b"></script>
-<script src="js/combat.js?v=1206b"></script>
-<script src="js/actions.js?v=1206b"></script>
-<script src="js/turns.js?v=1206b"></script>
-<script src="js/sheets.js?v=1206b"></script>
-<script src="js/sheet_warrior.js?v=1206b"></script>
-<script src="js/sheet_mage.js?v=1206b"></script>
-<script src="js/sheet_cleric.js?v=1206b"></script>
-<script src="js/sheet_crossbow.js?v=1206b"></script>
-<script src="js/sheet_soldier.js?v=1206b"></script>
-<script src="js/sheet_aldeana.js?v=1206b"></script>
-<script src="js/sheet_aldeano.js?v=1206b"></script>
-<script src="js/sheet_guardia.js?v=1206b"></script>
-<script src="js/sheet_herrero.js?v=1206b"></script>
-<script src="js/sheet_posadera.js?v=1206b"></script>
-<script src="js/sheet_archer.js?v=1206b"></script>
-<script src="js/sheet_sorcerer.js?v=1206b"></script>
-<script src="js/sheet_traveler.js?v=1206b"></script>
-<script src="js/art.js?v=1206b"></script>
-<script src="js/specs_h.js?v=1206b"></script>
-<script src="js/specs_e.js?v=1206b"></script>
-<script src="js/specs_p.js?v=1206b"></script>
-<script src="js/unitart.js?v=1206b"></script>
-<script src="js/unitview.js?v=1206b"></script>
-<script src="js/lpm_tomas.js?v=1206b"></script>
-<script src="js/lpm_guerrero.js?v=1206b"></script>
-<script src="js/lpm_base.js?v=1206b"></script>
-<script src="js/lpm_amigos.js?v=1206b"></script>
-<script src="js/lpm_lia.js?v=1206b"></script>
-<script src="js/lpfolk.js?v=1206b"></script>
-<script src="js/lpchar.js?v=1206b"></script>
-<script src="js/lpprops.js?v=1206b"></script>
-<script src="js/lpportrait.js?v=1206b"></script>
-<script src="js/unitview3d.js?v=1206b"></script>
-<script src="js/lphub.js?v=1206b"></script>
-<script src="js/icons.js?v=1206b"></script>
-<script src="js/fx.js?v=1206b"></script>
-<script src="js/badges.js?v=1206b"></script>
-<script src="js/queueui.js?v=1206b"></script>
-<script src="js/ai.js?v=1206b"></script>
-<script src="js/hud.js?v=1206b"></script>
-<script src="js/highlight.js?v=1206b"></script>
-<script src="js/impact.js?v=1206b"></script>
-<script src="js/anim.js?v=1206b"></script>
-<script src="js/playfx.js?v=1206b"></script>
-<script src="js/selection.js?v=1206b"></script>
-<script src="js/camera.js?v=1206b"></script>
-<script src="js/lookfx.js?v=1206b"></script>
-<script src="js/render.js?v=1206b"></script>
-<script src="js/save.js?v=1206b"></script>
-<script src="js/scenes.js?v=1206b"></script>
-<script src="js/dialog.js?v=1206b"></script>
-<script src="js/menu.js?v=1206b"></script>
-<script src="js/cine.js?v=1206b"></script>
-<script src="js/memories.js?v=1206b"></script>
-<script src="js/equipui.js?v=1206b"></script>
-<script src="js/story.js?v=1206b"></script>
-<script src="js/scene_title.js?v=1206b"></script>
-<script src="js/runmap.js?v=1206b"></script>
-<script src="js/mapart.js?v=1206b"></script>
-<script src="js/scene_map.js?v=1206b"></script>
-<script src="js/scene_battle.js?v=1206b"></script>
-<script src="js/areas.js?v=1206b"></script>
-<script src="js/groundpj.js?v=1206b"></script>
-<script src="js/areatex.js?v=1206b"></script>
-<script src="js/propspx.js?v=1206b"></script>
-<script src="js/propsin.js?v=1206b"></script>
-<script src="js/areaprops.js?v=1206b"></script>
-<script src="js/areaview.js?v=1206b"></script>
-<script src="js/walker.js?v=1206b"></script>
-<script src="js/scene_area.js?v=1206b"></script>
-<script src="js/hubwalk.js?v=1206b"></script>
-<script src="js/hubmove.js?v=1206b"></script>
-<script src="js/intro_scene.js?v=1206b"></script>
-<script src="js/intro.js?v=1206b"></script>
-<script src="js/scene_hub.js?v=1206b"></script>
-<script src="js/lpmap.js?v=1206b"></script>
-<script src="js/scene_map3d.js?v=1206b"></script>
-<script src="js/main.js?v=1206b"></script>
+<script src="js/palette.js?v=1206c"></script>
+<script src="js/pack.js?v=1206c"></script>
+<script src="js/audio.js?v=1206c"></script>
+<script src="js/mapdata.js?v=1206c"></script>
+<script src="js/pixelart.js?v=1206c"></script>
+<script src="js/sprites.js?v=1206c"></script>
+<script src="js/terrain.js?v=1206c"></script>
+<script src="js/scenery.js?v=1206c"></script>
+<script src="js/particles.js?v=1206c"></script>
+<script src="js/balance.js?v=1206c"></script>
+<script src="js/skills.js?v=1206c"></script>
+<script src="js/units.js?v=1206c"></script>
+<script src="js/party.js?v=1206c"></script>
+<script src="js/perks.js?v=1206c"></script>
+<script src="js/relics.js?v=1206c"></script>
+<script src="js/run.js?v=1206c"></script>
+<script src="js/items.js?v=1206c"></script>
+<script src="js/runnodes.js?v=1206c"></script>
+<script src="js/encounters.js?v=1206c"></script>
+<script src="js/combat.js?v=1206c"></script>
+<script src="js/actions.js?v=1206c"></script>
+<script src="js/turns.js?v=1206c"></script>
+<script src="js/sheets.js?v=1206c"></script>
+<script src="js/sheet_warrior.js?v=1206c"></script>
+<script src="js/sheet_mage.js?v=1206c"></script>
+<script src="js/sheet_cleric.js?v=1206c"></script>
+<script src="js/sheet_crossbow.js?v=1206c"></script>
+<script src="js/sheet_soldier.js?v=1206c"></script>
+<script src="js/sheet_aldeana.js?v=1206c"></script>
+<script src="js/sheet_aldeano.js?v=1206c"></script>
+<script src="js/sheet_guardia.js?v=1206c"></script>
+<script src="js/sheet_herrero.js?v=1206c"></script>
+<script src="js/sheet_posadera.js?v=1206c"></script>
+<script src="js/sheet_archer.js?v=1206c"></script>
+<script src="js/sheet_sorcerer.js?v=1206c"></script>
+<script src="js/sheet_traveler.js?v=1206c"></script>
+<script src="js/art.js?v=1206c"></script>
+<script src="js/specs_h.js?v=1206c"></script>
+<script src="js/specs_e.js?v=1206c"></script>
+<script src="js/specs_p.js?v=1206c"></script>
+<script src="js/unitart.js?v=1206c"></script>
+<script src="js/unitview.js?v=1206c"></script>
+<script src="js/lpm_tomas.js?v=1206c"></script>
+<script src="js/lpm_guerrero.js?v=1206c"></script>
+<script src="js/lpm_base.js?v=1206c"></script>
+<script src="js/lpm_amigos.js?v=1206c"></script>
+<script src="js/lpm_lia.js?v=1206c"></script>
+<script src="js/lpfolk.js?v=1206c"></script>
+<script src="js/lpchar.js?v=1206c"></script>
+<script src="js/lpprops.js?v=1206c"></script>
+<script src="js/lpportrait.js?v=1206c"></script>
+<script src="js/unitview3d.js?v=1206c"></script>
+<script src="js/lphub.js?v=1206c"></script>
+<script src="js/icons.js?v=1206c"></script>
+<script src="js/fx.js?v=1206c"></script>
+<script src="js/badges.js?v=1206c"></script>
+<script src="js/queueui.js?v=1206c"></script>
+<script src="js/ai.js?v=1206c"></script>
+<script src="js/hud.js?v=1206c"></script>
+<script src="js/highlight.js?v=1206c"></script>
+<script src="js/impact.js?v=1206c"></script>
+<script src="js/anim.js?v=1206c"></script>
+<script src="js/playfx.js?v=1206c"></script>
+<script src="js/selection.js?v=1206c"></script>
+<script src="js/camera.js?v=1206c"></script>
+<script src="js/lookfx.js?v=1206c"></script>
+<script src="js/render.js?v=1206c"></script>
+<script src="js/save.js?v=1206c"></script>
+<script src="js/scenes.js?v=1206c"></script>
+<script src="js/vn.js?v=1206c"></script>
+<script src="js/vn_forge.js?v=1206c"></script>
+<script src="js/menu.js?v=1206c"></script>
+<script src="js/cine.js?v=1206c"></script>
+<script src="js/memories.js?v=1206c"></script>
+<script src="js/equipui.js?v=1206c"></script>
+<script src="js/story.js?v=1206c"></script>
+<script src="js/scene_title.js?v=1206c"></script>
+<script src="js/runmap.js?v=1206c"></script>
+<script src="js/mapart.js?v=1206c"></script>
+<script src="js/scene_map.js?v=1206c"></script>
+<script src="js/scene_battle.js?v=1206c"></script>
+<script src="js/areas.js?v=1206c"></script>
+<script src="js/groundpj.js?v=1206c"></script>
+<script src="js/areatex.js?v=1206c"></script>
+<script src="js/propspx.js?v=1206c"></script>
+<script src="js/propsin.js?v=1206c"></script>
+<script src="js/areaprops.js?v=1206c"></script>
+<script src="js/areaview.js?v=1206c"></script>
+<script src="js/walker.js?v=1206c"></script>
+<script src="js/scene_area.js?v=1206c"></script>
+<script src="js/hubwalk.js?v=1206c"></script>
+<script src="js/hubmove.js?v=1206c"></script>
+<script src="js/intro_scene.js?v=1206c"></script>
+<script src="js/intro.js?v=1206c"></script>
+<script src="js/scene_hub.js?v=1206c"></script>
+<script src="js/lpmap.js?v=1206c"></script>
+<script src="js/scene_map3d.js?v=1206c"></script>
+<script src="js/main.js?v=1206c"></script>
 </body>
 </html>
 <!-- FIN DE ARCHIVO -->

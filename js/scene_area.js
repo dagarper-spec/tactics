@@ -75,7 +75,7 @@ window.TT = window.TT || {};
         });
       }
       C.bind($('game'), function (cx, cy) {
-        if (entering || TT.Scenes.busy || TT.Dialog.open || TT.Menu.open || TT.Cine.open) return;
+        if (entering || TT.Scenes.busy || TT.VN.open || TT.Menu.open || TT.Cine.open) return;
         var r = $('game').getBoundingClientRect();
         ray.setFromCamera({ x: ((cx - r.left) / r.width) * 2 - 1, y: -((cy - r.top) / r.height) * 2 + 1 }, C.camera);
         var h = ray.intersectObjects(picks, false)[0], o = h && h.object;
