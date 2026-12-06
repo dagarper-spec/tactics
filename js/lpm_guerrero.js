@@ -1,4 +1,4 @@
-// David con armadura (diseño del usuario, código original). Solo vista.
+// Tom con armadura de milicia (diseño del usuario, código original). Solo vista.
 window.TT = window.TT || {};
 TT.LPModels = TT.LPModels || {};
 (function () {
@@ -101,6 +101,7 @@ function crearTomasGuerrero(fight){
  });
  add(new T.ConeGeometry(.02,.05,4),skin,0,1.6,.127,head,k=>k.rotation.x=Math.PI/2);
  add(new T.BoxGeometry(.05,.01,.008),dark,0,1.565,.116,head);
+ [-1,1].forEach(s=>{add(new T.BoxGeometry(.03,.009,.012),dark,s*.02,1.582,.123,head,k=>k.rotation.z=-s*.1);add(new T.BoxGeometry(.02,.007,.011),dark,s*.043,1.575,.12,head,k=>k.rotation.z=-s*.35);});   // bigote fino
  head.children.forEach(c=>c.position.y-=1.43);head.position.set(0,1.43,0);upper.add(head);rig.head=head;
 
  // brazos: hombro → codo (manga remangada) ; el codo es hijo del hombro

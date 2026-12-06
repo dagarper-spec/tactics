@@ -5,12 +5,12 @@ global.THREE = new Proxy({}, { get: (t, k) => k === 'AdditiveBlending' ? 1 : fun
 const els = {}, el = id => els[id] || (els[id] = { id, style: {}, hidden: true, className: '', textContent: '', offsetWidth: 1, width: 128, height: 128, cls: new Set(),
   classList: { add(c) { els[id].cls.add(c); }, remove(c) { els[id].cls.delete(c); }, toggle(c, on) { on ? els[id].cls.add(c) : els[id].cls.delete(c); } },
   getContext: () => ({ clearRect() {}, drawImage() {} }), addEventListener(t, f) { els[id][t] = f; } });
-global.document = { getElementById: el }; global.innerWidth = 844; global.innerHeight = 390; global.devicePixelRatio = 2;
+global.document = { getElementById: el, createElement: () => deep() }; global.innerWidth = 844; global.innerHeight = 390; global.devicePixelRatio = 2;
 let clock = 0, q = null; global.performance = { now: () => clock };
 global.requestAnimationFrame = f => { q = f; return 1; }; global.cancelAnimationFrame = () => { q = null; };
 const timers = []; global.setTimeout = (f, ms) => timers.push([clock + ms, f]);
 const a = require('assert'), fs = require('fs');
-['vn', 'vn_forge'].forEach(f => new Function(fs.readFileSync(__dirname + '/../js/' + f + '.js', 'utf8')).call(global));
+['vn', 'vn_kit', 'vn_forge_env', 'vn_forge'].forEach(f => new Function(fs.readFileSync(__dirname + '/../js/' + f + '.js', 'utf8')).call(global));
 ['vn', 'vnCv', 'vnPic', 'vnPicCv', 'vnRow', 'vnName', 'vnText', 'vnFade', 'vnAuto', 'vnSkip'].forEach(el);
 TT.VN.init();
 const tick = ms => { for (let t = 0; t < ms; t += 33) { clock += 33; if (q) { const f = q; q = null; f(clock); } timers.filter(x => x[0] <= clock).forEach(x => { timers.splice(timers.indexOf(x), 1); x[1](); }); } };
@@ -33,7 +33,8 @@ done = 0; TT.VN.play('fake', [['Tom', 'xxxxxx'], ['Joseph', 'xxxxxx']], () => do
 // Sin escena registrada (o si falla WebGL) se ven igualmente los diálogos; una narración no tiene lado.
 done = 0; TT.VN.play('no_existe', [['', 'Narración']], () => done++); a.equal(els.vnRow.className.indexOf('narr'), 0); tick(100); els.vn.click(); tick(100); els.vn.click(); tick(500); a.equal(done, 1);
 // La herrería real: se construye, anima y libera con el THREE simulado.
-TT.LPChar = { make: () => ({ g: {}, mats: [], P: { body: { position: {} }, head: { rotation: {} }, armL: { rotation: {} }, armR: { rotation: {} } } }) };
-const F = TT.VNScenes.forge, can = {}; a.deepEqual(Object.keys(F.cast), ['Tom', 'Joseph']); a.equal(F.cast.Tom.side, 'L'); a.equal(F.cast.Joseph.side, 'R');
+const model = () => ({ group: { position: { set() {} }, rotation: {} }, mats: {}, rig: { upper: { position: {} }, head: { rotation: {} }, armR: { rotation: {} } } });
+TT.LPModels = { traveler: model, herrero: model };
+const F = TT.VNScenes.forge, can = {}; a.deepEqual(Object.keys(F.cast), ['Tom', 'Joseph']); a.equal(F.cast.Tom.type, 'traveler'); a.equal(F.cast.Joseph.type, 'herrero'); a.equal(F.cast.Tom.side, 'L'); a.equal(F.cast.Joseph.side, 'R');
 const S = F.build(can); S.resize(844, 390); for (let t = 0; t < 5; t += 0.1) { S.update(t, t < 2 ? 'Tom' : 'Joseph'); S.render(); } S.dispose();
 console.log('VN OK');

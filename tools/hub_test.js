@@ -11,7 +11,7 @@ global.THREE = { Vector3: V, Group: O, Scene, Mesh: class extends O { constructo
 var els = {}, el = id => els[id] || (els[id] = { id, style: {}, textContent: '', innerHTML: '', appendChild(c) { }, parentNode: null, getBoundingClientRect() { return { left: 0, top: 0, width: 400, height: 800 }; } });
 global.document = { getElementById: el, createElement: () => ({ style: {}, appendChild() {}, parentNode: null }), body: { appendChild(c) { c.parentNode = { removeChild() {} }; } } };
 global.window.innerWidth = 400; global.window.innerHeight = 800;
-['palette', 'mapdata', 'balance', 'skills', 'party', 'perks', 'relics', 'save', 'encounters', 'units', 'lpm_tomas', 'lpm_guerrero', 'lpm_base', 'lpm_amigos', 'lpm_lia', 'lpfolk', 'lpchar', 'lpprops', 'lphub', 'areas', 'scenes', 'story', 'hubwalk', 'hubmove', 'scene_hub'].forEach(f => { try { require('../js/' + f + '.js'); } catch (e) { console.log('carga', f, e.message); throw e; } });
+['palette', 'mapdata', 'balance', 'skills', 'party', 'perks', 'relics', 'save', 'encounters', 'units', 'lpm_tomas', 'lpm_guerrero', 'lpm_base', 'lpm_amigos', 'lpm_lia', 'lpm_ann', 'lpm_joseph', 'lpfolk', 'lpchar', 'lpprops', 'lphub', 'areas', 'scenes', 'story', 'hubwalk', 'hubmove', 'scene_hub'].forEach(f => { try { require('../js/' + f + '.js'); } catch (e) { console.log('carga', f, e.message); throw e; } });
 require('./three_extra.js')(THREE);
 var a = require('assert'), log = [], tap = null;
 TT.Sprites = { shadow() { return { dispose() {} }; } }; TT.Audio = { play(n) { log.push(n); }, playMusic() {}, playThen() {} }; TT.HUD = { text(h) { log.push('hud'); }, buttons() {} };
