@@ -1,7 +1,7 @@
 // Modelos low poly de personajes: un rig de piezas con pivotes (piernas, cuerpo, cabeza, brazos) y accesorios por tipo. Solo vista.
 window.TT = window.TT || {};
 // Interruptor del estilo low poly: ?lp=0 lo apaga (vuelve al pixel art) y ?lp=1 lo enciende; se recuerda en localStorage.
-(function () { var m = /[?&]lp=([01])/.exec(location.search), v = null; try { if (m) localStorage.setItem('tt_lp', m[1]); v = localStorage.getItem('tt_lp'); } catch (e) { v = m ? m[1] : null; } TT.LP = v !== '0'; })();
+(function () { var m = /[?&]lp=([01])/.exec(location.search), v = null; try { if (m) localStorage.setItem('tt_lp', m[1]); v = localStorage.getItem('tt_lp'); } catch (e) { v = m ? m[1] : null; } TT.LP = v !== '0'; if (TT.LP && window.document && document.documentElement) document.documentElement.classList.add('lp'); })();
 (function () {
   var SKIN = 0xe0b48a;
   // Tipos: colores de armadura/pantalón/adorno y escala. h = altura de vuelo (hechicero flota).

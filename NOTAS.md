@@ -115,3 +115,8 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - Pueblo: David empieza en el centro y camina al destino tocado (`js/hubwalk.js` rutas y paradas, `js/hubmove.js` pasos/seguimiento); la acción ocurre al llegar. El compañero elegido le sigue; si se cambia, el anterior vuelve a su sitio.
 - Sin ver con three.js real (visor aproximado). `tools/three_extra.js` amplía el THREE falso de las pruebas.
 - PENDIENTE del usuario: HTML con animaciones de habilidades (funciones sobre pivotes, progreso 0..1, ids de `skills.js`). Enemigos aún con el modelo antiguo.
+
+## v1205c — Menús low poly
+- `css/lowpoly.css` (paneles, botones, ficha, cola), `lowpoly2.css` (ventanas, diálogo, rótulos) y `lowpoly3.css` (iconos y paisaje del título). Solo con `html.lp` (lo pone `lpchar.js`); `?lp=0` vuelve al aspecto anterior. Marcos = SVG facetado como border-image.
+- Probado en Chromium móvil (390x780) con el HTML/CSS/JS reales sin three.js. Quedan en pixel los iconos de tipo de daño de la ficha (`TT.Icons`).
+- El mapa SVG y el kit Craftpix solo se usan ya con `?lp=0`.

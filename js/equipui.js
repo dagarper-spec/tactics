@@ -13,7 +13,7 @@ window.TT = window.TT || {};
 
   var E = TT.EquipUI = {};
   // Icono del kit (hoja 16 px, ampliada x2): [columna, fila].
-  function ic(c, r, cls) { return '<span class="kic ' + (cls || '') + '" style="background-position:-' + c * 32 + 'px -' + r * 32 + 'px"></span>'; }
+  function ic(c, r, cls) { return '<span class="kic k' + c + '-' + r + ' ' + (cls || '') + '" style="background-position:-' + c * 32 + 'px -' + r * 32 + 'px"></span>'; }
   function skIcon(id) { var k = TT.Skills[id] || {}; return k.kind === 'taunt' || id === 'shield' ? [1, 8] : k.heal || k.kind === 'heal' ? [4, 7] : k.type === 'pierce' ? [3, 8] : k.stat === 'mag' || k.type === 'fire' || k.type === 'ice' ? [4, 8] : [0, 8]; }
   var SEL = null;
   // Menú Equipo: pestañas por héroe, ranuras de arma/armadura y árbol de habilidades (nodos del kit: oscuro = activa, claro = disponible, candado = sin puntos).
