@@ -7,6 +7,7 @@
 - Tests (scratchpad): smoke6.js (batalla), verify.js, area_smoke.js. Cada uno acaba en "TODO OK".
 
 ## Historia
+(NOMBRES NUEVOS, 6-dic: ver sección «Nombres y plan de personajes» al final; esta historia aún usa los antiguos.)
 David (= guerrero, armadura de su padre, quiere ver una feria de caballos), Helen (arquera) y Marta (maga) son atacados por bandidos en el camino y se unen. En la 2ª batalla se une Clara (clériga). Ids internos: warrior/archer/mage/cleric.
 Prólogo por defecto: casa de David (armadura + cofre) → ponerse la armadura → madre da consejo → taberna con rumores de bandidos → se abre salida sur → batalla 1 (David+Helen+Marta) → batalla 2 con Clara.
 
@@ -128,3 +129,16 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - **v1206b: sustituido por el clip nuevo (con música y más detalle).** Se regeneran `js/intro_scene.js` (mundo: aldea, reloj colosal, torre y Malakor, espada, partículas con textura `dot`, que se libera en `dispose`) y `js/intro.js` (END=41 s). Misma activación y botón «Saltar».
 - Música: `audio/music_intro.mp3` (43 s, extraída del clip). `new Audio` reutilizado y precargado desde el título (`TT.Intro.preload()`); volumen 1 con el mismo fundido final que el clip (desde 38,4 s); respeta el interruptor de Sonido (`TT.Audio.enabled===false` → muted); si el MP3 tarda en arrancar se coloca en el punto del clip (`playing` → `currentTime`); al saltar se apaga en 0,3 s junto al velo negro; se pausa al acabar.
 - Test ampliado (`Audio` y `createElement` falsos): duración ≈41 s, música una vez y parada al final, mute, saltar.
+
+## Nombres y plan de personajes (6-dic) — SOLO ANOTADO, aún no cambiado en el código
+- Nombres nuevos (cuidado: «Helen» pasa a ser otro personaje): David → **Tom** (`warrior`/`traveler`), Helen → **John** (`archer`), Marta → **Helen** (`mage`), Clara → **Martha** (`cleric`), Tabernera → **Ann**, Herrero → **Joseph**. Los ids internos (`warrior/archer/mage/cleric`) no cambian. Hacer el cambio en un solo paso (textos de `story.js`, menús, cine/recuerdos, subtítulos del clip TOM/MALAKOR, rótulos del hub) para no mezclar nombres.
+- Cada uno de los 4 de batalla (Tom, John, Helen, Martha) tiene dos juegos de ropa y animaciones:
+  - Ropa de pueblo + animación de andar → HECHO (los 4).
+  - Ropa de batalla + una animación por habilidad y otra por ataque normal. Hay 3 versiones según suban de nivel → Tom ya tiene la primera (confirmar con el usuario si es ropa, animaciones o ambas); falta el resto de Tom (niveles 2 y 3) y todo John, Helen y Martha.
+- HECHO: modelos de pueblo de los 4 + Tom con armadura, caminar en el hub, clip inicial con música.
+- POR HACER:
+  - Ann y Joseph como personajes con detalle (hoy son modelos sencillos `herrero`/`posadera` de `TT.LPChar`).
+  - Enemigos nuevos con todas sus animaciones de habilidades (hoy usan el modelo antiguo).
+  - Escenas de diálogo de historia.
+  - Animaciones de habilidades del usuario (HTML pendiente): una función por habilidad `animar_xxx(rig, p)`, p 0..1, solo giros de pivotes, empieza y acaba en reposo; ataque normal incluido.
+  - Cambio de nombres e historia (arriba).
