@@ -8,6 +8,7 @@ window.TT = window.TT || {};
     three: false,
     enter: function () {
       var S = TT.Save; S.load(); TT.Party.load(); armed = false;
+      if (TT.Intro) TT.Intro.preload();
       var cont = $('hCont'), nw = $('hNew');
       cont.disabled = !S.exists(); nw.textContent = 'Nueva partida';
       $('hSave').textContent = S.summary();

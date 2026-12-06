@@ -1,4 +1,4 @@
-// Escena Cero (clip inicial, diseño del usuario): mundo 3D propio (suelo, aldea, reloj colosal, Malakor, espada, partículas). Solo vista.
+// Escena Cero (clip inicial, diseño del usuario): mundo 3D propio (suelo, aldea, reloj colosal, torre y Malakor, espada, partículas). Solo vista.
 // build(canvas) crea un render y una escena nuevos; el que llama los libera con dispose().
 window.TT = window.TT || {};
 (function () {
@@ -59,14 +59,18 @@ mesh(new T.BoxGeometry(70,9,3),stoneD,0,4.5,6,fort);
  mesh(new T.BoxGeometry(.9,1.4,.2),MB(0xff8a30),x,h*.7,3.5,fort,k=>k.castShadow=false);});
 
 // Malakor, el Cronomante de Ceniza
-const MK=new T.Group();MK.position.set(0,30.4,-72);scene.add(MK);const robe=MS(0x4a4856,{emissive:0x3a1c0a,emissiveIntensity:1}),eyeM=MB(0xff7a1c);
+const MK=new T.Group();MK.position.set(-19,28.6,-70);scene.add(MK);const robe=MS(0x4a4856,{emissive:0x3a1c0a,emissiveIntensity:1}),eyeM=MB(0xff7a1c);
 mesh(new T.CircleGeometry(8,24),new T.MeshBasicMaterial({color:0xff6a18,transparent:true,opacity:.3,depthWrite:false,blending:T.AdditiveBlending}),0,5,-2,MK,k=>{k.castShadow=false;k.receiveShadow=false;});
 mesh(new T.ConeGeometry(1.8,5.2,7),robe,0,2.6,0,MK);mesh(new T.IcosahedronGeometry(1.25,0),robe,0,5,0,MK,k=>k.scale.y=.7);
-mesh(new T.ConeGeometry(1.15,2.4,6),robe,0,6.6,-.1,MK,k=>k.rotation.x=.25);mesh(new T.IcosahedronGeometry(.8,0),MS(0x050505),0,6,.55,MK);
-[-1,1].forEach(s=>{mesh(new T.IcosahedronGeometry(.13,0),eyeM,s*.3,6.1,1.2,MK);mesh(new T.ConeGeometry(.55,2.6,5),robe,s*1.5,4,.8,MK,k=>{k.rotation.x=1.2;k.rotation.z=-s*.2;});});
+mesh(new T.SphereGeometry(1.2,8,6),robe,0,6.45,-.15,MK,k=>k.scale.set(1,1.1,1.05));mesh(new T.TorusGeometry(.88,.24,5,10),robe,0,6.1,.6,MK);mesh(new T.IcosahedronGeometry(.8,0),MS(0x050505),0,6,.55,MK);
+[-1,1].forEach(s=>{mesh(new T.IcosahedronGeometry(.13,0),eyeM,s*.3,6.1,1.36,MK);mesh(new T.ConeGeometry(.55,2.6,5),robe,s*1.5,4,.8,MK,k=>{k.rotation.x=1.2;k.rotation.z=-s*.2;});});
 mesh(new T.CylinderGeometry(.12,.12,9,5),MS(0x3a2a1a),2,4.5,1.6,MK);mesh(new T.IcosahedronGeometry(.45,0),eyeM,2,9.2,1.6,MK);
 for(let i=0;i<10;i++)mesh(new T.IcosahedronGeometry(.12+rnd()*.15,0),MS(0x77747a),(rnd()-.5)*5,1+rnd()*6,(rnd()-.5)*3,MK);
-const mkLight=new T.PointLight(0xffa060,0,60);mkLight.position.set(0,36,-64);scene.add(mkLight);
+const TW=new T.Group();TW.position.set(-19,0,-70);scene.add(TW);   // torre de Malakor, junto al reloj
+mesh(new T.CylinderGeometry(4.2,5.4,27,8),stoneD,0,13.5,0,TW);mesh(new T.CylinderGeometry(5.4,4.4,1.6,8),stoneD,0,27.8,0,TW);
+[-1,1].forEach(s=>mesh(new T.BoxGeometry(.9,1.4,.2),MB(0xff8a30),s*1.6,18,4.2,TW,k=>k.castShadow=false));
+for(let i=0;i<8;i++){const an=i*Math.PI/4;mesh(new T.BoxGeometry(1.2,1.4,1.2),stoneD,Math.sin(an)*4.8,29.3,Math.cos(an)*4.8,TW);}
+const mkLight=new T.PointLight(0xffa060,0,60);mkLight.position.set(-19,35,-61);scene.add(mkLight);
 
 // espada del mismo metal que el reloj
 const sword=new T.Group(),steel=MS(0x8d9296,{roughness:.5,metalness:.4}),veinM=MS(0xe8b64a,{emissive:0xe8b64a,emissiveIntensity:.8});
@@ -85,12 +89,13 @@ const tomLight=new T.PointLight(0xffe0b0,0,9);tomLight.position.set(0,2.6,.3);he
 const N=500,sp=new Float32Array(N*3),p0=[],tg=[],dl=[];
 for(let i=0;i<N;i++){const a=rnd()*6.28,r=.4+rnd()*3.2;p0.push([Math.cos(a)*r,.03,Math.sin(a)*r-.6]);tg.push([(rnd()-.5)*.5,.1+rnd()*.3,-rnd()*1.6]);dl.push(rnd());}
 const sandGeo=new T.BufferGeometry();sandGeo.setAttribute('position',new T.BufferAttribute(sp,3));
-const sandPts=new T.Points(sandGeo,new T.PointsMaterial({color:0xe8b64a,size:.07,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));sandPts.frustumCulled=false;scene.add(sandPts);
+const dot=(()=>{const cn=document.createElement('canvas');cn.width=cn.height=64;const g2=cn.getContext('2d'),gr=g2.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.55,'rgba(255,255,255,.85)');gr.addColorStop(1,'rgba(255,255,255,0)');g2.fillStyle=gr;g2.fillRect(0,0,64,64);return new T.CanvasTexture(cn);})();
+const sandPts=new T.Points(sandGeo,new T.PointsMaterial({color:0xe8b64a,map:dot,size:.12,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));sandPts.frustumCulled=false;scene.add(sandPts);
 const M2=220,ap=new Float32Array(M2*3);for(let i=0;i<M2;i++){ap[i*3]=(rnd()-.5)*30;ap[i*3+1]=rnd()*9;ap[i*3+2]=-14+rnd()*28;}
 const ashGeo=new T.BufferGeometry();ashGeo.setAttribute('position',new T.BufferAttribute(ap,3));
-scene.add(new T.Points(ashGeo,new T.PointsMaterial({color:0x9a9690,size:.05,transparent:true,opacity:.7,depthWrite:false})));
+scene.add(new T.Points(ashGeo,new T.PointsMaterial({color:0x9a9690,map:dot,size:.09,transparent:true,opacity:.7,depthWrite:false})));
     return { R, scene, cam, look, hemi, moon, warm, goldL, hero, rig, tm, tomLight, sword, veinM, sandPts, sandGeo, sp, N, p0, tg, dl, ashGeo, ap, M2, MK, mkLight, eyeM,
-      dispose: function () { scene.traverse(function (o) { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); R.dispose(); if (R.forceContextLoss) R.forceContextLoss(); } };
+      dispose: function () { scene.traverse(function (o) { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); dot.dispose(); R.dispose(); if (R.forceContextLoss) R.forceContextLoss(); } };
   }
   TT.IntroScene = { build: build };
 })();
