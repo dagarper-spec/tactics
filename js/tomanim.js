@@ -3,7 +3,7 @@
 // make(scene, view) -> { start(id), update(dt), cancel(), busy } . Solo vista: el daño y los números los sigue poniendo TT.PlayFX en selection.js.
 window.TT = window.TT || {};
 (function () {
-  var CHN = ['hy', 'hz', 'hry', 'urx', 'ury', 'urz', 'upy', 'hdx', 'hdy', 'hdz', 'alx', 'alz', 'arx', 'arz', 'elx', 'erx', 'lgl', 'lgr', 'kl', 'kr', 'anl', 'anr', 'swr'];
+  var CHN = ['hy', 'hz', 'hrx', 'hry', 'urx', 'ury', 'urz', 'upy', 'hdx', 'hdy', 'hdz', 'alx', 'alz', 'arx', 'arz', 'elx', 'erx', 'lgl', 'lgr', 'kl', 'kr', 'anl', 'anr', 'swr'];
   var CRUCE = Math.PI * 4;
   function zero() { var o = {}; CHN.forEach(function (c) { o[c] = 0; }); return o; }
   function clamp(x) { return Math.min(1, Math.max(0, x)); }
@@ -34,8 +34,16 @@ window.TT = window.TT || {};
         { d: 0.3, p: { hdx: -0.1, hdz: 0.12, urx: -0.05, arx: -1, erx: -1.2 } }, { d: 0.4, p: {} }],
       ev: [[0.05, 'taunt']] }                                      // sin signo de exclamación: solo anillos dorados y destellos
   };
+  // Caída (del laboratorio): retroceso, las rodillas ceden y cae de espaldas; se queda en el suelo (hold).
+  ANIM.death = { items: null, hold: true,
+    keys: [{ d: 0.22, e: 'out', p: { urx: -0.3, hdx: -0.3, hz: -0.15, arx: 0.2, alx: 0.2, hy: -0.04 } },
+      { d: 0.5, p: { urx: 0.15, hdx: 0.35, hy: -0.5, kl: 1.5, kr: 1.45, hz: -0.1, alx: 0.3, arx: 0.3, elx: -0.3, erx: -0.3 } },
+      { d: 0.65, e: 'in', p: { hrx: -1.5, hy: 0.22, hz: -0.4, hdx: -0.2, lgl: 0.1, lgr: 0.05, kl: 0.5, kr: 0.7, alz: 0.6, arz: -0.6 } },
+      { d: 0.3, e: 'out', p: { hrx: -1.57, hy: 0.22, hz: -0.4, hdx: -0.1, lgl: 0.1, lgr: 0.05, kl: 0.3, kr: 0.5, alz: 0.7, arz: -0.7 } }],
+    ev: [[1.34, 'dust']] };
   // Cuándo se ven los números de daño (s) y cuánto dura la acción (s, con la espada ya guardada).
   var HIT = { slash: 0.43, whirl: 1.0, shield: 0.48, taunt: 0.3 };
+  var DIE = 2.3;                                                   // caída 1,67 s + un rato en el suelo antes de encogerse
   function total(id) { var t = 0; ANIM[id].keys.forEach(function (k) { t += k.d; }); return t; }
 
   TT.TomAnim = {
@@ -43,6 +51,7 @@ window.TT = window.TT || {};
     has: function (id) { return !!ANIM[id]; },
     delay: function (id) { return HIT[id]; },
     dur: function (id) { return total(id) + 0.4; },
+    dieTime: DIE,
 
     make: function (scene, view) {
       var T = THREE, V = T.Vector3, r = view.ch.raw, ks = view.ch.ks, ch = view.ch.g, fx = TT.TomFX.make(scene, view), A = { busy: false };
@@ -51,7 +60,7 @@ window.TT = window.TT || {};
       var front = new T.Object3D(); front.position.set(0.02, 1.33, 0.47); front.rotation.y = Math.PI; r.upper.add(front);
       var hand = new T.Object3D(); hand.position.set(0, -0.25, 0.05); r.elbowR.add(hand);
       var items = { sword: { obj: r.sword, sock: r.vaina, home: r.vaina, fl: null }, shield: { obj: r.shield, sock: r.escudoBack, home: r.escudoBack, fl: null } };
-      var pw = new V(), qw = new T.Quaternion(), P = zero(), act = null;
+      var pw = new V(), qw = new T.Quaternion(), P = zero(), act = null, hold = null;
 
       // Vuelo suave de un objeto a otro soporte (sale conservando su sitio en el mundo; así no se duplica).
       function mount(it, sock, dur, arc) {
@@ -74,17 +83,17 @@ window.TT = window.TT || {};
       var EV = {
         trailOn: function () { fx.estela(true); }, trailOff: function () { fx.estela(false); }, hit: function () { fx.golpe(); },
         whirlOn: function () { fx.remolino(false); }, whirlOff: function () { fx.remolino(true); },
-        bash: function () { fx.escudo(); }, shieldHome: function () { mount(items.shield, items.shield.home, 0.4, 0.35); }, taunt: function () { fx.provocar(); }
+        bash: function () { fx.escudo(); }, shieldHome: function () { mount(items.shield, items.shield.home, 0.4, 0.35); }, taunt: function () { fx.provocar(); }, dust: function () { fx.muerte(); }
       };
 
       // Aplica los canales a los pivotes originales del modelo (lados del usuario). hy/hz se pasan a unidades del juego.
       function apply(p) {
-        ch.position.set(0, p.hy * ks, p.hz * ks); ch.rotation.y = p.hry;
+        ch.position.set(0, p.hy * ks, p.hz * ks); ch.rotation.set(p.hrx, p.hry, 0);
         r.upper.rotation.set(p.urx, p.ury, p.urz); r.upper.position.y = p.upy; r.head.rotation.set(p.hdx, p.hdy, p.hdz);
         r.armL.rotation.set(p.alx, 0, p.alz); r.armR.rotation.set(p.arx, 0, p.arz); r.elbowL.rotation.x = p.elx; r.elbowR.rotation.x = p.erx;
         r.legL.rotation.x = p.lgl; r.legR.rotation.x = p.lgr; r.kneeL.rotation.x = p.kl; r.kneeR.rotation.x = p.kr; r.ankleL.rotation.x = p.anl; r.ankleR.rotation.x = p.anr; hand.rotation.x = p.swr;
       }
-      function rest() { ch.position.set(0, 0, 0); ch.rotation.y = 0; r.upper.rotation.set(0, 0, 0); r.upper.position.y = 0; hand.rotation.x = 0; }
+      function rest() { hold = null; ch.position.set(0, 0, 0); ch.rotation.set(0, 0, 0); r.upper.rotation.set(0, 0, 0); r.upper.position.y = 0; hand.rotation.x = 0; }
 
       // Empieza la habilidad: espada o escudo salen hacia su sitio de combate.
       A.start = function (id) {
@@ -93,15 +102,20 @@ window.TT = window.TT || {};
         if (d.items === 'sword') mount(items.sword, hand, 0.22, 0.1); else if (d.items === 'shield') mount(items.shield, front, 0.3, 0.35);
         A.busy = true;
       };
-      // Cancelar (la unidad cae): todo a su sitio y sin efectos.
+      // Cancelar: todo a su sitio y sin efectos.
       A.cancel = function () { act = null; A.busy = false; fx.clear(); homeNow(); rest(); };
+      // Morir: espada y escudo vuelven a su sitio mientras cae; el cuerpo se queda tumbado.
+      A.die = function () {
+        var d = ANIM.death; fx.clear(); P = zero(); homeAll(0.4);
+        act = { d: d, t: 0, from: zero(), poses: d.keys.map(function (k) { return Object.assign(zero(), k.p); }), ev: d.ev.map(function (e) { return { t: e[0], fn: EV[e[1]], done: false }; }), end: total('death') };
+      };
       A.update = function (dt, time) {
         fly(dt); fx.update(dt, time);
-        if (!act) return;
+        if (!act) { if (hold) apply(hold); return; }
         var k = act.d.keys, a = act; a.t += dt;
         var acc = 0, i = 0; for (; i < k.length; i++) { if (a.t < acc + k[i].d) break; acc += k[i].d; }
         a.ev.forEach(function (e) { if (!e.done && a.t >= e.t) { e.done = true; e.fn(); } });
-        if (i >= k.length) { act = null; rest(); homeAll(0.35); fx.estela(false); fx.torbellino(false); return; }   // fin: el juego recupera la postura de reposo (el último fotograma es la base)
+        if (i >= k.length) { if (a.d.hold) { hold = a.poses[k.length - 1]; act = null; apply(hold); return; } act = null; rest(); homeAll(0.35); fx.estela(false); fx.torbellino(false); return; }   // fin: el juego recupera la postura de reposo (el último fotograma es la base)
         var prev = i ? a.poses[i - 1] : a.from, nxt = a.poses[i], u = (EASE[k[i].e] || ease)((a.t - acc) / k[i].d);
         CHN.forEach(function (c) { P[c] = prev[c] + (nxt[c] - prev[c]) * u; });
         apply(P);

@@ -93,6 +93,7 @@ window.TT = window.TT || {};
       fx.provocar = function () { for (var k = 0; k < 3; k++) fx.ring({ y: 1.75 + k * 0.1, s0: 0.25, s1: 1.5 + k * 0.2, dur: 0.9, color: 0xffd36a, delay: k * 0.22 }); chispas(0, 1.8, 0.1, 22, 2.4, 0xffe08a); };
       fx.remolino = function (fin) { fx.estela(!fin); fx.torbellino(!fin); fx.ring({ y: 0.05, s0: fin ? 0.8 : 0.5, s1: fin ? 3 : 2.2, dur: fin ? 0.6 : 0.5, color: 0xd9c9a0 }); };
 
+      fx.muerte = function () { polvoRadial(0, -0.9, 30, 2.8, 0xa89a7a, 0.6); fx.ring({ y: 0.05, z: -0.9, s0: 0.3, s1: 2.2, dur: 0.6, color: 0xa89a7a }); hojasRadial(0, -0.9, 5, 2); };
       fx.bind = function (raw) { rig = raw; };
       fx.update = function (dt, t) {
         g.rotation.y = view.yaw;

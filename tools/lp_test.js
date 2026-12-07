@@ -23,7 +23,7 @@ a.equal(view.picks.length, 8); step(5);
 a.ok(view.items[0].tom && TT.TomAnim.live, 'Tom con motor propio'); a.ok(!view.items[1].tom, 'solo Tom');
 ['slash', 'whirl', 'shield', 'taunt'].forEach(id => { a.ok(TT.Anim.delay(id, u0) === TT.TomAnim.delay(id), id); view.attack(u0, id); a.ok(view.busy() && view.items[0].tom.active, id); step(Math.ceil(TT.TomAnim.dur(id) / 0.016) + 5); a.ok(!view.busy() && !view.items[0].tom.active, id + ' fin'); });
 a.ok(!/aviso|!\s*['"]/.test(require('fs').readFileSync(__dirname + '/../js/tomfx.js', 'utf8').replace(/'[^']*!=[^']*'/g, '')), 'sin signo de exclamación');
-view.attack(u0, 'whirl'); step(30); view.kill(u0); a.ok(!view.items[0].tom.active, 'cancelar al caer');
+view.attack(u0, 'whirl'); step(30); view.kill(u0); a.ok(view.items[0].tom.active, 'Tom cae con su animación'); step(60); step(Math.ceil(TT.TomAnim.dieTime / 0.016)); a.equal(view.items[0].group.visible, false, 'Tom desaparece tras caer');
 var done = 0; view.moveAlong(u0, [{ x: 4, y: 6 }, { x: 4, y: 5 }], () => done++); step(80); a.equal(done, 1);
 view.flash(TT.Units.list[4]); step(30); view.kill(TT.Units.list[5]); step(90); a.equal(view.items[5].group.visible, false);
 var sc = new THREE.Group(), hb = TT.LPHub.build(sc); ['house', 'smith', 'bar', 'gate'].forEach(k => { a.ok(hb.list[k].pick.userData.hub === k, k); hb.bump(k); });

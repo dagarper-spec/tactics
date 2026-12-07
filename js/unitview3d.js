@@ -48,7 +48,7 @@ window.TT = window.TT || {};
         select: function (u) { selected = u; },
         face: function (u) { byId[u.id].face = u.face; },
         flash: function (u) { byId[u.id].flash = 0.3; byId[u.id].hurt = 0.35; },
-        kill: function (u) { var v = byId[u.id]; v.dmax = 1.0; v.dying = v.dmax; if (v.tom) v.tom.cancel(); },
+        kill: function (u) { var v = byId[u.id]; v.dmax = 1.0; if (v.tom) { v.tom.die(); v.dmax = TT.TomAnim.dieTime; } v.dying = v.dmax; },
         attack: function (u, skillId) {
           var v = byId[u.id]; if (v.tom && TT.TomAnim.has(skillId)) { v.tom.start(skillId); v.atk = TT.TomAnim.dur(skillId); v.adur = v.atk; v.anim = null; return; }
           v.anim = TT.Anim.kindOf(skillId); v.adur = TT.Anim.dur(v.anim); v.atk = v.adur; v.gcol = TT.Anim.glowColor(skillId); v.gtype = TT.Skills[skillId].type || 'light';
@@ -104,7 +104,7 @@ window.TT = window.TT || {};
             v.ch.mats.forEach(function (m) { if (f > 0) { m.emissive.setHex(0xff3322); m.emissiveIntensity = f * 1.3; } else if (brk) { m.emissive.setHex(0x1a2a77); m.emissiveIntensity = 0.9; } else { m.emissive.setHex(m.userData.em); m.emissiveIntensity = m.userData.ei; } });
             if (v.dying > 0) {                                                         // cae hacia atrás y se encoge
               v.dying -= dt; var e = Math.min(1, (1 - v.dying / v.dmax) / 0.55); e *= e;
-              v.model.rotation.x = -Math.PI / 2 * e; v.model.position.y = 0.12 * e; if (v.dying < 0.3) v.model.scale.setScalar(Math.max(0.01, v.dying / 0.3));
+              if (!v.tom) { v.model.rotation.x = -Math.PI / 2 * e; v.model.position.y = 0.12 * e; }   // Tom cae con su propia animación if (v.dying < 0.3) v.model.scale.setScalar(Math.max(0.01, v.dying / 0.3));
               if (v.dying <= 0) { v.dying = -1; v.group.visible = false; }
             }
           }
