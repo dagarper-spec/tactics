@@ -41,7 +41,7 @@ window.TT = window.TT || {};
       $('vn').classList.add('out'); V.open = false; st = null;
       if (s.done) s.done();
       fade.style.transition = 'opacity .45s'; fade.style.opacity = 0;
-      setTimeout(function () { $('vn').hidden = true; $('vn').classList.remove('out'); }, 480);
+      setTimeout(function () { if (V.open) return; $('vn').hidden = true; $('vn').classList.remove('out'); }, 480);   // si ya empezó otra escena, no se oculta
     }, 320);
   }
 
@@ -50,7 +50,9 @@ window.TT = window.TT || {};
     var sc = SCN[id], S = null, root = $('vn'), fade = $('vnFade'), auto = false;
     V.open = true;
     st = { lines: lines.map(function (p) { return { w: p[0], s: p[1] }; }), cast: sc ? sc.cast : {}, done: done || null, i: 0, S: null, raf: 0, ending: false, prev: undefined };
-    try { S = sc ? sc.build($('vnCv')) : null; } catch (e) { S = null; }
+    // Lienzo nuevo en cada escena: un lienzo cuyo contexto WebGL se liberó (forceContextLoss) no vuelve a dibujar y se quedaba en blanco.
+    var old = $('vnCv'), cv = document.createElement('canvas'); cv.id = 'vnCv'; old.parentNode.replaceChild(cv, old);
+    try { S = sc ? sc.build(cv) : null; } catch (e) { S = null; if (window.console) console.warn('VN: no se pudo crear la escena', e); }
     st.S = S;
     function rs() { if (S) S.resize(innerWidth, innerHeight); }
     rs();
@@ -60,7 +62,10 @@ window.TT = window.TT || {};
     var t00 = performance.now();
     (function frame(now) {
       if (!st) return; st.raf = requestAnimationFrame(frame);
-      if (S) { if (S.w !== innerWidth || S.h !== innerHeight) { S.w = innerWidth; S.h = innerHeight; rs(); } S.update((now - t00) / 1000, st.who); S.render(); }
+      if (S) {                                                              // si la escena 3D falla, se sigue con el fondo liso: el texto nunca se bloquea
+        try { if (S.w !== innerWidth || S.h !== innerHeight) { S.w = innerWidth; S.h = innerHeight; rs(); } S.update((now - t00) / 1000, st.who); S.render(); }
+        catch (e) { if (window.console) console.warn('VN: error de dibujo', e); try { S.dispose(); } catch (e2) {} S = st.S = null; }
+      }
       if (!st.full) {                                                       // máquina de escribir
         var n = Math.floor((now - st.t0) / 1000 * CPS);
         if (n >= st.text.length) { st.full = true; st.fullAt = now; $('vn').classList.add('full'); n = st.text.length; }

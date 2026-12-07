@@ -5,7 +5,11 @@ window.TT = window.TT || {};
   var Sy = TT.Story = {};
 
   var SCRIPT = {
-    forge: [['Tom', 'xxxxxx'], ['Joseph', 'xxxxxx'], ['Tom', 'xxxxxx'], ['Joseph', 'xxxxxx']],
+    forge: [['Joseph', 'Tom… otra vez con arena en las botas. Has vuelto del ciclo, ¿verdad?'], ['Tom', 'Otra vez, Joseph. Necesito algo con lo que volver a subir.'],
+      ['Joseph', 'Aquí tienes la armadura de tu padre, limpia y ajustada. Y este amuleto: si el grupo cae, despertaréis en el pueblo.'], ['Tom', '¿Y cómo voy a ser más fuerte que la última vez?'],
+      ['Joseph', 'Con cada batalla que ganes recibirás experiencia, EXP. Cuando se llena la barra, subes de nivel: más vida, más fuerza y puntos para aprender habilidades.'],
+      ['Joseph', 'Las monedas que encuentres también sirven. Aquí te vendo armas y armaduras, y en la fragua puedo mejorarlas.'], ['Tom', 'Entonces volveré con la bolsa llena.'],
+      ['Joseph', 'Eso espero. Y no vayas solo: en la taberna encontrarás quien quiera acompañarte.']],
     tavern: [['Ann', 'Siéntate antes de caerte, Tom. Traes cara de haber vuelto del ciclo.'], ['Tom', 'Otra vez he caído, Ann. Llegué a los muros y el reloj me trajo aquí.'],
       ['Ann', 'Ese reloj nunca suelta nada. Malakor guarda cada alma en su arena.'], ['Tom', 'Mi hermano sigue dentro. Cada vez que muero, se vacía un poco más.'],
       ['Ann', 'Pues vuelve con algo más cada vez. Aquí nadie lucha solo.'], ['Tom', '¿Y si no soy suficiente?'],

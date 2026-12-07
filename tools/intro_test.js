@@ -3,7 +3,7 @@ global.window = global; global.TT = {};
 const deep = () => new Proxy(function () {}, { get: (t, k) => k === Symbol.toPrimitive ? () => 0 : k === 'count' ? 0 : deep(), apply: () => deep(), construct: () => deep(), set: () => true });
 const made = [];
 global.THREE = new Proxy({}, { get: (t, k) => k === 'WebGLRenderer' ? function () { const r = deep(); made.push(r); return r; } : k === 'AdditiveBlending' || k === 'DoubleSide' ? 1 : function () { return deep(); } });
-const els = {}; const el = id => els[id] || (els[id] = { id, style: {}, hidden: true, classList: { add() {}, remove() {}, toggle() {} }, offsetWidth: 1 });
+const els = {}; const el = id => els[id] || (els[id] = { id, parentNode: { replaceChild() {} }, style: {}, hidden: true, classList: { add() {}, remove() {}, toggle() {} }, offsetWidth: 1 });
 global.document = { getElementById: el, createElement: () => deep() }; global.devicePixelRatio = 2; global.innerWidth = 390; global.innerHeight = 780; global.addEventListener = () => {}; global.removeEventListener = () => {};
 let clock = 0, q = null; global.performance = { now: () => clock };
 global.requestAnimationFrame = f => { q = f; return 1; }; global.cancelAnimationFrame = () => { q = null; };

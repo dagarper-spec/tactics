@@ -25,7 +25,8 @@ function animarAndar(rig,ph,w=1){
     play: function (done) {
       if (live) return;
       let S, raf = 0, finished = false, skipping = false, skipAt = 0, lastCue = null;
-      try { S = TT.IntroScene.build($('introCv')); } catch (e) { return done && done(); }
+      var oc = $('introCv'), nc = document.createElement('canvas'); nc.id = 'introCv'; oc.parentNode.replaceChild(nc, oc);   // lienzo nuevo cada vez: uno con el contexto liberado se queda en blanco
+      try { S = TT.IntroScene.build(nc); } catch (e) { return done && done(); }
       live = true;
       const { R, scene, cam, look, hemi, moon, warm, goldL, hero, rig, tm, tomLight, sword, veinM, sandPts, sandGeo, sp, N, p0, tg, dl, ashGeo, ap, M2, MK, mkLight, eyeM } = S;
       const root = $('intro'), grain = $('introGrain'), skip = $('introSkip'), m = music();

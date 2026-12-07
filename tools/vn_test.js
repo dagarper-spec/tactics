@@ -2,7 +2,7 @@
 global.window = global; global.TT = { Audio: { play() {} } };
 const deep = () => new Proxy(function () {}, { get: (t, k) => k === Symbol.toPrimitive ? () => 0 : deep(), apply: () => deep(), construct: () => deep(), set: () => true });
 global.THREE = new Proxy({}, { get: (t, k) => k === 'AdditiveBlending' ? 1 : function () { return deep(); } });
-const els = {}, el = id => els[id] || (els[id] = { id, style: {}, hidden: true, className: '', textContent: '', offsetWidth: 1, width: 128, height: 128, cls: new Set(),
+const els = {}, el = id => els[id] || (els[id] = { id, parentNode: { replaceChild() {} }, style: {}, hidden: true, className: '', textContent: '', offsetWidth: 1, width: 128, height: 128, cls: new Set(),
   classList: { add(c) { els[id].cls.add(c); }, remove(c) { els[id].cls.delete(c); }, toggle(c, on) { on ? els[id].cls.add(c) : els[id].cls.delete(c); } },
   getContext: () => ({ clearRect() {}, drawImage() {} }), addEventListener(t, f) { els[id][t] = f; } });
 global.document = { getElementById: el, createElement: () => deep() }; global.innerWidth = 844; global.innerHeight = 390; global.devicePixelRatio = 2;
