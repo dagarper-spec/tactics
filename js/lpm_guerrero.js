@@ -1,9 +1,9 @@
-// Tom con armadura de milicia (diseño del usuario, código original). Solo vista.
+// Tom con armadura de milicia (diseño del usuario, código original del laboratorio de animaciones), con espada en la vaina y escudo a la espalda. Solo vista.
 window.TT = window.TT || {};
 TT.LPModels = TT.LPModels || {};
 (function () {
 let T, V;
-function crearTomasGuerrero(fight){
+function crearTomasGuerrero(){
  const mats={};
  const M=(n,c)=>mats[n]=new T.MeshStandardMaterial({color:c,flatShading:true,roughness:.95,metalness:0});
  const skin=M('skin',0xe0ac84),hair=M('hair',0x5a3a22),linen=M('linen',0xa89c78),cuff=M('cuff',0xd2c29c),
@@ -77,12 +77,14 @@ function crearTomasGuerrero(fight){
  [[S,[.15,1.37,.17]],[[.15,1.37,.17],[0,1.12,.17]],[[0,1.12,.17],[-.235,.9,.08]],
   [S,[.14,1.37,-.15]],[[.14,1.37,-.15],[0,1.12,-.15]],[[0,1.12,-.15],[-.235,.9,-.08]]]
   .forEach(([a,b])=>limb(a,b,.017,.017,strap,4,upper));
- // escudo de madera con aro de hierro, colgado a la espalda
- const shf=-.175;
- add(new T.CylinderGeometry(.22,.22,.035,10),shieldM,0,1.08,shf,upper,k=>k.rotation.x=Math.PI/2);
- add(new T.TorusGeometry(.22,.017,5,10),iron,0,1.08,shf);
- add(new T.SphereGeometry(.055,6,3,0,Math.PI*2,0,Math.PI/2),iron,0,1.08,shf-.0175,upper,k=>k.rotation.x=-Math.PI/2);
- [-.08,.08].forEach(x=>add(new T.BoxGeometry(.008,.38,.004),leather,x,1.08,shf-.0195));
+ // escudo de madera con aro de hierro: grupo propio, colgado de un soporte en la espalda (rig.escudoBack)
+ const escudoBack=grp(upper,0,1.08,-.175);rig.escudoBack=escudoBack;
+ const shield=grp(escudoBack,0,0,0);rig.shield=shield;
+ add(new T.CylinderGeometry(.22,.22,.035,10),shieldM,0,0,0,shield,k=>k.rotation.x=Math.PI/2);
+ add(new T.TorusGeometry(.22,.017,5,10),iron,0,0,0,shield);
+ add(new T.SphereGeometry(.055,6,3,0,Math.PI*2,0,Math.PI/2),iron,0,0,-.0175,shield,k=>k.rotation.x=-Math.PI/2);
+ [-.08,.08].forEach(x=>add(new T.BoxGeometry(.008,.38,.004),leather,x,0,-.0195,shield));
+ add(new T.BoxGeometry(.2,.04,.03),leather,0,0,.03,shield);   // asa interior
 
  // cabeza (pivote en la base del cuello)
  const head=new T.Group();
@@ -129,11 +131,20 @@ function crearTomasGuerrero(fight){
    const p=mul(h,.79);add(new T.BoxGeometry(.03,.06,.025),red,p[0]-.04,p[1]-.02,p[2],E,k=>k.rotation.z=.6);}
   rig['arm'+n]=A;rig['elbow'+n]=E;
  }
- arm('L',[.235,1.36,0],fight?[.34,1.1,.03]:[.38,1.12,-.05],fight?[.34,.86,.07]:[.27,.95,.06]);       // mano en la cadera
+ arm('L',[.235,1.36,0],[.38,1.12,-.05],[.27,.95,.06]);       // mano en la cadera
  arm('R',[-.235,1.36,0],[-.34,1.1,.03],[-.34,.86,.07],true); // brazo relajado con cinta roja
 
+
+ // espada de guerrero (mismo metal que el reloj de arena): vive en la vaina (rig.vaina) y vuela a la mano al atacar
+ const steel=M('steel',0x9aa0a6),vein=M('vein',0xe8b64a);
+ const vaina=grp(upper,.2,.9,-.07);vaina.rotation.set(.12,0,.12);rig.vaina=vaina;
+ add(new T.BoxGeometry(.095,.92,.05),leather,0,-.47,0,vaina);add(new T.BoxGeometry(.11,.05,.06),iron,0,-.03,0,vaina);add(new T.ConeGeometry(.05,.07,5),iron,0,-.96,0,vaina,k=>k.rotation.x=Math.PI);
+ const sword=grp(vaina,0,0,0);rig.sword=sword;
+ add(new T.BoxGeometry(.075,.9,.016),steel,0,-.45,0,sword);add(new T.BoxGeometry(.014,.82,.019),vein,0,-.45,0,sword);add(new T.ConeGeometry(.0375,.1,4),steel,0,-.95,0,sword,k=>k.rotation.x=Math.PI);
+ add(new T.BoxGeometry(.26,.035,.045),iron,0,0,0,sword);add(new T.CylinderGeometry(.022,.022,.2,6),wood,0,.12,0,sword);
+ add(new T.ConeGeometry(.045,.06,6),steel,0,.275,0,sword,k=>k.rotation.x=Math.PI);add(new T.ConeGeometry(.045,.06,6),steel,0,.215,0,sword);
  return {group:hero,rig,mats};
 }
-TT.LPModels.warrior = function (fight) { T = THREE; V = T.Vector3; return crearTomasGuerrero(fight); };
+TT.LPModels.warrior = function (fight) { T = THREE; V = T.Vector3; return crearTomasGuerrero(); };
 })();
 // FIN DE ARCHIVO

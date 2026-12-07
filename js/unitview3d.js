@@ -37,6 +37,7 @@ window.TT = window.TT || {};
         var hh = 1.3 * ch.scale;
         v.pick = new THREE.Mesh(new THREE.BoxGeometry(0.75, hh, 0.75), new THREE.MeshBasicMaterial({ visible: false })); v.pick.position.y = hh / 2; v.pick.userData.unit = u;
         v.group.add(v.shadow, v.ring, v.model, v.pick); v.group.position.copy(v.pos);
+        if (ch.raw && ch.raw.sword && TT.TomAnim) { TT.TomAnim.live = true; v.tom = TT.TomAnim.make(scene, v); }   // Tom con armadura: habilidades propias (js/tomanim.js)
         var f0 = TT.DIR[u.face]; v.yaw = Math.atan2(f0[0], f0[1]);
         scene.add(v.group); items.push(v); byId[u.id] = v; picks.push(v.pick);
       });
@@ -47,9 +48,10 @@ window.TT = window.TT || {};
         select: function (u) { selected = u; },
         face: function (u) { byId[u.id].face = u.face; },
         flash: function (u) { byId[u.id].flash = 0.3; byId[u.id].hurt = 0.35; },
-        kill: function (u) { var v = byId[u.id]; v.dmax = 1.0; v.dying = v.dmax; },
+        kill: function (u) { var v = byId[u.id]; v.dmax = 1.0; v.dying = v.dmax; if (v.tom) v.tom.cancel(); },
         attack: function (u, skillId) {
-          var v = byId[u.id]; v.anim = TT.Anim.kindOf(skillId); v.adur = TT.Anim.dur(v.anim); v.atk = v.adur; v.gcol = TT.Anim.glowColor(skillId); v.gtype = TT.Skills[skillId].type || 'light';
+          var v = byId[u.id]; if (v.tom && TT.TomAnim.has(skillId)) { v.tom.start(skillId); v.atk = TT.TomAnim.dur(skillId); v.adur = v.atk; v.anim = null; return; }
+          v.anim = TT.Anim.kindOf(skillId); v.adur = TT.Anim.dur(v.anim); v.atk = v.adur; v.gcol = TT.Anim.glowColor(skillId); v.gtype = TT.Skills[skillId].type || 'light';
         },
         posOf: function (u) { return byId[u.id].pos; },
         snap: function (u) { var v = byId[u.id]; v.path = null; v.pos.copy(wpos(u.x, u.y)); v.face = u.face; },
@@ -85,13 +87,14 @@ window.TT = window.TT || {};
               B.elbowL.rotation.x = walk ? -0.15 - 0.2 * Math.max(0, sw) : 0; B.elbowR.rotation.x = walk ? -0.15 - 0.2 * Math.max(0, -sw) : 0;
             }
             var spin = 0, fwd = 0, up = 0, an = null;
-            if (v.atk > 0) {                                       // animación de la habilidad
+            if (v.atk > 0 && v.anim) {                             // animación de la habilidad (Tom usa la suya)
               v.atk -= dt; var p = 1 - Math.max(0, v.atk) / v.adur; an = TT.Anim.sample(v.anim, p); fwd = an.fwd; up = an.up;
               spin = armPose(v.anim, p, B);
               if (an.glow && (v.gt -= dt) <= 0) { v.gt = 0.1; TT.Impact.burst({ x: v.pos.x, y: v.pos.y + 0.5, z: v.pos.z }, v.gtype, an.glow > 1, v.gcol); }
             }
             if (v.hurt > 0) { fwd += -0.12 * Math.sin(Math.PI * (1 - v.hurt / 0.35)); v.hurt -= dt; }   // retroceso al recibir daño
             v.group.position.set(v.pos.x + fd[0] * fwd, v.pos.y + up + B.h + (B.h ? Math.sin(time * 2 + k) * 0.04 : 0), v.pos.z + fd[1] * fwd);
+            if (v.tom) { v.atk -= v.anim ? 0 : dt; v.tom.update(dt, time); }
             v.model.rotation.y = v.yaw + spin; v.model.position.y = 0; v.model.rotation.x = 0; v.model.scale.setScalar(1);
             var sel = selected === v.u, pulse = sel ? 1 + 0.08 * Math.sin(time * 6) : 1;
             v.ring.material.color.setHex(sel ? hex(P.side.select) : v.baseCol); v.ring.scale.set(pulse, pulse, 1); v.ring.position.y = 0.03 - B.h;

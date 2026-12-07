@@ -25,7 +25,10 @@ window.TT = window.TT || {};
   TT.Anim = {
     kindOf: function (id) { return OF[id] || 'swing'; },
     dur: function (kind) { return K[kind].dur; },
-    delay: function (id) { var k = K[OF[id] || 'swing']; return k.dur * k.hit; },     // cuándo se ven los números de daño
+    delay: function (id, u) {
+      if (u && u.type === 'warrior' && TT.TomAnim && TT.TomAnim.live && TT.TomAnim.has(id)) return TT.TomAnim.delay(id);   // Tom con armadura: su animación propia
+      var k = K[OF[id] || 'swing']; return k.dur * k.hit;
+    },     // cuándo se ven los números de daño
     sample: function (kind, p) {
       R.seq = K[kind].seq || null; R.p = Math.max(0, Math.min(1, p)); R.pose = 'idle0'; R.fwd = 0; R.up = 0; R.sx = 1; R.sy = 1; R.glow = 0;
       K[kind].f(Math.max(0, Math.min(1, p)));

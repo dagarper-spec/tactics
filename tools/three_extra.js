@@ -1,10 +1,25 @@
-// Amplía el THREE falso de las pruebas con lo que usan los modelos del usuario (vectores, cuaterniones y quitar hijos).
+// Amplía el THREE falso de las pruebas con lo que usan los modelos del usuario y las habilidades de Tom (vectores, cuaterniones, soportes, partículas y malla de estela).
 module.exports = function (T) {
   var V = T.Vector3.prototype, O = Object.getPrototypeOf(new T.Group()).constructor.prototype;
-  ['sub', 'addScaledVector', 'normalize', 'crossVectors'].forEach(k => V[k] = function () { return this; });
+  ['sub', 'addScaledVector', 'normalize', 'crossVectors', 'multiplyScalar'].forEach(k => V[k] = function () { return this; });
   V.length = function () { return 1; };
-  Object.defineProperty(O, 'quaternion', { get() { return this._q || (this._q = { setFromUnitVectors() {}, setFromRotationMatrix() {} }); } });
+  V.lerpVectors = function (a, b, u) { this.x = a.x + (b.x - a.x) * u; this.y = a.y + (b.y - a.y) * u; this.z = a.z + (b.z - a.z) * u; return this; };
+  if (!V.setScalar) V.setScalar = function (s) { return this.set(s, s, s); };
+  class Q { constructor() { this.x = 0; this.y = 0; this.z = 0; this.w = 1; } set() { return this; } copy() { return this; } clone() { return new Q(); } slerp() { return this; } setFromUnitVectors() { return this; } setFromRotationMatrix() { return this; } }
+  Object.defineProperty(O, 'quaternion', { get() { return this._q || (this._q = new Q()); } });
   O.remove = function (c) { this.children = this.children.filter(x => x !== c); };
+  O.add = function () { for (var c of arguments) { if (c.parent && c.parent.children) c.parent.children = c.parent.children.filter(x => x !== c); c.parent = this; this.children.push(c); } return this; };
+  O.attach = function (c) { this.add(c); return this; };
+  O.updateMatrixWorld = function () {};
+  O.getWorldPosition = function (v) { return v.set(0, 0, 0); }; O.getWorldQuaternion = function (q) { return q; };
+  O.localToWorld = function (v) { return v; };
   T.Matrix4 = class { makeBasis() { return this; } };
+  T.Quaternion = Q; T.Object3D = T.Object3D || T.Group;
+  T.Vector2 = class { constructor() { this.x = 0; this.y = 0; } set() { return this; } };
+  T.BufferGeometry = T.BufferGeometry || class { constructor() { this.attributes = {}; } setAttribute(n, a) { this.attributes[n] = a; } setIndex() {} setDrawRange() {} dispose() {} };
+  T.BufferAttribute = class { constructor(a) { this.array = a; } };
+  T.ShaderMaterial = class { constructor(o) { Object.assign(this, o); this.color = { setHex() {} }; } };
+  T.Points = class extends T.Group { constructor(g, m) { super(); this.geometry = g; this.material = m; } };
+  Object.assign(T, { noMerge: true, AdditiveBlending: 2, NormalBlending: 1, DoubleSide: 2 });
 };
 // FIN DE ARCHIVO

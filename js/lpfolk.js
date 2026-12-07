@@ -8,7 +8,7 @@ window.TT = window.TT || {};
   // Une las mallas hermanas de igual material (mucho menos trabajo para el móvil). Los pivotes no cambian.
   function merge(node, key) {
     node.children.slice().forEach(function (c, i) { if (!c.geometry) merge(c, key + '.' + i); });
-    if (!THREE.BufferGeometry) return;                   // pruebas sin three.js
+    if (!THREE.BufferGeometry || THREE.noMerge) return;   // pruebas sin three.js
     var by = [];
     node.children.forEach(function (o) {
       if (!o.geometry) return;
@@ -38,7 +38,8 @@ window.TT = window.TT || {};
     function M(col, em) { var m = new THREE.MeshStandardMaterial({ color: col, flatShading: true, roughness: 0.92, metalness: 0, emissive: em || 0 }); mats.push(m); return m; }
     function add(p, g, m, x, y, z) { var o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = true; p.add(o); return o; }
     var r = src.rig, hold = P.hold;
-    if (type === 'warrior') {                            // escudo de la espalda al antebrazo; daga de la cadera a la mano
+    if (type === 'warrior' && r.sword) { /* el modelo trae su espada y escudo; los mueve TT.TomAnim */ }
+    else if (type === 'warrior') {                       // modelo antiguo: escudo de la espalda al antebrazo; daga de la cadera a la mano
       var h = r.handR.position, sh = grp(P.elbowL, h.x * 0.6 - 0.09, h.y * 0.6, h.z * 0.6); sh.rotation.y = 2.6;
       move(r.upper, grp(sh, 0, -1.08, 0.175), r.upper.children.filter(function (o) { return o.geometry && o.position.z < -0.17; }));
       var dg = grp(hold, 0, 0, 0); dg.rotation.x = -2.43; dg.scale.setScalar(1.7);
@@ -77,7 +78,7 @@ window.TT = window.TT || {};
       root.scale.setScalar(S);
       mats.forEach(function (m) { m.userData.em = m.emissive.getHex(); m.userData.ei = 1; });
       merge(root, type + (fight ? '+' : ''));
-      return { g: root, mats: mats, P: P, scale: S, faceY: 1.29 * c, zoom: 0.65 };   // faceY/zoom: encuadre del retrato
+      return { g: root, mats: mats, P: P, raw: r, ks: k * S, scale: S, faceY: 1.29 * c, zoom: 0.65 };   // raw: pivotes originales (lados del usuario); ks: de unidades del modelo a las del juego   // faceY/zoom: encuadre del retrato
     }
   };
 })();

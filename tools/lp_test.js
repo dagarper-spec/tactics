@@ -6,7 +6,7 @@ class Mat { constructor(o = {}) { Object.assign(this, o); this.emissive = { h: o
 const G = class { constructor() {} };
 global.THREE = { Vector3: V, Group: O, Mesh: class extends O { constructor(g, m) { super(); this.geometry = g; this.material = m; } }, MeshStandardMaterial: Mat, MeshBasicMaterial: Mat, MeshLambertMaterial: Mat,
   BoxGeometry: G, CylinderGeometry: G, ConeGeometry: G, SphereGeometry: G, IcosahedronGeometry: G, TorusGeometry: G, RingGeometry: G, PlaneGeometry: G };
-['palette', 'mapdata', 'balance', 'skills', 'party', 'perks', 'relics', 'save', 'encounters', 'units', 'anim', 'lpm_tomas', 'lpm_guerrero', 'lpm_base', 'lpm_amigos', 'lpm_lia', 'lpm_ann', 'lpm_joseph', 'lpfolk', 'lpchar', 'lpprops', 'lphub', 'unitview3d'].forEach(f => require('../js/' + f + '.js'));
+['palette', 'mapdata', 'balance', 'skills', 'party', 'perks', 'relics', 'save', 'encounters', 'units', 'anim', 'lpm_tomas', 'lpm_guerrero', 'tomfx', 'tomanim', 'lpm_base', 'lpm_amigos', 'lpm_lia', 'lpm_ann', 'lpm_joseph', 'lpfolk', 'lpchar', 'lpprops', 'lphub', 'unitview3d'].forEach(f => require('../js/' + f + '.js'));
 require('./three_extra.js')(THREE);
 var a = require('assert');
 ['warrior', 'traveler', 'archer', 'mage', 'cleric'].forEach(t => [false, true].forEach(f => { var P = TT.LPChar.make(t, f).P; ['legL', 'legR', 'body', 'head', 'armL', 'armR', 'hold', 'kneeL', 'kneeR', 'elbowL', 'elbowR'].forEach(k => a.ok(P[k], t + ' ' + k)); }));
@@ -16,9 +16,14 @@ Object.keys(TT.LPChar.types).forEach(t => { var c = TT.LPChar.make(t); a.ok(c.g.
 ['tree', 'rock'].forEach(k => a.ok(TT.LPProps[k](3).children.length >= 2)); a.ok(TT.LPProps.torch().flame);
 TT.Units.init({ id: 't', heroes: [{ id: 'warrior', x: 4, y: 7 }, { id: 'archer', x: 3, y: 7 }, { id: 'mage', x: 2, y: 7 }, { id: 'cleric', x: 5, y: 7 }],
   enemies: [{ type: 'soldier', x: 4, y: 5 }, { type: 'crossbow', id: 'c1', x: 5, y: 5 }, { type: 'sorcerer', x: 3, y: 5 }, { type: 'captain', x: 2, y: 4 }] });
-var view = TT.UnitView3D.build({ add() {} }), u0 = TT.Units.list[0], t = 0, step = n => { for (var i = 0; i < n; i++) { t += 0.016; view.update(0.016, 0, t); } };
+var view = TT.UnitView3D.build(Object.assign(new THREE.Group(), { add() {}, attach() {} })), u0 = TT.Units.list[0], t = 0, step = n => { for (var i = 0; i < n; i++) { t += 0.016; view.update(0.016, 0, t); } };
 a.equal(view.picks.length, 8); step(5);
-['slash', 'stab', 'shield', 'whirl', 'taunt', 'shot', 'aimed', 'rain', 'flame', 'fireball', 'heal'].forEach(id => { view.attack(u0, id); a.ok(view.busy()); step(80); a.ok(!view.busy(), id); });
+['slash', 'stab', 'shield', 'whirl', 'taunt', 'shot', 'aimed', 'rain', 'flame', 'fireball', 'heal'].forEach(id => { view.attack(u0, id); a.ok(view.busy()); step(170); a.ok(!view.busy(), id); });
+// Tom con armadura: sus 4 habilidades usan TT.TomAnim (espada y escudo vuelan, efectos, sin signo de exclamación) y sus retardos de daño propios
+a.ok(view.items[0].tom && TT.TomAnim.live, 'Tom con motor propio'); a.ok(!view.items[1].tom, 'solo Tom');
+['slash', 'whirl', 'shield', 'taunt'].forEach(id => { a.ok(TT.Anim.delay(id, u0) === TT.TomAnim.delay(id), id); view.attack(u0, id); a.ok(view.busy() && view.items[0].tom.active, id); step(Math.ceil(TT.TomAnim.dur(id) / 0.016) + 5); a.ok(!view.busy() && !view.items[0].tom.active, id + ' fin'); });
+a.ok(!/aviso|!\s*['"]/.test(require('fs').readFileSync(__dirname + '/../js/tomfx.js', 'utf8').replace(/'[^']*!=[^']*'/g, '')), 'sin signo de exclamación');
+view.attack(u0, 'whirl'); step(30); view.kill(u0); a.ok(!view.items[0].tom.active, 'cancelar al caer');
 var done = 0; view.moveAlong(u0, [{ x: 4, y: 6 }, { x: 4, y: 5 }], () => done++); step(80); a.equal(done, 1);
 view.flash(TT.Units.list[4]); step(30); view.kill(TT.Units.list[5]); step(90); a.equal(view.items[5].group.visible, false);
 var sc = new THREE.Group(), hb = TT.LPHub.build(sc); ['house', 'smith', 'bar', 'gate'].forEach(k => { a.ok(hb.list[k].pick.userData.hub === k, k); hb.bump(k); });
