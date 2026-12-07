@@ -5,7 +5,11 @@ window.TT = window.TT || {};
   var Sy = TT.Story = {};
 
   var SCRIPT = {
-    forge: [['Tom', 'xxxxxx'], ['Joseph', 'xxxxxx'], ['Tom', 'xxxxxx'], ['Joseph', 'xxxxxx']]
+    forge: [['Tom', 'xxxxxx'], ['Joseph', 'xxxxxx'], ['Tom', 'xxxxxx'], ['Joseph', 'xxxxxx']],
+    tavern: [['Ann', 'Siéntate antes de caerte, Tom. Traes cara de haber vuelto del ciclo.'], ['Tom', 'Otra vez he caído, Ann. Llegué a los muros y el reloj me trajo aquí.'],
+      ['Ann', 'Ese reloj nunca suelta nada. Malakor guarda cada alma en su arena.'], ['Tom', 'Mi hermano sigue dentro. Cada vez que muero, se vacía un poco más.'],
+      ['Ann', 'Pues vuelve con algo más cada vez. Aquí nadie lucha solo.'], ['Tom', '¿Y si no soy suficiente?'],
+      ['Ann', 'Este pueblo es tu refugio. Come, habla con Joseph y vuelve a subir.'], ['Tom', 'Lo romperé, Ann. Aunque tenga que morir mil veces.']]
   };
 
   function F(k, v) { return TT.Save.flag(k, v); }
@@ -22,11 +26,16 @@ window.TT = window.TT || {};
   Sy.enter = function (id, done) { if (done) done(); };
 
   // Hablar con un NPC: true si el guion se encarga (si no, se usa su frase de siempre, el menú o la tienda).
-  // La primera vez, el herrero (Joseph) tiene la escena de la herrería; al acabar Tom se pone la armadura y recibe el amuleto.
+  // La primera vez, el herrero (Joseph) tiene la escena de la herrería (al acabar Tom se pone la armadura y recibe el amuleto) y la tabernera (Ann) la de la taberna.
   Sy.talk = function (n, done, dress) {
     if (n.id === 'herrero' && !F('armor')) {
       F('armor', 1); F('amulet', 1);
       TT.VN.play('forge', SCRIPT.forge, function () { dress(); if (done) done(); });
+      return true;
+    }
+    if (n.id === 'tabernera' && !F('tavern')) {                      // primera vez que se toca la taberna: Tom y Ann
+      F('tavern', 1);
+      TT.VN.play('tavern', SCRIPT.tavern, function () { if (done) done(); });
       return true;
     }
     return false;

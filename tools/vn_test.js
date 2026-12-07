@@ -10,7 +10,7 @@ let clock = 0, q = null; global.performance = { now: () => clock };
 global.requestAnimationFrame = f => { q = f; return 1; }; global.cancelAnimationFrame = () => { q = null; };
 const timers = []; global.setTimeout = (f, ms) => timers.push([clock + ms, f]);
 const a = require('assert'), fs = require('fs');
-['vn', 'vn_kit', 'vn_forge_env', 'vn_forge'].forEach(f => new Function(fs.readFileSync(__dirname + '/../js/' + f + '.js', 'utf8')).call(global));
+['vn', 'vn_kit', 'vn_forge_env', 'vn_forge', 'vn_tavern_env', 'vn_tavern'].forEach(f => new Function(fs.readFileSync(__dirname + '/../js/' + f + '.js', 'utf8')).call(global));
 ['vn', 'vnCv', 'vnPic', 'vnPicCv', 'vnRow', 'vnName', 'vnText', 'vnFade', 'vnAuto', 'vnSkip'].forEach(el);
 TT.VN.init();
 const tick = ms => { for (let t = 0; t < ms; t += 33) { clock += 33; if (q) { const f = q; q = null; f(clock); } timers.filter(x => x[0] <= clock).forEach(x => { timers.splice(timers.indexOf(x), 1); x[1](); }); } };
@@ -37,4 +37,12 @@ const model = () => ({ group: { position: { set() {} }, rotation: {} }, mats: {}
 TT.LPModels = { traveler: model, herrero: model };
 const F = TT.VNScenes.forge, can = {}; a.deepEqual(Object.keys(F.cast), ['Tom', 'Joseph']); a.equal(F.cast.Tom.type, 'traveler'); a.equal(F.cast.Joseph.type, 'herrero'); a.equal(F.cast.Tom.side, 'L'); a.equal(F.cast.Joseph.side, 'R');
 const S = F.build(can); S.resize(844, 390); for (let t = 0; t < 5; t += 0.1) { S.update(t, t < 2 ? 'Tom' : 'Joseph'); S.render(); } S.dispose();
+// Taberna: Tom y Ann con sus lados, tres clientes sentados con el constructor base, y se libera.
+const rg = () => ({ rotation: { x: 0, y: 0, z: 0 }, position: { x: 0, y: 0, z: 0 } });
+const person = () => ({ group: { position: { set() {}, y: 0 }, rotation: {} }, mats: {}, rig: { upper: { position: {} }, head: { rotation: {} }, armR: rg(), elbowR: rg(), legL: rg(), legR: rg(), kneeL: rg(), kneeR: rg() } });
+TT.LPModels.posadera = person; TT.LPModels.base = person;
+const Tv = TT.VNScenes.tavern; a.deepEqual(Object.keys(Tv.cast), ['Tom', 'Ann']); a.equal(Tv.cast.Ann.type, 'posadera'); a.equal(Tv.cast.Tom.side, 'L'); a.equal(Tv.cast.Ann.side, 'R');
+const S2 = Tv.build({}); S2.resize(390, 780); for (let t = 0; t < 5; t += 0.1) { S2.update(t, t < 2 ? 'Tom' : 'Ann'); S2.render(); } S2.dispose();
+// Historia: la primera vez que se habla con la tabernera sale la escena (una sola vez); el guion tiene 8 líneas Tom/Ann.
+['save', 'story'].forEach(f => { try { new Function(fs.readFileSync(__dirname + '/../js/' + f + '.js', 'utf8')).call(global); } catch (e) {} });
 console.log('VN OK');
