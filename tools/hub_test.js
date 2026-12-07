@@ -19,6 +19,7 @@ TT.Cam = { camera: { fov: 30, aspect: 0.5, updateProjectionMatrix() {} }, goal: 
 TT.R = { makeScene: () => new Scene(), use() {} }; TT.VN = { open: false, play(id, l, done) { log.push('vn:' + id + ':' + l.length + ':' + l.map(x => x[0]).join('/')); done && done(); } }; TT.Menu = { card: () => '', show(o) { log.push('menu:' + o.title); o.buttons[o.buttons.length - 1].fn(); } }; TT.Cine = {}; TT.ShopUI = { open(cb) { log.push('shop'); cb(); } };
 TT.Run = { active: () => false, canPick: () => true, wake: false, finale: false }; TT.Memories = { react: () => false };
 a.ok(TT.Hub.handles('house') && TT.Hub.handles('bar') && TT.Hub.handles('village') && !TT.Hub.handles('map'));
+TT.HouseUI = { open(d) { log.push('house'); d && d(); } }; TT.ShopUI = { open(d) { log.push('forja'); d && d(); } }; TT.TavernUI = { open(d) { log.push('taberna'); d && d(); } };
 TT.Save.fresh && TT.Save.fresh();
 var upd = TT.Scenes.defs.hub.enter({}); upd(0.016); upd(0.016);
 var pick = u => { hit = u; tap(10, 10); }; var scene = TT.Scenes.defs.hub; a.ok(typeof upd === 'function');
@@ -30,6 +31,7 @@ a.equal(all.filter(o => o.userData.hub).length, 4); a.equal(all.filter(o => o.us
 var run = n => { for (var i = 0; i < n; i++) upd(0.05); };
 all.forEach(o => { pick(o); run(120); });
 a.ok(log.indexOf('vn:forge:8:Joseph/Tom/Joseph/Tom/Joseph/Joseph/Tom/Joseph') >= 0, 'escena de la herrería con 4 diálogos'); a.equal(log.filter(l => l.indexOf('vn:forge') === 0).length, 1, 'herrería solo una vez'); a.equal(log.filter(l => l.indexOf('vn:tavern:8:Ann/Tom') === 0).length, 1, 'taberna: Tom y Ann, una sola vez');
+a.ok(log.indexOf('house') >= 0, 'la casa abre su menú'); a.ok(log.indexOf('forja') >= 0 || log.indexOf('vn:forge:8:Joseph/Tom/Joseph/Tom/Joseph/Joseph/Tom/Joseph') >= 0, 'herrería');
 console.log(log.filter(l => l !== 'hud' && l !== 'ui_select').join(' | '));
 // Con compañero elegido: David anda hasta la salida y el compañero le sigue.
 TT.Run = { active: () => true, canPick: () => true, cur: () => ({ party: ['warrior', 'mage'] }), flag: () => 1 }; var out = 0; TT.Story.exit = () => { out++; return 'x'; };

@@ -15,7 +15,7 @@ window.TT = window.TT || {};
       spawn: 'h', npcs: []
     },
     house: {
-      name: 'Casa de David', kind: 'room', px: true, solid: 'cktopsab', theme: { wall: '#C4A678', floor: '#8A6038' }, spots: { a: 'chest' },
+      name: 'Casa de Tom', kind: 'room', px: true, solid: 'cktopsab', theme: { wall: '#C4A678', floor: '#8A6038' }, spots: { a: 'chest' },
       rows: ['k.k..k', '......', 'prrt.b', 'arrs.b', '..e...'],
       doors: { e: { to: 'village', at: 'h', out: [0, -1] } }, spawn: 'e',
       npcs: []
@@ -24,17 +24,17 @@ window.TT = window.TT || {};
       name: 'Tienda', kind: 'room', px: true, solid: 'cktopsab', theme: { wall: '#B89868', floor: '#7A5634' }, furn: { 0: 'shelfA', 2: 'shelfVeg', 4: 'crate2', 6: 'shelfA' },
       rows: ['k.k.k.k', '.......', '.ccccc.', '..rr...', 'o.rr..o', '...e...'],
       doors: { e: { to: 'village', at: 's', out: [0, -1] } }, spawn: 'e',
-      npcs: [{ id: 'herrero', type: 'herrero', shop: true, x: 3, y: 1, face: 2, name: 'Herrero', line: 'Bienvenido. Elige primero con quién viajas; luego hablamos de acero.' }]
+      npcs: [{ id: 'herrero', type: 'herrero', shop: true, x: 3, y: 1, face: 2, name: 'Joseph', line: 'Bienvenido. Elige primero con quién viajas; luego hablamos de acero.' }]
     },
     bar: {
       name: 'Taberna', kind: 'room', px: true, solid: 'cktopsab', theme: { wall: '#8E6A4A', floor: '#5E3E26' }, furn: { 0: 'shelfA', 3: 'shelfVeg', 5: 'shelfVeg', 8: 'crate2' },
       rows: ['k..k.k..k', '.........', '..ccccc..', 'p........', '..t...t..', '.........', 'o...e...o'],
       doors: { e: { to: 'village', at: 'n', out: [0, -1] } }, spawn: 'e',
       npcs: [
-        { id: 'tabernera', type: 'posadera', x: 4, y: 1, face: 2, name: 'Tabernera', line: 'La mejor sidra del paso. Hoy hay poca gente, siéntete como en casa.' },
-        { type: 'archer', recruit: 'archer', role: 'Arquera: daño a distancia y mucha velocidad.', x: 2, y: 5, face: 0, name: 'Helen', line: 'Esta sidra no está mal. Dicen que hay bandidos en el camino del sur.' },
-        { type: 'mage', recruit: 'mage', role: 'Maga: daño mágico en área, frágil.', x: 6, y: 5, face: 0, name: 'Marta', line: 'Descanso un rato. Los libros pesan más que la espada.' },
-        { type: 'cleric', recruit: 'cleric', role: 'Clériga: cura y apoyo al grupo.', x: 7, y: 4, face: 3, name: 'Clara', line: 'Qué paz se respira aquí... aunque no durará mucho, me temo.' }
+        { id: 'tabernera', tavern: true, type: 'posadera', x: 4, y: 1, face: 2, name: 'Ann', line: 'La mejor sidra del paso. Hoy hay poca gente, siéntete como en casa.' },
+        { type: 'archer', recruit: 'archer', role: 'Arquero: daño a distancia y mucha velocidad.', x: 2, y: 5, face: 0, name: 'John', line: 'Esta sidra no está mal. Dicen que hay bandidos en el camino del sur.' },
+        { type: 'mage', recruit: 'mage', role: 'Maga: daño mágico en área, frágil.', x: 6, y: 5, face: 0, name: 'Helen', line: 'Descanso un rato. Los libros pesan más que la espada.' },
+        { type: 'cleric', recruit: 'cleric', role: 'Clériga: cura y apoyo al grupo.', x: 7, y: 4, face: 3, name: 'Martha', line: 'Qué paz se respira aquí... aunque no durará mucho, me temo.' }
       ]
     }
   };

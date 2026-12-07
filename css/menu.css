@@ -8,7 +8,7 @@
 #menuBtns { display: flex; flex-direction: column; gap: 14px; margin: 14px 12px 6px; }
 #menuBtns .plank { min-height: 44px; font-size: 16px; }
 #eqBtn { display: none; }
-body.scene-area #eqBtn, body.scene-hub #eqBtn, body.scene-map3d #eqBtn, body.scene-map #eqBtn { display: block; }
+body.scene-map3d #eqBtn, body.scene-map #eqBtn { display: block; }   /* en el pueblo, el equipo se prepara en la casa */
 #menuBody .mini { font: inherit; font-size: 13px; padding: 2px 8px; margin-left: 4px; border: 2px solid #4b2e1b; border-radius: 6px; background: #e2bb5c; color: #2a1a08; }
 #menuBody .mini:disabled { opacity: .4; }
 #menuBody > div { padding: 3px 0; border-bottom: 1px solid rgba(75,46,27,.2); }

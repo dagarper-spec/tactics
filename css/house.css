@@ -1,0 +1,68 @@
+/* Menús de la Casa, la Herrería y la Taberna (js/houseui.js, js/shopui.js): pestañas de héroe, tarjeta con barra de EXP, estadísticas, ranuras y habilidades. */
+#menuBox.wide { width: min(560px, 96vw); }
+#menuBody .hh-msg, #menuBody .hh-gold, #menuBody .hh-tabs, #menuBody .hh-card, #menuBody .hh-stats, #menuBody .hh-slots, #menuBody .hh-pts, #menuBody .hh-sk, #menuBody .hh-row, #menuBody .hh-sec { border: 0; box-sizing: border-box; }
+#menuBody .hh-msg { background: #cfe8b8; color: #1d4a1d; border-radius: 8px; padding: 6px 10px; margin: 2px 0 8px; font-weight: 800; font-size: 14px; animation: hhp .5s; }
+@keyframes hhp { from { transform: scale(.96); opacity: 0; } }
+#menuBody .hh-gold { display: flex; align-items: center; gap: 6px; justify-content: flex-end; color: #7a4a00; font-size: 15px; padding: 0 0 4px; }
+.hh-coin { display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: #e0a82a; border: 2px solid #7a4a00; color: #7a4a00; font: 800 13px/18px Georgia, serif; text-align: center; }
+
+/* Pestañas de héroe */
+.hh-tabs { display: flex; gap: 6px; padding: 2px 0 8px !important; }
+.hh-tab { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 4px 2px; font: inherit; color: #2a1a08; background: #d9bd8a; border: 2px solid #6b4a2a; border-radius: 8px; }
+.hh-tab b { font-size: 13px; } .hh-tab small { font-size: 11px; opacity: .8; }
+.hh-tab.on, html.lp #menuBody .hh-tab.on { background: #f3d98a; border-color: #b07a10; box-shadow: 0 0 0 2px #fff6 inset; outline: 3px solid #ffd34a; outline-offset: -2px; filter: brightness(1.2); color: #2a1a08; }
+.hh-tabs.two .hh-tab { padding: 8px 2px; } .hh-tabs.two .hh-tab b { font-size: 15px; }
+.hh-dot { position: absolute; top: -6px; right: -4px; min-width: 18px; height: 18px; border-radius: 9px; background: #e0482a; color: #fff; font: 800 11px/18px Georgia, serif; text-align: center; font-style: normal; animation: eqp 1s infinite alternate; }
+.hh-pic { display: block; border-radius: 50%; background: linear-gradient(#ddd4f3, #a99bd3); border: 2px solid #6e6398; object-fit: cover; flex: none; box-sizing: border-box; }
+.hh-pic.big { border-width: 3px; border-color: #b07a10; }
+.hh-ini { text-align: center; font-weight: 800; color: #3b3270; }
+
+/* Tarjeta del héroe */
+.hh-card { display: flex; gap: 12px; align-items: center; padding: 6px 4px 8px !important; }
+.hh-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.hh-name { font-size: 22px; line-height: 1.1; }
+.hh-xp { position: relative; height: 20px; border-radius: 10px; background: #4b2e1b; overflow: hidden; border: 2px solid #4b2e1b; }
+.hh-xp i { position: absolute; inset: 0 auto 0 0; background: linear-gradient(#ffe27a, #e0a82a); transition: width .4s; }
+.hh-xp span { position: absolute; inset: 0; text-align: center; font: 800 12px/16px Georgia, serif; color: #fff; text-shadow: 0 1px 2px #000; }
+#menuBody .mini.go { background: #4aa36a; color: #fff; border-color: #1d4a2c; font-weight: 800; }
+#menuBody .mini.go:disabled { background: #b9b09a; color: #5a5040; border-color: #7a6a50; opacity: .8; }
+#menuBody .mini.big { font-size: 16px; padding: 6px 10px; margin: 0; background: #e0a82a; color: #2a1a08; border-color: #7a4a00; animation: eqp 1s infinite alternate; }
+#menuBody .mini.big:disabled { animation: none; background: #b9b09a; color: #5a5040; border-color: #7a6a50; font-size: 13px; padding: 3px 8px; }
+
+/* Estadísticas */
+.hh-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 0 0 6px !important; }
+.hh-stats > div { display: flex; flex-direction: column; align-items: center; background: #ead7a6; border: 2px solid #b99a5a; border-radius: 6px; padding: 2px 0 !important; position: relative; }
+.hh-stats small { font-size: 11px; color: #6b4a2a; } .hh-stats b { font-size: 17px; }
+.hh-stats em, .hh-slot em, .hh-row em { font-style: normal; font-weight: 800; font-size: 11px; }
+.hh-stats em { position: absolute; top: 1px; right: 4px; }
+em.up { color: #1f7a3a; } em.dn { color: #b03020; }
+
+.hh-sec { color: #7a4a00; font-weight: 800; margin: 10px 0 4px; padding: 0 !important; font-size: 15px; border-bottom: 2px solid #b99a5a !important; }
+.hh-slots { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 0 !important; }
+.hh-slot { display: flex; align-items: center; gap: 6px; text-align: left; font: inherit; padding: 6px; color: #2a1a08; background: #c9a064; border: 2px solid #4b2e1b; border-radius: 8px; }
+.hh-slot > span, .hh-row > span, .hh-sk > span { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.hh-slot b, .hh-row b, .hh-sk b { font-size: 14px; line-height: 1.15; } .hh-slot small, .hh-row small, .hh-sk small { font-size: 11.5px; line-height: 1.2; color: #5a3a1a; }
+.hh-pts { display: flex; gap: 6px; padding: 6px 0 0 !important; }
+.hh-pts span { flex: 1; text-align: center; padding: 3px 4px; border-radius: 8px; background: #d9c9a0; color: #7a6a50; font-weight: 800; font-size: 13px; }
+.hh-pts span.on { background: #ffe27a; color: #5a3a00; box-shadow: 0 0 6px #ffd34a; }
+
+/* Filas (habilidades, objetos, compañeros) */
+.hh-sk, .hh-row { display: flex; align-items: center; gap: 8px; padding: 5px 4px !important; border-bottom: 1px solid rgba(75,46,27,.2) !important; }
+.hh-sk .kic, .hh-row .kic { flex: none; }
+.hh-sk:not(.on):not(.can) { opacity: .72; } .hh-sk.can { background: #f7e9b4; border-radius: 6px; }
+.hh-row.now { background: #e9dcb4; border-radius: 6px; }
+.hh-tag { flex: none; font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 10px; background: #d9c9a0; color: #6b5a3a; }
+.hh-tag.ok { background: #cfe8b8; color: #1d4a1d; } .hh-tag.lock { background: #e3d3d0; color: #7a4a40; }
+.hh-row .mini, .hh-sk .mini { flex: none; margin: 0; }
+.dimic { opacity: .35; }
+html.lp #menuBody .hh-tab, html.lp #menuBody .hh-slot { border-radius: 4px; }
+
+/* Pantallas apaisadas (poca altura): más sitio para el contenido */
+@media (max-height: 520px) {
+  #menuBox.wide { width: min(720px, 94vw); }
+  #menuBox.wide #menuBody { max-height: calc(100vh - 118px); }
+  html.lp #menuBox.wide #menuBtns { margin: 4px 0 0; } #menuBox.wide #menuBtns .plank { min-height: 34px; font-size: 15px; }
+  #menuBox.wide .hh-tab .hh-pic { width: 28px !important; height: 28px !important; line-height: 24px !important; }
+  #menuBox.wide .hh-card .hh-pic { width: 64px !important; height: 64px !important; line-height: 58px !important; }
+  #menuBox.wide .hh-stats { grid-template-columns: repeat(7, 1fr); }
+}

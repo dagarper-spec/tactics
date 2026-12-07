@@ -3,9 +3,9 @@ window.TT = window.TT || {};
 (function () {
   var M = TT.Menu = { open: false };
   function $(id) { return document.getElementById(id); }
-  // show({ title, html, buttons: [{ label, fn, main }] }): cada botón cierra la ventana salvo que fn devuelva false.
+  // show({ title, html, cls, buttons: [{ label, fn, main }] }); cls = clase extra del marco (p. ej. 'wide').: cada botón cierra la ventana salvo que fn devuelva false.
   M.show = function (o) {
-    var el = $('menu'), b = $('menuBtns'); $('menuTitle').textContent = o.title || ''; $('menuBody').innerHTML = o.html || '';
+    var el = $('menu'), b = $('menuBtns'); $('menuBox').className = 'panel' + (o.cls ? ' ' + o.cls : ''); $('menuTitle').textContent = o.title || ''; $('menuBody').innerHTML = o.html || '';
     b.innerHTML = '';
     (o.buttons || [{ label: 'Cerrar' }]).forEach(function (d) {
       var x = document.createElement('button'); x.className = 'plank' + (d.main ? ' main' : ''); x.textContent = d.label;

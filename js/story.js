@@ -21,9 +21,10 @@ window.TT = window.TT || {};
 
   // Texto de objetivo actual (se muestra bajo el nombre de la zona).
   Sy.goal = function () {
-    if (!F('armor')) return 'Objetivo: entra en la herrería.';
-    if (!TT.Run.active()) return 'Objetivo: elige un compañero en la taberna.';
-    return 'Objetivo: sal del pueblo por el sur.';
+    var up = TT.EqKit && TT.EqKit.pending() ? ' · Tienes mejoras pendientes en tu casa.' : '';
+    if (!F('armor')) return 'Objetivo: entra en la herrería.' + up;
+    if (!TT.Run.active()) return 'Objetivo: elige un compañero en la taberna.' + up;
+    return 'Objetivo: sal del pueblo por el sur.' + up;
   };
 
   // Al entrar en una zona. Tras la Escena Cero Tom ya está en el pueblo: no hay más introducción.

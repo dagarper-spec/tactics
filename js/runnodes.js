@@ -36,7 +36,7 @@ window.TT = window.TT || {};
       if (Math.random() < 0.6) { var ids = Object.keys(TT.Items), it = rnd(ids); R.addItem(it); return 'El cofre guarda: ' + TT.Items[it].name + ' (a la mochila).'; }
       g = 40 + 10 * n.floor; R.addGold(g); return 'El cofre guarda ' + g + ' monedas.';
     }
-    if (n.type === 'shop') { TT.ShopUI.open(); return 'Mercader ambulante: compra y mejora lo que necesites.'; }
+    if (n.type === 'shop') { TT.ShopUI.open(null, { cons: true }); return 'Mercader ambulante: compra y mejora lo que necesites.'; }
     R.party().forEach(function (id) { run.hp[id] = 1; }); R.save();             // Hoguera: por ahora solo cura todo (el pueblo intermedio llegará más adelante)
     return 'Descansáis en la hoguera: el grupo recupera toda la vida.';
   };
@@ -49,15 +49,15 @@ window.TT = window.TT || {};
       res.gold = node.type === 'boss' ? 250 : node.type === 'elite' ? 50 + 10 * node.floor : 20 + 8 * node.floor + Math.floor(Math.random() * 10);
       res.xp = node.type === 'elite' ? 60 : 20 + 4 * node.floor;
       res.gold = Math.round(res.gold * (1 + TT.Relics.sum('gold'))); res.xp = Math.round(res.xp * (1 + TT.Relics.sum('xp'))); R.addGold(res.gold);
-      R.party().forEach(function (id) { if (TT.Party.addXp(id, res.xp)) res.ups.push(TT.Party.get(id).name + ' sube a nivel ' + TT.Party.get(id).level + ' (+1 punto de habilidad y 1 don)'); });
+      R.party().forEach(function (id) { if (TT.Party.addXp(id, res.xp)) res.ups.push(TT.Party.get(id).name + ' ya puede subir de nivel (en la Casa)'); });
       if (node.type === 'elite') TT.Relics.offer(run);   // la élite da a elegir 1 de 3 reliquias al continuar
       if (!res.boss) run.pending = null;
     }
-    res.total = run.earned; res.seed = Math.floor(run.earned * R.SEED_PCT); R.save(); return res;
+    res.total = run.earned; R.save(); return res;
   };
   R.summaryHtml = function (r) {
-    return (r.win ? '<p>Botín: <b>+' + r.gold + '</b> monedas · <b>+' + r.xp + '</b> XP para todo el grupo</p>' + (r.ups.length ? '<p class="win">' + r.ups.join('<br>') + '</p><p class="dim">Abre «Equipo» para activar habilidades.</p>' : '') : '') +
-      '<p class="dim">Oro ganado en esta run: ' + r.total + '. Si caes, conservarás ' + r.seed + ' monedas (50 %) para la próxima.</p>';
+    return (r.win ? '<p>Botín: <b>+' + r.gold + '</b> monedas · <b>+' + r.xp + '</b> XP para todo el grupo</p>' + (r.ups.length ? '<p class="win">' + r.ups.join('<br>') + '</p><p class="dim">Sube de nivel y activa habilidades en tu Casa.</p>' : '') : '') +
+      '<p class="dim">Oro ganado en esta expedición: ' + r.total + '. Nada se pierde: nivel, equipo y monedas se conservan.</p>';
   };
 
   // Menú de elección de reliquia (tras una élite): 1 de 3.

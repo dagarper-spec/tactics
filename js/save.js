@@ -11,7 +11,7 @@ window.TT = window.TT || {};
     S.data = d && d.v === 3 ? d : null;
     return S.data;
   };
-  S.meta0 = function () { return { memories: 0, seedGold: 0, deaths: 0, wins: 0, seen: {} }; };
+  S.meta0 = function () { return { memories: 0, seedGold: 0, gold: 0, bag: [], cons: {}, deaths: 0, wins: 0, seen: {} }; };
   S.exists = function () { return !!S.data; };
   S.commit = function () { try { localStorage.setItem(KEY, JSON.stringify(S.data)); } catch (e) {} };
   S.fresh = function () { S.data = { v: 3, flags: {}, battles: {}, skills: {}, party: null, run: null, meta: S.meta0(), t: Date.now() }; S.commit(); return S.data; };

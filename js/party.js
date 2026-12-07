@@ -18,24 +18,30 @@ window.TT = window.TT || {};
 
   function fresh(id, name) { return { id: id, cls: id, name: name, level: 1, xp: 0, equip: { weapon: null, armor: null }, skills: [], sp: 0, joined: true }; }
   P.defaults = function () {
-    return { warrior: fresh('warrior', 'David'), archer: fresh('archer', 'Helen'), mage: fresh('mage', 'Marta'), cleric: fresh('cleric', 'Clara') };
+    return { warrior: fresh('warrior', 'Tom'), archer: fresh('archer', 'John'), mage: fresh('mage', 'Helen'), cleric: fresh('cleric', 'Martha') };
   };
 
   // Carga el grupo de la partida guardada (o el inicial).
   P.load = function () {
     var s = TT.Save && TT.Save.data && TT.Save.data.party;
     P.roster = s ? JSON.parse(JSON.stringify(s)) : P.defaults();
+    var old = { warrior: 'David', archer: 'Helen', mage: 'Marta', cleric: 'Clara' }, now = P.defaults();   // partidas antiguas: nombres nuevos
+    Object.keys(P.roster).forEach(function (k) { if (P.roster[k].name === old[k]) P.roster[k].name = now[k].name; });
   };
   P.commit = function () { if (TT.Save && TT.Save.data) { TT.Save.data.party = P.roster; TT.Save.commit(); } };
   P.get = function (id) { if (!P.roster[id]) P.roster = P.roster && Object.keys(P.roster).length ? P.roster : P.defaults(); return P.roster[id]; };
 
-  // Experiencia: cuesta 30 + 10 por nivel. Devuelve los niveles ganados.
+  // Experiencia: cuesta 30 + 10 por nivel. La EXP se acumula y se sube de nivel a mano en la Casa (P.levelUp).
   P.need = function (lv) { return 30 + 10 * lv; };
+  P.canLevel = function (id) { var r = P.get(id); return r.level < TT.MAXLV && r.xp >= P.need(r.level); };
+  // Suma EXP. Devuelve true si con ella el héroe puede subir de nivel por primera vez.
   P.addXp = function (id, n) {
-    var r = P.get(id), up = 0; if (r.level >= TT.MAXLV) return 0; r.xp += n;
-    while (r.level < TT.MAXLV && r.xp >= P.need(r.level)) { r.xp -= P.need(r.level); r.level++; up++; }
-    r.sp = (r.sp || 0) + up; r.pk = (r.pk || 0) + up;   // cada nivel: 1 punto de habilidad y 1 don a elegir                         // cada nivel da 1 punto para activar una habilidad
-    P.commit(); return up;
+    var r = P.get(id); if (r.level >= TT.MAXLV) return false; var before = P.canLevel(id); r.xp += n; P.commit(); return !before && P.canLevel(id);
+  };
+  // Sube un nivel gastando EXP: cada nivel da 1 punto de habilidad y 1 don a elegir.
+  P.levelUp = function (id) {
+    var r = P.get(id); if (!P.canLevel(id)) return false;
+    r.xp -= P.need(r.level); r.level++; r.sp = (r.sp || 0) + 1; r.pk = (r.pk || 0) + 1; P.commit(); return true;
   };
 
   // Habilidades del kit (sin la básica) y activación con puntos.

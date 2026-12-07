@@ -30,8 +30,8 @@ window.TT = window.TT || {};
       }
       function drop(p) { scene.remove(p.g); people.splice(people.indexOf(p), 1); picks.splice(picks.indexOf(p.pick), 1); }
       var david = person(TT.Save.flag('armor') ? 'warrior' : 'traveler', L.david, null);
-      var smith = person('herrero', L.herrero, shopNpc), inn = person('posadera', L.tabernera, byName.Tabernera);
-      var mates = { archer: person('archer', L.helen, byName.Helen), mage: person('mage', L.marta, byName.Marta), cleric: person('cleric', L.clara, byName.Clara) };
+      var smith = person('herrero', L.herrero, shopNpc), inn = person('posadera', L.tabernera, byName.Ann);
+      var mates = { archer: person('archer', L.helen, byName.John), mage: person('mage', L.marta, byName.Helen), cleric: person('cleric', L.clara, byName.Martha) };
       var homes = { archer: L.helen, mage: L.marta, cleric: L.clara };
       var STOP = TT.HubWalk.STOP;
       Object.keys(hub.list).forEach(function (k) { picks.push(hub.list[k].pick); });
@@ -86,10 +86,11 @@ window.TT = window.TT || {};
         if (TT.Save.exists() && n.id && TT.Story.talk(n, after, dress)) return;
         A.play('ui_select');
         if (n.recruit && TT.Run.canPick()) return TT.Story.recruitMenu(n, after);
-        if (n.shop && TT.Run.active()) return TT.ShopUI.open(after);
+        if (n.shop) return TT.ShopUI.open(after);
+        if (n.tavern) return TT.TavernUI.open(after);
         busy = false; say('<b>' + n.name + '</b><br>' + n.line);
       }
-      function chest() { if (TT.Save.exists()) TT.Story.spot('chest', after, dress); else after(); }
+      function chest() { if (TT.Save.exists()) TT.HouseUI.open(after); else after(); }       // la casa: preparar héroes
       function building(id) {
         hub.bump(id); A.play('ui_select');
         var b = hub.list[id], look = id === 'smith' ? at(smith) : id === 'bar' ? at(inn) : { x: b.g.position.x, z: id === 'gate' ? 12 : b.g.position.z };
