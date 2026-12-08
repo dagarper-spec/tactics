@@ -23,7 +23,7 @@ window.TT = window.TT || {};
     }
     var h1 = K.building({ w: 1.8, d: 1.5, h: 0.9, wall: 0xe8d9b8, beam: 0x7a5232, roof: 0xb4503c, roofH: 0.8, wins: [-0.5, 0.5] }); h1.g.position.set(-3.1, 0, 4.2);
     var h2 = K.building({ w: 1.6, d: 1.4, h: 0.9, wall: 0xc9a98a, beam: 0x5e3e26, roof: 0x3f6fa8, roofH: 0.8, wins: [-0.4, 0.4] }); h2.g.position.set(3.1, 0, 4.3); g.add(h1.g, h2.g);
-    scene.add(g); return g;
+    scene.add(g); if (LM.decor) g.userData.deco = LM.decor(scene, F); return g;
   };
 
   // Maqueta del nodo según su tipo; devuelve { g, flame? }. state: 'av' disponible, 'past' ya pasado, '' lejano.

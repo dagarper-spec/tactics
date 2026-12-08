@@ -222,3 +222,8 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - Herrería: cámara `d` mín. 5.6 (antes 8), mira a y=1.2. Taberna: `d` mín. 5.8 (antes 8.2), mira a y=1.2.
 - Taberna, líneas blancas: causa = fondo casi blanco (0xe9e0d0) visible por rendijas del suelo (tablón .325 sobre paso .34), zócalo de piedra (.57×.27 sobre paso .6×.3 sin nada detrás) y hueco entre muro (hasta y=4.8) y techo (4.83). Arreglo: fondo/niebla oscuros, suelo base oscuro, argamasa tras el zócalo, tablones/piedras sin hueco, muro hasta 4.9 y ensanchado a 32 para pantallas anchas.
 - Tests: `three_extra.js` con Circle/Tetra/Octa, InstancedMesh, Color; `lp_test.js` prueba impactos y luciérnagas LP.
+
+## v1206m — Mapa 3D más elaborado + números de daño menos brillantes
+- Nuevo `js/lpmap_decor.js` (`LM.decor`, llamado desde `LM.world`): pinos grandes en 4 capas (~70), rocas con musgo, campamentos alternos (tienda+fogata, carreta+cajas, ruinas, empalizada con tienda), matas y flores, torres de guardia con antorchas en cada puente, espuma/brillo en el río, niebla de hexágonos, castillo de fondo con 3 torres. `LM.slabs` pone losas sueltas en cada tramo de camino (`scene_map3d.js`). Llamas del decorado animadas en `scene_map3d`.
+- Referencia: imagen del usuario (mapa con pinos, puentes con torres, campamentos). Sin ver renderizado: ajustar densidad/rendimiento con captura (≈400 mallas; si va justo, bajar el nº de pinos/matas).
+- `fx.js` `drawLP`: números flotantes con relleno más oscuro (antes aclarado hacia blanco) y opacidad 0.92.

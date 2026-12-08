@@ -15,7 +15,7 @@ window.TT = window.TT || {};
       var R = TT.R, A = TT.Audio, C = TT.Cam, F = run.map.floors, m = run.map, time = 0, busy = false, move = null, oldPan = C.pan, oldFov = C.camera.fov;
       var scene = R.makeScene(); R.use(scene); scene.fog.near = 60; scene.fog.far = 140;
       var sun = scene.userData.sun; if (sun.castShadow) { var sc = sun.shadow.camera; sc.left = sc.bottom = -12; sc.right = sc.top = 12; sc.far = 50; sc.updateProjectionMatrix(); }
-      LM.world(scene, F);
+      var wg = LM.world(scene, F), decoFl = (wg.userData.deco && wg.userData.deco.userData.flames) || [];
       var dyn = new THREE.Group(); scene.add(dyn);
       var token = new THREE.Group(), people = []; scene.add(token);
       // El grupo viaja junto: hasta 4 héroes en fila.
@@ -52,7 +52,7 @@ window.TT = window.TT || {};
         for (id in m.nodes) {
           n = m.nodes[id]; var p = at(n);
           if (n.floor === 1) K.seg(dyn, { x: 0, z: 3 }, p, 0.7, run.node ? 0x8a7450 : 0xc99a3e);
-          n.next.forEach(function (nx) { var q = at(m.nodes[nx]), hot = run.node === id && av.indexOf(nx) >= 0, past = n.floor < run.floor; K.seg(dyn, p, q, hot ? 0.8 : 0.6, hot ? 0xc99a3e : past ? 0x8a7450 : dirt); });
+          n.next.forEach(function (nx) { var q = at(m.nodes[nx]), hot = run.node === id && av.indexOf(nx) >= 0, past = n.floor < run.floor; K.seg(dyn, p, q, hot ? 0.8 : 0.6, hot ? 0xc99a3e : past ? 0x8a7450 : dirt); if (LM.slabs) LM.slabs(dyn, p, q, id.length * 7 + nx.length); });
         }
         for (id in m.nodes) {
           n = m.nodes[id]; var q = at(n), isAv = av.indexOf(id) >= 0, past = n.floor < run.floor || (run.node && n.floor === run.floor && run.node !== id);
@@ -95,6 +95,7 @@ window.TT = window.TT || {};
         sun.target.position.set(C.target.x, 0, C.target.z); sun.position.set(C.target.x + 6, 11, C.target.z + 9);
         rings.forEach(function (r, i) { var k = 1 + 0.08 * Math.sin(time * 5 + i); r.scale.set(k, k, 1); });
         bobs.forEach(function (b, i) { b.position.y = 0.14 + 0.08 * (1 + Math.sin(time * 3 + i * 2)); });
+        decoFl.forEach(function (f, i) { var kk = 1 + 0.2 * Math.sin(time * 12 + i * 2) + 0.08 * Math.sin(time * 27 + i); f.scale.set(kk, 1.1 - (kk - 1) * 1.2, kk); });
         flames.forEach(function (f, i) { var kk = 1 + 0.18 * Math.sin(time * 13 + i) + 0.08 * Math.sin(time * 29 + i); f.scale.set(kk, 1.1 - (kk - 1) * 1.2, kk); });
         C.update(raw);
         var W = window.innerWidth, H = window.innerHeight;

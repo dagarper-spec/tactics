@@ -21,8 +21,8 @@ window.TT = window.TT || {};
         g.font = '900 ' + size + 'px "Trebuchet MS", system-ui, sans-serif'; while (g.measureText(text).width > 176 && size > 14) { size -= 2; g.font = '900 ' + size + 'px "Trebuchet MS", system-ui, sans-serif'; }
         g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'bevel'; g.miterLimit = 2;
         g.lineWidth = 10; g.strokeStyle = '#2b1d13'; g.strokeText(text, 96, 23); g.lineWidth = 5; g.strokeStyle = '#fff3d6'; g.strokeText(text, 96, 23);
-        g.save(); g.beginPath(); g.rect(0, 0, 192, 23); g.clip(); g.fillStyle = shade(color, 255, 0.35); g.fillText(text, 96, 23); g.restore();
-        g.save(); g.beginPath(); g.rect(0, 23, 192, 25); g.clip(); g.fillStyle = shade(color, 0, 0.12); g.fillText(text, 96, 23); g.restore();
+        g.save(); g.beginPath(); g.rect(0, 0, 192, 23); g.clip(); g.fillStyle = shade(color, 0, 0.18); g.fillText(text, 96, 23); g.restore();
+        g.save(); g.beginPath(); g.rect(0, 23, 192, 25); g.clip(); g.fillStyle = shade(color, 0, 0.42); g.fillText(text, 96, 23); g.restore();
       }
       function draw(p, text, color, size) {
         var g = p.c.getContext('2d');
@@ -54,7 +54,7 @@ window.TT = window.TT || {};
             if (p.life <= 0) { p.s.visible = false; continue; }
             var k = 1 - p.life / p.max;                       // 0 -> 1
             p.s.position.y = p.y0 + 0.9 * (1 - Math.pow(1 - k, 2));
-            p.s.material.opacity = k > 0.7 ? (1 - k) / 0.3 : 1;
+            p.s.material.opacity = (k > 0.7 ? (1 - k) / 0.3 : 1) * 0.92;
           }
         }
       };
