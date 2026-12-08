@@ -195,3 +195,9 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - `js/enemyanim.js` pasó a ser motor genérico y los datos de cada ejército van en `enemyanim_ejercito.js` (humanos) y `enemyanim_orcos.js` (orcos). Config por unidad: pose base (los orcos van encorvados: urx/hdx), fotogramas, eventos (`trailOn/Off, hit, smash, shoot, hide/show, charge, ring`), proyectil (`box`/`orb`), colores, caída propia (el capitán orco es «pesado»).
 - `lpfolk.merge` respeta `userData.keep` (cuerda del arco no se fusiona).
 - Pendiente: ver los orcos en el móvil (sin three.js real no se ha visto); ajustar stats y nombres de habilidades.
+
+## v1206i — Ejército de esqueletos
+- Tipos `skelsoldier` (Esqueleto, `rustcut` Tajo oxidado), `skelcaptain` (Capitán esqueleto, `doomcut` Tajo del condenado), `skelarcher` (Arquero esqueleto, `bonearrow`), `skelmage` (Nigromante, `bonespear` Lanzas de hueso). Menú «Probar batalla»: «Ejército de esqueletos» (`skels`, Legión de huesos).
+- Modelos: `js/lpm_esqueleto.js` (constructor `crearEsqueleto` + piezas, `TT.LPSkel`) y `js/lpm_esqueletos2.js` (los 4). El material de las cuencas (`ojo`, sin emisión) se saca de `mats` para que no falle el parpadeo rojo; al morir las cuencas se apagan (`rig.ojoMat`).
+- Animación: `js/enemyanim_esqueletos.js` (soldado/capitán/mago reutilizan fotogramas humanos `TT.EnemyAnim.K`; arquero propio) y `js/enemyanim_fx.js` (`TT.EnemyAnim.X`: `spears` = abanico de lanzas de hueso hacia el objetivo, daño a .8+.35 s; `bones` = 18 huesos que saltan al caer). Config nueva: `extra`, `bow`, `cc`.
+- Stats provisionales: débiles a contundente/luz/fuego. Pendiente: verlo en el móvil.

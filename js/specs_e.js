@@ -78,6 +78,6 @@ window.TT = window.TT || {};
     },
     prop: { grip: [1, 13], map: K, rows: ['.wsl....', '.wlssd..', '.wssssd.', '.wsssssd', '.wssssd.', '.wsssd..', '.wlsd...', '.ww.....'].concat(rep('.w......', 6), rep('.W......', 8)) }
   };
-  S.orcsoldier = S.soldier; S.orcarcher = S.crossbow; S.orcshaman = S.sorcerer; S.orccaptain = S.captain;   // sin low poly, los orcos usan los sprites humanos
+  S.orcsoldier = S.soldier; S.orcarcher = S.crossbow; S.orcshaman = S.sorcerer; S.orccaptain = S.captain; S.skelsoldier = S.soldier; S.skelarcher = S.crossbow; S.skelmage = S.sorcerer; S.skelcaptain = S.captain;   // sin low poly, los orcos usan los sprites humanos
 })();
 // FIN DE ARCHIVO

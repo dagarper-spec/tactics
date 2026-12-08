@@ -2,7 +2,7 @@
 // Cada ejército registra sus unidades con TT.EnemyAnim.reg(tipo, cfg) (js/enemyanim_ejercito.js, js/enemyanim_orcos.js). Mismo motor de poses que Tom (js/tomanim.js). Solo vista.
 // make(scene, view) -> { start(id, aimPos), die(), cancel(), update(dt, time), active }. El daño y los números los sigue poniendo TT.PlayFX.
 // cfg: base (pose de reposo por canal), skills, keys/ev (fotogramas y eventos), fire/fly (s), trail [punta, empuñadura], tip (punta del bastón), shot (proyectil),
-//      k (colores del golpe), dc (polvo), bi/ic (impacto de flecha / orbe), sm (golpe fuerte), rc (anillo de carga), heavy, death (caída propia).
+//      bow (extremos de la cuerda), cc (color de la carga), extra (efectos propios de js/enemyanim_fx.js: 'spears', 'bones'), k (colores del golpe), dc (polvo), bi/ic (impacto de flecha / orbe), sm (golpe fuerte), rc (anillo de carga), heavy, death (caída propia).
 window.TT = window.TT || {};
 (function () {
   var CHN = ['hy', 'hz', 'hrx', 'hry', 'urx', 'ury', 'urz', 'hdx', 'hdy', 'hdz', 'alx', 'alz', 'arx', 'arz', 'elx', 'erx', 'lgl', 'lgr', 'kl', 'kr', 'anl', 'anr', 'wx', 'wz'];
@@ -29,7 +29,7 @@ window.TT = window.TT || {};
       function ahead(d) { var f = fwd(); return [view.pos.x + f[0] * d, view.pos.z + f[1] * d]; }
       function tip(l) { return r.arma.localToWorld(pw.set(0, l, 0)).clone(); }
       // Cuerda del arco tensada y flecha montada (solo el arquero).
-      var up = new V(0, 1, 0), pt = new V(0, 0.465, -0.105), pb = new V(0, -0.465, -0.105), pn = new V(), dv = new V();
+      var up = new V(0, 1, 0), bw = cfg.bow || [0.465, -0.105], pt = new V(0, bw[0], bw[1]), pb = new V(0, -bw[0], bw[1]), pn = new V(), dv = new V();
       function seg(m, a, b) { m.position.copy(a).add(b).multiplyScalar(0.5); dv.copy(b).sub(a); m.scale.y = dv.length(); m.quaternion.setFromUnitVectors(up, dv.normalize()); }
       function bow(draw) { if (!r.cuerda) return; pn.set(0, 0, -0.1 - draw); seg(r.cuerda[0], pt, pn); seg(r.cuerda[1], pn, pb); r.flecha.position.z = -0.1 - draw; r.flecha.visible = !hide; }
 
@@ -65,6 +65,8 @@ window.TT = window.TT || {};
         ring: function () { fx.ring({ x: view.pos.x, y: view.pos.y + 0.05, z: view.pos.z, s0: 0.4, s1: 1.2, dur: 0.9, color: cfg.rc }); },
         dust: function () { var h = cfg.heavy || 1, a = ahead(-0.9 * h); fx.dust(a[0], a[1], Math.round(26 * h), 2.8, 0xa89a7a, 0.6); fx.ring({ x: a[0], y: view.pos.y + 0.05, z: a[1], s0: 0.3, s1: 2 * h, dur: 0.6, color: 0xa89a7a }); }
       };
+      var ex = [], X = TT.EnemyAnim.X || {};                             // efectos propios del ejército (lanzas de hueso, huesos sueltos)
+      (cfg.extra || []).forEach(function (n) { var e = X[n]({ scene: scene, view: view, fx: fx, aim: function () { return hasT ? tgt : null; }, ahead: ahead }); EV[n] = e.fire; ex.push(e); });
       function impact(f) {
         var b = f.b, i = cfg.ic; shot.visible = false;
         if (f.k === 'box') { fx.sparks(b.x, b.y, b.z, 10, 2.6, cfg.bi[0]); fx.dust(b.x, b.z, 8, 1.4, cfg.bi[1], 0.3); return; }
@@ -77,16 +79,18 @@ window.TT = window.TT || {};
       A.start = function (id, aimPos) { hasT = !!aimPos; if (aimPos) tgt.copy(aimPos); fx.clear(); begin(cfg.keys, cfg.ev, false); };
       A.cancel = function () { act = null; A.busy = false; fx.clear(); rest(); };
       // Morir: cae de espaldas y se queda en el suelo (la caída de Tom, o la propia del ejército).
-      A.die = function () { var d = cfg.death || TT.TomAnim.death; fx.estela(false); charging = false; if (r.orbe) r.orbe.scale.setScalar(1); begin(d.keys, d.ev, true); };
+      A.die = function () { var d = cfg.death || TT.TomAnim.death; fx.estela(false); if (r.ojoMat) r.ojoMat.color.setHex(0x151515);   // las cuencas se apagan
+        charging = false; if (r.orbe) r.orbe.scale.setScalar(1); begin(d.keys, d.ev, true); };
       A.update = function (dt, time) {
         if (fx.last !== time) { fx.last = time; fx.update(dt, time); }
+        ex.forEach(function (e) { e.update(dt); });
         if (fl) {                                                        // vuelo del proyectil
           fl.t += dt; var u = clamp(fl.t / fl.dur); shot.position.lerpVectors(fl.a, fl.b, u); if (fl.k === 'orb') shot.position.y += Math.sin(Math.PI * u) * 0.3;
           fx.puff(shot.position.x, shot.position.y, shot.position.z, 0, 0.1, 0, 0.35, sh.ts, sh.tc);
           if (u >= 1) { impact(fl); fl = null; }
         }
         if (charging) {                                                  // el orbe se carga: destellos y pulso
-          var p = tip(cfg.tip), q = Math.random; fx.puff(p.x + (q() - 0.5) * 0.7, p.y + (q() - 0.5) * 0.7, p.z + (q() - 0.5) * 0.7, 0, 0, 0, 0.35, 0.14, sh.tc); if (r.orbe) r.orbe.scale.setScalar(1 + 0.35 * Math.sin(time * 20));
+          var p = tip(cfg.tip), q = Math.random; fx.puff(p.x + (q() - 0.5) * 0.7, p.y + (q() - 0.5) * 0.7, p.z + (q() - 0.5) * 0.7, 0, 0, 0, 0.35, 0.14, cfg.cc); if (r.orbe) r.orbe.scale.setScalar(1 + 0.35 * Math.sin(time * 20));
         }
         if (!act) { if (hold) apply(hold); else bow(0); return; }
         var ks2 = act.keys, a = act; a.t += dt;

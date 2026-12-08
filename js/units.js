@@ -22,7 +22,12 @@ window.TT = window.TT || {};
     orcsoldier: { weak: ['pierce', 'ice'], name: 'Orco', side: 'enemy', hp: 115, at: 19, mg: 3, df: 12, rs: 5, vl: 7, mv: 4 },
     orcarcher:  { weak: ['slash', 'light'], name: 'Arquero orco', side: 'enemy', hp: 75, at: 19, mg: 3, df: 7, rs: 7, vl: 11, mv: 3 },
     orcshaman:  { weak: ['blunt', 'ice'], name: 'Chamán orco', side: 'enemy', hp: 70, at: 5, mg: 21, df: 6, rs: 13, vl: 9, mv: 3 },
-    orccaptain: { weak: ['ice', 'light', 'pierce'], name: 'Señor de la guerra', side: 'enemy', hp: 155, at: 22, mg: 4, df: 16, rs: 8, vl: 6, mv: 3 }
+    orccaptain: { weak: ['ice', 'light', 'pierce'], name: 'Señor de la guerra', side: 'enemy', hp: 155, at: 22, mg: 4, df: 16, rs: 8, vl: 6, mv: 3 },
+    // Ejército de esqueletos (frágiles ante lo contundente y la luz, resistentes a lo punzante)
+    skelsoldier: { weak: ['blunt', 'light', 'fire'], name: 'Esqueleto', side: 'enemy', hp: 85, at: 17, mg: 3, df: 10, rs: 8, vl: 8, mv: 4 },
+    skelarcher:  { weak: ['blunt', 'light', 'fire'], name: 'Arquero esqueleto', side: 'enemy', hp: 60, at: 18, mg: 3, df: 6, rs: 8, vl: 11, mv: 3 },
+    skelmage:    { weak: ['blunt', 'light', 'fire'], name: 'Nigromante', side: 'enemy', hp: 60, at: 5, mg: 20, df: 5, rs: 14, vl: 9, mv: 3 },
+    skelcaptain: { weak: ['blunt', 'light', 'fire'], name: 'Capitán esqueleto', side: 'enemy', hp: 130, at: 21, mg: 5, df: 14, rs: 12, vl: 6, mv: 3 }
   };
 
   var U = TT.Units = { list: [] };

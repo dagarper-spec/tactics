@@ -20,7 +20,7 @@ window.TT = window.TT || {};
   };
   // Habilidad -> tipo de animación.
   var OF = { slash: 'swing', cleave: 'swing', stab: 'thrust', shield: 'bash', whirl: 'spin', taunt: 'shout', shot: 'shoot', bolt: 'shoot', retreat: 'shoot',
-    aimed: 'aim', chop: 'swing', warcut: 'swing', arrow: 'shoot', curse: 'cast', rain: 'volley', flame: 'cast', dark: 'cast', ray: 'cast', icelance: 'cast', frost: 'cast', fireball: 'big', blaze: 'big', holy: 'big', heal: 'raise', bless: 'raise' };
+    aimed: 'aim', chop: 'swing', rustcut: 'swing', doomcut: 'swing', bonearrow: 'shoot', bonespear: 'cast', warcut: 'swing', arrow: 'shoot', curse: 'cast', rain: 'volley', flame: 'cast', dark: 'cast', ray: 'cast', icelance: 'cast', frost: 'cast', fireball: 'big', blaze: 'big', holy: 'big', heal: 'raise', bless: 'raise' };
 
   TT.Anim = {
     kindOf: function (id) { return OF[id] || 'swing'; },

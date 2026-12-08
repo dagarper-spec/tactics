@@ -38,7 +38,12 @@ window.TT = window.TT || {};
     chop:    { name: 'Hachazo',         type: 'slash',  stat: 'phys', pot: 1.0, range: 1, melee: true },
     warcut:  { name: 'Tajo de guerra',  type: 'slash',  stat: 'phys', pot: 1.2, range: 1, melee: true },
     arrow:   { name: 'Disparo de arco', type: 'pierce', stat: 'phys', pot: 1.0, range: 4 },
-    curse:   { name: 'Maldición de fuego', type: 'fire', stat: 'mag', pot: 1.0, range: 3 }
+    curse:   { name: 'Maldición de fuego', type: 'fire', stat: 'mag', pot: 1.0, range: 3 },
+    // Ejército de esqueletos
+    rustcut: { name: 'Tajo oxidado',    type: 'slash',  stat: 'phys', pot: 1.0, range: 1, melee: true },
+    doomcut: { name: 'Tajo del condenado', type: 'slash', stat: 'phys', pot: 1.2, range: 1, melee: true },
+    bonearrow: { name: 'Flecha de hueso', type: 'pierce', stat: 'phys', pot: 1.0, range: 4 },
+    bonespear: { name: 'Lanzas de hueso', type: 'pierce', stat: 'mag', pot: 1.0, range: 4 }
   };
   Object.keys(S).forEach(function (id) {       // valores por defecto
     var s = S[id];
@@ -60,7 +65,11 @@ window.TT = window.TT || {};
     orcsoldier: ['chop'],
     orccaptain: ['warcut'],
     orcarcher:  ['arrow'],
-    orcshaman:  ['curse', 'blaze']
+    orcshaman:  ['curse', 'blaze'],
+    skelsoldier: ['rustcut'],
+    skelcaptain: ['doomcut'],
+    skelarcher:  ['bonearrow'],
+    skelmage:    ['bonespear']
   };
   TT.Basic = {};
   Object.keys(TT.Kit).forEach(function (t) { TT.Basic[t] = TT.Kit[t][0]; });

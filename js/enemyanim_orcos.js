@@ -23,7 +23,7 @@ window.TT = window.TT || {};
   R('orccaptain', { base: { wx: -1.2, urx: 0.12, hdx: 0.1 }, skills: ['warcut'], keys: TAJO, ev: [[0.47, 'trailOn'], [0.66, 'smash'], [0.96, 'trailOff']], fire: 0.66, trail: [-1.25, -0.3], k: K, dc: 0x9a8a6a, sm: [3, 36, 20], heavy: 1.6, death: DEATH });
   R('orcarcher', { base: { wx: 0, urx: 0.05 }, skills: ['arrow'], keys: ARCO, ev: [[0.65, 'shoot'], [0.65, 'hide'], [1.05, 'show']], fire: 0.65, fly: 0.25, k: K, bi: [F, 0x9a8a6a], death: DEATH,
     shot: { k: 'box', sz: [0.022, 0.022, 0.7], col: 0xd8cfae, tc: FC, ts: 0.12, from: 'flecha', at: [0, 0, 0.3] } });
-  R('orcshaman', { base: { wx: 0, urx: 0.08, hdx: 0.06 }, skills: ['curse', 'blaze'], keys: FUEGO, ev: [[0.01, 'charge'], [0.2, 'ring'], [0.8, 'shoot']], fire: 0.8, fly: 0.5, k: K, tip: 1.66, rc: F, ic: [F, 0xff6a1a, F, 0x6a5a4a], death: DEATH,
+  R('orcshaman', { base: { wx: 0, urx: 0.08, hdx: 0.06 }, skills: ['curse', 'blaze'], keys: FUEGO, ev: [[0.01, 'charge'], [0.2, 'ring'], [0.8, 'shoot']], fire: 0.8, fly: 0.5, k: K, tip: 1.66, rc: F, cc: 0xff8a3a, ic: [F, 0xff6a1a, F, 0x6a5a4a], death: DEATH,
     shot: { k: 'orb', r: 0.18, col: 0xff8a1e, tc: 0xff8a3a, ts: 0.24, from: 'tip' } });
 })();
 // FIN DE ARCHIVO
