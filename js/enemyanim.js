@@ -77,6 +77,7 @@ window.TT = window.TT || {};
 
       // Empieza el ataque; aimPos = posición del objetivo en el mundo (opcional).
       A.start = function (id, aimPos) { hasT = !!aimPos; if (aimPos) tgt.copy(aimPos); fx.clear(); begin(cfg.keys, cfg.ev, false); };
+      A.rest = rest;
       A.cancel = function () { act = null; A.busy = false; fx.clear(); rest(); };
       // Morir: cae de espaldas y se queda en el suelo (la caída de Tom, o la propia del ejército).
       A.die = function () { var d = cfg.death || TT.TomAnim.death; fx.estela(false); if (r.ojoMat) r.ojoMat.color.setHex(0x151515);   // las cuencas se apagan

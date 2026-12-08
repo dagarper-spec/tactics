@@ -38,4 +38,6 @@ html.lp #hud, html.lp #end { border: 5px solid var(--wood); border-image: none; 
 #info .ic.big { width: 18px; height: 18px; vertical-align: -4px; }
 #actions { max-height: 36vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }            /* en pruebas hay 16 habilidades por héroe */
 #exitBtn[hidden] { display: none; }
+html.lp .ic { width: 16px; height: 16px; image-rendering: auto; vertical-align: -3px; }
+html.lp #info .ic.big { width: 20px; height: 20px; vertical-align: -5px; }
 /* FIN DE ARCHIVO */

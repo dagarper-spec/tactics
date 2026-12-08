@@ -6,7 +6,7 @@ class Mat { constructor(o = {}) { Object.assign(this, o); this.emissive = { h: o
 const G = class { constructor() {} };
 global.THREE = { Vector3: V, Group: O, Mesh: class extends O { constructor(g, m) { super(); this.geometry = g; this.material = m; } }, MeshStandardMaterial: Mat, MeshBasicMaterial: Mat, MeshLambertMaterial: Mat,
   BoxGeometry: G, CylinderGeometry: G, ConeGeometry: G, SphereGeometry: G, IcosahedronGeometry: G, TorusGeometry: G, RingGeometry: G, PlaneGeometry: G };
-['palette', 'mapdata', 'balance', 'skills', 'party', 'perks', 'relics', 'save', 'encounters', 'units', 'anim', 'lpm_tomas', 'lpm_guerrero', 'tomfx', 'tomanim', 'lpm_base', 'lpm_ejercito', 'lpm_ejercito2', 'lpm_orcos', 'lpm_orcos2', 'lpm_esqueleto', 'lpm_esqueletos2', 'enemyanim', 'enemyanim_ejercito', 'enemyanim_orcos', 'enemyanim_fx', 'enemyanim_esqueletos', 'lpm_amigos', 'lpm_lia', 'lpm_ann', 'lpm_joseph', 'lpfolk', 'lpchar', 'lpprops', 'lphub', 'unitview3d'].forEach(f => require('../js/' + f + '.js'));
+['palette', 'mapdata', 'balance', 'skills', 'party', 'perks', 'relics', 'save', 'encounters', 'units', 'anim', 'lpm_tomas', 'lpm_guerrero', 'tomfx', 'tomanim', 'lpm_base', 'lpm_ejercito', 'lpm_ejercito2', 'lpm_orcos', 'lpm_orcos2', 'lpm_esqueleto', 'lpm_esqueletos2', 'hurtanim', 'enemyanim', 'enemyanim_ejercito', 'enemyanim_orcos', 'enemyanim_fx', 'enemyanim_esqueletos', 'lpm_amigos', 'lpm_lia', 'lpm_ann', 'lpm_joseph', 'lpfolk', 'lpchar', 'lpprops', 'lphub', 'unitview3d'].forEach(f => require('../js/' + f + '.js'));
 require('./three_extra.js')(THREE);
 var a = require('assert');
 ['warrior', 'traveler', 'archer', 'mage', 'cleric'].forEach(t => [false, true].forEach(f => { var P = TT.LPChar.make(t, f).P; ['legL', 'legR', 'body', 'head', 'armL', 'armR', 'hold', 'kneeL', 'kneeR', 'elbowL', 'elbowR'].forEach(k => a.ok(P[k], t + ' ' + k)); }));
@@ -42,6 +42,9 @@ Object.keys(OR).forEach(ty => { var u = TT.Units.list.filter(x => x.type === ty)
   a.ok(TT.LPModels[ty] && v.ch.raw.arma && v.tom && v.enemy, ty + ' modelo y motor'); a.ok(TT.Skills[id] && TT.Kit[ty].indexOf(id) === 0, ty + ' habilidad'); a.ok(TT.Anim.delay(id, u) === TT.EnemyAnim.delay(ty), ty + ' retardo');
   view2.attack(u, id, { x: 4, y: 7 }); a.ok(view2.busy() && v.tom.active, ty + ' ataca'); step2(Math.ceil(TT.EnemyAnim.dur(ty) / 0.016) + 80); a.ok(!view2.busy() && !v.tom.active, ty + ' fin'); });
 a.ok(TT.Units.list.filter(x => x.type === 'orcarcher')[0] && view2.items[7].ch.raw.cuerda.length === 2, 'arco con cuerda');
+// Reacción de daño: se retuerce (sin desplazarse) y al acabar vuelve a su postura base (los orcos van encorvados)
+var vo = view2.items[5], gx = vo.group.position.x; view2.flash(TT.Units.list[5]); step2(10); a.ok(vo.hurtOn && Math.abs(vo.ch.raw.upper.rotation.x) > 0.05, 'se arquea'); a.equal(vo.group.position.x, gx, 'sin retroceso'); step2(Math.ceil(TT.HurtAnim.dur / 0.016) + 5);
+a.ok(!vo.hurtOn && Math.abs(vo.ch.raw.upper.rotation.x - 0.1) < 1e-6 && vo.ch.g.position.y === 0, 'vuelve a su postura base');
 Object.keys(OR).forEach(ty => { var i = TT.Units.list.map(x => x.type).indexOf(ty); view2.attack(TT.Units.list[i], OR[ty][0]); step2(15); view2.kill(TT.Units.list[i]); step2(20); a.ok(view2.items[i].tom.active, ty + ' cae'); step2(Math.ceil(TT.TomAnim.dieTime / 0.016) + 5); a.equal(view2.items[i].group.visible, false, ty + ' desaparece'); });
 // Ejército de esqueletos: mismo ciclo (ataque, flecha con cuerda, lanzas de hueso, huesos al caer)
 TT.Units.init(TT.Encounters.get('skels')); var view3 = TT.UnitView3D.build(Object.assign(new THREE.Group(), { add() {}, attach() {} })), t3 = 0, step3 = n => { for (var i = 0; i < n; i++) { t3 += 0.016; view3.update(0.016, 0, t3); } }; step3(5);

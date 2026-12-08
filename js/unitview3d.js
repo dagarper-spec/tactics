@@ -48,7 +48,7 @@ window.TT = window.TT || {};
         busy: function () { return items.some(function (v) { return !!v.path || v.atk > 0; }); },
         select: function (u) { selected = u; },
         face: function (u) { byId[u.id].face = u.face; },
-        flash: function (u) { byId[u.id].flash = 0.3; byId[u.id].hurt = 0.35; },
+        flash: function (u) { var v = byId[u.id]; v.flash = 0.3; v.hurt = TT.HurtAnim && TT.HurtAnim.can(v.ch) ? TT.HurtAnim.dur : 0.35; v.hurtT = 0; },
         kill: function (u) { var v = byId[u.id]; v.dmax = 1.0; if (v.tom) { v.tom.die(); v.dmax = TT.TomAnim.dieTime; } v.dying = v.dmax; },
         attack: function (u, skillId, aim) {
           var v = byId[u.id], E = v.enemy ? TT.EnemyAnim : TT.TomAnim;
@@ -97,7 +97,12 @@ window.TT = window.TT || {};
               spin = armPose(v.anim, p, B);
               if (an.glow && (v.gt -= dt) <= 0) { v.gt = 0.1; TT.Impact.burst({ x: v.pos.x, y: v.pos.y + 0.5, z: v.pos.z }, v.gtype, an.glow > 1, v.gcol); }
             }
-            if (v.hurt > 0) { fwd += -0.12 * Math.sin(Math.PI * (1 - v.hurt / 0.35)); v.hurt -= dt; }   // retroceso al recibir daño
+            if (v.hurt > 0) {                                      // al recibir daño: se arquea y se retuerce (js/hurtanim.js); sin retroceso del cuerpo
+              var HA = TT.HurtAnim, can = HA && HA.can(v.ch);
+              if (can && (v.dying > 0 || (v.tom && v.tom.active))) { v.hurt = 0; if (v.hurtOn) { v.hurtOn = false; HA.clear(v.ch, v.tom); } }
+              else if (can) { v.hurtT += dt; v.hurt -= dt; if (v.hurt > 0) { v.hurtOn = true; HA.pose(v.ch, v.hurtT); } else { v.hurtOn = false; HA.clear(v.ch, v.tom); } }
+              else { fwd += -0.12 * Math.sin(Math.PI * (1 - v.hurt / 0.35)); v.hurt -= dt; }
+            }
             v.group.position.set(v.pos.x + fd[0] * fwd, v.pos.y + up + B.h + (B.h ? Math.sin(time * 2 + k) * 0.04 : 0), v.pos.z + fd[1] * fwd);
             if (v.tom) { v.atk -= v.anim ? 0 : dt; v.tom.update(dt, time); }
             v.model.rotation.y = v.yaw + spin; v.model.position.y = 0; v.model.rotation.x = 0; v.model.scale.setScalar(1);

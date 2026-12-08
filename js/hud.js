@@ -34,7 +34,7 @@ window.TT = window.TT || {};
   };
 
   var icoCache = {};
-  function pic(k, make) { if (!icoCache[k]) { try { icoCache[k] = make().toDataURL(); } catch (e) { icoCache[k] = ''; } } return icoCache[k] ? '<img class="ic big" src="' + icoCache[k] + '" alt="">' : ''; }
+  function pic(k, make) { if (!icoCache[k]) { try { icoCache[k] = make(); } catch (e) { icoCache[k] = ''; } } return icoCache[k] ? '<img class="ic big" src="' + icoCache[k] + '" alt="">' : ''; }   // make() devuelve una data URL
   function ic(t) { return '<img class="ic" src="' + TT.Icons.url(t) + '" alt="">' + TT.TypeNames[t]; }
   // Estados activos y recargas, como etiquetas.
   function st(u) {
@@ -54,9 +54,9 @@ window.TT = window.TT || {};
       M.label(u.x, u.y) + ' · alt ' + Math.max(0, c.h) + '</span></div>' +
       '<div class="hp"><i><b class="' + (pc < 35 ? 'low' : '') + '" style="width:' + pc + '%"></b></i>' + u.hp + '/' + u.maxHp + '</div>' +
       '<div class="chips">' + ['at', 'mg', 'df', 'rs', 'vl', 'mv'].map(function (k) { return '<span>' + k.toUpperCase() + ' <b>' + s[k] + '</b></span>'; }).join('') + '</div>' +
-      '<div class="row pot">' + pic('boost', function () { return TT.Icons.boost(3); }) + 'Potenciar <span class="gold">' + dots(u.boost, TT.Bal.boostMax) + '</span>' + st(u) + '</div>';
+      '<div class="row pot">' + pic('boost', function () { return TT.LP ? TT.Icons.boostUrl() : TT.Icons.boost(3).toDataURL(); }) + 'Potenciar <span class="gold">' + dots(u.boost, TT.Bal.boostMax) + '</span>' + st(u) + '</div>';
     if (u.shieldMax) {
-      o += '<div class="row">' + (u.broken ? '<b class="broken">ROTO</b> <span class="dim">sin turno · ×1,5</span>' : pic('shield', function () { return TT.Icons.shield(TT.PAL.state.shield, 3); }) + 'Escudos <b>' + u.shield + '/' + u.shieldMax + '</b>') +
+      o += '<div class="row">' + (u.broken ? '<b class="broken">ROTO</b> <span class="dim">sin turno · ×1,5</span>' : pic('shield', function () { return TT.LP ? TT.Icons.shieldUrl(TT.PAL.state.shield) : TT.Icons.shield(TT.PAL.state.shield, 3).toDataURL(); }) + 'Escudos <b>' + u.shield + '/' + u.shieldMax + '</b>') +
         ' · Débil: ' + u.weak.map(function (t) { return u.known[t] ? ic(t) : '<b>?</b>'; }).join(' ') + '</div>';
     }
     return o;

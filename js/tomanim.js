@@ -103,6 +103,7 @@ window.TT = window.TT || {};
         if (d.items === 'sword') mount(items.sword, hand, 0.22, 0.1); else if (d.items === 'shield') mount(items.shield, front, 0.3, 0.35);
         A.busy = true;
       };
+      A.rest = rest;                                          // la reacción de daño (js/hurtanim.js) lo usa al terminar
       // Cancelar: todo a su sitio y sin efectos.
       A.cancel = function () { act = null; A.busy = false; fx.clear(); homeNow(); rest(); };
       // Morir: espada y escudo vuelven a su sitio mientras cae; el cuerpo se queda tumbado.

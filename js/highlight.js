@@ -21,9 +21,8 @@ window.TT = window.TT || {};
         'XXXX....XXXX', 'X..........X', 'X..........X', 'X..........X', '............', '............',
         '............', '............', 'X..........X', 'X..........X', 'X..........X', 'XXXX....XXXX'
       ], { X: '#FFFFFF' }, 2);
-      var cursor = new THREE.Mesh(new THREE.PlaneGeometry(1.02, 1.02), new THREE.MeshBasicMaterial({
-        map: TT.PX.tex(frame), color: hex(P.side.select), transparent: true, depthWrite: false
-      }));
+      var cursor = TT.LP ? new THREE.Mesh(new THREE.RingGeometry(0.58, 0.72, 4, 1, Math.PI / 4), new THREE.MeshBasicMaterial({ color: hex(P.side.select), transparent: true, depthWrite: false }))   // low poly: marco cuadrado liso
+        : new THREE.Mesh(new THREE.PlaneGeometry(1.02, 1.02), new THREE.MeshBasicMaterial({ map: TT.PX.tex(frame), color: hex(P.side.select), transparent: true, depthWrite: false }));
       cursor.rotation.x = -Math.PI / 2; cursor.renderOrder = 3; cursor.visible = false;
       scene.add(cursor);
 

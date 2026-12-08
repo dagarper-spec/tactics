@@ -7,10 +7,7 @@ window.TT = window.TT || {};
   // Kit de una unidad. Los héroes en una run solo tienen el ataque básico y las habilidades activadas con puntos de nivel.
   A.kit = function (u) {
     var ids = TT.Kit[u.type], e = TT.Encounters.cur;
-    if (u.side === 'hero' && e && e.test) {                                    // batalla de prueba: cada héroe puede usar las habilidades de todas las clases
-      ['warrior', 'archer', 'mage', 'cleric'].forEach(function (t) { TT.Kit[t].forEach(function (id) { if (ids.indexOf(id) < 0) ids = ids.concat(id); }); });
-      return ids.map(function (id) { return TT.Skills[id]; });
-    }
+    if (u.side === 'hero' && e && e.test) return ids.map(function (id) { return TT.Skills[id]; });   // batalla de prueba: kit completo de su clase (sin filtro de la run)
     if (u.side === 'hero' && TT.Run && TT.Run.active()) { var on = TT.Party.get(u.id).skills || []; ids = ids.filter(function (id, i) { return i === 0 || on.indexOf(id) >= 0; }); }
     return ids.map(function (id) { return TT.Skills[id]; });
   };
