@@ -20,7 +20,10 @@ window.TT = window.TT || {};
         var go = function () { TT.Scenes.go('area', { id: 'house' }); };
         if (TT.Intro && TT.Intro.available()) TT.Intro.play(go); else go();             // Escena Cero (con botón Saltar); sin WebGL pasa directo
       };
-      $('hBat').onclick = function () { TT.Audio.unlock(); TT.Audio.play('ui_confirm'); TT.Scenes.go('battle'); };
+      $('hBat').onclick = function () {                                               // elegir el ejército enemigo de la batalla de prueba (TT.Encounters.tests)
+        TT.Audio.unlock(); TT.Audio.play('ui_confirm');
+        TT.Menu.show({ title: 'Probar batalla', html: '<span class="dim">Elige el ejército enemigo.</span>', buttons: TT.Encounters.tests.map(function (t) { return { label: t.name, main: true, fn: function () { TT.Scenes.go('battle', { enc: t.id }); } }; }).concat([{ label: 'Cancelar' }]) });
+      };
     }
   });
 })();

@@ -33,7 +33,12 @@ window.TT = window.TT || {};
     bolt:    { name: 'Virote',          type: 'pierce', stat: 'phys', pot: 1.0, range: 4 },
     dark:    { name: 'Fuego oscuro',    type: 'fire',   stat: 'mag',  pot: 1.0, range: 3 },
     blaze:   { name: 'Llamarada',       type: 'fire',   stat: 'mag',  pot: 0.8, range: 3, shape: 'burst', cd: 3 },
-    cleave:  { name: 'Hachazo',         type: 'slash',  stat: 'phys', pot: 1.0, range: 1, melee: true }
+    cleave:  { name: 'Hachazo',         type: 'slash',  stat: 'phys', pot: 1.0, range: 1, melee: true },
+    // Ejército orco
+    chop:    { name: 'Hachazo',         type: 'slash',  stat: 'phys', pot: 1.0, range: 1, melee: true },
+    warcut:  { name: 'Tajo de guerra',  type: 'slash',  stat: 'phys', pot: 1.2, range: 1, melee: true },
+    arrow:   { name: 'Disparo de arco', type: 'pierce', stat: 'phys', pot: 1.0, range: 4 },
+    curse:   { name: 'Maldición de fuego', type: 'fire', stat: 'mag', pot: 1.0, range: 3 }
   };
   Object.keys(S).forEach(function (id) {       // valores por defecto
     var s = S[id];
@@ -51,7 +56,11 @@ window.TT = window.TT || {};
     soldier:  ['stab'],
     crossbow: ['bolt'],
     sorcerer: ['dark', 'blaze'],
-    captain:  ['cleave']
+    captain:  ['cleave'],
+    orcsoldier: ['chop'],
+    orccaptain: ['warcut'],
+    orcarcher:  ['arrow'],
+    orcshaman:  ['curse', 'blaze']
   };
   TT.Basic = {};
   Object.keys(TT.Kit).forEach(function (t) { TT.Basic[t] = TT.Kit[t][0]; });

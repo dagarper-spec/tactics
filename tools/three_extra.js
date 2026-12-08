@@ -1,7 +1,7 @@
 // Amplía el THREE falso de las pruebas con lo que usan los modelos del usuario y las habilidades de Tom (vectores, cuaterniones, soportes, partículas y malla de estela).
 module.exports = function (T) {
   var V = T.Vector3.prototype, O = Object.getPrototypeOf(new T.Group()).constructor.prototype;
-  ['sub', 'addScaledVector', 'normalize', 'crossVectors', 'multiplyScalar'].forEach(k => V[k] = function () { return this; });
+  ['add', 'sub', 'addScaledVector', 'normalize', 'crossVectors', 'multiplyScalar'].forEach(k => V[k] = function () { return this; });
   V.length = function () { return 1; };
   V.lerpVectors = function (a, b, u) { this.x = a.x + (b.x - a.x) * u; this.y = a.y + (b.y - a.y) * u; this.z = a.z + (b.z - a.z) * u; return this; };
   if (!V.setScalar) V.setScalar = function (s) { return this.set(s, s, s); };
@@ -12,7 +12,7 @@ module.exports = function (T) {
   O.attach = function (c) { this.add(c); return this; };
   O.updateMatrixWorld = function () {};
   O.getWorldPosition = function (v) { return v.set(0, 0, 0); }; O.getWorldQuaternion = function (q) { return q; };
-  O.localToWorld = function (v) { return v; }; O.lookAt = function () { return this; };
+  O.localToWorld = function (v) { return v; }; O.lookAt = function () { return this; }; O.clone = function () { return new this.constructor(this.geometry, this.material); };
   T.Matrix4 = class { makeBasis() { return this; } };
   T.Quaternion = Q; T.Object3D = T.Object3D || T.Group;
   T.Vector2 = class { constructor() { this.x = 0; this.y = 0; } set() { return this; } };

@@ -188,3 +188,10 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - Cableado: `unitview3d.attack(u, skill, aim)` (aim = casilla objetivo), `Anim.delay(id, u)` devuelve el retardo del enemigo (soldado .43, capitán .6, ballestero .68, mago 1.3), `selection.js` pasa `aim`.
 - `tomfx.make(scene, view, world)`: modo mundo, arma de la estela configurable (`bind`), `dust/sparks/puff`.
 - Pendiente: verlo en el móvil (three.js no carga en la nube, solo probado con THREE falso); ajustar tiempos/escala con capturas.
+
+## v1206h — Ejército orco + selector de batalla de prueba
+- Botón «Probar batalla» del título: abre un menú con un ejército por entrada (`TT.Encounters.tests` en encounters.js: `river` = humanos de Malakor, `orcs` = Ofensiva orca). **Para añadir otro ejército**: modelos `lpm_xxx.js`, animaciones `enemyanim_xxx.js` (`TT.EnemyAnim.reg`), tipos en `TT.Defs`/`TT.Kit`/skills, encuentro en `E.list` y una línea en `E.tests`.
+- Orcos: tipos `orcsoldier` (Orco, `chop` Hachazo), `orccaptain` (Señor de la guerra, `warcut` Tajo de guerra, golpe fuerte con onda), `orcarcher` (Arquero orco, `arrow`: flecha con cuerda del arco tensándose), `orcshaman` (Chamán orco, `curse` Maldición de fuego y `blaze`, orbe). Modelos en `js/lpm_orcos.js` y `js/lpm_orcos2.js` (`TT.LPOrc`); stats provisionales en `TT.Defs`. Sin low poly usan los sprites humanos (`specs_e.js`).
+- `js/enemyanim.js` pasó a ser motor genérico y los datos de cada ejército van en `enemyanim_ejercito.js` (humanos) y `enemyanim_orcos.js` (orcos). Config por unidad: pose base (los orcos van encorvados: urx/hdx), fotogramas, eventos (`trailOn/Off, hit, smash, shoot, hide/show, charge, ring`), proyectil (`box`/`orb`), colores, caída propia (el capitán orco es «pesado»).
+- `lpfolk.merge` respeta `userData.keep` (cuerda del arco no se fusiona).
+- Pendiente: ver los orcos en el móvil (sin three.js real no se ha visto); ajustar stats y nombres de habilidades.

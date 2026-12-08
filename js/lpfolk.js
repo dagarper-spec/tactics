@@ -11,7 +11,7 @@ window.TT = window.TT || {};
     if (!THREE.BufferGeometry || THREE.noMerge) return;   // pruebas sin three.js
     var by = [];
     node.children.forEach(function (o) {
-      if (!o.geometry) return;
+      if (!o.geometry || o.userData.keep) return;                          // keep: piezas que se animan por separado (cuerda del arco)
       var e = by.filter(function (b) { return b.m === o.material; })[0]; if (!e) by.push(e = { m: o.material, list: [] }); e.list.push(o);
     });
     by.forEach(function (b, n) {

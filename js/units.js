@@ -17,7 +17,12 @@ window.TT = window.TT || {};
     soldier:  { weak: ['pierce', 'fire', 'ice'], name: 'Soldado',    side: 'enemy', hp: 100, at: 17, mg: 4,  df: 14, rs: 6,  vl: 7,  mv: 4 },
     crossbow: { weak: ['slash', 'light'], name: 'Ballestero', side: 'enemy', hp: 70,  at: 18, mg: 4,  df: 8,  rs: 8,  vl: 11, mv: 3 },
     sorcerer: { weak: ['blunt', 'pierce'], name: 'Hechicero',  side: 'enemy', hp: 65,  at: 5,  mg: 20, df: 6,  rs: 14, vl: 9,  mv: 3 },
-    captain:  { weak: ['ice', 'light', 'blunt'], name: 'Capitán',    side: 'enemy', hp: 140, at: 20, mg: 6,  df: 18, rs: 10, vl: 6,  mv: 3 }
+    captain:  { weak: ['ice', 'light', 'blunt'], name: 'Capitán',    side: 'enemy', hp: 140, at: 20, mg: 6,  df: 18, rs: 10, vl: 6,  mv: 3 },
+    // Ejército orco (más bruto y menos protegido que el humano)
+    orcsoldier: { weak: ['pierce', 'ice'], name: 'Orco', side: 'enemy', hp: 115, at: 19, mg: 3, df: 12, rs: 5, vl: 7, mv: 4 },
+    orcarcher:  { weak: ['slash', 'light'], name: 'Arquero orco', side: 'enemy', hp: 75, at: 19, mg: 3, df: 7, rs: 7, vl: 11, mv: 3 },
+    orcshaman:  { weak: ['blunt', 'ice'], name: 'Chamán orco', side: 'enemy', hp: 70, at: 5, mg: 21, df: 6, rs: 13, vl: 9, mv: 3 },
+    orccaptain: { weak: ['ice', 'light', 'pierce'], name: 'Señor de la guerra', side: 'enemy', hp: 155, at: 22, mg: 4, df: 16, rs: 8, vl: 6, mv: 3 }
   };
 
   var U = TT.Units = { list: [] };
