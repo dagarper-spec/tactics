@@ -12,7 +12,7 @@ module.exports = function (T) {
   O.attach = function (c) { this.add(c); return this; };
   O.updateMatrixWorld = function () {};
   O.getWorldPosition = function (v) { return v.set(0, 0, 0); }; O.getWorldQuaternion = function (q) { return q; };
-  O.localToWorld = function (v) { return v; };
+  O.localToWorld = function (v) { return v; }; O.lookAt = function () { return this; };
   T.Matrix4 = class { makeBasis() { return this; } };
   T.Quaternion = Q; T.Object3D = T.Object3D || T.Group;
   T.Vector2 = class { constructor() { this.x = 0; this.y = 0; } set() { return this; } };

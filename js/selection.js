@@ -104,7 +104,7 @@ window.TT = window.TT || {};
         var cur = T.cur, res = A.resolve(cur, sk, aim, spend);
         if (aim && (aim.x !== cur.x || aim.y !== cur.y)) { cur.face = TT.faceOf(aim.x - cur.x, aim.y - cur.y); view.face(cur); }
         var dl = TT.Anim.delay(sk.id, cur);
-        view.attack(cur, sk.id); later(dl, function () { play(res); });
+        view.attack(cur, sk.id, aim); later(dl, function () { play(res); });
         spend = 0; T.attackDone(); TT.QueueUI.refresh();
         mode = T.phase === 'over' ? 'busy' : (sk.retreat ? 'retreat' : 'face');
         refresh();
@@ -171,7 +171,7 @@ window.TT = window.TT || {};
             var res = A.resolve(cur, s, a, plan.spend);
             if (a && (a.x !== cur.x || a.y !== cur.y)) { cur.face = TT.faceOf(a.x - cur.x, a.y - cur.y); view.face(cur); }
             var dl = TT.Anim.delay(s.id, cur);
-            view.attack(cur, s.id); later(dl, function () { play(res); }); hl.clear(); T.attackDone(); badges.refresh(); TT.QueueUI.refresh();
+            view.attack(cur, s.id, a); later(dl, function () { play(res); }); hl.clear(); T.attackDone(); badges.refresh(); TT.QueueUI.refresh();
             if (T.phase === 'over') later(1.1 + dl, function () { mode = 'over'; refresh(); });
             else later(1.3 + dl, finish);
           });

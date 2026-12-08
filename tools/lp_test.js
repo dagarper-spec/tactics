@@ -6,7 +6,7 @@ class Mat { constructor(o = {}) { Object.assign(this, o); this.emissive = { h: o
 const G = class { constructor() {} };
 global.THREE = { Vector3: V, Group: O, Mesh: class extends O { constructor(g, m) { super(); this.geometry = g; this.material = m; } }, MeshStandardMaterial: Mat, MeshBasicMaterial: Mat, MeshLambertMaterial: Mat,
   BoxGeometry: G, CylinderGeometry: G, ConeGeometry: G, SphereGeometry: G, IcosahedronGeometry: G, TorusGeometry: G, RingGeometry: G, PlaneGeometry: G };
-['palette', 'mapdata', 'balance', 'skills', 'party', 'perks', 'relics', 'save', 'encounters', 'units', 'anim', 'lpm_tomas', 'lpm_guerrero', 'tomfx', 'tomanim', 'lpm_base', 'lpm_amigos', 'lpm_lia', 'lpm_ann', 'lpm_joseph', 'lpfolk', 'lpchar', 'lpprops', 'lphub', 'unitview3d'].forEach(f => require('../js/' + f + '.js'));
+['palette', 'mapdata', 'balance', 'skills', 'party', 'perks', 'relics', 'save', 'encounters', 'units', 'anim', 'lpm_tomas', 'lpm_guerrero', 'tomfx', 'tomanim', 'lpm_base', 'lpm_ejercito', 'lpm_ejercito2', 'enemyanim', 'lpm_amigos', 'lpm_lia', 'lpm_ann', 'lpm_joseph', 'lpfolk', 'lpchar', 'lpprops', 'lphub', 'unitview3d'].forEach(f => require('../js/' + f + '.js'));
 require('./three_extra.js')(THREE);
 var a = require('assert');
 ['warrior', 'traveler', 'archer', 'mage', 'cleric'].forEach(t => [false, true].forEach(f => { var P = TT.LPChar.make(t, f).P; ['legL', 'legR', 'body', 'head', 'armL', 'armR', 'hold', 'kneeL', 'kneeR', 'elbowL', 'elbowR'].forEach(k => a.ok(P[k], t + ' ' + k)); }));
@@ -25,7 +25,15 @@ a.ok(view.items[0].tom && TT.TomAnim.live, 'Tom con motor propio'); a.ok(!view.i
 a.ok(!/aviso|!\s*['"]/.test(require('fs').readFileSync(__dirname + '/../js/tomfx.js', 'utf8').replace(/'[^']*!=[^']*'/g, '')), 'sin signo de exclamación');
 view.attack(u0, 'whirl'); step(30); view.kill(u0); a.ok(view.items[0].tom.active, 'Tom cae con su animación'); step(60); step(Math.ceil(TT.TomAnim.dieTime / 0.016)); a.equal(view.items[0].group.visible, false, 'Tom desaparece tras caer');
 var done = 0; view.moveAlong(u0, [{ x: 4, y: 6 }, { x: 4, y: 5 }], () => done++); step(80); a.equal(done, 1);
-view.flash(TT.Units.list[4]); step(30); view.kill(TT.Units.list[5]); step(90); a.equal(view.items[5].group.visible, false);
+// Enemigos del ejército: modelo propio con arma (rig.arma), animación de ataque con proyectil hasta el objetivo y caída
+var E = { 4: ['stab', 'soldier'], 5: ['bolt', 'crossbow'], 6: ['dark', 'sorcerer'], 7: ['cleave', 'captain'] };
+Object.keys(E).forEach(i => { var v = view.items[i], u = TT.Units.list[i], id = E[i][0], ty = E[i][1]; a.ok(v.tom && v.enemy && v.ch.raw.arma, ty + ' motor propio');
+  a.ok(TT.Anim.delay(id, u) === TT.EnemyAnim.delay(ty), ty + ' retardo'); view.attack(u, id, { x: 4, y: 7 }); a.ok(view.busy() && v.tom.active, ty + ' ataca');
+  step(Math.ceil(TT.EnemyAnim.dur(ty) / 0.016) + 5); a.ok(!view.busy() && !v.tom.active, ty + ' fin'); });
+a.ok(TT.EnemyAnim.delay('crossbow') > TT.EnemyAnim.delay('soldier') && TT.EnemyAnim.delay('sorcerer') > 1.2, 'los proyectiles tardan en llegar');
+view.attack(TT.Units.list[6], 'blaze', { x: 3, y: 7 }); step(200); view.attack(TT.Units.list[5], 'bolt'); step(100);
+view.flash(TT.Units.list[4]); step(30); view.kill(TT.Units.list[5]); step(20); a.ok(view.items[5].tom.active, 'cae con su animación'); step(Math.ceil(TT.TomAnim.dieTime / 0.016)); a.equal(view.items[5].group.visible, false);
+view.attack(TT.Units.list[7], 'cleave', null); step(10); view.kill(TT.Units.list[7]); step(200); a.equal(view.items[7].group.visible, false, 'capitán cae en pleno ataque');
 var sc = new THREE.Group(), hb = TT.LPHub.build(sc); ['house', 'smith', 'bar', 'gate'].forEach(k => { a.ok(hb.list[k].pick.userData.hub === k, k); hb.bump(k); });
 for (var i = 0; i < 40; i++) hb.update(0.016, i * 0.016); a.ok(TT.LPChar.make('herrero').g && TT.LPChar.make('posadera').g);
 console.log('LP OK');

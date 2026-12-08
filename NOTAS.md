@@ -180,3 +180,11 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - **Nombres nuevos aplicados**: Tom (warrior), John (archer), Helen (mage), Martha (cleric), Ann (tabernera), Joseph (herrero) en `party.js` (migra partidas antiguas), `areas.js`, `memories.js`, `scene_hub.js`. Los ids internos no cambian.
 - Tests: `run_test` (permanencia, subir de nivel manual), `kit_test`, `perks_test`, `hub_test` (casa/herrería/taberna). Menús revisados con capturas Chromium 390x780 y 844x390 (arnés `scratchpad/ui3.js`, sin three.js). Sigue sin verse la 3D real.
 - PENDIENTE: la casa aún no tiene rótulo/brillo propio cuando hay mejoras (solo el texto del objetivo); mapa/cine/recuerdos con nombres antiguos en textos largos no revisados a fondo; la escena del taller sigue con texto de Joseph provisional salvo la visita 1.
+
+## v1206g — Enemigos del ejército (modelos y animaciones del laboratorio)
+- Modelos nuevos: `js/lpm_ejercito.js` (soldado `soldier`, capitán `captain`) y `js/lpm_ejercito2.js` (ballestero `crossbow`, mago `sorcerer`). Todos guardan el arma en `rig.arma`.
+- `js/enemyanim.js`: motor de poses (mismo que Tom). Ataques: soldado=tajo (`stab`), capitán=tajo fuerte (`cleave`), ballestero=virote (`bolt`, vuelo .25 s), mago=orbe de ceniza (`dark` y `blaze` comparten animación, vuelo .5 s). Caída compartida con Tom (`TT.TomAnim.death`); levantarse no se usa.
+- Proyectiles: un mesh reutilizado por unidad; efectos de impacto en el mundo con un único `TT.TomFX` compartido (`scene.userData.enemyFx`).
+- Cableado: `unitview3d.attack(u, skill, aim)` (aim = casilla objetivo), `Anim.delay(id, u)` devuelve el retardo del enemigo (soldado .43, capitán .6, ballestero .68, mago 1.3), `selection.js` pasa `aim`.
+- `tomfx.make(scene, view, world)`: modo mundo, arma de la estela configurable (`bind`), `dust/sparks/puff`.
+- Pendiente: verlo en el móvil (three.js no carga en la nube, solo probado con THREE falso); ajustar tiempos/escala con capturas.

@@ -7,9 +7,10 @@ window.TT = window.TT || {};
   var lerp = function (a, b, u) { return a + (b - a) * u; }, clamp = function (x) { return Math.min(1, Math.max(0, x)); };
 
   TT.TomFX = {
-    make: function (scene, view) {
+    // world = true: efectos en coordenadas del mundo (impactos de proyectiles); si no, ligados a la unidad (a escala del modelo y girados hacia donde mira).
+    make: function (scene, view, world) {
       var T = THREE, V = T.Vector3, g = new T.Group(), rig = null, fx = { g: g, hz: 0 };
-      g.scale.setScalar(view.ch.ks); view.group.add(g);
+      g.scale.setScalar(world ? 1 : view.ch.ks); if (world) scene.add(g); else view.group.add(g);
 
       // Partículas redondas y suaves (shader propio). Su tamaño se calcula con la pantalla y la cámara para verse igual de grandes respecto al modelo que en el laboratorio.
       function ps(n, additive) {
@@ -58,13 +59,13 @@ window.TT = window.TT || {};
       function hojasRadial(x, z, n, vel) { for (var k = 0; k < n; k++) { var a = rnd(0, 6.28); hoja(x, 0.1, z, Math.cos(a) * vel * rnd(0.4, 1), rnd(1, 3), Math.sin(a) * vel * rnd(0.4, 1)); } }
 
       // Estela de corte: cinta que sigue la hoja de la espada (en el mundo) y se desvanece.
-      var N = 24, tp = new Float32Array(N * 6), tc = new Float32Array(N * 6), tg = new T.BufferGeometry(), idx = [], th = [], ta = new V(), tb = new V(), tAct = false;
+      var tk = 'sword', t0 = -0.98, t1 = -0.3, N = 24, tp = new Float32Array(N * 6), tc = new Float32Array(N * 6), tg = new T.BufferGeometry(), idx = [], th = [], ta = new V(), tb = new V(), tAct = false;
       for (i = 0; i < N - 1; i++) idx.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2);
       tg.setAttribute('position', new T.BufferAttribute(tp, 3)); tg.setAttribute('color', new T.BufferAttribute(tc, 3)); tg.setIndex(idx); tg.setDrawRange(0, 0);
       var trail = new T.Mesh(tg, new T.MeshBasicMaterial({ vertexColors: true, transparent: true, blending: T.AdditiveBlending, side: T.DoubleSide, depthWrite: false })); trail.frustumCulled = false; scene.add(trail);
       fx.estela = function (on) { tAct = on; };
       function updTrail() {
-        if (tAct && rig) { rig.sword.localToWorld(ta.set(0, -0.98, 0)); rig.sword.localToWorld(tb.set(0, -0.3, 0)); th.push([ta.x, ta.y, ta.z, tb.x, tb.y, tb.z]); if (th.length > N) th.shift(); } else if (th.length) th.shift();
+        if (tAct && rig) { rig[tk].localToWorld(ta.set(0, t0, 0)); rig[tk].localToWorld(tb.set(0, t1, 0)); th.push([ta.x, ta.y, ta.z, tb.x, tb.y, tb.z]); if (th.length > N) th.shift(); } else if (th.length) th.shift();
         th.forEach(function (s, k) { var f = Math.pow(k / Math.max(1, th.length - 1), 1.6); tp.set(s, k * 6); tc.set([0.75 * f, 0.85 * f, f, 0.75 * f, 0.85 * f, f], k * 6); });
         tg.setDrawRange(0, Math.max(0, (th.length - 1) * 6)); tg.attributes.position.needsUpdate = true; tg.attributes.color.needsUpdate = true;
       }
@@ -94,9 +95,11 @@ window.TT = window.TT || {};
       fx.remolino = function (fin) { fx.estela(!fin); fx.torbellino(!fin); fx.ring({ y: 0.05, s0: fin ? 0.8 : 0.5, s1: fin ? 3 : 2.2, dur: fin ? 0.6 : 0.5, color: 0xd9c9a0 }); };
 
       fx.muerte = function () { polvoRadial(0, -0.9, 30, 2.8, 0xa89a7a, 0.6); fx.ring({ y: 0.05, z: -0.9, s0: 0.3, s1: 2.2, dur: 0.6, color: 0xa89a7a }); hojasRadial(0, -0.9, 5, 2); };
-      fx.bind = function (raw) { rig = raw; };
+      fx.bind = function (raw, key, y0, y1) { rig = raw; if (key) { tk = key; t0 = y0; t1 = y1; } };   // key = arma cuya hoja deja estela (y0..y1 = punta..empuñadura en coordenadas del arma)
+      fx.dust = polvoRadial; fx.sparks = chispas;                                                     // para los efectos de los enemigos
+      fx.puff = function (x, y, z, vx, vy, vz, vida, s, c) { brillo.emit(x, y, z, vx, vy, vz, vida, s, c, 0, 3, 1, 0.2); };
       fx.update = function (dt, t) {
-        g.rotation.y = view.yaw;
+        if (!world) g.rotation.y = view.yaw;
         anillos.forEach(function (a) { if (!a.on) return; if (a.delay > 0) { a.delay -= dt; return; } a.t += dt; var u = a.t / a.dur; if (u >= 1) { a.on = false; a.m.visible = false; return; } a.m.visible = true; a.m.scale.setScalar(lerp(a.s0, a.s1, 1 - Math.pow(1 - u, 2))); a.m.material.opacity = 0.9 * (1 - u); });
         hojas.forEach(function (h) { if (h.vida <= 0) { h.m.visible = false; return; } h.vida -= dt; h.v.y -= 1.6 * dt; h.v.multiplyScalar(Math.exp(-0.8 * dt)); h.m.position.addScaledVector(h.v, dt); if (h.m.position.y < 0.03) { h.m.position.y = 0.03; h.v.set(0, 0, 0); } h.m.rotation.x += h.sp.x * dt; h.m.rotation.y += h.sp.y * dt; h.m.scale.setScalar(Math.min(1, h.vida / 0.4)); });
         polvo.update(dt); brillo.update(dt); updTrail(); updWhirl(dt, t);

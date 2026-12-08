@@ -52,6 +52,7 @@ window.TT = window.TT || {};
     delay: function (id) { return HIT[id]; },
     dur: function (id) { return total(id) + 0.4; },
     dieTime: DIE,
+    death: ANIM.death, total: total, EASE: EASE,                     // los enemigos del ejército comparten la caída (js/enemyanim.js)
 
     make: function (scene, view) {
       var T = THREE, V = T.Vector3, r = view.ch.raw, ks = view.ch.ks, ch = view.ch.g, fx = TT.TomFX.make(scene, view), A = { busy: false };
