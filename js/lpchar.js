@@ -28,6 +28,7 @@ window.TT = window.TT || {};
 
   TT.LPChar = {
     types: K,
+    has: function (t) { return !!(K[t] || (TT.LPModels && TT.LPModels[t])); },         // ¿hay modelo low poly de este tipo? (incluye los modelos del usuario)
     // Devuelve { g: Group, mats: [materiales propios], P: partes animables }.
     make: function (type, fight) {
       if (TT.LPFolk && TT.LPModels && TT.LPModels[type]) return TT.LPFolk.make(type, fight);   // modelos del usuario

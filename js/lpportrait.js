@@ -18,10 +18,21 @@ window.TT = window.TT || {};
     sc.add(new THREE.HemisphereLight(0xe8eeff, 0x6a5a4a, 1.0)); var sun = new THREE.DirectionalLight(0xffe0b0, 1.1); sun.position.set(1.5, 2.5, 3); sc.add(sun);
     rigF = { cv: cv, r: r, sc: sc, cam: cam, w: w, h: h };
   }
+  // Encuadre automático: mide la cabeza real del modelo (con casco, cuernos o capucha) y coloca la cámara para que ocupe siempre lo mismo. Sin Box3 (pruebas) usa la fórmula fija.
+  function frame(ch, cam, s) {
+    var h = ch.P && ch.P.head, B = THREE.Box3;
+    if (B && h) {
+      ch.g.updateMatrixWorld(true);
+      var b = new B().setFromObject(h), c = b.getCenter(new THREE.Vector3()), z = b.getSize(new THREE.Vector3()), ext = Math.max(z.x, z.y, 0.05) * 2.3;
+      if (isFinite(ext) && ext > 0.1) { var d = ext / 2 / Math.tan(14 * Math.PI / 180); cam.position.set(c.x + d * 0.27, c.y + z.y * 0.1 + d * 0.04, c.z + d); cam.lookAt(c.x, c.y - z.y * 0.04, c.z); return; }
+    }
+    var zm = ch.zoom || 1, fy = ch.faceY || 0.93 * s;
+    cam.position.set(0.55 * s * zm, fy + 0.07 * s * zm, 1.95 * s * zm); cam.lookAt(0, fy, 0);
+  }
   TT.LPPortrait = {
     full: function (type, yaw, w, h) {
       w = w || 200; h = h || 300; yaw = yaw || 0;
-      if (failed || !TT.LP || !TT.LPChar || !TT.LPChar.types[type]) return null;
+      if (failed || !TT.LP || !TT.LPChar || !TT.LPChar.has(type)) return null;
       try {
         var key = type + '|' + yaw.toFixed(2);
         if (!cacheF[key]) {
@@ -37,17 +48,15 @@ window.TT = window.TT || {};
     // Devuelve un lienzo nuevo (size x size) con el busto del tipo, o null si no hay modelo o falla WebGL (entonces se usa el retrato pixel).
     get: function (type, size) {
       size = size || 96;
-      if (failed || !TT.LP || !TT.LPChar || !TT.LPChar.types[type]) return null;
+      if (failed || !TT.LP || !TT.LPChar || !TT.LPChar.has(type)) return null;
       try {
         if (!cache[type]) {
-          if (!rig) init(size);
-          var ch = TT.LPChar.make(type), s = ch.scale, g = ch.g; rig.sc.add(g);
-          var z = ch.zoom || 1, fy = ch.faceY || 0.93 * s;
-          rig.cam.position.set(0.55 * s * z, fy + 0.07 * s * z, 1.95 * s * z); rig.cam.lookAt(0, fy, 0);
+          if (!rig) init(128);                                           // se renderiza a 128 y se reduce al tamaño pedido
+          var ch = TT.LPChar.make(type), s = ch.scale, g = ch.g; rig.sc.add(g); frame(ch, rig.cam, s);
           rig.r.render(rig.sc, rig.cam); rig.sc.remove(g);
-          var c0 = document.createElement('canvas'); c0.width = c0.height = size; c0.getContext('2d').drawImage(rig.cv, 0, 0, size, size); cache[type] = c0;
+          var c0 = document.createElement('canvas'); c0.width = c0.height = 128; c0.getContext('2d').drawImage(rig.cv, 0, 0, 128, 128); cache[type] = c0;
         }
-        var c = document.createElement('canvas'); c.width = c.height = size; c.className = 'lp'; c.getContext('2d').drawImage(cache[type], 0, 0); return c;
+        var c = document.createElement('canvas'); c.width = c.height = size; c.className = 'lp'; c.getContext('2d').drawImage(cache[type], 0, 0, size, size); return c;
       } catch (e) { failed = true; return null; }
     }
   };

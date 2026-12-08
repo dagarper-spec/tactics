@@ -201,3 +201,9 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - Modelos: `js/lpm_esqueleto.js` (constructor `crearEsqueleto` + piezas, `TT.LPSkel`) y `js/lpm_esqueletos2.js` (los 4). El material de las cuencas (`ojo`, sin emisión) se saca de `mats` para que no falle el parpadeo rojo; al morir las cuencas se apagan (`rig.ojoMat`).
 - Animación: `js/enemyanim_esqueletos.js` (soldado/capitán/mago reutilizan fotogramas humanos `TT.EnemyAnim.K`; arquero propio) y `js/enemyanim_fx.js` (`TT.EnemyAnim.X`: `spears` = abanico de lanzas de hueso hacia el objetivo, daño a .8+.35 s; `bones` = 18 huesos que saltan al caer). Config nueva: `extra`, `bow`, `cc`.
 - Stats provisionales: débiles a contundente/luz/fuego. Pendiente: verlo en el móvil.
+
+## v1206j — Ajustes del modo de prueba
+- Batalla de prueba (`Encounters.cur.test`, lo pone `scene_battle` cuando no viene de historia ni de run): cada héroe usa las 16 habilidades de las 4 clases (`Actions.kit`); botón «⌂ Inicio» arriba (`#exitBtn`) y «Volver al inicio» en la pantalla final. Nombre «Ejército humanos».
+- Insignias sobre las cabezas retiradas (`badges.js` es un stub): escudos, ROTO, Potenciar y debilidades están en la caja de abajo (`HUD.card`, ahora con iconos de escudo y flecha de Potenciar).
+- Caja de información (`#hud`, `#end`) con esquinas redondeadas en low poly: el fondo rectangular de `ui.css` asomaba tras el marco facetado; ahora borde de madera + `border-radius`. `#actions` con scroll si hay muchas habilidades.
+- Retratos: los orcos, esqueletos y demás modelos del usuario no tenían retrato 3D (`LPChar.types` solo listaba los antiguos) y caían al sprite pixel humano → `TT.LPChar.has(tipo)`. El encuadre se calcula midiendo la cabeza real (casco/cuernos/capucha) con `Box3`, y se renderiza a 128 px y se reduce (antes quedaba al tamaño de la primera petición). Sin verlo renderizado: pedir captura de la cola de turnos.

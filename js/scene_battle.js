@@ -12,6 +12,8 @@ window.TT = window.TT || {};
       var parts = TT.Particles.build(R.scene, R.q);
 
       TT.Units.init(TT.Encounters.get(arg && arg.enc)); TT.Encounters.cur.fromStory = !!(arg && arg.story); TT.Encounters.cur.fromRun = !!(arg && arg.run);
+      var test = TT.Encounters.cur.test = !(arg && (arg.story || arg.run));      // batalla de prueba (título): todas las habilidades y botón para salir
+      var ex = $('exitBtn'); ex.hidden = !test; ex.onclick = function () { TT.Audio.play('ui_confirm'); TT.Scenes.go('title'); };
       $('end').hidden = true;
       var view = (TT.LP ? TT.UnitView3D : TT.UnitView).build(R.scene);
       var fx = TT.FX.build(R.scene);
@@ -37,6 +39,7 @@ window.TT = window.TT || {};
       };
     },
     leave: function () {
+      $('exitBtn').hidden = true;
       var sc = TT.R.scene; if (!sc) return;
       sc.traverse(function (o) {
         if (o.geometry) o.geometry.dispose();

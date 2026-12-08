@@ -33,6 +33,8 @@ window.TT = window.TT || {};
     return '<span class="rd">R' + T.round + '</span><b class="' + u.side + '">' + u.name + '</b>';
   };
 
+  var icoCache = {};
+  function pic(k, make) { if (!icoCache[k]) { try { icoCache[k] = make().toDataURL(); } catch (e) { icoCache[k] = ''; } } return icoCache[k] ? '<img class="ic big" src="' + icoCache[k] + '" alt="">' : ''; }
   function ic(t) { return '<img class="ic" src="' + TT.Icons.url(t) + '" alt="">' + TT.TypeNames[t]; }
   // Estados activos y recargas, como etiquetas.
   function st(u) {
@@ -52,9 +54,9 @@ window.TT = window.TT || {};
       M.label(u.x, u.y) + ' · alt ' + Math.max(0, c.h) + '</span></div>' +
       '<div class="hp"><i><b class="' + (pc < 35 ? 'low' : '') + '" style="width:' + pc + '%"></b></i>' + u.hp + '/' + u.maxHp + '</div>' +
       '<div class="chips">' + ['at', 'mg', 'df', 'rs', 'vl', 'mv'].map(function (k) { return '<span>' + k.toUpperCase() + ' <b>' + s[k] + '</b></span>'; }).join('') + '</div>' +
-      '<div class="row pot">Potenciar <span class="gold">' + dots(u.boost, TT.Bal.boostMax) + '</span>' + st(u) + '</div>';
+      '<div class="row pot">' + pic('boost', function () { return TT.Icons.boost(3); }) + 'Potenciar <span class="gold">' + dots(u.boost, TT.Bal.boostMax) + '</span>' + st(u) + '</div>';
     if (u.shieldMax) {
-      o += '<div class="row">' + (u.broken ? '<b class="broken">ROTO</b> <span class="dim">sin turno · ×1,5</span>' : 'Escudos <b>' + u.shield + '/' + u.shieldMax + '</b>') +
+      o += '<div class="row">' + (u.broken ? '<b class="broken">ROTO</b> <span class="dim">sin turno · ×1,5</span>' : pic('shield', function () { return TT.Icons.shield(TT.PAL.state.shield, 3); }) + 'Escudos <b>' + u.shield + '/' + u.shieldMax + '</b>') +
         ' · Débil: ' + u.weak.map(function (t) { return u.known[t] ? ic(t) : '<b>?</b>'; }).join(' ') + '</div>';
     }
     return o;
@@ -67,7 +69,9 @@ window.TT = window.TT || {};
     el.innerHTML = '<h2 class="' + (win ? 'win' : 'lose') + '">' + (win ? '¡Victoria!' : 'Derrota') + '</h2>' +
       '<p>' + (win ? 'Los enemigos han caído.' : 'Los héroes han caído.') + '</p>' + extra +
       '<p>Rondas: <b>' + rounds + '</b> · Héroes en pie: <b>' + alive + '/' + TT.Encounters.cur.heroes.length + '</b></p>' +
-      '<button id="again">' + ((TT.Encounters.cur.fromStory || TT.Encounters.cur.fromRun) ? (win ? 'Continuar' : 'Volver al pueblo') : 'Jugar de nuevo') + '</button>';
+      '<button id="again">' + ((TT.Encounters.cur.fromStory || TT.Encounters.cur.fromRun) ? (win ? 'Continuar' : 'Volver al pueblo') : 'Jugar de nuevo') + '</button>' +
+      (TT.Encounters.cur.test ? '<br><button id="toTitle">Volver al inicio</button>' : '');
+    if ($('toTitle')) $('toTitle').addEventListener('click', function () { el.hidden = true; TT.Scenes.go('title'); });
     el.hidden = false;
     $('again').addEventListener('click', function () {
       if (TT.Encounters.cur.fromRun) return TT.Run.after(win);
