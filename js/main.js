@@ -34,6 +34,7 @@ window.TT = window.TT || {};
 
     var pb = $('pix'), pv = TT.Quality.pix();
     pb.textContent = 'Pixelado: ' + TT.Quality.pixLevels[pv].name;
+    if (TT.LP) pb.style.display = 'none';   // el pixelado no aplica al modo low poly
     pb.addEventListener('click', function () { TT.Quality.savePix((pv + 1) % TT.Quality.pixLevels.length); location.reload(); });
 
     // Bucle con delta time (limitado para no dar saltos tras una pausa).

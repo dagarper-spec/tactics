@@ -17,14 +17,14 @@ window.TT = window.TT || {};
       var sun = scene.userData.sun; sun.position.set(L.center.x + 6, 11, L.center.z + 9); sun.target.position.set(L.center.x, 0, L.center.z);
       if (sun.castShadow) { var sc = sun.shadow.camera; sc.left = sc.bottom = -11; sc.right = sc.top = 11; sc.far = 50; sc.updateProjectionMatrix(); }
       var hub = LH.build(scene), people = [], picks = [], goal = null, trail = [], follower = null, SPEED = 2.6;
-      var shadowTex = TT.Sprites.shadow(), shGeo = new THREE.PlaneGeometry(0.95, 0.95);
+      var shadowTex = TT.Sprites.shadow(), shGeo = new THREE.PlaneGeometry(0.95, 0.95), lpShGeo = TT.LPFX.shadowGeo(0.42);
       var shopNpc = Ar.get('shop').npcs[0], barNpcs = Ar.get('bar').npcs, byName = {}; barNpcs.forEach(function (n) { byName[n.name] = n; });
 
       // Persona: modelo low poly con respiración y giro de cabeza; pick = caja invisible para tocarla.
       function person(type, spot, npc) {
         var ch = TT.LPChar.make(type), g = new THREE.Group(), m = new THREE.Group(), p = { ch: ch, g: g, m: m, npc: npc || null, hop: 0, k: people.length * 1.7 };
         m.add(ch.g); m.rotation.y = spot.yaw; g.add(m);
-        var sh = new THREE.Mesh(shGeo, new THREE.MeshBasicMaterial({ map: shadowTex, color: 0x000000, transparent: true, opacity: 0.35, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.position.y = 0.03; g.add(sh);
+        var sh = new THREE.Mesh(lpShGeo, TT.LPFX.shadowMat(0.3)); sh.rotation.x = -Math.PI / 2; sh.position.y = 0.03; g.add(sh);
         var hh = 1.4 * ch.scale, pk = new THREE.Mesh(new THREE.BoxGeometry(0.9, hh, 0.9), new THREE.MeshBasicMaterial({ visible: false })); pk.position.y = hh / 2; pk.userData.person = p; g.add(pk);
         g.position.set(spot.x, 0, spot.z); scene.add(g); people.push(p); picks.push(pk); p.pick = pk; p.top = hh + 0.35; return p;
       }

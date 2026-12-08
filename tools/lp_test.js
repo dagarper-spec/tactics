@@ -6,7 +6,7 @@ class Mat { constructor(o = {}) { Object.assign(this, o); this.emissive = { h: o
 const G = class { constructor() {} };
 global.THREE = { Vector3: V, Group: O, Mesh: class extends O { constructor(g, m) { super(); this.geometry = g; this.material = m; } }, MeshStandardMaterial: Mat, MeshBasicMaterial: Mat, MeshLambertMaterial: Mat,
   BoxGeometry: G, CylinderGeometry: G, ConeGeometry: G, SphereGeometry: G, IcosahedronGeometry: G, TorusGeometry: G, RingGeometry: G, PlaneGeometry: G };
-['palette', 'mapdata', 'balance', 'skills', 'party', 'perks', 'relics', 'save', 'encounters', 'units', 'anim', 'lpm_tomas', 'lpm_guerrero', 'tomfx', 'tomanim', 'lpm_base', 'lpm_ejercito', 'lpm_ejercito2', 'lpm_orcos', 'lpm_orcos2', 'lpm_esqueleto', 'lpm_esqueletos2', 'hurtanim', 'enemyanim', 'enemyanim_ejercito', 'enemyanim_orcos', 'enemyanim_fx', 'enemyanim_esqueletos', 'lpm_amigos', 'lpm_lia', 'lpm_ann', 'lpm_joseph', 'lpfolk', 'lpchar', 'lpprops', 'lphub', 'unitview3d'].forEach(f => require('../js/' + f + '.js'));
+['palette', 'mapdata', 'balance', 'skills', 'party', 'perks', 'relics', 'save', 'encounters', 'units', 'anim', 'lpm_tomas', 'lpm_guerrero', 'tomfx', 'tomanim', 'lpm_base', 'lpm_ejercito', 'lpm_ejercito2', 'lpm_orcos', 'lpm_orcos2', 'lpm_esqueleto', 'lpm_esqueletos2', 'hurtanim', 'enemyanim', 'enemyanim_ejercito', 'enemyanim_orcos', 'enemyanim_fx', 'enemyanim_esqueletos', 'lpm_amigos', 'lpm_lia', 'lpm_ann', 'lpm_joseph', 'lpfolk', 'lpchar', 'lpfx', 'lpprops', 'lphub', 'unitview3d'].forEach(f => require('../js/' + f + '.js'));
 require('./three_extra.js')(THREE);
 var a = require('assert');
 ['warrior', 'traveler', 'archer', 'mage', 'cleric'].forEach(t => [false, true].forEach(f => { var P = TT.LPChar.make(t, f).P; ['legL', 'legR', 'body', 'head', 'armL', 'armR', 'hold', 'kneeL', 'kneeR', 'elbowL', 'elbowR'].forEach(k => a.ok(P[k], t + ' ' + k)); }));
@@ -56,4 +56,7 @@ a.equal(view3.items[7].ch.raw.cuerda.length, 2, 'arco con cuerda');
 Object.keys(SK).forEach(ty => { var i = TT.Units.list.map(x => x.type).indexOf(ty); view3.kill(TT.Units.list[i]); step3(20); a.ok(view3.items[i].tom.active, ty + ' se desmorona'); step3(Math.ceil(TT.TomAnim.dieTime / 0.016) + 5); a.equal(view3.items[i].group.visible, false, ty + ' desaparece'); });
 var sc = new THREE.Group(), hb = TT.LPHub.build(sc); ['house', 'smith', 'bar', 'gate'].forEach(k => { a.ok(hb.list[k].pick.userData.hub === k, k); hb.bump(k); });
 for (var i = 0; i < 40; i++) hb.update(0.016, i * 0.016); a.ok(TT.LPChar.make('herrero').g && TT.LPChar.make('posadera').g);
+require('../js/impact.js'); var isc = new THREE.Group(), imp = TT.Impact.build(isc); a.ok(isc.children[0] instanceof THREE.InstancedMesh, 'impacto low poly instanciado');
+['slash', 'blunt', 'fire', 'heal'].forEach(k => imp.burst({ x: 1, y: 0, z: 1 }, k, true, '#ff8800')); for (var i = 0; i < 60; i++) imp.update(0.016); a.ok(isc.children[0].n.m > 160, 'impacto actualiza matrices');
+TT.Map = { N: 12, topY: () => 1 }; TT.PX = { glowTex() { return {}; } }; TT.Quality = TT.Quality || {}; require('../js/particles.js'); var psc = new THREE.Group(), pp = TT.Particles.build(psc, { fireflies: 8, mist: 1 }); for (var i = 0; i < 20; i++) pp.update(0.016, i * 0.016); a.ok(psc.children.some(c => c instanceof THREE.InstancedMesh), 'luciérnagas low poly');
 console.log('LP OK');

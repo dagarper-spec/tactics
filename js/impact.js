@@ -20,7 +20,37 @@ window.TT = window.TT || {};
     // Factor de tiempo para el bucle: 0 mientras dura el congelado.
     scale: function (dt) { if (this.stop > 0) { this.stop -= dt; return 0.04; } return 1; },
 
+    // Versión low poly: tetraedros facetados (InstancedMesh, un solo draw call) que giran y se encogen al morir.
+    buildLP: function (scene) {
+      var geo = new THREE.TetrahedronGeometry(1, 0), mat = new THREE.MeshLambertMaterial({ flatShading: true });
+      var mesh = new THREE.InstancedMesh(geo, mat, N); mesh.frustumCulled = false; scene.add(mesh);
+      var dm = new THREE.Object3D(), ps = [], head = 0, i, self = this, tmp = new THREE.Color();
+      for (i = 0; i < N; i++) { ps.push({ x: 0, y: -99, z: 0, vx: 0, vy: 0, vz: 0, g: 0, t: 0, l: 1, s: 0.1, rx: 0, ry: 0, sx: 0, sy: 0 }); dm.position.set(0, -99, 0); dm.scale.set(0, 0, 0); dm.updateMatrix(); mesh.setMatrixAt(i, dm.matrix); mesh.setColorAt(i, tmp.set(0xffffff)); }
+      self.burst = function (p, type, big, color) {
+        var k = K[type] || K.slash, c = new THREE.Color(color || '#ffffff'), n = Math.round(k.n * (big ? 1.6 : 1));
+        for (var j = 0; j < n; j++) {
+          var q = ps[head], a = Math.random() * 6.283, sp = k.v * (0.5 + Math.random() * 0.7);
+          q.x = p.x; q.y = p.y + 0.35; q.z = p.z; q.vx = Math.cos(a) * sp; q.vz = Math.sin(a) * sp; q.vy = k.up * (0.5 + Math.random());
+          q.g = k.g; q.l = k.l * (0.7 + Math.random() * 0.6); q.t = q.l; q.s = k.s * (0.9 + Math.random() * 0.8);
+          q.rx = Math.random() * 6; q.ry = Math.random() * 6; q.sx = (Math.random() - 0.5) * 14; q.sy = (Math.random() - 0.5) * 14;
+          mesh.setColorAt(head, c); head = (head + 1) % N;
+        }
+        mesh.instanceColor.needsUpdate = true;
+      };
+      self.update = function (dt) {
+        for (var j = 0; j < N; j++) {
+          var q = ps[j]; if (q.t <= 0) continue;
+          q.t -= dt; q.vy -= q.g * dt; q.x += q.vx * dt; q.y += q.vy * dt; q.z += q.vz * dt; q.rx += q.sx * dt; q.ry += q.sy * dt;
+          var sc = q.t > 0 ? q.s * Math.min(1, q.t / q.l * 2) : 0;
+          dm.position.set(q.x, q.t > 0 ? q.y : -99, q.z); dm.rotation.set(q.rx, q.ry, 0); dm.scale.set(sc, sc, sc); dm.updateMatrix(); mesh.setMatrixAt(j, dm.matrix);
+        }
+        mesh.instanceMatrix.needsUpdate = true;
+      };
+      return self;
+    },
+
     build: function (scene) {
+      if (TT.LP && THREE.InstancedMesh) return this.buildLP(scene);
       var pos = new Float32Array(N * 3), col = new Float32Array(N * 3);
       var geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));

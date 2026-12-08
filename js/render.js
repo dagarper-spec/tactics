@@ -18,7 +18,7 @@ window.TT = window.TT || {};
   };
   // Pixelado: baja la resolución interna del render y la amplía sin suavizar (0 = nítido, 1 = suave, 2 = fuerte).
   Q.pixLevels = [{ name: 'No', f: 0 }, { name: 'Suave', f: 0.67 }, { name: 'Fuerte', f: 0.5 }];
-  Q.pix = function () { var v = 0; try { v = +localStorage.getItem('tt_pix') || 0; } catch (e) {} return Q.pixLevels[v] ? v : 0; };
+  Q.pix = function () { if (window.TT && TT.LP) return 0; var v = 0; try { v = +localStorage.getItem('tt_pix') || 0; } catch (e) {} return Q.pixLevels[v] ? v : 0; };
   Q.savePix = function (v) { try { localStorage.setItem('tt_pix', v); } catch (e) {} };
   Q.save = function (k) { try { localStorage.setItem('tt_quality', k); } catch (e) {} };
 
@@ -34,7 +34,7 @@ window.TT = window.TT || {};
       // Cada escena (batalla, pueblo...) tiene su propia THREE.Scene con cielo, niebla y luces.
       function makeScene() {
         var scene = new THREE.Scene();
-        scene.background = TT.PX.skyTex(P.light.skyTop, P.light.skyLow);
+        scene.background = TT.LP ? hex(P.light.fog) : TT.PX.skyTex(P.light.skyTop, P.light.skyLow);   // low poly: cielo plano del color de la niebla
         scene.fog = new THREE.Fog(hex(P.light.fog), 26, 70);
 
         scene.add(new THREE.AmbientLight(hex(P.light.ambient), 1.1));

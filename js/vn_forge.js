@@ -33,9 +33,9 @@ TT.VNScenes = TT.VNScenes || {};
     var camX = 0, last = 0;
     function resize(w, h) {
       R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
-      cam.userData.d = Math.max(8, 2.9 / (Math.tan(24 * Math.PI / 180) * cam.aspect));
+      cam.userData.d = Math.max(5.6, 2.9 / (Math.tan(24 * Math.PI / 180) * cam.aspect));
     }
-    cam.userData = { d: 8 };
+    cam.userData = { d: 5.6 };
     // update(t, who): llamas, chispas y luces; respiración de los dos; quien habla asiente; la cámara se ladea apenas hacia él.
     function update(t, who) {
       var dt = Math.min(t - last, 0.05); last = t; if (dt < 0) dt = 0;
@@ -47,7 +47,7 @@ TT.VNScenes = TT.VNScenes || {};
       });
       joe.rig.armR.rotation.z = Math.sin(t * 1.2) * 0.02;
       var tx = who === 'Tom' ? -0.12 : who === 'Joseph' ? 0.12 : 0; camX += (tx - camX) * 0.05;
-      var d = cam.userData.d; cam.position.set(camX, 1.45 + (d - 8) * 0.04, d); cam.lookAt(camX * 0.5, 0.95, 0);
+      var d = cam.userData.d; cam.position.set(camX, 1.4 + (d - 5.6) * 0.04, d); cam.lookAt(camX * 0.5, 1.2, 0);
     }
     return {
       resize: resize, update: update, render: function () { R.render(scene, cam); },

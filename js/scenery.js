@@ -22,7 +22,7 @@ window.TT = window.TT || {};
         return m;
       }
       function blobShadow(x, y, z, r) {
-        var m = new THREE.Mesh(new THREE.PlaneGeometry(r * 2, r * 2), new THREE.MeshBasicMaterial({
+        var m = TT.LP ? new THREE.Mesh(TT.LPFX.shadowGeo(r), TT.LPFX.shadowMat(0.32)) : new THREE.Mesh(new THREE.PlaneGeometry(r * 2, r * 2), new THREE.MeshBasicMaterial({
           map: shadowTex, color: 0x000000, transparent: true, opacity: 0.4, depthWrite: false
         }));
         m.rotation.x = -Math.PI / 2; m.position.set(x, y + 0.02, z);
@@ -52,7 +52,7 @@ window.TT = window.TT || {};
         var px = t[0] + t[2], pz = t[1] + t[3], py = M.topY(t[0], t[1]) + (t[4] || 0);
         if (TT.LP) {                                          // antorcha low poly: poste 3D, llama cónica y brillo aditivo
           var lt = TT.LPProps.torch(); lt.g.position.set(px, py, pz); group.add(lt.g); lpflames.push({ m: lt.flame, phase: i * 0.7 });
-          var gl0 = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: TT.hex(P.flame.edge), transparent: true, opacity: 0.26, blending: THREE.AdditiveBlending, depthWrite: false }));
+          var gl0 = new THREE.Sprite(new THREE.SpriteMaterial({ map: TT.LPFX.halo(), color: TT.hex(P.flame.edge), transparent: true, opacity: 0.26, blending: THREE.AdditiveBlending, depthWrite: false }));
           gl0.scale.set(0.8, 0.8, 1); gl0.position.set(px, py + 0.95, pz); group.add(gl0); glows.push({ s: gl0, phase: i * 1.3 }); return;
         }
         billboard(tc, 1 / 16, px, py, pz);

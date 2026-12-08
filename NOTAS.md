@@ -213,3 +213,12 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - Iconos de la caja de abajo (tipos de daño, escudo, flecha de Potenciar): SVG low poly de caras planas claras/oscuras con contorno achaflanado (`js/icons.js`: `I.url`, `shieldUrl`, `boostUrl`; con `?lp=0` siguen los pixel). Números flotantes y «¡ROTO!»/«¡Débil!» etc. (`js/fx.js` `drawLP`): letras gruesas Trebuchet, esquinas achaflanadas, doble contorno y relleno en dos tonos. Cursor de casilla: marco cuadrado liso (`RingGeometry`) en vez del marco pixel.
 - Reacción al recibir daño (`js/hurtanim.js`, `TT.HurtAnim`): se arquea hacia atrás con los brazos abiertos, se encoge retorciéndose a un lado y a otro y se recompone (0,6 s), sin retroceso del cuerpo; funciona con todos los modelos del usuario y restituye la postura base de cada ejército (`A.rest` de los motores). OJO: no había animación de daño en los archivos del usuario; está inspirada en el primer tramo de la caída. Si tiene una propia, sustituir las claves de `hurtanim.js`.
 - Sigue pixel (si se quiere): partículas de impacto (puntos cuadrados), sombra bajo las unidades, escenas del pueblo con `?lp=0`.
+
+## v1206l — todo en low poly, cámaras VN más cerca, rendijas de la taberna
+- Nuevo `js/lpfx.js` (`TT.LPFX`): sombra heptagonal plana (`shadowGeo/shadowMat`), halo octogonal (`halo`) en vez de texturas suaves.
+- Sombras de unidades, personajes del pueblo y árboles/rocas: polígono plano (sin textura). Halo de antorchas: octógonos.
+- `impact.js`: en LP, `buildLP` = InstancedMesh de tetraedros (1 draw call) que giran y se encogen; el modo `?lp=0` conserva Points.
+- `particles.js`: luciérnagas = octaedros aditivos instanciados; niebla = hexágonos planos. Cielo de batalla = color plano de la niebla. Botón "Pixelado" oculto en LP (`Q.pix()` devuelve 0).
+- Herrería: cámara `d` mín. 5.6 (antes 8), mira a y=1.2. Taberna: `d` mín. 5.8 (antes 8.2), mira a y=1.2.
+- Taberna, líneas blancas: causa = fondo casi blanco (0xe9e0d0) visible por rendijas del suelo (tablón .325 sobre paso .34), zócalo de piedra (.57×.27 sobre paso .6×.3 sin nada detrás) y hueco entre muro (hasta y=4.8) y techo (4.83). Arreglo: fondo/niebla oscuros, suelo base oscuro, argamasa tras el zócalo, tablones/piedras sin hueco, muro hasta 4.9 y ensanchado a 32 para pantallas anchas.
+- Tests: `three_extra.js` con Circle/Tetra/Octa, InstancedMesh, Color; `lp_test.js` prueba impactos y luciérnagas LP.

@@ -24,7 +24,7 @@ window.TT = window.TT || {};
   TT.UnitView3D = {
     build: function (scene) {
       var items = [], byId = {}, picks = [], selected = null;
-      var shadowTex = TT.Sprites.shadow(), ringGeo = new THREE.RingGeometry(0.34, 0.46, 24), shGeo = new THREE.PlaneGeometry(0.95, 0.95);
+      var shadowTex = TT.Sprites.shadow(), ringGeo = new THREE.RingGeometry(0.34, 0.46, 24), shGeo = new THREE.PlaneGeometry(0.95, 0.95), lpShGeo = TT.LPFX.shadowGeo(0.42);
       TT.Units.list.forEach(function (u, i) {
         var ch = TT.LPChar.make(u.type, true), v = { u: u, i: i, ch: ch, path: null, t: 0, idx: 0, done: null, pos: wpos(u.x, u.y), face: u.face, yaw: 0, clock: i * 1.7 };
         v.atk = 0; v.flash = 0; v.dying = 0; v.hurt = 0; v.dmax = 1.0; v.anim = null; v.gt = 0;
@@ -32,7 +32,7 @@ window.TT = window.TT || {};
         v.baseCol = hex(u.side === 'hero' ? P.side.hero : P.side.enemy);
         v.ring = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: v.baseCol, transparent: true, opacity: 0.9, depthWrite: false }));
         v.ring.rotation.x = -Math.PI / 2; v.ring.position.y = 0.03;
-        v.shadow = new THREE.Mesh(shGeo, new THREE.MeshBasicMaterial({ map: shadowTex, color: 0x000000, transparent: true, opacity: 0.35, depthWrite: false }));
+        v.shadow = new THREE.Mesh(lpShGeo, TT.LPFX.shadowMat(0.3));
         v.shadow.rotation.x = -Math.PI / 2; v.shadow.position.y = 0.02;
         var hh = 1.3 * ch.scale;
         v.pick = new THREE.Mesh(new THREE.BoxGeometry(0.75, hh, 0.75), new THREE.MeshBasicMaterial({ visible: false })); v.pick.position.y = hh / 2; v.pick.userData.unit = u;

@@ -75,7 +75,7 @@ function crearMartha(){return crearPersonaje(CFG_MARTHA);}
 
     const R = new T.WebGLRenderer({ canvas: canvas, antialias: true }), scene = new T.Scene(), cam = new T.PerspectiveCamera(48, 1, 0.1, 60);
     R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75)); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
-    scene.background = new T.Color(0xe9e0d0); scene.fog = new T.Fog(0xdacfba, 22, 45);
+    scene.background = new T.Color(0x2a1d12); scene.fog = new T.Fog(0x2a1d12, 24, 48);   // fondo oscuro: cualquier rendija deja de verse blanca
 
     // Posiciones [x, z, giro y] (0 mira a cámara, +π/2 a la derecha); los tres clientes están sentados y cada mesa se coloca delante de ellos.
     const COL = { Tom: [-1.3, 0.3, 1.75], Ann: [1.25, -2.45, -1.0], John: [-3.0, -5.4, 0.9], Helen: [3.1, -4.8, -0.9], Martha: [-1.0, -6.0, 0.5] }, SENT = ['John', 'Helen', 'Martha'];
@@ -100,8 +100,8 @@ function crearMartha(){return crearPersonaje(CFG_MARTHA);}
 
     // Encuadre lateral fijo; en pantallas estrechas la cámara se aleja para que quepan Tom y Ann.
     let camX = 0, last = 0;
-    function resize(w, h) { R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); cam.userData.d = Math.max(8.2, 2.1 / (Math.tan(24 * Math.PI / 180) * cam.aspect)); }
-    cam.userData = { d: 8.2 };
+    function resize(w, h) { R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); cam.userData.d = Math.max(5.8, 2.1 / (Math.tan(24 * Math.PI / 180) * cam.aspect)); }
+    cam.userData = { d: 5.8 };
     // update(t, who): velas y luces; respiración de todos; quien habla asiente; John bebe, Helen lee y Martha sigue la conversación; la cámara se ladea apenas hacia quien habla.
     function update(t, who) {
       let dt = Math.min(t - last, 0.05); last = t; if (dt < 0) dt = 0;
@@ -113,7 +113,7 @@ function crearMartha(){return crearPersonaje(CFG_MARTHA);}
       const sip = Math.pow(Math.max(0, Math.sin(t * 0.5)), 3); P.John.rig.armR.rotation.x = -0.5 * sip; P.John.rig.elbowR.rotation.x = -0.9 * sip;
       P.Helen.rig.head.rotation.x = 0.35 + Math.sin(t * 0.8) * 0.03; P.Martha.rig.head.rotation.y = 0.35 + Math.sin(t * 0.4) * 0.35;
       camX += ((who === 'Tom' ? -0.12 : who === 'Ann' ? 0.12 : 0) - camX) * 0.05;
-      const d = cam.userData.d; cam.position.set(camX, 1.5 + (d - 8.2) * 0.04, d); cam.lookAt(camX * 0.5, 0.95, -0.5);
+      const d = cam.userData.d; cam.position.set(camX, 1.45 + (d - 5.8) * 0.04, d); cam.lookAt(camX * 0.5, 1.2, -0.5);
     }
     return {
       resize: resize, update: update, render: function () { R.render(scene, cam); },

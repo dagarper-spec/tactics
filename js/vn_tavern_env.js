@@ -16,20 +16,21 @@ function crearTaberna(mesas){
  const taburete=(x,z,h=.48)=>{mk(CY(.19,.2,.06,8),woodL,x,h,z);[0,2.1,4.2].forEach(a=>mk(BX(.05,h,.05),wood,x+Math.sin(a)*.12,h/2,z+Math.cos(a)*.12,env,k=>{k.rotation.z=Math.cos(a)*.1;k.rotation.x=-Math.sin(a)*.1;}));};
 
  /* --- suelo de tablones (longitudes y tonos variados, una sola llamada de dibujo) --- */
- const tab=[];for(let i=-9;i<9;i++)for(let z0=-9-hash(i,1)*2.3;z0<13;z0+=2.3){const sh=.82+hash(i,z0)*.3;tab.push({p:[i*.34+.17,-.03,z0+1.15],s:[.325,.06,2.28],c:[.5*sh,.34*sh,.21*sh]});}
+ const tab=[];for(let i=-15;i<15;i++)for(let z0=-9-hash(i,1)*2.3;z0<13;z0+=2.3){const sh=.82+hash(i,z0)*.3;tab.push({p:[i*.34+.17,-.03,z0+1.15],s:[.345,.06,2.3],c:[.5*sh,.34*sh,.21*sh]});}
  instanciar(tab,BX(1,1,1),MS(0xffffff),env);
+ mk(BX(40,.04,34),MS(0x3a2818),0,-.06,2,env,k=>k.castShadow=false);                                  // fondo oscuro bajo los tablones: sin rendijas claras
 
  /* --- muro del fondo: zócalo de piedra, entramado de madera, ventanas --- */
- for(let r=0,y=0;y<1.2;r++,y+=.3)for(let x=-9-(r%2)*.3;x<9;x+=.6){const sh=.8+hash(x,y)*.3;stones.push({p:[x+.3,y+.15,-7.15+(hash(y,x)-.3)*.05],s:[.57,.27,.3],c:[.44*sh,.4*sh,.36*sh]});}
- mk(BX(18,3.6,.2),MS(0xcdb89a),0,3.0,-7.3);
- for(let x=-8;x<=8;x+=2.0)mk(BX(.22,3.6,.24),wood,x,3.0,-7.18);
- [1.3,3.0,4.7].forEach(y=>mk(BX(18,.2,.26),woodD,0,y,-7.15));
+ for(let r=0,y=0;y<1.2;r++,y+=.3)for(let x=-15-(r%2)*.3;x<15;x+=.6){const sh=.8+hash(x,y)*.3;stones.push({p:[x+.3,y+.15,-7.15+(hash(y,x)-.3)*.05],s:[.6,.3,.3],c:[.44*sh,.4*sh,.36*sh]});}
+ mk(BX(32,3.75,.2),MS(0xcdb89a),0,3.075,-7.3);mk(BX(32,1.25,.2),MS(0x2e2822),0,.6,-7.2,env,k=>k.castShadow=false);   // argamasa oscura tras las piedras del zócalo
+ for(let x=-14;x<=14;x+=2.0)mk(BX(.22,3.75,.24),wood,x,3.0,-7.18);
+ [1.3,3.0,4.7].forEach(y=>mk(BX(32,.2,.26),woodD,0,y,-7.15));
  [-3.0,.2,3.1].forEach(x=>{mk(BX(1.5,1.7,.1),MB(0xeaf5ff),x,2.4,-7.17,env,k=>k.castShadow=false);
   mk(BX(1.7,.1,.16),woodL,x,1.5,-7.1);mk(BX(1.7,.1,.14),wood,x,3.3,-7.12);[-.8,.8].forEach(s=>mk(BX(.1,1.8,.14),wood,x+s,2.4,-7.12));
   mk(BX(.06,1.7,.12),wood,x,2.4,-7.1);mk(BX(1.5,.06,.12),wood,x,2.4,-7.1);
   [-1,1].forEach(s=>mk(BX(.26,1.5,.08),MS(0x8a3a2a),x+s*.95,2.45,-7.05,env,k=>k.rotation.z=s*.04));});     // cortinas
- mk(BX(18,.1,14),woodD,0,4.88,-2,env,k=>k.castShadow=false);                                                                          // techo
- [-6,-3.6,-1.2,1.2,3.6].forEach(z=>mk(BX(18,.24,.3),wood,0,4.68,z,env,k=>k.castShadow=false));                                         // vigas
+ mk(BX(32,.1,14),woodD,0,4.88,-2,env,k=>k.castShadow=false);                                                                          // techo
+ [-6,-3.6,-1.2,1.2,3.6].forEach(z=>mk(BX(32,.24,.3),wood,0,4.68,z,env,k=>k.castShadow=false));                                         // vigas
  [-4,0,4].forEach(x=>mk(BX(.22,.22,14),woodD,x,4.5,-2,env,k=>k.castShadow=false));
  [-2.6,2.6].forEach(x=>[-1,1].forEach(s=>mk(BX(1.4,.18,.18),woodD,x+s*.7,4.15,-6.9,env,k=>k.rotation.z=-s*.6)));
 
