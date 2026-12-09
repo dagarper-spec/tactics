@@ -33,7 +33,12 @@ window.TT = window.TT || {};
     heroes: [{ id: 'warrior', x: 4, y: 7 }, { id: 'archer', x: 2, y: 7 }, { id: 'mage', x: 3, y: 8 }, { id: 'cleric', x: 5, y: 8 }],
     enemies: [{ type: 'skelcaptain', x: 4, y: 2 }, { type: 'skelsoldier', x: 2, y: 2 }, { type: 'skelmage', x: 3, y: 1 }, { type: 'skelarcher', x: 5, y: 1 }]
   };
-  E.tests = [{ id: 'river', name: 'Ejército humanos' }, { id: 'orcs', name: 'Ejército orco' }, { id: 'skels', name: 'Ejército de esqueletos' }];
+  E.list.ghosts = {
+    id: 'ghosts', name: 'Procesión espectral',
+    heroes: [{ id: 'warrior', x: 4, y: 7 }, { id: 'archer', x: 2, y: 7 }, { id: 'mage', x: 3, y: 8 }, { id: 'cleric', x: 5, y: 8 }],
+    enemies: [{ type: 'ghostcaptain', x: 4, y: 2 }, { type: 'ghostsoldier', x: 2, y: 2 }, { type: 'ghostmage', x: 3, y: 1 }, { type: 'ghostarcher', x: 5, y: 1 }]
+  };
+  E.tests = [{ id: 'river', name: 'Ejército humanos' }, { id: 'orcs', name: 'Ejército orco' }, { id: 'skels', name: 'Ejército de esqueletos' }, { id: 'ghosts', name: 'Ejército espectral' }];
 
   E.get = function (id) { return E.list[id || 'river'] || E.list.river; };
 })();

@@ -28,7 +28,7 @@ window.TT = window.TT || {};
         geo = cache[id] = new THREE.BufferGeometry();
         geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pos), 3)); geo.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(nor), 3));
       }
-      var mesh = new THREE.Mesh(geo, b.m); mesh.castShadow = mesh.receiveShadow = true;
+      var mesh = new THREE.Mesh(geo, b.m); mesh.castShadow = mesh.receiveShadow = !b.m.transparent;
       b.list.forEach(function (o) { node.remove(o); }); node.add(mesh);
     });
   }
@@ -76,7 +76,7 @@ window.TT = window.TT || {};
       P.body = body; P.head = r.head; P.head.scale.setScalar(1.15); P.h = 0;
       if (fight) gear(type, src, P, left, mats);
       root.scale.setScalar(S);
-      mats.forEach(function (m) { m.userData.em = m.emissive.getHex(); m.userData.ei = 1; });
+      mats.forEach(function (m) { m.userData.em = m.emissive.getHex(); m.userData.ei = m.userData.keepEi ? m.emissiveIntensity : 1; });
       merge(root, type + (fight ? '+' : ''));
       return { g: root, mats: mats, P: P, raw: r, ks: k * S, scale: S, faceY: 1.29 * c, zoom: 0.65 };   // raw: pivotes originales (lados del usuario); ks: de unidades del modelo a las del juego   // faceY/zoom: encuadre del retrato
     }

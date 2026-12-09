@@ -227,3 +227,9 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - Nuevo `js/lpmap_decor.js` (`LM.decor`, llamado desde `LM.world`): pinos grandes en 4 capas (~70), rocas con musgo, campamentos alternos (tienda+fogata, carreta+cajas, ruinas, empalizada con tienda), matas y flores, torres de guardia con antorchas en cada puente, espuma/brillo en el río, niebla de hexágonos, castillo de fondo con 3 torres. `LM.slabs` pone losas sueltas en cada tramo de camino (`scene_map3d.js`). Llamas del decorado animadas en `scene_map3d`.
 - Referencia: imagen del usuario (mapa con pinos, puentes con torres, campamentos). Sin ver renderizado: ajustar densidad/rendimiento con captura (≈400 mallas; si va justo, bajar el nº de pinos/matas).
 - `fx.js` `drawLP`: números flotantes con relleno más oscuro (antes aclarado hacia blanco) y opacidad 0.92.
+
+## v1206n — Ejército espectral (modo prueba)
+- Menú «Probar batalla»: «Ejército espectral» (`ghosts`, Procesión espectral). Tipos `ghostsoldier` (Espectro, `ghostcut` Tajo espectral), `ghostcaptain` (Caballero fantasma, `knightcut`), `ghostarcher` (Arquero espectral, `ghostarrow`), `ghostmage` (Alma en pena, `wail` Aullido espectral, tipo hielo). Débiles a luz y fuego; stats provisionales.
+- Modelos: `js/lpm_espectro.js` (constructor `TT.LPGhost.make`) y `js/lpm_espectros2.js` (los 4). Materiales translúcidos con `userData.keepEi` (lpfolk respeta su emisión) y sin sombra proyectada; cuerda del arco con `keep`.
+- Motor (`enemyanim.js`): canal `op` (opacidad por material, `rig.fm`), flotación con `base.hy`, cola/capa ondean y sueltan niebla (`cfg.mist`), `fade` (volutas al morir), `uncharge`. Extra `howl` (anillos del aullido) en `enemyanim_fx.js`. Datos en `enemyanim_espectros.js`.
+- Diferencia con el laboratorio: el arquero lanza UNA flecha de luz (el lab lanzaba 3). Reaparecer («levantarse») no se usa. Sin ver renderizado.

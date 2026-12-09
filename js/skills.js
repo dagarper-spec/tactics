@@ -43,7 +43,12 @@ window.TT = window.TT || {};
     rustcut: { name: 'Tajo oxidado',    type: 'slash',  stat: 'phys', pot: 1.0, range: 1, melee: true },
     doomcut: { name: 'Tajo del condenado', type: 'slash', stat: 'phys', pot: 1.2, range: 1, melee: true },
     bonearrow: { name: 'Flecha de hueso', type: 'pierce', stat: 'phys', pot: 1.0, range: 4 },
-    bonespear: { name: 'Lanzas de hueso', type: 'pierce', stat: 'mag', pot: 1.0, range: 4 }
+    bonespear: { name: 'Lanzas de hueso', type: 'pierce', stat: 'mag', pot: 1.0, range: 4 },
+    // Ejército espectral
+    ghostcut:   { name: 'Tajo espectral', type: 'slash', stat: 'phys', pot: 1.0, range: 1, melee: true },
+    knightcut:  { name: 'Tajo del caballero', type: 'slash', stat: 'phys', pot: 1.2, range: 1, melee: true },
+    ghostarrow: { name: 'Flecha fantasma', type: 'pierce', stat: 'phys', pot: 1.0, range: 4 },
+    wail:       { name: 'Aullido espectral', type: 'ice', stat: 'mag', pot: 1.0, range: 4 }
   };
   Object.keys(S).forEach(function (id) {       // valores por defecto
     var s = S[id];
@@ -69,7 +74,11 @@ window.TT = window.TT || {};
     skelsoldier: ['rustcut'],
     skelcaptain: ['doomcut'],
     skelarcher:  ['bonearrow'],
-    skelmage:    ['bonespear']
+    skelmage:    ['bonespear'],
+    ghostsoldier: ['ghostcut'],
+    ghostcaptain: ['knightcut'],
+    ghostarcher:  ['ghostarrow'],
+    ghostmage:    ['wail']
   };
   TT.Basic = {};
   Object.keys(TT.Kit).forEach(function (t) { TT.Basic[t] = TT.Kit[t][0]; });

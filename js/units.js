@@ -27,6 +27,11 @@ window.TT = window.TT || {};
     skelsoldier: { weak: ['blunt', 'light', 'fire'], name: 'Esqueleto', side: 'enemy', hp: 85, at: 17, mg: 3, df: 10, rs: 8, vl: 8, mv: 4 },
     skelarcher:  { weak: ['blunt', 'light', 'fire'], name: 'Arquero esqueleto', side: 'enemy', hp: 60, at: 18, mg: 3, df: 6, rs: 8, vl: 11, mv: 3 },
     skelmage:    { weak: ['blunt', 'light', 'fire'], name: 'Nigromante', side: 'enemy', hp: 60, at: 5, mg: 20, df: 5, rs: 14, vl: 9, mv: 3 },
+    // Ejército espectral (flotan; débiles a la luz y al fuego, resistentes a lo físico)
+    ghostsoldier:  { weak: ['light', 'fire'], name: 'Espectro', side: 'enemy', hp: 70, at: 16, mg: 4, df: 6, rs: 14, vl: 9, mv: 4 },
+    ghostarcher:   { weak: ['light', 'fire'], name: 'Arquero espectral', side: 'enemy', hp: 55, at: 17, mg: 4, df: 4, rs: 12, vl: 11, mv: 3 },
+    ghostmage:     { weak: ['light', 'fire'], name: 'Alma en pena', side: 'enemy', hp: 55, at: 5, mg: 22, df: 4, rs: 16, vl: 9, mv: 3 },
+    ghostcaptain:  { weak: ['light', 'fire'], name: 'Caballero fantasma', side: 'enemy', hp: 110, at: 20, mg: 5, df: 9, rs: 15, vl: 7, mv: 3 },
     skelcaptain: { weak: ['blunt', 'light', 'fire'], name: 'Capitán esqueleto', side: 'enemy', hp: 130, at: 21, mg: 5, df: 14, rs: 12, vl: 6, mv: 3 }
   };
 

@@ -28,6 +28,22 @@ window.TT = window.TT || {};
         }
       };
     },
+    // Aullido espectral: anillos de energía que avanzan hacia el objetivo, crecen y se desvanecen.
+    howl: function (c) {
+      var T = THREE, pool = [], geo = new T.RingGeometry(0.3, 0.37, 22), hp = new T.Vector3(), i;
+      for (i = 0; i < 6; i++) { var m = new T.Mesh(geo, new T.MeshBasicMaterial({ color: 0x9affff, transparent: true, opacity: 0.85, blending: T.AdditiveBlending, side: T.DoubleSide, depthWrite: false })); m.visible = false; c.scene.add(m); pool.push({ m: m, t: 9, d: [0, 0] }); }
+      var cur = 0;
+      return {
+        fire: function () {
+          var v = c.view, a = c.aim(), ang = v.yaw, p = pool[cur++ % pool.length]; if (a) ang = Math.atan2(a.x - v.pos.x, a.z - v.pos.z);
+          v.ch.raw.head.localToWorld(hp.set(0, 1.55, 0.1)); p.m.position.copy(hp); p.m.rotation.set(0, ang, 0); p.m.scale.setScalar(1); p.d = [Math.sin(ang), Math.cos(ang)]; p.t = 0; p.m.visible = true;
+          c.fx.sparks(hp.x, hp.y, hp.z + 0.2, 6, 3, 0xdfffff);
+        },
+        update: function (dt) {
+          pool.forEach(function (p) { if (p.t > 1) return; p.t += dt; if (p.t > 0.95) { p.m.visible = false; p.t = 9; return; } p.m.position.x += p.d[0] * 6 * dt; p.m.position.z += p.d[1] * 6 * dt; p.m.scale.multiplyScalar(1 + 2.3 * dt); p.m.material.opacity = Math.max(0, 1 - p.t / 0.95) * 0.85; });
+        }
+      };
+    },
     bones: function (c) {
       var T = THREE, pool = null, geo = [new T.BoxGeometry(0.04, 0.12, 0.04), new T.BoxGeometry(0.05, 0.2, 0.035), new T.BoxGeometry(0.03, 0.16, 0.05)], mat = new T.MeshStandardMaterial({ color: 0xd8d0b8, flatShading: true, roughness: 0.95 });
       return {

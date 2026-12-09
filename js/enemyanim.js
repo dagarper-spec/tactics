@@ -2,10 +2,10 @@
 // Cada ejército registra sus unidades con TT.EnemyAnim.reg(tipo, cfg) (js/enemyanim_ejercito.js, js/enemyanim_orcos.js). Mismo motor de poses que Tom (js/tomanim.js). Solo vista.
 // make(scene, view) -> { start(id, aimPos), die(), cancel(), update(dt, time), active }. El daño y los números los sigue poniendo TT.PlayFX.
 // cfg: base (pose de reposo por canal), skills, keys/ev (fotogramas y eventos), fire/fly (s), trail [punta, empuñadura], tip (punta del bastón), shot (proyectil),
-//      bow (extremos de la cuerda), cc (color de la carga), extra (efectos propios de js/enemyanim_fx.js: 'spears', 'bones'), k (colores del golpe), dc (polvo), bi/ic (impacto de flecha / orbe), sm (golpe fuerte), rc (anillo de carga), heavy, death (caída propia).
+//      bow (extremos de la cuerda), cc (color de la carga), extra (efectos propios de js/enemyanim_fx.js: 'spears', 'bones', 'howl'), mist (niebla de los espectros), k (colores del golpe), dc (polvo), bi/ic (impacto de flecha / orbe), sm (golpe fuerte), rc (anillo de carga), heavy, death (caída propia).
 window.TT = window.TT || {};
 (function () {
-  var CHN = ['hy', 'hz', 'hrx', 'hry', 'urx', 'ury', 'urz', 'hdx', 'hdy', 'hdz', 'alx', 'alz', 'arx', 'arz', 'elx', 'erx', 'lgl', 'lgr', 'kl', 'kr', 'anl', 'anr', 'wx', 'wz'];
+  var CHN = ['hy', 'hz', 'hrx', 'hry', 'urx', 'ury', 'urz', 'hdx', 'hdy', 'hdz', 'alx', 'alz', 'arx', 'arz', 'elx', 'erx', 'lgl', 'lgr', 'kl', 'kr', 'anl', 'anr', 'wx', 'wz', 'op'];
   var CFG = {};
   function clamp(x) { return Math.min(1, Math.max(0, x)); }
   function total(keys) { var t = 0; keys.forEach(function (k) { t += k.d; }); return t; }
@@ -20,11 +20,12 @@ window.TT = window.TT || {};
     make: function (scene, view) {
       var T = THREE, V = T.Vector3, r = view.ch.raw, ks = view.ch.ks, ch = view.ch.g, type = view.u.type, cfg = CFG[type], base = cfg.base, zd = r.arma.userData.z0, k = cfg.k, sh = cfg.shot;
       TT.EnemyAnim.live = true;
-      var A = { busy: false }, act = null, hold = null, P = {}, tgt = new V(), hasT = false, fl = null, charging = false, hide = false, pw = new V();
+      var A = { busy: false }, act = null, hold = null, P = {}, tgt = new V(), hasT = false, fl = null, ph = (view.i || 0) * 1.7, charging = false, hide = false, pw = new V();
       var fx = scene.userData.enemyFx || (scene.userData.enemyFx = TT.TomFX.make(scene, view, true));   // un solo juego de partículas compartido (los turnos son seguidos)
       var shot = null;                                                   // proyectil propio, reutilizado en cada disparo
       if (sh) { shot = new T.Mesh(sh.k === 'orb' ? new T.IcosahedronGeometry(sh.r, 0) : new T.BoxGeometry(sh.sz[0], sh.sz[1], sh.sz[2]), new T.MeshBasicMaterial({ color: sh.col })); shot.visible = false; scene.add(shot); }
-      function zero() { var o = {}; CHN.forEach(function (c) { o[c] = 0; }); return Object.assign(o, base); }
+      function zero() { var o = {}; CHN.forEach(function (c) { o[c] = 0; }); o.op = 1; return Object.assign(o, base); }
+      function fade(o) { if (!r.fm) return; r.fm.forEach(function (m) { m.opacity = m.userData.o0 * o; }); ch.visible = o > 0.02; }   // espectros: opacidad por material
       function fwd() { return [Math.sin(view.yaw), Math.cos(view.yaw)]; }
       function ahead(d) { var f = fwd(); return [view.pos.x + f[0] * d, view.pos.z + f[1] * d]; }
       function tip(l) { return r.arma.localToWorld(pw.set(0, l, 0)).clone(); }
@@ -38,10 +39,10 @@ window.TT = window.TT || {};
         ch.position.set(0, p.hy * ks, p.hz * ks); ch.rotation.set(p.hrx, p.hry, 0); r.upper.rotation.set(p.urx, p.ury, p.urz); r.head.rotation.set(p.hdx, p.hdy, p.hdz);
         r.armL.rotation.set(p.alx, 0, p.alz); r.armR.rotation.set(p.arx, 0, p.arz); r.elbowL.rotation.x = p.elx; r.elbowR.rotation.x = p.erx;
         r.legL.rotation.x = p.lgl; r.legR.rotation.x = p.lgr; r.kneeL.rotation.x = p.kl; r.kneeR.rotation.x = p.kr; r.ankleL.rotation.x = p.anl; r.ankleR.rotation.x = p.anr;
-        r.arma.rotation.x = p.wx; if (zd !== undefined) r.arma.position.z = zd + p.wz; bow(-p.wz);
+        r.arma.rotation.x = p.wx; if (zd !== undefined) r.arma.position.z = zd + p.wz; bow(-p.wz); fade(p.op);
       }
       function rest() {                                                  // reposo: pose base del ejército; el resto lo mueve la vista genérica (andar, respirar)
-        hold = null; hide = false; ch.position.set(0, 0, 0); ch.rotation.set(0, 0, 0); r.upper.rotation.set(base.urx || 0, base.ury || 0, base.urz || 0); r.head.rotation.x = base.hdx || 0; r.head.rotation.z = base.hdz || 0;
+        hold = null; hide = false; fade(1); ch.position.set(0, (base.hy || 0) * ks, 0); ch.rotation.set(0, 0, 0); r.upper.rotation.set(base.urx || 0, base.ury || 0, base.urz || 0); r.head.rotation.x = base.hdx || 0; r.head.rotation.z = base.hdz || 0;
         r.arma.rotation.x = base.wx || 0; if (zd !== undefined) r.arma.position.z = zd; if (r.orbe) r.orbe.scale.setScalar(1); charging = false; bow(0);
       }
 
@@ -63,6 +64,8 @@ window.TT = window.TT || {};
         hide: function () { hide = true; }, show: function () { hide = false; },
         charge: function () { charging = true; },
         ring: function () { fx.ring({ x: view.pos.x, y: view.pos.y + 0.05, z: view.pos.z, s0: 0.4, s1: 1.2, dur: 0.9, color: cfg.rc }); },
+        uncharge: function () { charging = false; if (r.orbe) r.orbe.scale.setScalar(1); },
+        fade: function () { var x = view.pos.x, z = view.pos.z, q = Math.random, i; for (i = 0; i < 30; i++) fx.puff(x + (q() - 0.5) * 0.6, view.pos.y + 0.1 + q() * 1.5, z + (q() - 0.5) * 0.6, (q() - 0.5) * 0.8, 0.8 + q() * 1.4, (q() - 0.5) * 0.8, 0.7 + q() * 0.6, 0.12 + q() * 0.1, i % 3 ? 0x9fd8e8 : 0xdfffff); },   // volutas que suben
         dust: function () { var h = cfg.heavy || 1, a = ahead(-0.9 * h); fx.dust(a[0], a[1], Math.round(26 * h), 2.8, 0xa89a7a, 0.6); fx.ring({ x: a[0], y: view.pos.y + 0.05, z: a[1], s0: 0.3, s1: 2 * h, dur: 0.6, color: 0xa89a7a }); }
       };
       var ex = [], X = TT.EnemyAnim.X || {};                             // efectos propios del ejército (lanzas de hueso, huesos sueltos)
@@ -80,11 +83,16 @@ window.TT = window.TT || {};
       A.rest = rest;
       A.cancel = function () { act = null; A.busy = false; fx.clear(); rest(); };
       // Morir: cae de espaldas y se queda en el suelo (la caída de Tom, o la propia del ejército).
-      A.die = function () { var d = cfg.death || TT.TomAnim.death; fx.estela(false); if (r.ojoMat) r.ojoMat.color.setHex(0x151515);   // las cuencas se apagan
+      A.die = function () { var d = cfg.death || TT.TomAnim.death; fx.estela(false); if (r.ojoMat && !r.fm) r.ojoMat.color.setHex(0x151515);   // las cuencas se apagan
         charging = false; if (r.orbe) r.orbe.scale.setScalar(1); begin(d.keys, d.ev, true); };
       A.update = function (dt, time) {
         if (fx.last !== time) { fx.last = time; fx.update(dt, time); }
         ex.forEach(function (e) { e.update(dt); });
+        if (r.cola) {                                                    // espectros: flotan, la cola y la capa ondean, sueltan niebla
+          var tt = time + ph; r.cola.rotation.z = Math.sin(tt * 2) * 0.1; r.cola.rotation.x = 0.04 + Math.sin(tt * 1.7) * 0.05; if (r.capa) r.capa.rotation.x = 0.06 + (act ? 0.15 : 0.03 * Math.sin(tt * 1.5));
+          if (!act && !hold) ch.position.y = ((base.hy || 0) + Math.sin(tt * 1.8) * 0.045) * ks;
+          if (cfg.mist && !hold && ch.visible && Math.random() < 0.3) fx.puff(view.pos.x + (Math.random() - 0.5) * 0.4, view.pos.y + 0.4, view.pos.z + (Math.random() - 0.5) * 0.4, 0, 0.35, 0, 0.9, 0.1, cfg.mist);
+        }
         if (fl) {                                                        // vuelo del proyectil
           fl.t += dt; var u = clamp(fl.t / fl.dur); shot.position.lerpVectors(fl.a, fl.b, u); if (fl.k === 'orb') shot.position.y += Math.sin(Math.PI * u) * 0.3;
           fx.puff(shot.position.x, shot.position.y, shot.position.z, 0, 0.1, 0, 0.35, sh.ts, sh.tc);
