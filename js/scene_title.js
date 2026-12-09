@@ -22,7 +22,7 @@ window.TT = window.TT || {};
       };
       $('hBat').onclick = function () {                                               // elegir el ejército enemigo de la batalla de prueba (TT.Encounters.tests)
         TT.Audio.unlock(); TT.Audio.play('ui_confirm');
-        TT.Menu.show({ title: 'Probar batalla', html: '<span class="dim">Elige el ejército enemigo.</span>', buttons: TT.Encounters.tests.map(function (t) { return { label: t.name, main: true, fn: function () { TT.Scenes.go('battle', { enc: t.id }); } }; }).concat([{ label: 'Cancelar' }]) });
+        TT.Lab.open();
       };
     }
   });

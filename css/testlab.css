@@ -1,0 +1,14 @@
+/* Módulo de pruebas (js/testlab.js) */
+#menuBox.lab { width: min(440px, 96vw); }
+#menuBox.lab #menuBody { max-height: calc(80vh - 150px); }
+.lab .lbh { font-weight: bold; margin-top: 8px; color: #4b2e1b; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid rgba(75,46,27,.35) !important; }
+.lab .lbr { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.lab .lbs { display: inline-flex; gap: 4px; align-items: center; font-size: 13px; font-weight: normal; }
+.lab .lbs b { min-width: 42px; text-align: center; }
+.lab select { font: inherit; font-size: 13px; max-width: 100%; padding: 4px 2px; border: 2px solid #4b2e1b; border-radius: 6px; background: #f1dcaa; color: #2a1a08; }
+.lab .mini { min-height: 30px; min-width: 30px; margin-left: 0; }
+.lab .mini.on { background: #4aa36a; color: #fff; }
+.lab .lbe { flex-wrap: nowrap; gap: 3px; }
+.lab .lbe select { flex: 1 1 0; min-width: 0; font-size: 12px; }
+.lab .lbe .lbs b { min-width: 32px; font-size: 12px; }
+.lab .lbe .mini { min-width: 26px; padding: 2px 4px; }

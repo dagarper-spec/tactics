@@ -233,3 +233,10 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - Modelos: `js/lpm_espectro.js` (constructor `TT.LPGhost.make`) y `js/lpm_espectros2.js` (los 4). Materiales translúcidos con `userData.keepEi` (lpfolk respeta su emisión) y sin sombra proyectada; cuerda del arco con `keep`.
 - Motor (`enemyanim.js`): canal `op` (opacidad por material, `rig.fm`), flotación con `base.hy`, cola/capa ondean y sueltan niebla (`cfg.mist`), `fade` (volutas al morir), `uncharge`. Extra `howl` (anillos del aullido) en `enemyanim_fx.js`. Datos en `enemyanim_espectros.js`.
 - Diferencia con el laboratorio: el arquero lanza UNA flecha de luz (el lab lanzaba 3). Reaparecer («levantarse») no se usa. Sin ver renderizado.
+
+## v1206o — Módulo de pruebas («Probar batalla») + espectros menos brillantes
+- «Probar batalla» abre `TT.Lab.open()` (`js/testlab.js`, `css/testlab.css`): **Escenario** (lista `L.scenarios`, hoy solo «El paso del río»), **Héroes** (activar/desactivar cada uno, nivel 1-8, «todos ±») y **Enemigos** (hasta 8 filas: ejército `L.armies` humanos/orcos/esqueletos/espectros, arquetipo soldado/capitán/arquero/mago, nivel 1-10, «todos ±», «+ Ejército completo (4)», Vaciar). La config se recuerda (`tt_lab`). «¡A luchar!» construye `Encounters.list.lab` (`L.build`) y lanza la batalla de prueba.
+- Niveles: héroes = base de clase + `TT.Growth` por nivel, sin equipo/dones (`enc.heroes[].lv` en `units.js`). Enemigos = `L.mod(lv)`: +14 % vida, +9 % ataque/magia, +7 % defensa/resistencia por nivel sobre `TT.Defs`.
+- Casillas: héroes por clase (Tom 4,7 · John 2,7 · Helen 3,8 · Martha 5,8); enemigos al norte por orden de entrada (`ESLOT`).
+- Para ampliar: nuevo ejército = una entrada en `L.armies`; nuevo escenario = una en `L.scenarios` (la batalla aún usa el único mapa `TT.Map`). Los atajos (p. ej. saltar a un piso, dar monedas/nivel) quedan por definir con el usuario.
+- Espectros: emisión propia al 40 % (`TT.LPGhost.make`).

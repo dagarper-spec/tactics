@@ -53,6 +53,7 @@ window.TT = window.TT || {};
     enc = enc || TT.Encounters.get(); TT.Encounters.cur = enc; U.list = [];
     enc.heroes.forEach(function (h) {
       var r = TT.Party.get(h.id);
+      if (h.lv) r = { id: r.id, cls: r.cls, name: r.name, level: h.lv, equip: { weapon: null, armor: null }, skills: [], perks: [] };      // módulo de pruebas: nivel fijado, sin equipo
       var u = make(r.id, r.cls, r.name, 'hero', TT.Party.stats(r), [], h.x, h.y, 0, r.level);
       if (enc.run) u.hp = Math.max(1, Math.round(u.maxHp * TT.Run.hpFrac(r.id)));       // en la run la vida pasa de una batalla a otra
       U.list.push(u);

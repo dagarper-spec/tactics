@@ -73,6 +73,6 @@ function jironesE({add,M},y,r,n,largo,z0=0){                   // flecos de nieb
  const m=M('nieblaC',EE.niebla,.8,0x3a8aa8,.8);for(let i=0;i<n;i++){const a=i*Math.PI*2/n,l=largo*(.7+(i%3)*.25);add(new T.ConeGeometry(r*.28,l,4),m,Math.sin(a)*r,y-l/2,Math.cos(a)*r*.8+z0,undefined,k=>k.rotation.x=Math.PI);}
 }
 TT.LPGhost = { EE, COLE, llamaE, espadaE, jironesE,
-  make: function (cfg) { T = THREE; V = T.Vector3; const m = crearEspectro(cfg); delete m.mats.ojo; return m; } };   // ojo: material básico sin emisión, fuera de la lista de materiales que parpadean (sigue en rig.fm)
+  make: function (cfg) { T = THREE; V = T.Vector3; const m = crearEspectro(cfg); delete m.mats.ojo; m.rig.fm.forEach(x => { if (x.emissive) x.emissiveIntensity *= 0.4; }); return m; } };   // ojo: material básico sin emisión, fuera de la lista de materiales que parpadean (sigue en rig.fm)
 })();
 // FIN DE ARCHIVO
