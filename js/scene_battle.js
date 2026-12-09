@@ -7,6 +7,7 @@ window.TT = window.TT || {};
       var R = TT.R, A = TT.Audio, time = 0;
       R.use(R.makeScene()); TT.Cam.noPan = false; TT.Cam.yaw = TT.Cam.yawGoal = Math.PI / 4; TT.Cam.step = 0; TT.Cam.dist = TT.Cam.distGoal = TT.LP ? 21 : 23; TT.Cam.minDist = 8; TT.Cam.maxDist = TT.LP ? 30 : 26; TT.Cam.pitch = TT.LP ? 0.92 : 0.82;   // low poly: empieza más lejos y algo más cenital para ver todo el tablero
       $('title').textContent = TT.Encounters.get(arg && arg.enc).name;
+      TT.Map.use(TT.Encounters.get(arg && arg.enc).map);                          // escenario de la batalla (por defecto El paso del río)
       var terrain = TT.Terrain.build(R.scene, R.q);
       var scenery = TT.Scenery.build(R.scene, R.q);
       var parts = TT.Particles.build(R.scene, R.q);

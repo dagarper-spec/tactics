@@ -21,7 +21,7 @@ window.TT = window.TT || {};
       var topM = [], sideM = [], baseM = {};
 
       // Materiales compartidos: 3 alturas x 2 variantes.
-      for (var h = 0; h < 3; h++) {
+      for (var h = 0; h < 4; h++) {
         topM[h] = []; sideM[h] = [];
         for (var v = 0; v < 2; v++) {
           if (TT.LP) { topM[h][v] = flat(P.terrain[h].top, v ? 0.93 : 1.06); sideM[h][v] = flat(P.terrain[h].side, v ? 0.93 : 1.0); continue; }
@@ -29,6 +29,8 @@ window.TT = window.TT || {};
           sideM[h][v] = lambert(PX.sideTile(P.terrain[h].top, P.terrain[h].side, 31 + h * 5 + v));
         }
       }
+      var soilTop = [], soilSide = [];                                        // tierra (casillas 'D'): 4 alturas x 2 variantes, más clara cuanto más alta
+      for (h = 0; h < 4; h++) { soilTop[h] = [flat(P.soil.top, 0.9 + h * 0.06), flat(P.soil.top, 0.84 + h * 0.06)]; soilSide[h] = [flat(P.soil.side, 1), flat(P.soil.side, 0.92)]; }
       var dirtCanvas = PX.sideTile(P.dirt, P.dirt, 77);
       var sandTop = TT.LP ? flat('#B09A6A') : lambert(PX.topTile('#8C7A55', 5)), sandSide = TT.LP ? flat('#7A6646') : lambert(PX.sideTile('#8C7A55', P.dirt, 6));
 
@@ -57,8 +59,8 @@ window.TT = window.TT || {};
           }
           if (c.type === 'bridge') { TT.Terrain._bridge(group, x, y, top, shadows, pick, c); continue; }
           // Bloque superior (con hierba) + columna de tierra debajo.
-          var s = sideM[c.h][v];
-          addMesh(topGeo, [s, s, topM[c.h][v], s, s, s], x, top - LV / 2, y, c, true);
+          var s = c.soil && TT.LP ? soilSide[c.h][v] : sideM[c.h][v], tm = c.soil && TT.LP ? soilTop[c.h][v] : topM[c.h][v];
+          addMesh(topGeo, [s, s, tm, s, s, s], x, top - LV / 2, y, c, true);
           var n = c.h + 1;
           if (!baseGeo[n]) baseGeo[n] = new THREE.BoxGeometry(1, n * LV, 1);
           var bm = baseMat(n);
@@ -66,20 +68,24 @@ window.TT = window.TT || {};
         }
       }
 
-      // Lecho del río (oscuro) bajo el agua profunda.
+      // Lecho del río (oscuro) bajo el agua profunda; solo en escenarios con agua.
+      var hasWater = M.cells.some(function (r) { return r.some(function (q) { return q.type === 'deep' || q.type === 'ford'; }); }), water, wmat, wt;
+      if (hasWater) {
       var bed = new THREE.Mesh(new THREE.PlaneGeometry(M.N, M.N), new THREE.MeshLambertMaterial({ color: 0x1d2b3a }));
       bed.rotation.x = -Math.PI / 2; bed.position.set(M.N / 2 - 0.5, BED_Y, M.N / 2 - 0.5);
       group.add(bed);
 
       // Agua: un solo plano animado por desplazamiento de textura.
-      var wt = PX.tex(PX.waterTile(P.water.deep, P.water.foam, 9), true);
+      wt = PX.tex(PX.waterTile(P.water.deep, P.water.foam, 9), true);
       wt.repeat.set(M.N / 2, M.N / 2);
-      var wmat = TT.LP ? new THREE.MeshStandardMaterial({ color: 0x3f7fb8, transparent: true, opacity: 0.82, roughness: 0.25, metalness: 0.1, emissive: 0x1a4a7a, emissiveIntensity: 0.35 }) : new THREE.MeshBasicMaterial({ map: wt, color: 0xc8c8c8, transparent: true, opacity: 0.8 });
-      var water = new THREE.Mesh(new THREE.PlaneGeometry(M.N, M.N), wmat);
+      wmat = TT.LP ? new THREE.MeshStandardMaterial({ color: 0x3f7fb8, transparent: true, opacity: 0.82, roughness: 0.25, metalness: 0.1, emissive: 0x1a4a7a, emissiveIntensity: 0.35 }) : new THREE.MeshBasicMaterial({ map: wt, color: 0xc8c8c8, transparent: true, opacity: 0.8 });
+      water = new THREE.Mesh(new THREE.PlaneGeometry(M.N, M.N), wmat);
       water.rotation.x = -Math.PI / 2; water.position.set(M.N / 2 - 0.5, WATER_Y, M.N / 2 - 0.5);
       water.userData.water = true;
       group.add(water); pick.push(water);
+      }
 
+      if (TT.LP && TT.LPDetail) TT.LPDetail.build(group, M, shadows);          // matas, flores, riscos, anillo exterior
       scene.add(group);
       var acc = 0;
       return {
@@ -87,6 +93,7 @@ window.TT = window.TT || {};
         update: function (dt) {
           acc += dt * 0.6;
           var q = Math.floor(acc * 8) / 8; // pasos discretos: aspecto pixel
+          if (!hasWater) return;
           if (TT.LP) { wmat.emissiveIntensity = 0.35 + 0.12 * Math.sin(acc * 3); wmat.opacity = 0.8 + 0.04 * Math.sin(acc * 2.1); return; }
           wt.offset.set(q * 0.12, q * 0.05);
         }

@@ -2,21 +2,41 @@
 // Fila = y (norte a sur), columna = x (oeste a este, A-J).
 window.TT = window.TT || {};
 (function () {
-  var ROWS = [
-    '1 1 2 2 2 2 1 1 1 1',
-    '1 1 2 2 2 2 1 T1 1 0',
-    '0 1 1 1 1 1 1 1 1 0',
-    '0 0 1 1 1 1 R1 1 1 0',
-    '~ ~ ~ ~ B ~ ~ w w ~',
-    '~ ~ ~ ~ B ~ ~ w w ~',
-    '1 2 2 1 1 0 0 0 0 0',
-    '1 1 1 0 0 0 T0 0 0 0',
-    '0 0 0 0 0 0 0 0 1 1',
-    '0 0 0 0 0 0 0 0 1 2'
-  ];
+  // Escenarios. Fila = y (norte a sur), columna = x. Casilla: dígito = hierba a esa altura · Dn = tierra · Tn = árbol · Rn = roca · ~ agua profunda · w vado · B puente.
+  // Diferencia de altura >= 2 entre vecinas = risco (no se cruza). wall(x1,y1,x2,y2): muros entre casillas contiguas (opcional). torches: [x, y, dx, dz, dy].
+  var MAPS = {
+    river: { id: 'river', name: 'El paso del río', torches: [], rows: [
+      '1 1 2 2 2 2 1 1 1 1',
+      '1 1 2 2 2 2 1 T1 1 0',
+      '0 1 1 1 1 1 1 1 1 0',
+      '0 0 1 1 1 1 R1 1 1 0',
+      '~ ~ ~ ~ B ~ ~ w w ~',
+      '~ ~ ~ ~ B ~ ~ w w ~',
+      '1 2 2 1 1 0 0 0 0 0',
+      '1 1 1 0 0 0 T0 0 0 0',
+      '0 0 0 0 0 0 0 0 1 1',
+      '0 0 0 0 0 0 0 0 1 2'],
+      wall: function (x1, y1, x2, y2) {                       // muros del fuerte: cortan el paso entre la meseta (x 2-5, y 0-1) y sus lados
+        if (y1 !== y2 || y1 > 1) return false;
+        var a = Math.min(x1, x2), b = Math.max(x1, x2);
+        return b - a === 1 && (a === 1 || a === 5);
+      } },
+    // El Altozano: sin río, cuatro niveles de altura, riscos al oeste y al este, camino de tierra que sube hasta la meseta norte.
+    hills: { id: 'hills', name: 'El Altozano', torches: [[1, 1, 0.3, 0.3, 0], [6, 1, -0.3, 0.3, 0], [3, 4, 0.4, 0, 0]], rows: [
+      'R2 2 2 2 2 2 2 T2 1 1',
+      '2 2 2 2 2 2 2 2 1 0',
+      '3 2 2 D2 2 2 D2 1 1 0',
+      '3 3 1 D1 D1 2 1 1 0 0',
+      '1 1 1 D1 D1 1 1 T1 0 0',
+      'T0 0 0 D0 D0 0 R0 0 1 2',
+      '0 0 0 D0 0 0 0 1 2 3',
+      '0 1 0 D0 D0 0 T0 0 1 2',
+      '0 0 0 0 D0 D0 0 0 0 1',
+      '0 0 0 0 0 D0 0 0 0 0'] }
+  };
   var LV = 0.5; // altura de un nivel en unidades de mundo
   var N = 10;
-  var cells = [];
+  var cells = [], wallFn = null;
 
   function parse(tok) {
     if (tok === '~') return { h: -1, type: 'deep' };
@@ -24,18 +44,21 @@ window.TT = window.TT || {};
     if (tok === 'B') return { h: 1, type: 'bridge' };
     if (tok.charAt(0) === 'T') return { h: +tok.charAt(1), type: 'tree' };
     if (tok.charAt(0) === 'R') return { h: +tok.charAt(1), type: 'rock' };
+    if (tok.charAt(0) === 'D') return { h: +tok.charAt(1), type: 'ground', soil: true };
     return { h: +tok, type: 'ground' };
   }
-  for (var y = 0; y < N; y++) {
-    var row = [], toks = ROWS[y].split(' ');
-    for (var x = 0; x < N; x++) { var c = parse(toks[x]); c.x = x; c.y = y; row.push(c); }
-    cells.push(row);
-  }
-
   var M = TT.Map = {
-    N: N, LV: LV, cells: cells,
+    N: N, LV: LV, cells: cells, id: 'river', maps: MAPS,
+    // Cambia de escenario (TT.Map.cells y TT.Props.torches se sustituyen; los módulos de vista leen M.cells al construir).
+    use: function (id) {
+      var d = MAPS[id] || MAPS.river; M.id = d.id; M.name = d.name; wallFn = d.wall || null;
+      var out = [];
+      for (var y = 0; y < N; y++) { var row = [], toks = d.rows[y].split(' '); for (var x = 0; x < N; x++) { var c = parse(toks[x]); c.x = x; c.y = y; row.push(c); } out.push(row); }
+      M.cells = out; if (TT.Props) TT.Props.torches = (d.torches || []).slice();
+      return M;
+    },
     inBounds: function (x, y) { return x >= 0 && y >= 0 && x < N && y < N; },
-    get: function (x, y) { return M.inBounds(x, y) ? cells[y][x] : null; },
+    get: function (x, y) { return M.inBounds(x, y) ? M.cells[y][x] : null; },
     // Altura de la superficie donde se pisa (en unidades de mundo).
     topY: function (x, y) {
       var c = M.get(x, y);
@@ -48,13 +71,8 @@ window.TT = window.TT || {};
       return !!c && c.type !== 'deep' && c.type !== 'tree' && c.type !== 'rock';
     },
     cost: function (x, y) { return M.get(x, y).type === 'ford' ? 2 : 1; },
-    // Paso permitido entre vecinas: diferencia de nivel <= 1.
-    // Muros del fuerte: cortan el paso entre la meseta (x 2-5, y 0-1) y sus lados.
-    wall: function (x1, y1, x2, y2) {
-      if (y1 !== y2 || y1 > 1) return false;
-      var a = Math.min(x1, x2), b = Math.max(x1, x2);
-      return b - a === 1 && (a === 1 || a === 5);
-    },
+    // Paso permitido entre vecinas: diferencia de nivel <= 1 y sin muro entre ambas.
+    wall: function (x1, y1, x2, y2) { return !!wallFn && wallFn(x1, y1, x2, y2); },
     canStep: function (x1, y1, x2, y2) {
       if (!M.walkable(x2, y2) || M.wall(x1, y1, x2, y2)) return false;
       return Math.abs(M.get(x1, y1).h - M.get(x2, y2).h) <= 1;
@@ -86,7 +104,8 @@ window.TT = window.TT || {};
 
   // Decorado no ligado a casillas: x,y de casilla + desplazamiento en mundo.
   TT.Props = {
-    torches: [], flags: []                                  // sin antorchas ni banderas (el fuerte se quitó)
+    torches: [], flags: []                                  // las antorchas las pone cada escenario (MAPS[id].torches)
   };
+  M.use('river');
 })();
 // FIN DE ARCHIVO

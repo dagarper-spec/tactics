@@ -50,7 +50,7 @@ window.TT = window.TT || {};
 
   // Crea las unidades de una batalla: héroes desde el grupo guardado, enemigos desde TT.Defs.
   U.init = function (enc) {
-    enc = enc || TT.Encounters.get(); TT.Encounters.cur = enc; U.list = [];
+    enc = enc || TT.Encounters.get(); TT.Encounters.cur = enc; U.list = []; TT.Map.use(enc.map);
     enc.heroes.forEach(function (h) {
       var r = TT.Party.get(h.id);
       if (h.lv) r = { id: r.id, cls: r.cls, name: r.name, level: h.lv, equip: { weapon: null, armor: null }, skills: [], perks: [] };      // módulo de pruebas: nivel fijado, sin equipo

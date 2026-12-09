@@ -240,3 +240,9 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - Casillas: héroes por clase (Tom 4,7 · John 2,7 · Helen 3,8 · Martha 5,8); enemigos al norte por orden de entrada (`ESLOT`).
 - Para ampliar: nuevo ejército = una entrada en `L.armies`; nuevo escenario = una en `L.scenarios` (la batalla aún usa el único mapa `TT.Map`). Los atajos (p. ej. saltar a un piso, dar monedas/nivel) quedan por definir con el usuario.
 - Espectros: emisión propia al 40 % (`TT.LPGhost.make`).
+
+## v1206p — Segundo escenario «El Altozano» + detalle low poly del terreno
+- `js/mapdata.js`: ahora hay un registro `MAPS` (`river`, `hills`) y `TT.Map.use(id)` cambia `M.cells`, el muro (`wall`) y `TT.Props.torches`. Casillas nuevas: `Dn` = tierra (`soil`, altura n). `Units.init` y `scene_battle` llaman a `Map.use(enc.map)` (por defecto el río).
+- **El Altozano** (10x10, sin río): 4 alturas (0-3), camino de tierra central que sube a la meseta norte, riscos al oeste (3→1) y este (colina de altura 3), árboles/rocas, 3 antorchas. Casillas de inicio comprobadas (héroes sur, enemigos meseta). Aparece en el módulo de pruebas (`TT.Lab.scenarios`; el encuentro lleva `map`).
+- Terreno (`terrain.js`): altura 3 (`PAL.terrain[3]`), tierra (`PAL.soil`), el agua/lecho solo se crean si el mapa tiene agua.
+- Nuevo `js/lpdetail.js` (`TT.LPDetail.build`, también en el río): matas, flores, piedrecillas, arbustos y setas horneados en una malla con colores por vértice; rocas apiladas en los riscos (caída ≥ 2 niveles, con sombra); y, solo en mapas sin río, suelo exterior, ~150 pinos y colinas nevadas de fondo. Probado con THREE falso (sin ver renderizado): vigilar rendimiento en el móvil (unos 60-70k vértices).

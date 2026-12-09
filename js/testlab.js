@@ -1,9 +1,9 @@
 // Módulo de pruebas (botón «Probar batalla» del título): escenario, héroes (cantidad y nivel) y enemigos (ejército, arquetipo y nivel). Construye un encuentro 'lab' y lo lanza.
-// Para añadir un ejército: una entrada en TT.Lab.armies; para otro escenario: una en TT.Lab.scenarios. La configuración se recuerda (localStorage tt_lab). Lógica + ventana DOM; sin THREE.
+// Para añadir un ejército: una entrada en TT.Lab.armies; para otro escenario: una en TT.Lab.scenarios y otra en MAPS (js/mapdata.js). La configuración se recuerda (localStorage tt_lab). Lógica + ventana DOM; sin THREE.
 window.TT = window.TT || {};
 (function () {
   var L = TT.Lab = {
-    scenarios: [{ id: 'river', name: 'El paso del río' }],
+    scenarios: [{ id: 'river', name: 'El paso del río' }, { id: 'hills', name: 'El Altozano' }],
     armies: [
       { id: 'human', name: 'Humanos', t: { soldier: 'soldier', captain: 'captain', archer: 'crossbow', mage: 'sorcerer' } },
       { id: 'orc', name: 'Orcos', t: { soldier: 'orcsoldier', captain: 'orccaptain', archer: 'orcarcher', mage: 'orcshaman' } },
@@ -38,7 +38,7 @@ window.TT = window.TT || {};
       cnt[type] = (cnt[type] || 0) + 1;
       enemies.push({ type: type, id: type + cnt[type], x: ESLOT[i][0], y: ESLOT[i][1], lv: lv, mod: L.mod(lv) });
     });
-    return { id: 'lab', name: 'Prueba: ' + (L.scenarios.filter(function (s) { return s.id === c.scn; })[0] || L.scenarios[0]).name, scn: c.scn, heroes: heroes, enemies: enemies };
+    return { id: 'lab', name: 'Prueba: ' + (L.scenarios.filter(function (s) { return s.id === c.scn; })[0] || L.scenarios[0]).name, scn: c.scn, map: c.scn, heroes: heroes, enemies: enemies };
   };
 
   function stepper(act, i, lv) { return '<span class="lbs"><button class="mini" data-a="' + act + '" data-i="' + i + '" data-d="-1">−</button><b>Nv ' + lv + '</b><button class="mini" data-a="' + act + '" data-i="' + i + '" data-d="1">+</button></span>'; }
