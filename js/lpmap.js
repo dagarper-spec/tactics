@@ -49,6 +49,8 @@ window.TT = window.TT || {};
       [0, 1, 2].forEach(function (k) { var lg = box(p, 0.5, 0.08, 0.08, 0x5a3a22, 0, 0.1 + k * 0.04, 0); lg.rotation.y = k * 1.05; });
       o.flame = cone(p, 0.2, 0.5, 5, 0xffb23d, 0, 0.42, 0); o.flame.material = K.mat(0xffb23d, 0xff8a1f); o.flame.castShadow = false;
       var tt = cone(p, 0.5, 0.7, 4, 0xc9a46a, 0.85, 0.35, -0.3); tt.rotation.y = Math.PI / 4;
+      [-0.15, 0.35].forEach(function (x) { box(p, 0.05, 0.62, 0.05, 0x6b4a2a, -0.85 + x, 0.31, 0.25); box(p, 0.05, 0.8, 0.05, 0x6b4a2a, -0.85 + x, 0.4, -0.25); });   // puesto del mercader junto a la hoguera
+      box(p, 0.62, 0.22, 0.3, 0xa8783c, -0.7, 0.11, 0.25); for (var q = 0; q < 4; q++) { var aw = box(p, 0.17, 0.04, 0.62, q % 2 ? 0xc9c0a8 : 0xc8453a, -0.95 + q * 0.17, 0.74 - 0.03 * (q % 2), 0); aw.rotation.x = 0.25; }
     } else if (type === 'boss') {
       box(p, 1.5, 1.4, 1.1, 0x8a8d99, 0, 0.7, 0); box(p, 0.5, 0.7, 0.06, 0x2a1e16, 0, 0.35, 0.57); cone(p, 1.0, 0.9, 4, 0x7a2330, 0, 1.85, 0).rotation.y = Math.PI / 4;
       [-0.95, 0.95].forEach(function (x) { [-0.6, 0.6].forEach(function (z) { cyl(p, 0.28, 0.3, 1.6, 7, 0x9a9daa, x, 0.8, z); cone(p, 0.38, 0.5, 7, 0xd9453a, x, 1.85, z); }); });

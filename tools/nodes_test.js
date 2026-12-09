@@ -12,7 +12,7 @@ TT.Units={list:[{side:'hero',id:'warrior',hp:30,maxHp:120},{side:'hero',id:'arch
 var g0=TT.Run.gold();var rs=TT.Run.finish(true);a.ok(TT.Run.gold()>g0);a.ok(rs.xp>0);a.equal(run.hp.warrior,0.65);a.equal(run.hp.archer,0.4);a.equal(run.pending,null);a.ok(TT.Run.summaryHtml(rs).indexOf('Botín')>0);TT.Run.after(true);a.equal(go.pop()[0],'map');
 // descanso cura, cofre da algo
 TT.Run.onNode({type:'rest',floor:3});a.equal(run.hp.warrior,1);var b=TT.Run.bag().length,gg=TT.Run.gold(),rl=(run.relics||[]).length;TT.Run.onNode({type:'chest',floor:3,id:'3.0'});a.ok(TT.Run.bag().length>b||TT.Run.gold()>gg||(TT.Run.cur().relics||[]).length>rl);   // objeto, oro o reliquia
-run.hp.warrior=0.2;a.ok(TT.Run.onNode({type:'camp',floor:4,id:'4.0'}).indexOf('hoguera')>0);a.equal(run.hp.warrior,1);
+var menus=[];TT.Menu={show:function(o){menus.push(o)}};TT.HouseUI={open:function(d,o){menus.push('casa:'+o.camp)}};TT.ShopUI={open:function(d,o){menus.push('tienda')}};run.hp.warrior=0.2;a.ok(TT.Run.onNode({type:'camp',floor:4,id:'4.0'}).indexOf('hoguera')>0);a.equal(run.hp.warrior,1);a.equal(menus.length,1,'menú de hoguera');menus[0].buttons[0].fn();menus[0].buttons[1].fn();a.deepEqual(menus.slice(1),['casa:true','tienda'],'niveles y tienda');
 // elite y jefe
 var el=TT.Run.makeEnc({type:'elite',floor:6,id:'6.0'});a.ok(el.enemies.some(x=>x.type==='captain'));var bo=TT.Run.makeEnc({type:'boss',floor:8,id:'8.0'});a.equal(bo.enemies.length,4);
 // jefe vencido termina la run; derrota también

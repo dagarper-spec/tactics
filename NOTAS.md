@@ -246,3 +246,10 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - **El Altozano** (10x10, sin río): 4 alturas (0-3), camino de tierra central que sube a la meseta norte, riscos al oeste (3→1) y este (colina de altura 3), árboles/rocas, 3 antorchas. Casillas de inicio comprobadas (héroes sur, enemigos meseta). Aparece en el módulo de pruebas (`TT.Lab.scenarios`; el encuentro lleva `map`).
 - Terreno (`terrain.js`): altura 3 (`PAL.terrain[3]`), tierra (`PAL.soil`), el agua/lecho solo se crean si el mapa tiene agua.
 - Nuevo `js/lpdetail.js` (`TT.LPDetail.build`, también en el río): matas, flores, piedrecillas, arbustos y setas horneados en una malla con colores por vértice; rocas apiladas en los riscos (caída ≥ 2 niveles, con sombra); y, solo en mapas sin río, suelo exterior, ~150 pinos y colinas nevadas de fondo. Probado con THREE falso (sin ver renderizado): vigilar rendimiento en el móvil (unos 60-70k vértices).
+
+## v1206q — Anillo exterior en todo, menos matas, herrero visible, música de victoria, hoguera con niveles y tienda
+- `TT.LPDetail.ring(group, {cx,cz,ex,ez,y,r0,seed})` (suelo, pinos, colinas) se usa en todos los mapas de batalla (también el río) y en el pueblo (`lphub.js`). Menos matas/flores/piedrecillas (aprox. la mitad).
+- Pueblo: herrero a la izquierda de la herrería (0,75 · 9,1), cajas y barril quitados (`lphub.js`, `hubwalk.js` con la parada de David en 1,5 · 9,4).
+- Herrería (escena de diálogo): cámara más cerca (`d` mín. 4,3 antes 5,6).
+- BUG música de victoria: `S.ended` vivía en `TT.Audio` y no se reiniciaba, así que solo sonaba en la primera batalla. Ahora es un flag local por batalla (`selection.js`).
+- Hoguera (nodo del mapa): cura y abre `R.campMenu` → «Niveles y habilidades» (`HouseUI.open(…, {camp:true})`, ventana completa de la casa), «Tienda» (`ShopUI` de mercader) y «Seguir». El nodo muestra además un puesto del mercader (`lpmap.js`) y se rotula «Hoguera y tienda». El resumen tras la batalla dice «(en la Hoguera o en la Casa)».

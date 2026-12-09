@@ -3,7 +3,7 @@ window.TT = window.TT || {};
 (function () {
   var N = 0.2, R = 0.22, W = 41, H = 59;                 // casilla, radio del personaje y tamaño de la rejilla (8 x 11,6)
   var BOXES = [[0.65, 0.8, 2.95, 2.75], [3.95, 0.45, 7.25, 2.95], [0.35, 6.65, 2.65, 8.75], [2.7, 7.7, 3.4, 8.3], [0.35, 3.34, 2.65, 3.46]];   // casa, taberna, herrería, fragua, valla
-  var DISCS = [[3.2, 5.4, 0.6], [6.4, 4.85, 0.5], [7.7, 3.25, 0.45], [3.35, 8.65, 0.3], [0.7, 9.0, 0.45], [2.85, 10.4, 0.2], [5.15, 10.4, 0.2], [4.75, 4.5, 0.12], [2.9, 9.2, 0.25], [5.6, 3.6, 0.25]];
+  var DISCS = [[3.2, 5.4, 0.6], [6.4, 4.85, 0.5], [7.7, 3.25, 0.45], [3.35, 8.65, 0.3], [2.85, 10.4, 0.2], [5.15, 10.4, 0.2], [4.75, 4.5, 0.12], [0.75, 9.1, 0.25], [5.6, 3.6, 0.25]];
   var solid = null;
   function free(x, z) {
     return !BOXES.some(function (b) { return x > b[0] - R && x < b[2] + R && z > b[1] - R && z < b[3] + R; }) &&
@@ -16,7 +16,7 @@ window.TT = window.TT || {};
   TT.HubWalk = {
     free: free,
     // Dónde se coloca David para cada destino.
-    STOP: { house: { x: 1.8, z: 3.8 }, smith: { x: 3.75, z: 9.3 }, bar: { x: 4.85, z: 3.7 }, gate: { x: 4, z: 10.85 }, archer: { x: 4.9, z: 4.9 }, mage: { x: 7.45, z: 5.35 }, cleric: { x: 6.3, z: 6.5 } },
+    STOP: { house: { x: 1.8, z: 3.8 }, smith: { x: 1.5, z: 9.4 }, bar: { x: 4.85, z: 3.7 }, gate: { x: 4, z: 10.85 }, archer: { x: 4.9, z: 4.9 }, mage: { x: 7.45, z: 5.35 }, cleric: { x: 6.3, z: 6.5 } },
     // Puntos a recorrer desde a hasta b ({x,z}), sin incluir a. Si no hay camino, va en línea recta.
     path: function (a, b) {
       if (!solid) build();

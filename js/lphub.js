@@ -11,7 +11,7 @@ window.TT = window.TT || {};
 
   // Casas y objetos viven en un plano 8 x 12 (x a la derecha, z hacia la cámara). Las puertas miran a +z.
   var L = { house: { x: 1.8, z: 1.8 }, bar: { x: 5.6, z: 1.7 }, smith: { x: 1.5, z: 7.7 }, gate: { x: 4, z: 10.4 }, plaza: { x: 3.2, z: 5.4 }, center: { x: 4, z: 5.4 },
-    david: { x: 4, z: 6.4, yaw: 0 }, tabernera: { x: 5.6, z: 3.6, yaw: 0 }, herrero: { x: 2.9, z: 9.2, yaw: 0.3 },
+    david: { x: 4, z: 6.4, yaw: 0 }, tabernera: { x: 5.6, z: 3.6, yaw: 0 }, herrero: { x: 0.75, z: 9.1, yaw: 0.5 },
     helen: { x: 5.6, z: 4.8, yaw: Math.PI / 2 }, marta: { x: 7.2, z: 4.6, yaw: -Math.PI / 2 }, clara: { x: 6.4, z: 5.9, yaw: Math.PI } };
 
   // Edificio con cimiento, vigas, tejado a cuatro aguas, puerta, ventanas y chimenea. o: w,d,h,wall,roof,roofH,beam
@@ -46,6 +46,7 @@ window.TT = window.TT || {};
     build: function (scene) {
       var root = new THREE.Group(), list = {}, anim = { smoke: [], flames: [], glows: [] }, bumps = {};
       scene.add(root);
+      if (TT.LPDetail) TT.LPDetail.ring(root, { cx: 4, cz: 5.4, ex: 5.3, ez: 7.1, y: -0.55, r0: 9, seed: 3 });   // anillo exterior: suelo, pinos y colinas
       // Suelo: losa de hierba sobre un zócalo de tierra y rocas en el borde.
       box(root, 9.4, 0.5, 12.8, 0x6fae4f, 4, -0.25, 5.4); box(root, 9.0, 0.9, 12.4, 0x7a5a3a, 4, -0.95, 5.4); box(root, 8.2, 0.9, 11.6, 0x5a4230, 4, -1.8, 5.4);
       for (var i = 0; i < 14; i++) { var ra = put(root, geo('rk', function () { return new THREE.IcosahedronGeometry(0.42, 0); }), i % 2 ? 0x8a8d99 : 0x767986, -0.6 + (i % 7) * 1.4, -0.9 - (i % 3) * 0.3, i < 7 ? -1.1 : 11.9); ra.scale.set(1.2, 1, 1); ra.rotation.set(i, i * 2, 0); }
@@ -79,7 +80,6 @@ window.TT = window.TT || {};
       var fg = new THREE.Group(); fg.position.set(L.smith.x + 1.55, 0, L.smith.z + 0.3); root.add(fg);
       box(fg, 0.7, 0.5, 0.6, 0x6a6a76, 0, 0.25, 0); var coals = box(fg, 0.5, 0.06, 0.4, 0xff7a2a, 0, 0.52, 0, 0xff5a10); anim.glows.push(coals);
       var an = new THREE.Group(); an.position.set(3.3, 0, 8.65); root.add(an); box(an, 0.3, 0.3, 0.3, 0x5a3a22, 0, 0.15, 0); box(an, 0.56, 0.14, 0.24, 0x3a3a44, 0, 0.37, 0); box(an, 0.18, 0.1, 0.22, 0x3a3a44, 0.34, 0.37, 0);
-      crate(root, 0.5, 9.1, 0.4); crate(root, 0.95, 9.2, 0.1); barrel(root, 0.5, 8.7);
       // Puerta de salida: dos postes, dintel con tejadillo, antorchas y camino.
       var G = new THREE.Group(); G.position.set(L.gate.x, 0, L.gate.z); root.add(G);
       box(G, 0.34, 1.9, 0.34, 0x6b4a2a, -1.15, 0.95, 0); box(G, 0.34, 1.9, 0.34, 0x6b4a2a, 1.15, 0.95, 0); box(G, 2.9, 0.26, 0.4, 0x7a5232, 0, 1.85, 0); box(G, 2.5, 0.14, 0.3, 0x4a3a2a, 0, 1.62, 0);

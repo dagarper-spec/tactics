@@ -6,6 +6,7 @@ window.TT = window.TT || {};
 
   TT.Selection = {
     init: function (terrain, view, fx, camera, badges, hl) {
+      var endMusic = false;                                    // la música de fin se pone una vez POR batalla (antes el flag vivía en TT.Audio y solo sonaba en la primera)
       var mode = 'move', insp = null, reach = [], sk = null, aim = null, spend = 0, timers = [];
       function later(sec, fn) { timers.push({ t: sec, fn: fn }); }
       var ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
@@ -37,7 +38,7 @@ window.TT = window.TT || {};
         if (mode === 'over') {
           hl.cursorShow(false); view.select(null);
           HUD.text('Fin de la batalla.'); HUD.buttons([]);
-          if (!S.ended) { S.ended = true; S.list = false; S.playMusic(T.winner === 'hero' ? 'music_victory' : 'music_defeat', false); }
+          if (!endMusic) { endMusic = true; S.list = false; S.playMusic(T.winner === 'hero' ? 'music_victory' : 'music_defeat', false); }
           TT.Save.battleDone(TT.Encounters.cur.id, T.winner, T.round); HUD.end(T.winner, T.round, U.list.filter(function (u) { return u.side === 'hero' && u.hp > 0; }).length);
           return;
         }

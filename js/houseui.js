@@ -21,7 +21,7 @@ window.TT = window.TT || {};
       return '<button class="hh-tab' + (h === id ? ' on' : '') + '" data-hr="' + h + '">' + K.pic(h, 44) + '<b>' + x.name + '</b><small>Nv ' + x.level + '</small>' + (n ? '<i class="hh-dot">' + n + '</i>' : '') + '</button>';
     }).join('') + '</div>';
     var pct = max ? 100 : Math.min(100, Math.round(100 * q.xp / need));
-    var lv = field ? '<span class="dim">Sube de nivel en tu casa</span>' : max ? '<span class="hh-tag ok">Nivel máximo</span>' : K.btn('lv', id, can ? '¡Subir de nivel!' : 'Faltan ' + (need - q.xp) + ' EXP', can, can ? 'go big' : '');
+    var lv = field ? '<span class="dim">Sube de nivel en tu casa o en la hoguera</span>' : max ? '<span class="hh-tag ok">Nivel máximo</span>' : K.btn('lv', id, can ? '¡Subir de nivel!' : 'Faltan ' + (need - q.xp) + ' EXP', can, can ? 'go big' : '');
     var card = '<div class="hh-card">' + K.pic(id, 84, 'big') + '<div class="hh-info"><b class="hh-name">' + q.name + '</b><span class="dim">' + K.CLS[q.cls] + ' · Nivel ' + q.level + (comp === id ? ' · viaja contigo' : id === 'warrior' ? ' · protagonista' : '') + '</span>' +
       '<div class="hh-xp"><i style="width:' + pct + '%"></i><span>' + (max ? 'EXP al máximo' : q.xp + ' / ' + need + ' EXP') + '</span></div>' + lv + '</div></div>';
     var stats = '<div class="hh-stats">' + KEYS.map(function (k) { var b = bonus(q, k); return '<div><small>' + K.N[k] + '</small><b>' + st[k] + '</b>' + (b ? '<em class="' + (b > 0 ? 'up' : 'dn') + '">' + (b > 0 ? '+' : '') + b + '</em>' : '') + '</div>'; }).join('') + '</div>';
@@ -36,7 +36,7 @@ window.TT = window.TT || {};
     var sks = '<div class="hh-sec">Habilidades</div>' + TT.Kit[q.cls].map(function (s, i) { return skill(q, s, i, field); }).join('');
     var bag = TT.Run.bag(), r = TT.Run.cur(), rl = r && (r.relics || []).length ? '<p class="dim">Reliquias: ' + r.relics.map(function (x) { return TT.Relics.defs[x].name; }).join(', ') + '</p>' : '';
     var foot = '<p class="dim">Mochila: ' + (bag.length ? bag.map(K.nm).join(', ') : 'vacía') + '</p>' + rl + (TT.Save.flag('amulet') ? '<p class="dim">Amuleto del renacer: si el grupo cae, despertáis en el pueblo.</p>' : '');
-    TT.Menu.show({ title: field ? 'Equipo' : 'Tu casa', cls: 'wide', html: (MSG ? '<div class="hh-msg">' + MSG + '</div>' : '') + tabs + card + stats + '<div class="hh-sec">Equipo</div>' + slots + (field ? '' : pts) + gift + own + sks + foot,
+    TT.Menu.show({ title: field ? 'Equipo' : o.camp ? 'Hoguera: niveles y habilidades' : 'Tu casa', cls: 'wide', html: (MSG ? '<div class="hh-msg">' + MSG + '</div>' : '') + tabs + card + stats + '<div class="hh-sec">Equipo</div>' + slots + (field ? '' : pts) + gift + own + sks + foot,
       buttons: [{ label: 'Cerrar', fn: function () { MSG = ''; if (done) done(); } }],
       after: function (el) {
         MSG = '';

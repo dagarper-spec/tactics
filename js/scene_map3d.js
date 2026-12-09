@@ -3,7 +3,7 @@ window.TT = window.TT || {};
 (function () {
   var S = null, LM = TT.LPMap, K = TT.LPHub.kit;
   function $(id) { return document.getElementById(id); }
-  var NAME = { battle: 'Batalla', elite: 'Élite', rest: 'Descanso', chest: 'Cofre', shop: 'Mercader', camp: 'Hoguera', boss: 'Jefe' };
+  var NAME = { battle: 'Batalla', elite: 'Élite', rest: 'Descanso', chest: 'Cofre', shop: 'Mercader', camp: 'Hoguera y tienda', boss: 'Jefe' };
 
   TT.Scenes.add('map3d', {
     three: true,

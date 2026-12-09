@@ -38,13 +38,13 @@ window.TT = window.TT || {};
         if (c.type !== 'ground' && c.type !== 'tree' && c.type !== 'rock') continue;
         var free = c.type === 'ground';
         if (free) {
-          var tufts = c.soil ? (R() < 0.35 ? 1 : 0) : 2 + Math.floor(R() * 3);
+          var tufts = c.soil ? (R() < 0.2 ? 1 : 0) : (R() < 0.5 ? 1 + (R() < 0.3 ? 1 : 0) : 0);
           for (i = 0; i < tufts; i++) {                                                  // mata: tres hojas cónicas
             var tx = x + (R() - 0.5) * 0.8, tz = y + (R() - 0.5) * 0.8, base = c.soil ? pick(DRY) : pick(GRASS), hh = 0.14 + R() * 0.14;
             for (j = 0; j < 3; j++) soft.add(cone, col(base, lit * (0.9 + j * 0.08)), tx + (j - 1) * 0.035, top + hh / 2, tz + (j % 2) * 0.03, 0.022, hh, 0.022, (j - 1) * 0.25, j, (1 - j) * 0.2);
           }
-          if (!c.soil && R() < 0.2) { var fx = x + (R() - 0.5) * 0.7, fz = y + (R() - 0.5) * 0.7; soft.add(cyl, col(0x3f7a2e, lit), fx, top + 0.08, fz, 0.008, 0.16, 0.008); soft.add(ico, col(pick(FLOWER), 1), fx, top + 0.17, fz, 0.05, 0.04, 0.05, R() * 3, R() * 3); }   // flor
-          var peb = c.soil ? 2 + Math.floor(R() * 2) : (R() < 0.15 ? 1 : 0);
+          if (!c.soil && R() < 0.1) { var fx = x + (R() - 0.5) * 0.7, fz = y + (R() - 0.5) * 0.7; soft.add(cyl, col(0x3f7a2e, lit), fx, top + 0.08, fz, 0.008, 0.16, 0.008); soft.add(ico, col(pick(FLOWER), 1), fx, top + 0.17, fz, 0.05, 0.04, 0.05, R() * 3, R() * 3); }   // flor
+          var peb = c.soil ? (R() < 0.4 ? 1 : 0) : (R() < 0.05 ? 1 : 0);
           for (i = 0; i < peb; i++) soft.add(ico, col(c.soil ? pick(STONE) : pick(STONE), lit), x + (R() - 0.5) * 0.85, top + 0.015, y + (R() - 0.5) * 0.85, 0.045 + R() * 0.04, 0.025, 0.04 + R() * 0.04, 0, R() * 6);   // piedrecillas
           if (!c.soil && R() < 0.07) { var bx = x + (R() - 0.5) * 0.5, bz = y + (R() - 0.5) * 0.5; soft.add(ico, col(0x3f7a3a, lit), bx, top + 0.1, bz, 0.2, 0.15, 0.18, 0, R() * 3); soft.add(ico, col(0x4c8a3a, lit), bx + 0.14, top + 0.07, bz + 0.05, 0.13, 0.1, 0.12, 0, R() * 3); }   // arbusto
           if (!c.soil && R() < 0.05) { var mx = x + (R() - 0.5) * 0.6, mz = y + (R() - 0.5) * 0.6; soft.add(cyl, col(0xe8e0d0, 1), mx, top + 0.04, mz, 0.015, 0.08, 0.015); soft.add(cone6, col(0xd9453a, 1), mx, top + 0.1, mz, 0.05, 0.05, 0.05, Math.PI, 0, 0); }   // seta
@@ -60,23 +60,29 @@ window.TT = window.TT || {};
           }
         }
       }
-      // Anillo exterior (solo escenarios sin río): suelo, pinos y colinas lejanas.
-      if (M.id !== 'river') {
-        var gnd = new T.Mesh(new T.CircleGeometry(34, 10), new T.MeshStandardMaterial({ color: 0x3a6a30, flatShading: true, roughness: 1 })); gnd.rotation.x = -Math.PI / 2; gnd.position.set(M.N / 2 - 0.5, -0.52, M.N / 2 - 0.5); gnd.receiveShadow = true; group.add(gnd);
-        for (i = 0; i < 150; i++) {
-          var a = R() * 6.2832, r = 8.5 + R() * 20, px = M.N / 2 - 0.5 + Math.cos(a) * r, pz = M.N / 2 - 0.5 + Math.sin(a) * r;
-          if (px > -1.4 && px < M.N + 0.4 && pz > -1.4 && pz < M.N + 0.4) continue;
-          var s = 0.8 + R() * 1.0 + r * 0.03, gc = pick([0x2c6e46, 0x378553, 0x3a7a3a]);
-          hard.add(cyl, col(0x6b4a2a, 1), px, -0.4 + 0.15 * s, pz, 0.08 * s, 0.5 * s, 0.08 * s);
-          for (j = 0; j < 3; j++) hard.add(cone6, col(gc, 0.9 + j * 0.1), px, -0.2 + s * (0.55 + j * 0.42), pz, (0.55 - j * 0.12) * s, 0.8 * s, (0.55 - j * 0.12) * s, 0, R() * 3);
-        }
-        for (i = 0; i < 9; i++) {                                                             // colinas / montañas del fondo
-          var ah = -2.2 + i * 0.55 + R() * 0.3, rr = 17 + R() * 7, hx = M.N / 2 - 0.5 + Math.cos(ah) * rr, hz = M.N / 2 - 0.5 + Math.sin(ah) * rr, hs = 3 + R() * 3;
-          hard.add(cone6, col(pick([0x5a7a6a, 0x66808c, 0x4f6a5a]), 1), hx, -0.5 + hs * 0.5, hz, hs * 0.9, hs, hs * 0.9, 0, R() * 3);
-          if (hs > 4.2) hard.add(cone6, col(0xe8eef4, 1), hx, -0.5 + hs * 0.88, hz, hs * 0.28, hs * 0.26, hs * 0.28);                      // cumbre nevada
-        }
-      }
+      TT.LPDetail.ring(group, { cx: M.N / 2 - 0.5, cz: M.N / 2 - 0.5, ex: M.N / 2 + 0.9, ez: M.N / 2 + 0.9, y: -0.52, r0: 8.5, seed: M.id === 'river' ? 5 : 7 }, hard);
       group.add(soft.mesh(false)); group.add(hard.mesh(!!shadows));
+    },
+    // Anillo exterior: suelo, pinos y colinas nevadas alrededor de un rectángulo (centro cx,cz; semiancho ex,ez). Sirve para el tablero, el pueblo, etc.
+    ring: function (group, o, hardIn) {
+      if (!THREE.BufferGeometry || !THREE.Matrix4 || THREE.noMerge) return;
+      var T = THREE, R = rng(o.seed || 7), hard = hardIn || new Bake(), i, j;
+      var cone6 = geo('c6', function () { return new T.ConeGeometry(1, 1, 6); }), cyl = geo('y', function () { return new T.CylinderGeometry(1, 1, 1, 5); });
+      function pick(a) { return a[Math.floor(R() * a.length)]; }
+      var gnd = new T.Mesh(new T.CircleGeometry(34, 10), new T.MeshStandardMaterial({ color: 0x3a6a30, flatShading: true, roughness: 1 })); gnd.rotation.x = -Math.PI / 2; gnd.position.set(o.cx, o.y, o.cz); gnd.receiveShadow = true; group.add(gnd);
+      for (i = 0; i < 150; i++) {
+        var a = R() * 6.2832, r = (o.r0 || 8.5) + R() * 20, px = o.cx + Math.cos(a) * r, pz = o.cz + Math.sin(a) * r;
+        if (Math.abs(px - o.cx) < o.ex && Math.abs(pz - o.cz) < o.ez) continue;
+        var s = 0.8 + R() * 1.0 + r * 0.03, gc = pick([0x2c6e46, 0x378553, 0x3a7a3a]), y0 = o.y + 0.12;
+        hard.add(cyl, col(0x6b4a2a, 1), px, y0 + 0.15 * s, pz, 0.08 * s, 0.5 * s, 0.08 * s);
+        for (j = 0; j < 3; j++) hard.add(cone6, col(gc, 0.9 + j * 0.1), px, y0 + 0.2 + s * (0.55 + j * 0.42), pz, (0.55 - j * 0.12) * s, 0.8 * s, (0.55 - j * 0.12) * s, 0, R() * 3);
+      }
+      for (i = 0; i < 9; i++) {                                                             // colinas / montañas del fondo
+        var ah = -2.2 + i * 0.7 + R() * 0.3, rr = 17 + R() * 7, hx = o.cx + Math.cos(ah) * rr, hz = o.cz + Math.sin(ah) * rr, hs = 3 + R() * 3;
+        hard.add(cone6, col(pick([0x5a7a6a, 0x66808c, 0x4f6a5a]), 1), hx, o.y + hs * 0.5, hz, hs * 0.9, hs, hs * 0.9, 0, R() * 3);
+        if (hs > 4.2) hard.add(cone6, col(0xe8eef4, 1), hx, o.y + hs * 0.88, hz, hs * 0.28, hs * 0.26, hs * 0.28);                      // cumbre nevada
+      }
+      if (!hardIn) group.add(hard.mesh(true));
     }
   };
 })();

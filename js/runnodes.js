@@ -24,6 +24,14 @@ window.TT = window.TT || {};
   R.hpFrac = function (id) { var r = R.cur(); return r && r.hp && r.hp[id] !== undefined ? r.hp[id] : 1; };
   R.toast = '';
 
+  // Campamento (nodo Hoguera): subir de nivel y activar habilidades (la ventana de la casa) y comprar (tienda del mercader). Cada ventana vuelve a este menú al cerrarse.
+  R.campMenu = function () {
+    TT.Menu.show({ title: 'Hoguera', html: '<p>El grupo descansa y recupera toda la vida.</p><p class="dim">Aquí puedes subir de nivel, activar habilidades y comprar.</p>', buttons: [
+      { label: 'Niveles y habilidades', main: true, fn: function () { TT.HouseUI.open(R.campMenu, { camp: true }); } },
+      { label: 'Tienda', main: true, fn: function () { TT.ShopUI.open(R.campMenu, { cons: true }); } },
+      { label: 'Seguir el camino' }] });
+  };
+
   // Se llama al tocar un nodo. Devuelve null si cambia de escena (batalla) o un mensaje para mostrar en el mapa.
   R.onNode = function (n) {
     var run = R.cur(), g;
@@ -37,7 +45,8 @@ window.TT = window.TT || {};
       g = 40 + 10 * n.floor; R.addGold(g); return 'El cofre guarda ' + g + ' monedas.';
     }
     if (n.type === 'shop') { TT.ShopUI.open(null, { cons: true }); return 'Mercader ambulante: compra y mejora lo que necesites.'; }
-    R.party().forEach(function (id) { run.hp[id] = 1; }); R.save();             // Hoguera: por ahora solo cura todo (el pueblo intermedio llegará más adelante)
+    R.party().forEach(function (id) { run.hp[id] = 1; }); R.save();             // Hoguera: cura todo y abre el menú de campamento
+    R.campMenu();
     return 'Descansáis en la hoguera: el grupo recupera toda la vida.';
   };
 
@@ -49,7 +58,7 @@ window.TT = window.TT || {};
       res.gold = node.type === 'boss' ? 250 : node.type === 'elite' ? 50 + 10 * node.floor : 20 + 8 * node.floor + Math.floor(Math.random() * 10);
       res.xp = node.type === 'elite' ? 60 : 20 + 4 * node.floor;
       res.gold = Math.round(res.gold * (1 + TT.Relics.sum('gold'))); res.xp = Math.round(res.xp * (1 + TT.Relics.sum('xp'))); R.addGold(res.gold);
-      R.party().forEach(function (id) { if (TT.Party.addXp(id, res.xp)) res.ups.push(TT.Party.get(id).name + ' ya puede subir de nivel (en la Casa)'); });
+      R.party().forEach(function (id) { if (TT.Party.addXp(id, res.xp)) res.ups.push(TT.Party.get(id).name + ' ya puede subir de nivel (en la Hoguera o en la Casa)'); });
       if (node.type === 'elite') TT.Relics.offer(run);   // la élite da a elegir 1 de 3 reliquias al continuar
       if (!res.boss) run.pending = null;
     }
