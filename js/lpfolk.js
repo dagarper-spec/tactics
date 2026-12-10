@@ -45,6 +45,7 @@ window.TT = window.TT || {};
       var dg = grp(hold, 0, 0, 0); dg.rotation.x = -2.43; dg.scale.setScalar(1.7);
       r.satchel.children[0].material = src.mats.rivet;      // desenvainada: hoja de acero
       move(r.satchel, grp(dg, 0, 0.005, 0), r.satchel.children.slice());
+    } else if (type === 'archer' && r.arma) { /* John de batalla: el modelo trae su arco y carcaj; los mueve TT.JohnAnim */
     } else if (type === 'archer') {
       var wood = M(0x7a5230), bow = grp(left, 0, 0, 0.05);
       add(bow, new THREE.TorusGeometry(0.34, 0.022, 4, 10, Math.PI), wood, 0, 0, 0).rotation.set(0, Math.PI / 2, Math.PI / 2);

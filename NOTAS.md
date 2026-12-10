@@ -253,3 +253,12 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - Herrería (escena de diálogo): cámara más cerca (`d` mín. 4,3 antes 5,6).
 - BUG música de victoria: `S.ended` vivía en `TT.Audio` y no se reiniciaba, así que solo sonaba en la primera batalla. Ahora es un flag local por batalla (`selection.js`).
 - Hoguera (nodo del mapa): cura y abre `R.campMenu` → «Niveles y habilidades» (`HouseUI.open(…, {camp:true})`, ventana completa de la casa), «Tienda» (`ShopUI` de mercader) y «Seguir». El nodo muestra además un puesto del mercader (`lpmap.js`) y se rotula «Hoguera y tienda». El resumen tras la batalla dice «(en la Hoguera o en la Casa)».
+
+## v1206r — John con ropa de batalla y animaciones (de `jhon-batalla-nivel1.html`)
+- `js/lpm_jhon.js`: modelo del laboratorio (capucha con pluma, jubón con tachuelas, brazales, espinilleras, carcaj, daga, galón). Solo en combate (`TT.LPModels.archer(true)`); el pueblo sigue con Bruno (`lpm_amigos.js`). Cambio pedido: reposo con brazos caídos y el **arco colgando de la mano izquierda** (hijo de `elbowL`), flecha oculta salvo al apuntar.
+- `js/johnanim_data.js` (posturas y fotogramas) + `js/johnanim.js` (motor, `TT.JohnAnim`, mismo contrato que Tom; `unitview3d` marca `v.john`). Habilidades: shot, aimed (certero, con carga de luz), rain, retreat.
+- Arquero **de lado**: cuerpo girado (hry+ury ≈ −1,45), cabeza hacia el blanco (`hdy` 1,3), arco en brazo izquierdo extendido, cuerda con la derecha. Posturas de brazos por cinemática inversa (script en el scratchpad `ik4.js`; brazos con orden de Euler XZY y giro `aly/ary`). El arco se orienta en el torso compensando brazo y codo (canales `wy` guiñada, `wx` cabeceo; `dr` = tensado).
+- **Lluvia**: ambos brazos en diagonal hacia arriba, arco casi vertical (wx −1,08), torso atrás, mira al cielo; flecha que sube + 18 flechas que caen (pool de 22).
+- **Retirada**: salto atrás de ~1,2 unidades de modelo y **vuelve a su casilla** (el desplazamiento real lo sigue decidiendo el juego).
+- Gira hacia el objetivo (`aw` × guiñada hasta ±0,9). Caída = `TT.TomAnim.death`.
+- SIN VER EN 3D: comprobar en el móvil que el arco queda bien en la mano, la mano de la cuerda llega a la flecha, y la cabeza no se tuerce demasiado.

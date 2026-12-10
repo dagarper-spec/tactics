@@ -6,7 +6,7 @@ class Mat { constructor(o = {}) { Object.assign(this, o); this.emissive = { h: o
 const G = class { constructor() {} };
 global.THREE = { Vector3: V, Group: O, Mesh: class extends O { constructor(g, m) { super(); this.geometry = g; this.material = m; } }, MeshStandardMaterial: Mat, MeshBasicMaterial: Mat, MeshLambertMaterial: Mat,
   BoxGeometry: G, CylinderGeometry: G, ConeGeometry: G, SphereGeometry: G, IcosahedronGeometry: G, TorusGeometry: G, RingGeometry: G, PlaneGeometry: G };
-['palette', 'mapdata', 'balance', 'skills', 'party', 'perks', 'relics', 'save', 'encounters', 'units', 'anim', 'lpm_tomas', 'lpm_guerrero', 'tomfx', 'tomanim', 'lpm_base', 'lpm_ejercito', 'lpm_ejercito2', 'lpm_orcos', 'lpm_orcos2', 'lpm_esqueleto', 'lpm_esqueletos2', 'lpm_espectro', 'lpm_espectros2', 'hurtanim', 'enemyanim', 'enemyanim_ejercito', 'enemyanim_orcos', 'enemyanim_fx', 'enemyanim_esqueletos', 'enemyanim_espectros', 'testlab', 'lpm_amigos', 'lpm_lia', 'lpm_ann', 'lpm_joseph', 'lpfolk', 'lpchar', 'lpfx', 'lpprops', 'lphub', 'unitview3d'].forEach(f => require('../js/' + f + '.js'));
+['palette', 'mapdata', 'balance', 'skills', 'party', 'perks', 'relics', 'save', 'encounters', 'units', 'anim', 'lpm_tomas', 'lpm_guerrero', 'tomfx', 'tomanim', 'johnanim_data', 'johnanim', 'lpm_base', 'lpm_ejercito', 'lpm_ejercito2', 'lpm_orcos', 'lpm_orcos2', 'lpm_esqueleto', 'lpm_esqueletos2', 'lpm_espectro', 'lpm_espectros2', 'hurtanim', 'enemyanim', 'enemyanim_ejercito', 'enemyanim_orcos', 'enemyanim_fx', 'enemyanim_esqueletos', 'enemyanim_espectros', 'testlab', 'lpm_amigos', 'lpm_jhon', 'lpm_lia', 'lpm_ann', 'lpm_joseph', 'lpfolk', 'lpchar', 'lpfx', 'lpprops', 'lphub', 'unitview3d'].forEach(f => require('../js/' + f + '.js'));
 require('./three_extra.js')(THREE);
 var a = require('assert');
 ['warrior', 'traveler', 'archer', 'mage', 'cleric'].forEach(t => [false, true].forEach(f => { var P = TT.LPChar.make(t, f).P; ['legL', 'legR', 'body', 'head', 'armL', 'armR', 'hold', 'kneeL', 'kneeR', 'elbowL', 'elbowR'].forEach(k => a.ok(P[k], t + ' ' + k)); }));
@@ -20,10 +20,14 @@ var view = TT.UnitView3D.build(Object.assign(new THREE.Group(), { add() {}, atta
 a.equal(view.picks.length, 8); step(5);
 ['slash', 'stab', 'shield', 'whirl', 'taunt', 'shot', 'aimed', 'rain', 'flame', 'fireball', 'heal'].forEach(id => { view.attack(u0, id); a.ok(view.busy()); step(170); a.ok(!view.busy(), id); });
 // Tom con armadura: sus 4 habilidades usan TT.TomAnim (espada y escudo vuelan, efectos, sin signo de exclamación) y sus retardos de daño propios
-a.ok(view.items[0].tom && TT.TomAnim.live, 'Tom con motor propio'); a.ok(!view.items[1].tom, 'solo Tom');
+a.ok(view.items[0].tom && TT.TomAnim.live, 'Tom con motor propio'); a.ok(view.items[1].tom && !view.items[2].tom, 'solo Tom y John');
 ['slash', 'whirl', 'shield', 'taunt'].forEach(id => { a.ok(TT.Anim.delay(id, u0) === TT.TomAnim.delay(id), id); view.attack(u0, id); a.ok(view.busy() && view.items[0].tom.active, id); step(Math.ceil(TT.TomAnim.dur(id) / 0.016) + 5); a.ok(!view.busy() && !view.items[0].tom.active, id + ' fin'); });
 a.ok(!/aviso|!\s*['"]/.test(require('fs').readFileSync(__dirname + '/../js/tomfx.js', 'utf8').replace(/'[^']*!=[^']*'/g, '')), 'sin signo de exclamación');
 view.attack(u0, 'whirl'); step(30); view.kill(u0); a.ok(view.items[0].tom.active, 'Tom cae con su animación'); step(60); step(Math.ceil(TT.TomAnim.dieTime / 0.016)); a.equal(view.items[0].group.visible, false, 'Tom desaparece tras caer');
+// John con ropa de batalla: modelo con arco en la mano, motor propio, retardos propios y caída
+var vj = view.items[1]; a.ok(vj.tom && vj.john && vj.ch.raw.jhon && vj.ch.raw.arma && vj.ch.raw.cuerda, 'John motor propio');
+['shot', 'aimed', 'rain', 'retreat'].forEach(id => { a.ok(TT.Anim.delay(id, TT.Units.list[1]) === TT.JohnAnim.delay(id), id + ' retardo'); view.attack(TT.Units.list[1], id, { x: 3, y: 5 }); a.ok(view.busy() && vj.tom.active, id); step(Math.ceil(TT.JohnAnim.dur(id) / 0.016) + 10); a.ok(!view.busy() && !vj.tom.active, id + ' fin'); });
+view.attack(TT.Units.list[1], 'rain'); step(30); view.kill(TT.Units.list[1]); step(Math.ceil(TT.TomAnim.dieTime / 0.016)); a.equal(vj.group.visible, false, 'John cae');
 var done = 0; view.moveAlong(u0, [{ x: 4, y: 6 }, { x: 4, y: 5 }], () => done++); step(80); a.equal(done, 1);
 // Enemigos del ejército: modelo propio con arma (rig.arma), animación de ataque con proyectil hasta el objetivo y caída
 var E = { 4: ['stab', 'soldier'], 5: ['bolt', 'crossbow'], 6: ['dark', 'sorcerer'], 7: ['cleave', 'captain'] };

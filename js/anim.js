@@ -27,6 +27,7 @@ window.TT = window.TT || {};
     dur: function (kind) { return K[kind].dur; },
     delay: function (id, u) {
       if (u && u.type === 'warrior' && TT.TomAnim && TT.TomAnim.live && TT.TomAnim.has(id)) return TT.TomAnim.delay(id);   // Tom con armadura: su animación propia
+      if (u && u.type === 'archer' && TT.JohnAnim && TT.JohnAnim.live && TT.JohnAnim.has(id)) return TT.JohnAnim.delay(id);   // John con ropa de batalla
       if (u && TT.EnemyAnim && TT.EnemyAnim.live && TT.EnemyAnim.has(u.type, id)) return TT.EnemyAnim.delay(u.type);   // enemigos del ejército
       var k = K[OF[id] || 'swing']; return k.dur * k.hit;
     },     // cuándo se ven los números de daño

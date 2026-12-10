@@ -5,7 +5,7 @@ module.exports = function (T) {
   V.length = function () { return 1; };
   V.lerpVectors = function (a, b, u) { this.x = a.x + (b.x - a.x) * u; this.y = a.y + (b.y - a.y) * u; this.z = a.z + (b.z - a.z) * u; return this; };
   if (!V.setScalar) V.setScalar = function (s) { return this.set(s, s, s); };
-  class Q { constructor() { this.x = 0; this.y = 0; this.z = 0; this.w = 1; } set() { return this; } copy() { return this; } clone() { return new Q(); } slerp() { return this; } setFromUnitVectors() { return this; } setFromRotationMatrix() { return this; } }
+  class Q { constructor() { this.x = 0; this.y = 0; this.z = 0; this.w = 1; } set() { return this; } copy() { return this; } clone() { return new Q(); } slerp() { return this; } multiply() { return this; } invert() { return this; } setFromEuler() { return this; } setFromUnitVectors() { return this; } setFromRotationMatrix() { return this; } }
   Object.defineProperty(O, 'quaternion', { get() { return this._q || (this._q = new Q()); } });
   O.remove = function (c) { this.children = this.children.filter(x => x !== c); };
   O.add = function () { for (var c of arguments) { if (c.parent && c.parent.children) c.parent.children = c.parent.children.filter(x => x !== c); c.parent = this; this.children.push(c); } return this; };
@@ -13,6 +13,8 @@ module.exports = function (T) {
   O.updateMatrixWorld = function () {};
   O.getWorldPosition = function (v) { return v.set(0, 0, 0); }; O.getWorldQuaternion = function (q) { return q; };
   O.localToWorld = function (v) { return v; }; O.lookAt = function () { return this; }; O.clone = function () { return new this.constructor(this.geometry, this.material); };
+  T.Euler = class { set() { return this; } };
+  O.updateWorldMatrix = function () {}; V.transformDirection = function () { return this; };
   T.Matrix4 = class { makeBasis() { return this; } };
   T.Quaternion = Q; T.Object3D = T.Object3D || T.Group;
   T.Vector2 = class { constructor() { this.x = 0; this.y = 0; } set() { return this; } };
