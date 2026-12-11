@@ -262,3 +262,9 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - **Retirada**: salto atrás de ~1,2 unidades de modelo y **vuelve a su casilla** (el desplazamiento real lo sigue decidiendo el juego).
 - Gira hacia el objetivo (`aw` × guiñada hasta ±0,9). Caída = `TT.TomAnim.death`.
 - SIN VER EN 3D: comprobar en el móvil que el arco queda bien en la mano, la mano de la cuerda llega a la flecha, y la cabeza no se tuerce demasiado.
+
+## v1206s — Helen de batalla (sin sombrero) + efectos que escalan con el nivel
+- `js/lpm_helen.js`: modelo del laboratorio `helen-batalla-nivel1` **sin el sombrero de pico** (túnica morada, mantón, brazales rúnicos, frascos, grimorio, bastón con orbe). Solo en combate (`TT.LPModels.mage(true)`); el pueblo sigue con `lpm_lia.js` (se carga DESPUÉS de lia). Materiales con brillo propio marcan `keepEi`.
+- `js/helenanim.js` (`TT.HelenAnim`, mismo contrato que John/Tom; `unitview3d` marca `v.helen`) + `js/helenanim_fx.js` (bolas, lanza, cristales, esquirlas, llamas). Mapeo: `flame` = ataque (bola verde), `fireball`, `icelance`, `frost`. Caída = `TomAnim.death`. Orbe de color según hechizo (`userData.em` para que el parpadeo de daño no lo pise).
+- **Efectos por nivel** (`js/fxtier.js`, `TT.FXTier`): `of(u)` → 1 (niv. 1-2), 2 (3-5), 3 (6-8); `k(t)` = ×1/1,7/2,6 de partículas. Hay UNA `PointLight` compartida (intensidad 0 en reposo; `pulse`/`hold`) que ilumina la escena en lanzamientos e impactos: nivel 1 sin luz, 2 fogonazo medio, 3 fogonazo fuerte. Además más anillos, más cristales (6/9/14), llamas persistentes tras la bola de fuego (niv. 2-3), ondas de escarcha, esquirlas. John usa lo mismo (certero: luz + anillos; lluvia 18/26/36 flechas, onda y luz). Tom aún NO escala (pendiente si se quiere).
+- Probado con THREE falso (`lp_test`: Helen a niv. 1, 4 y 7 con las 4 habilidades, y caída). Sin ver 3D: revisar brillo de la luz puntual y que los niveles altos no sean excesivos en el móvil.

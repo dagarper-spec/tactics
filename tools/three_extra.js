@@ -13,6 +13,7 @@ module.exports = function (T) {
   O.updateMatrixWorld = function () {};
   O.getWorldPosition = function (v) { return v.set(0, 0, 0); }; O.getWorldQuaternion = function (q) { return q; };
   O.localToWorld = function (v) { return v; }; O.lookAt = function () { return this; }; O.clone = function () { return new this.constructor(this.geometry, this.material); };
+  T.PointLight = class extends T.Group { constructor() { super(); this.intensity = 0; this.color = { setHex() {} }; } };
   T.Euler = class { set() { return this; } };
   O.updateWorldMatrix = function () {}; V.transformDirection = function () { return this; };
   T.Matrix4 = class { makeBasis() { return this; } };
@@ -24,6 +25,7 @@ module.exports = function (T) {
   T.Points = class extends T.Group { constructor(g, m) { super(); this.geometry = g; this.material = m; } };
   ['CircleGeometry', 'TetrahedronGeometry', 'OctahedronGeometry'].forEach(k => T[k] = T[k] || T.PlaneGeometry);
   T.Color = T.Color || class { constructor() { this.r = this.g = this.b = 1; } set() { return this; } setRGB(r, g, b) { this.r = r; this.g = g; this.b = b; return this; } };
+  Object.assign(T.Color.prototype, { getHex() { return this.h || 0; }, setHex(h) { this.h = h; return this; } });
   O.updateMatrix = function () { this.matrix = this.matrix || {}; };
   T.InstancedMesh = class extends T.Group { constructor(g, m, n) { super(); this.geometry = g; this.material = m; this.count = n; this.n = { m: 0, c: 0 }; this.instanceMatrix = {}; this.instanceColor = {}; } setMatrixAt() { this.n.m++; } setColorAt() { this.n.c++; } };
   T.MeshLambertMaterial = T.MeshLambertMaterial || class { constructor(o) { Object.assign(this, o); } };
