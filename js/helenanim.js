@@ -34,7 +34,7 @@ window.TT = window.TT || {};
       function tip() { r.arma.updateWorldMatrix(true, false); return r.arma.localToWorld(new V(0, 1.55, 0)); }
       function target() { if (hasT) return tgt.clone(); var f = new V(Math.sin(view.yaw), 0, Math.cos(view.yaw)); return new V(view.pos.x + f.x * 4, view.pos.y + 0.9, view.pos.z + f.z * 4); }
       var S = TT.HelenFX.make({ scene: scene, view: view, fx: fx, light: light, ks: ks, tip: tip, target: target, ground: ground });
-      function orb(col, em) { orbMat.color.setHex(col); orbMat.emissive.setHex(em); orbMat.userData.em = em; }
+      function orb(col, em) { orbMat.color.setHex(col); orbMat.emissive.setHex(em); orbMat.userData.em = em; orbMat.emissiveIntensity = orbMat.userData.ei = 0.45; }
       var EV = {
         charge: function () { charging = true; S.charge(true, carga); },
         form: function () { S.form(); },
@@ -61,7 +61,7 @@ window.TT = window.TT || {};
       E.update = function (dt, time) {
         if (fx.last !== time) { fx.last = time; fx.update(dt, time); }
         light.update(dt, time); S.update(dt, time);
-        r.orbe.scale.setScalar((charging ? 1.5 + 0.4 * Math.sin(time * 20) : 1 + 0.08 * Math.sin(time * 3)) * (1 + 0.12 * (tier - 1)));
+        r.orbe.scale.setScalar((charging ? 1.3 + 0.2 * Math.sin(time * 20) : 1 + 0.06 * Math.sin(time * 3)) * (1 + 0.08 * (tier - 1)));
         var a = act, p = hold;
         if (a) {
           a.t += dt; var k = a.keys, acc = 0, j = 0; for (; j < k.length; j++) { if (a.t < acc + k[j].d) break; acc += k[j].d; }

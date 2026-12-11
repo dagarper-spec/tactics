@@ -1,4 +1,4 @@
-// Jhon con ropa de batalla nivel 1 (diseño del usuario, código original del laboratorio "jhon-batalla-nivel1"): capucha de cuero con pluma, jubón reforzado con tachuelas,
+// Jhon con ropa de batalla nivel 1 (diseño del usuario, código original del laboratorio "jhon-batalla-nivel1"; SIN capucha: solo se le ve el pelo): jubón reforzado con tachuelas,
 // brazales, espinilleras, bandolera, carcaj, daga, pañuelo rojo y galón de rango. Se usa solo al combatir (TT.LPModels.archer(true)); en el pueblo sigue el modelo de lpm_amigos.js.
 // Cambios respecto al laboratorio: reposo con los brazos caídos y el arco colgando de la mano izquierda (ya no centrado en el pecho); la flecha solo se ve al apuntar.
 // rig.arma = arco (agarrado al codo izquierdo; js/johnanim.js lo orienta), rig.cuerda (2 tramos) y rig.flecha se animan con el canal de tensado. Solo vista.
@@ -13,13 +13,11 @@ const CFG_JHON={
  poseL:[[.245,1.36,0],[.245+REPOSO.e,1.36+REPOSO.ey,0],[.245+REPOSO.e+REPOSO.hx,1.36+REPOSO.ey+REPOSO.hy,REPOSO.hz]],
  poseR:[[-.245,1.36,0],[-.245-REPOSO.e,1.36+REPOSO.ey,0],[-.245-REPOSO.e-REPOSO.hx,1.36+REPOSO.ey+REPOSO.hy,REPOSO.hz]],
  head({add,mats,M,p}){
-  const cu=M('capucha',0x3a2a1e),h=mats.hair,pl=M('pluma',0x8a3a2a);cu.side=T.DoubleSide;
-  add(new T.SphereGeometry(.142,8,6,Math.PI/2+.62,Math.PI*2-1.24,0,Math.PI*.66),cu,0,1.655,-.015,p,k=>{k.rotation.x=-.25;k.scale.set(1,1.1,1.05);});
-  add(new T.ConeGeometry(.05,.15,5),cu,0,1.55,-.14,p,k=>k.rotation.x=2.7);add(new T.IcosahedronGeometry(.08,0),cu,0,1.585,-.11,p);
+  const h=mats.hair;
   [-1,1].forEach(s=>add(new T.BoxGeometry(.03,.07,.08),h,s*.121,1.6,.01,p));
-  add(new T.SphereGeometry(.14,7,5,0,Math.PI*2,0,Math.PI*.4),h,0,1.64,-.005,p,k=>{k.rotation.x=.1;k.scale.z=1.03;});                                                                    // pelo ceniza bajo la capucha: cubre la frente sin tapar las cejas (antes se veía calvo por delante)
+  add(new T.SphereGeometry(.14,7,5,0,Math.PI*2,0,Math.PI*.46),h,0,1.645,-.005,p,k=>{k.rotation.x=.08;k.scale.z=1.03;});                                  // pelo ceniza: casquete que cubre la frente sin tapar las cejas (sin capucha ni casco)
+  add(new T.SphereGeometry(.142,7,5,Math.PI,Math.PI,0,Math.PI*.64),h,0,1.6,-.01,p,k=>k.scale.set(1.02,1.05,1.02));                                       // melena corta por detrás, hasta la nuca
   add(new T.IcosahedronGeometry(.06,0),M('barba',0xb08a6a),0,1.52,.075,p,k=>k.scale.set(1.25,.7,.8));
-  add(new T.IcosahedronGeometry(.028,0),pl,.125,1.76,-.03,p,k=>{k.scale.set(.5,3.2,1);k.rotation.z=-.5;});
   add(new T.CylinderGeometry(.08,.085,.05,7),M('pañuelo',0x8a3a2a),0,1.46,0,p);
   add(new T.BoxGeometry(.012,.07,.006),M('cicatriz',0x8a5a4a),-.06,1.6,.121,p,k=>k.rotation.z=-.5);},
  body(c){const {add,limb,grp,M,rig}=c,cu=M('cuero',0x2a1c14),fe=M('hierro',0x6a6e78),br=M('bronce',0xb08d3c),mad=M('madera',0x6a4a2e),vir=M('flecha',0x8a7a5a);

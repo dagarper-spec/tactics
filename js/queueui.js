@@ -8,7 +8,7 @@ window.TT = window.TT || {};
     var d = document.createElement('div');
     d.className = 'qi ' + u.side + (cls ? ' ' + cls : '');
     d.title = u.name;
-    var c = (TT.LPPortrait && TT.LPPortrait.get(u.type, 64)) || TT.UnitArt.portrait(u.type, TT.UnitArt.canvas(u.type, false));
+    var c = (TT.LPPortrait && TT.LPPortrait.get(u.type, 64, true)) || TT.UnitArt.portrait(u.type, TT.UnitArt.canvas(u.type, false));
     d.appendChild(c);
     var bar = document.createElement('i'), fill = document.createElement('b');
     fill.style.width = Math.max(0, Math.round(100 * u.hp / u.maxHp)) + '%';

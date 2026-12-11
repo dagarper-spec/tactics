@@ -273,3 +273,8 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - `js/tomtier.js` (`TT.TomTier.wrap`, llamado desde `tomanim.js`): envuelve `golpe/escudo/provocar/remolino` de `TomFX` y añade según `TT.FXTier.of(view.u)`: niv. 2 = más anillos, chispas y fogonazo de luz; niv. 3 = onda de choque, columna dorada del grito, luz sostenida y chispas en espiral durante el remolino. John y Helen ya escalaban (v1206r/s). La luz puntual es única y compartida (`TT.FXTier.light`).
 - John (`lpm_jhon.js`): tenía la frente calva bajo la capucha abierta → casquete de pelo ceniza (hemisferio 0,4π) que cubre la frente sin tapar las cejas. Sin ver en 3D: si tapa cejas/ojos, subir `y` (1,64) o bajar el tamaño.
 - Casa: `Party.pending()` (nivel disponible + puntos de habilidad + dones sin gastar). En el pueblo (`scene_hub.js`): octógono dorado en el suelo + haz de luz que laten, y el rótulo «Casa ★» con brillo (`css/hub.css` `div.up`). Se apaga al gastar todo.
+
+## v1206u — John sin capucha, retratos de batalla, Helen menos brillante
+- John (`lpm_jhon.js`): quitadas capucha, cono, pluma; solo pelo ceniza (casquete que cubre la frente + melena corta hasta la nuca). Sin verlo en 3D.
+- Retratos: `TT.LPPortrait.get(tipo, size, fight)` (caché por tipo+fight); la cola de turnos de la batalla (`queueui.js`) los pide con ropa de batalla (Tom armado, John, Helen sin sombrero; Martha usa su modelo de combate antiguo hasta que haya el nuevo). Casa y escenas de diálogo siguen con ropa de pueblo.
+- Helen (`helenanim_fx.js`/`helenanim.js`): luces ~×0,45, halo de las bolas 0,2, partículas más pequeñas, menos partículas por nivel (K = 1 + 0,55·(k−1)), orbe con emisión 0,45 y pulso más suave.
