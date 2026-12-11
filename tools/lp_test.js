@@ -6,7 +6,7 @@ class Mat { constructor(o = {}) { Object.assign(this, o); this.emissive = { h: o
 const G = class { constructor() {} };
 global.THREE = { Vector3: V, Group: O, Mesh: class extends O { constructor(g, m) { super(); this.geometry = g; this.material = m; } }, MeshStandardMaterial: Mat, MeshBasicMaterial: Mat, MeshLambertMaterial: Mat,
   BoxGeometry: G, CylinderGeometry: G, ConeGeometry: G, SphereGeometry: G, IcosahedronGeometry: G, TorusGeometry: G, RingGeometry: G, PlaneGeometry: G };
-['palette', 'mapdata', 'balance', 'skills', 'party', 'perks', 'relics', 'save', 'encounters', 'units', 'anim', 'lpm_tomas', 'lpm_guerrero', 'tomfx', 'fxtier', 'tomtier', 'tomanim', 'helenanim_fx', 'helenanim', 'johnanim_data', 'johnanim', 'lpm_base', 'lpm_ejercito', 'lpm_ejercito2', 'lpm_orcos', 'lpm_orcos2', 'lpm_esqueleto', 'lpm_esqueletos2', 'lpm_espectro', 'lpm_espectros2', 'hurtanim', 'enemyanim', 'enemyanim_ejercito', 'enemyanim_orcos', 'enemyanim_fx', 'enemyanim_esqueletos', 'enemyanim_espectros', 'testlab', 'lpm_amigos', 'lpm_jhon', 'lpm_lia', 'lpm_helen', 'lpm_ann', 'lpm_joseph', 'lpfolk', 'lpchar', 'lpfx', 'lpprops', 'lphub', 'unitview3d'].forEach(f => require('../js/' + f + '.js'));
+['palette', 'mapdata', 'balance', 'skills', 'party', 'perks', 'relics', 'save', 'encounters', 'units', 'anim', 'lpm_tomas', 'lpm_guerrero', 'tomfx', 'fxtier', 'tomtier', 'tomanim', 'helenanim_fx', 'helenanim', 'marthaanim_fx', 'marthaanim', 'johnanim_data', 'johnanim', 'lpm_base', 'lpm_ejercito', 'lpm_ejercito2', 'lpm_orcos', 'lpm_orcos2', 'lpm_esqueleto', 'lpm_esqueletos2', 'lpm_espectro', 'lpm_espectros2', 'hurtanim', 'enemyanim', 'enemyanim_ejercito', 'enemyanim_orcos', 'enemyanim_fx', 'enemyanim_esqueletos', 'enemyanim_espectros', 'testlab', 'lpm_amigos', 'lpm_jhon', 'lpm_lia', 'lpm_helen', 'lpm_martha', 'lpm_ann', 'lpm_joseph', 'lpfolk', 'lpchar', 'lpfx', 'lpprops', 'lphub', 'unitview3d'].forEach(f => require('../js/' + f + '.js'));
 require('./three_extra.js')(THREE);
 var a = require('assert');
 ['warrior', 'traveler', 'archer', 'mage', 'cleric'].forEach(t => [false, true].forEach(f => { var P = TT.LPChar.make(t, f).P; ['legL', 'legR', 'body', 'head', 'armL', 'armR', 'hold', 'kneeL', 'kneeR', 'elbowL', 'elbowR'].forEach(k => a.ok(P[k], t + ' ' + k)); }));
@@ -20,7 +20,7 @@ var view = TT.UnitView3D.build(Object.assign(new THREE.Group(), { add() {}, atta
 a.equal(view.picks.length, 8); step(5);
 ['slash', 'stab', 'shield', 'whirl', 'taunt', 'shot', 'aimed', 'rain', 'flame', 'fireball', 'heal'].forEach(id => { view.attack(u0, id); a.ok(view.busy()); step(170); a.ok(!view.busy(), id); });
 // Tom con armadura: sus 4 habilidades usan TT.TomAnim (espada y escudo vuelan, efectos, sin signo de exclamación) y sus retardos de daño propios
-a.ok(view.items[0].tom && TT.TomAnim.live, 'Tom con motor propio'); a.ok(view.items[1].tom && view.items[2].tom && !view.items[3].tom, 'solo Tom, John y Helen');
+a.ok(view.items[0].tom && TT.TomAnim.live, 'Tom con motor propio'); a.ok(view.items[1].tom && view.items[2].tom && view.items[3].tom, 'solo Tom, John, Helen y Martha');
 ['slash', 'whirl', 'shield', 'taunt'].forEach(id => { a.ok(TT.Anim.delay(id, u0) === TT.TomAnim.delay(id), id); view.attack(u0, id); a.ok(view.busy() && view.items[0].tom.active, id); step(Math.ceil(TT.TomAnim.dur(id) / 0.016) + 5); a.ok(!view.busy() && !view.items[0].tom.active, id + ' fin'); });
 [1, 4, 7].forEach(lv => { u0.lv = lv; ['slash', 'whirl', 'shield', 'taunt'].forEach(id => { view.attack(u0, id); step(Math.ceil(TT.TomAnim.dur(id) / 0.016) + 10); a.ok(!view.busy(), 'Tom ' + id + ' lv' + lv); }); });   // efectos por nivel (js/tomtier.js)
 a.ok(!/aviso|!\s*['"]/.test(require('fs').readFileSync(__dirname + '/../js/tomfx.js', 'utf8').replace(/'[^']*!=[^']*'/g, '')), 'sin signo de exclamación');
@@ -34,6 +34,11 @@ var vh = view.items[2]; a.ok(vh.tom && vh.helen && vh.ch.raw.helen && vh.ch.raw.
 [1, 4, 7].forEach(lv => { TT.Units.list[2].lv = lv; ['flame', 'fireball', 'icelance', 'frost'].forEach(id => { a.ok(TT.Anim.delay(id, TT.Units.list[2]) === TT.HelenAnim.delay(id), id + ' retardo'); view.attack(TT.Units.list[2], id, { x: 3, y: 5 }); a.ok(view.busy() && vh.tom.active, id); step(Math.ceil(TT.HelenAnim.dur(id) / 0.016) + 10); a.ok(!view.busy() && !vh.tom.active, id + ' fin lv' + lv); }); });
 a.ok(TT.FXTier.of({ lv: 1 }) === 1 && TT.FXTier.of({ lv: 4 }) === 2 && TT.FXTier.of({ lv: 8 }) === 3, 'niveles de efectos');
 view.attack(TT.Units.list[2], 'fireball'); step(30); view.kill(TT.Units.list[2]); step(Math.ceil(TT.TomAnim.dieTime / 0.016)); a.equal(vh.group.visible, false, 'Helen cae');
+// Martha con ropa de batalla: motor propio, retardos propios, bendición más lenta que el ataque normal, efectos por nivel y caída
+var vm = view.items[3]; a.ok(vm.tom && vm.martha && vm.ch.raw.martha && vm.ch.raw.orbe && vm.ch.raw.arma, 'Martha motor propio');
+[1, 4, 7].forEach(lv => { TT.Units.list[3].lv = lv; ['ray', 'heal', 'bless', 'holy'].forEach(id => { a.ok(TT.Anim.delay(id, TT.Units.list[3]) === TT.MarthaAnim.delay(id), id + ' retardo'); view.attack(TT.Units.list[3], id, { x: 3, y: 5 }); a.ok(view.busy() && vm.tom.active, id); step(Math.ceil(TT.MarthaAnim.dur(id) / 0.016) + 10); a.ok(!view.busy() && !vm.tom.active, id + ' fin'); }); });
+a.ok(TT.MarthaFX.FLY.bless > 1.5 * TT.MarthaFX.FLY.ray, 'bendición más lenta que el ataque normal');
+view.attack(TT.Units.list[3], 'holy'); step(30); view.kill(TT.Units.list[3]); step(Math.ceil(TT.TomAnim.dieTime / 0.016)); a.equal(vm.group.visible, false, 'Martha cae');
 var done = 0; view.moveAlong(u0, [{ x: 4, y: 6 }, { x: 4, y: 5 }], () => done++); step(80); a.equal(done, 1);
 // Enemigos del ejército: modelo propio con arma (rig.arma), animación de ataque con proyectil hasta el objetivo y caída
 var E = { 4: ['stab', 'soldier'], 5: ['bolt', 'crossbow'], 6: ['dark', 'sorcerer'], 7: ['cleave', 'captain'] };

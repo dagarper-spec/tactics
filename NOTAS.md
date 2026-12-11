@@ -278,3 +278,10 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - John (`lpm_jhon.js`): quitadas capucha, cono, pluma; solo pelo ceniza (casquete que cubre la frente + melena corta hasta la nuca). Sin verlo en 3D.
 - Retratos: `TT.LPPortrait.get(tipo, size, fight)` (caché por tipo+fight); la cola de turnos de la batalla (`queueui.js`) los pide con ropa de batalla (Tom armado, John, Helen sin sombrero; Martha usa su modelo de combate antiguo hasta que haya el nuevo). Casa y escenas de diálogo siguen con ropa de pueblo.
 - Helen (`helenanim_fx.js`/`helenanim.js`): luces ~×0,45, halo de las bolas 0,2, partículas más pequeñas, menos partículas por nivel (K = 1 + 0,55·(k−1)), orbe con emisión 0,45 y pulso más suave.
+
+## v1206v — Martha con ropa y animaciones de batalla
+- `js/lpm_martha.js`: ropa de clériga de batalla (toca blanca, tabardo con sol, bastón con orbe). Solo en combate; en el pueblo sigue `lpm_amigos.js`. Marca `rig.martha`.
+- `js/marthaanim.js` (motor, mismo contrato que Helen) + `js/marthaanim_fx.js` (bolas, columna de luz, motas; escalan con `TT.FXTier`).
+- Habilidades: `ray` (bola verde, vuelo .3 s), `heal` (bola rosa .4 s, motas), `bless` (**bola dorada LENTA .65 s**, antes lanza), `holy` (bola sube, cae luz mayor con columna; impacto a 1.57 s).
+- Cableado: `unitview3d` (`ch.raw.martha`), `anim.js` delay para `cleric`, `lpfolk` no añade bastón viejo, index.html (`?v=1206u`), lp_test.
+- Sin verificar en 3D real: pedir capturas (ropa, brillos, velocidad de la bendición).

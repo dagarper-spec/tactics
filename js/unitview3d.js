@@ -39,6 +39,7 @@ window.TT = window.TT || {};
         v.group.add(v.shadow, v.ring, v.model, v.pick); v.group.position.copy(v.pos);
         if (ch.raw && ch.raw.jhon && TT.JohnAnim) { v.tom = TT.JohnAnim.make(scene, v); v.john = true; }   // John con ropa de batalla: arco y habilidades propias (js/johnanim.js)
         else if (ch.raw && ch.raw.helen && TT.HelenAnim) { v.tom = TT.HelenAnim.make(scene, v); v.helen = true; }   // Helen con ropa de batalla: hechizos propios (js/helenanim.js)
+        else if (ch.raw && ch.raw.martha && TT.MarthaAnim) { v.tom = TT.MarthaAnim.make(scene, v); v.martha = true; }   // Martha con ropa de batalla: habilidades propias (js/marthaanim.js)
         else if (ch.raw && ch.raw.sword && TT.TomAnim) { TT.TomAnim.live = true; v.tom = TT.TomAnim.make(scene, v); }   // Tom con armadura: habilidades propias (js/tomanim.js)
         else if (ch.raw && ch.raw.arma && TT.EnemyAnim && TT.EnemyAnim.has(u.type)) { v.tom = TT.EnemyAnim.make(scene, v); v.enemy = true; }   // enemigos del ejército: js/enemyanim.js
         var f0 = TT.DIR[u.face]; v.yaw = Math.atan2(f0[0], f0[1]);
@@ -53,7 +54,7 @@ window.TT = window.TT || {};
         flash: function (u) { var v = byId[u.id]; v.flash = 0.3; v.hurt = TT.HurtAnim && TT.HurtAnim.can(v.ch) ? TT.HurtAnim.dur : 0.35; v.hurtT = 0; },
         kill: function (u) { var v = byId[u.id]; v.dmax = 1.0; if (v.tom) { v.tom.die(); v.dmax = TT.TomAnim.dieTime; } v.dying = v.dmax; },
         attack: function (u, skillId, aim) {
-          var v = byId[u.id], E = v.enemy ? TT.EnemyAnim : v.john ? TT.JohnAnim : v.helen ? TT.HelenAnim : TT.TomAnim;
+          var v = byId[u.id], E = v.enemy ? TT.EnemyAnim : v.john ? TT.JohnAnim : v.helen ? TT.HelenAnim : v.martha ? TT.MarthaAnim : TT.TomAnim;
           if (v.tom && (v.enemy ? E.has(u.type, skillId) : E.has(skillId))) {   // Tom y los enemigos del ejército: animación propia (aim = objetivo para los proyectiles)
             var ap = aim ? wpos(aim.x, aim.y) : null; if (ap) ap.y += 0.9;
             v.tom.start(skillId, ap); v.atk = v.enemy ? E.dur(u.type) : E.dur(skillId); v.adur = v.atk; v.anim = null; return;

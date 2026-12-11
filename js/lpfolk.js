@@ -53,6 +53,7 @@ window.TT = window.TT || {};
       add(r.upper, new THREE.CylinderGeometry(0.065, 0.05, 0.42, 6), M(0x5c4029), -0.08, 1.2, -0.2).rotation.z = 0.5;
       [-0.03, 0.01, 0.045].forEach(function (x, i) { add(r.upper, new THREE.BoxGeometry(0.02, 0.1, 0.035), M(0xb04a32), -0.19 + x, 1.43 + i * 0.012, -0.2).rotation.z = 0.5; });
     } else if (type === 'mage' && r.orbe) { /* Helen de batalla: el modelo trae su bastón con orbe; lo mueve TT.HelenAnim */
+    } else if (type === 'cleric' && r.martha) { /* Martha de batalla: el modelo trae su bastón con orbe; lo mueve TT.MarthaAnim */
     } else if (type === 'mage' || type === 'cleric') {
       if (type === 'cleric') move(r.elbowL, new THREE.Group(), r.elbowL.children.filter(function (o) { return o.material && (o.material === src.mats.basket || o.material === src.mats.basketH); }));
       var gold = type === 'cleric';
