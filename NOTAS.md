@@ -285,3 +285,6 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - Habilidades: `ray` (bola verde, vuelo .3 s), `heal` (bola rosa .4 s, motas), `bless` (**bola dorada LENTA .65 s**, antes lanza), `holy` (bola sube, cae luz mayor con columna; impacto a 1.57 s).
 - Cableado: `unitview3d` (`ch.raw.martha`), `anim.js` delay para `cleric`, `lpfolk` no añade bastón viejo, index.html (`?v=1206u`), lp_test.
 - Sin verificar en 3D real: pedir capturas (ropa, brillos, velocidad de la bendición).
+
+## v1206w — Martha más guerrera
+- `lpm_martha.js`: sin toca, diadema, soles ni dorados; colores apagados (jubón grisáceo, tabardo liso, peto y hombreras de acero, cuero). Pelo canoso con casquete que cubre la frente + melena y trenza. Bastón de madera con garra de acero; el orbe sigue brillando según el hechizo. Sin ver en 3D.
