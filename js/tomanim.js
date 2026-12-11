@@ -56,6 +56,7 @@ window.TT = window.TT || {};
 
     make: function (scene, view) {
       var T = THREE, V = T.Vector3, r = view.ch.raw, ks = view.ch.ks, ch = view.ch.g, fx = TT.TomFX.make(scene, view), A = { busy: false };
+      if (TT.TomTier) TT.TomTier.wrap(fx, scene, view);   // efectos que crecen con el nivel (js/tomtier.js)
       fx.bind(r);
       // Soportes: frente del cuerpo (escudo) y empuñadura en la mano derecha del modelo.
       var front = new T.Object3D(); front.position.set(0.02, 1.33, 0.47); front.rotation.y = Math.PI; r.upper.add(front);

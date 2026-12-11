@@ -33,6 +33,10 @@ window.TT = window.TT || {};
       var smith = person('herrero', L.herrero, shopNpc), inn = person('posadera', L.tabernera, byName.Ann);
       var mates = { archer: person('archer', L.helen, byName.John), mage: person('mage', L.marta, byName.Helen), cleric: person('cleric', L.clara, byName.Martha) };
       var homes = { archer: L.helen, mage: L.marta, cleric: L.clara };
+      // Brillo de la casa mientras haya mejoras pendientes: octógono dorado en el suelo y haz de luz que laten (se apagan solos al gastarlas).
+      var upMat = new THREE.MeshBasicMaterial({ color: 0xffd25e, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }), upG = new THREE.Group();
+      var upRing = new THREE.Mesh(new THREE.RingGeometry(1.7, 2.3, 8), upMat), upBeam = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.9, 3.2, 8, 1, true), upMat);
+      upRing.rotation.x = -Math.PI / 2; upRing.position.y = 0.07; upBeam.position.y = hub.list.house.top + 1.4; upG.add(upRing, upBeam); upG.position.set(L.house.x, 0, L.house.z); upG.visible = false; scene.add(upG);
       var STOP = TT.HubWalk.STOP;
       Object.keys(hub.list).forEach(function (k) { picks.push(hub.list[k].pick); });
       function dress() { var spot = { x: david.g.position.x, z: david.g.position.z, yaw: david.m.rotation.y }; drop(david); david = person('warrior', spot, null); }   // David se pone la armadura
@@ -142,11 +146,12 @@ window.TT = window.TT || {};
         });
         hub.update(raw, time);
         C.update(raw);
+        var up = TT.Save.exists() && TT.Party.pending() > 0; upG.visible = up; if (up) { upMat.opacity = 0.28 + 0.2 * Math.sin(time * 3.2); upRing.scale.setScalar(1 + 0.06 * Math.sin(time * 3.2)); upBeam.rotation.y = time * 0.6; }
         var gid = goalId(), W = window.innerWidth, H = window.innerHeight, pulse = 1 + 0.08 * Math.sin(time * 5);
         Object.keys(labels).forEach(function (k) {
           var b = hub.list[k]; v.set(b.g.position.x + (k === 'smith' ? 0.5 : 0), b.top - 0.05, b.g.position.z).project(C.camera);
           var e = labels[k]; e.style.transform = 'translate(' + ((v.x * 0.5 + 0.5) * W).toFixed(1) + 'px,' + ((-v.y * 0.5 + 0.5) * H).toFixed(1) + 'px) translate(-50%,-100%)' + (k === gid ? ' scale(' + pulse.toFixed(3) + ')' : '');
-          e.className = k === gid && TT.Save.exists() ? 'goal' : '';
+          e.className = k === gid && TT.Save.exists() ? 'goal' : (k === 'house' && up ? 'up' : '');
         });
       };
     },

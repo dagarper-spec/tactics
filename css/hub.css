@@ -5,3 +5,7 @@
 #m3 { position: fixed; left: 0; right: 0; top: 64px; z-index: 4; text-align: center; pointer-events: none; font-family: var(--serif); text-shadow: 0 2px 3px #000; }
 #m3Msg { font-size: 18px; color: #f0d27a; letter-spacing: .06em; }
 #m3Sub { font-size: 13px; color: #e8d9b8; margin-top: 2px; }
+
+#hubLbl div.up { color: #2a1706; background: linear-gradient(#ffe08a, #e8bd5a); border-color: #fff0b8; animation: hubUp 1.4s ease-in-out infinite; }
+#hubLbl div.up::after { content: ' ★'; }
+@keyframes hubUp { 0%, 100% { box-shadow: 0 0 6px 1px rgba(255,210,94,.6); } 50% { box-shadow: 0 0 16px 5px rgba(255,210,94,.95); } }

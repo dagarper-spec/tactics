@@ -17,6 +17,7 @@ const CFG_JHON={
   add(new T.SphereGeometry(.142,8,6,Math.PI/2+.62,Math.PI*2-1.24,0,Math.PI*.66),cu,0,1.655,-.015,p,k=>{k.rotation.x=-.25;k.scale.set(1,1.1,1.05);});
   add(new T.ConeGeometry(.05,.15,5),cu,0,1.55,-.14,p,k=>k.rotation.x=2.7);add(new T.IcosahedronGeometry(.08,0),cu,0,1.585,-.11,p);
   [-1,1].forEach(s=>add(new T.BoxGeometry(.03,.07,.08),h,s*.121,1.6,.01,p));
+  add(new T.SphereGeometry(.14,7,5,0,Math.PI*2,0,Math.PI*.4),h,0,1.64,-.005,p,k=>{k.rotation.x=.1;k.scale.z=1.03;});                                                                    // pelo ceniza bajo la capucha: cubre la frente sin tapar las cejas (antes se veía calvo por delante)
   add(new T.IcosahedronGeometry(.06,0),M('barba',0xb08a6a),0,1.52,.075,p,k=>k.scale.set(1.25,.7,.8));
   add(new T.IcosahedronGeometry(.028,0),pl,.125,1.76,-.03,p,k=>{k.scale.set(.5,3.2,1);k.rotation.z=-.5;});
   add(new T.CylinderGeometry(.08,.085,.05,7),M('pañuelo',0x8a3a2a),0,1.46,0,p);

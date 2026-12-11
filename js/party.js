@@ -33,6 +33,8 @@ window.TT = window.TT || {};
 
   // Experiencia: cuesta 30 + 10 por nivel. La EXP se acumula y se sube de nivel a mano en la Casa (P.levelUp).
   P.need = function (lv) { return 30 + 10 * lv; };
+  // Cuántas mejoras hay pendientes en el grupo (subir de nivel, puntos de habilidad o dones sin gastar): la casa brilla en el pueblo mientras haya alguna.
+  P.pending = function () { var n = 0; ['warrior', 'archer', 'mage', 'cleric'].forEach(function (id) { var r = P.get(id); if (!r) return; if (P.canLevel(id)) n++; n += (r.sp || 0) + (r.pk || 0); }); return n; };
   P.canLevel = function (id) { var r = P.get(id); return r.level < TT.MAXLV && r.xp >= P.need(r.level); };
   // Suma EXP. Devuelve true si con ella el héroe puede subir de nivel por primera vez.
   P.addXp = function (id, n) {
