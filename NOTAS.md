@@ -349,3 +349,7 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - `mapdata.js` `forest`: mucha tierra (`D`), árboles y rocas sueltas, alturas 0-3, risco al oeste (fila 3, x1/x2) y subida central de tierra. Casillas de salida de la run comprobadas (`lp_test`). También en el módulo de pruebas (`TT.Lab.scenarios`).
 - Reparto en la run (`R.mapFor` en `runnodes.js`, el encuentro lleva `map`): batallas de los pisos 4-7 del bosque = «El paso del río» (cerca del río del mapa); el resto (pisos 1-3 y jefe) alterna «El Altozano» y «El claro del bosque» según piso+columna. En «El camino 2» (sin río) nunca sale el paso del río.
 - Sin ver en 3D: revisar altura/risco del nuevo mapa y colocación de antorchas.
+
+## v1207h — Cuarto escenario «La loma de los orcos» (camino 2)
+- `mapdata.js` `orcridge`: meseta de altura 3 al sur (héroes) que baja en rampa de tierra hasta una hondonada de altura 0 al norte (enemigos); riscos laterales, algo de roca y árboles. Casillas de salida comprobadas en `lp_test` (y `orcridge`: héroes ≥3 niveles por encima de los enemigos).
+- `R.mapFor`: en «El camino 2» TODAS las batallas usan `orcridge`. También sale en la lista de escenarios del módulo de pruebas.

@@ -6,9 +6,10 @@ window.TT = window.TT || {};
   function sc(m, k) { var o = {}; ['hp', 'at', 'mg'].forEach(function (s) { o[s] = +(m * (k && k[s] || 1)).toFixed(2); }); return o; }
 
   // Encuentro de un nodo: héroes = grupo de la run; enemigos según piso y tipo (batalla / élite / jefe).
-  // Escenario de cada batalla: cerca del río del mapa (pisos 4-7 del bosque) = «El paso del río»; el resto alterna El Altozano y El claro del bosque.
+  // Escenario de cada batalla (camino 2: siempre «La loma de los orcos»): cerca del río del mapa (pisos 4-7 del bosque) = «El paso del río»; el resto alterna El Altozano y El claro del bosque.
   R.mapFor = function (n) {
     var lv = R.cur() && R.cur().level, nearRiver = lv !== 'road2' && n.floor >= 4 && n.floor <= 7;
+    if (lv === 'road2') return 'orcridge';                                  // el nivel de los orcos: ellos abajo, los héroes en lo alto
     return nearRiver ? 'river' : ['hills', 'forest'][(n.floor + (+String(n.id).split('.')[1] || 0)) % 2];
   };
   R.makeEnc = function (n) {

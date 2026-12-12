@@ -44,7 +44,19 @@ window.TT = window.TT || {};
       '0 D0 D0 D0 0 0 T0 0 1 2',
       '0 T0 D0 D0 D0 0 0 0 1 2',
       '0 0 D0 0 D0 D0 D0 0 0 1',
-      '0 R0 0 0 0 D0 D0 D0 0 0'] }
+      '0 R0 0 0 0 D0 D0 D0 0 0'] },
+    // La loma de los orcos: la altura está del lado de los héroes (meseta de altura 3 al sur) y los enemigos empiezan en la hondonada (altura 0) al norte; camino de tierra en rampa y un risco al oeste.
+    orcridge: { id: 'orcridge', name: 'La loma de los orcos', torches: [[2, 6, 0.3, 0.3, 0], [6, 6, -0.3, 0.3, 0], [3, 3, 0.4, 0, 0]], rows: [
+      '0 0 T0 0 0 0 0 T0 0 0',
+      '0 D0 0 0 0 0 D0 0 0 0',
+      '0 0 0 D0 0 0 0 R0 0 0',
+      '1 0 D0 D0 D0 0 0 0 1 1',
+      '3 1 1 D1 D1 1 1 1 2 2',
+      '3 2 2 D2 D2 2 2 R2 3 3',
+      '3 3 3 D3 D3 3 3 3 3 3',
+      'T3 3 D3 D3 D3 3 3 3 T3 3',
+      '3 3 3 D3 3 D3 3 3 3 3',
+      '3 R3 3 3 3 3 3 3 3 3'] }
   };
   var LV = 0.5; // altura de un nivel en unidades de mundo
   var N = 10;
