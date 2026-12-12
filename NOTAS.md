@@ -306,3 +306,8 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - Caminos: un solo color de tierra siempre (quitado el naranja de «puedes ir» y el marrón oscuro de lo ya recorrido; las luciérnagas marcan los nodos disponibles).
 - Hoguera en el piso 3 (`TT.Run.CAMP = 3`, `map_test` actualizado).
 - Bosque más denso (2600 intentos, árboles también entre caminos con menos holgura) y más variado: pino, abeto, roble (algunos otoñales), abedul, chopo, sauce llorón y árbol seco. ~1500 piezas duras + ~2500 blandas (prueba en seco). Vigilar rendimiento en el móvil.
+
+## v1207a — Bosque mucho más denso, desembarcos del puente, selector de niveles en pruebas
+- Captura del usuario (móvil, 59 FPS con el bosque anterior): se veía poco bosque. Ahora 6500 intentos de colocación, árboles también entre caminos (holgura 0,8/1,2) y `stones()` (menhires y rocas altas agrupadas, como las de arriba a la izquierda de la captura) por todas partes. Prueba en seco: ~3400 piezas duras + ~2500 blandas (antes 1500/2500): vigilar FPS; si baja de ~40, reducir intentos o la sombra de los árboles.
+- Puente: desembarcos de tierra en ambos extremos (`lpmap.js`); `LM.via` ya converge todos los caminos en el inicio del puente.
+- Módulo de pruebas: sección «Niveles» arriba de la ventana (`TT.Lab.levels`: Nivel 1 · El bosque = el mapa de la run actual; Nivel 2 · La torre, desactivado «próximamente»). `TT.Lab.level(id, c)` crea (si no hay partida, una nueva) una run con Tom + los héroes activados en la configuración y abre el mapa; el progreso permanente se conserva. `TT.Lab.levelParty(c)`. Los niveles de la torre se añadirán a `L.levels`.
