@@ -7,16 +7,18 @@ window.TT = window.TT || {};
 
   // Encuentro de un nodo: héroes = grupo de la run; enemigos según piso y tipo (batalla / élite / jefe).
   R.makeEnc = function (n) {
-    var f = n.floor, m = 0.5 + 0.04 * f, list = [];
+    var f = n.floor, m = 0.5 + 0.04 * f, list = [], orcs = (R.cur() && R.cur().level) === 'road2';   // «El camino 2»: orcos (más duros, stats algo reducidos)
+    if (orcs) m *= 0.82;
     if (n.type === 'boss') list = [['captain', sc(m, { hp: 2, at: 1.25 })], ['sorcerer', sc(m, { hp: 1.3 })], ['crossbow', sc(m, { hp: 1.3 })], ['crossbow', sc(m, { hp: 1.3 })]];
     else {
       var pool = f >= 3 ? ['soldier', 'crossbow', 'sorcerer'] : ['soldier', 'crossbow'], c = f <= 4 ? 2 : 3, i;
       for (i = 0; i < c; i++) list.push([rnd(pool), sc(m)]);
       if (n.type === 'elite') list.push(['captain', sc(m, { hp: 1.1 })]);
     }
+    if (orcs) { var OM = { soldier: 'orcsoldier', crossbow: 'orcarcher', sorcerer: 'orcshaman', captain: 'orccaptain' }; list.forEach(function (e) { e[0] = OM[e[0]]; }); }
     var cnt = {}, tot = {}; list.forEach(function (e) { tot[e[0]] = (tot[e[0]] || 0) + 1; });
     return {
-      id: 'run' + n.id, name: n.type === 'boss' ? 'El jefe del paso' : n.type === 'elite' ? 'Emboscada de élite' : 'Combate en el camino', run: true,
+      id: 'run' + n.id, name: n.type === 'boss' ? (orcs ? 'El señor de la horda' : 'El jefe del paso') : n.type === 'elite' ? 'Emboscada de élite' : 'Combate en el camino', run: true,
       heroes: R.party().map(function (id, i) { return { id: id, x: HSLOT[i][0], y: HSLOT[i][1] }; }),
       enemies: list.map(function (e, i) { cnt[e[0]] = (cnt[e[0]] || 0) + 1; return { type: e[0], id: tot[e[0]] > 1 ? e[0] + cnt[e[0]] : undefined, x: ESLOT[i][0], y: ESLOT[i][1], mod: e[1] }; })
     };

@@ -8,7 +8,7 @@ window.TT = window.TT || {};
 
   LM.forest = function (g, F) {
     if (!THREE.BufferGeometry || !THREE.Matrix4 || THREE.noMerge || !D || !D.Bake) return;           // pruebas con THREE falso
-    var T = THREE, R = D.rng(41), col = D.col, geo = D.geo, hard = new D.Bake(), soft = new D.Bake(), Z = LM.Z, XS = LM.XS, z0 = 5.6, z1 = LM.zEnd(F), L = z0 - z1, zr = -4.5 * Z, i, j, f, c, c2;
+    var T = THREE, road2 = LM.level === 'road2', R = D.rng(road2 ? 77 : 41), col = D.col, geo = D.geo, hard = new D.Bake(), soft = new D.Bake(), Z = LM.Z, XS = LM.XS, z0 = 5.6, z1 = LM.zEnd(F), L = z0 - z1, zr = -4.5 * Z, i, j, f, c, c2;
     var cone6 = geo('c6', function () { return new T.ConeGeometry(1, 1, 6); }), cone4 = geo('c', function () { return new T.ConeGeometry(1, 1, 4); }), cyl = geo('y', function () { return new T.CylinderGeometry(1, 1, 1, 5); }), ico = geo('i', function () { return new T.IcosahedronGeometry(1, 0); });
     var segs = [[0, 3, 0, 2.2]], pts = [[0, 3]];                                                      // caminos y nodos posibles
     for (c = 0; c < 3; c++) segs.push([0, 3, (c - 1) * XS, 0]);
@@ -21,6 +21,7 @@ window.TT = window.TT || {};
       for (k = 0; k < pts.length; k++) if (Math.hypot(x - pts[k][0], z - pts[k][1]) < rn) return false;
       return true;
     }
+    PINE = road2 ? [0x2a5a3a, 0x24503a, 0x305f3c, 0x3a6a42] : [0x2c6e46, 0x378553, 0x2a6040, 0x3f8a58]; OAK = road2 ? [0xc08a3a, 0xd89a3a, 0xa8642a, 0x8a9a3a, 0xb8782a] : [0x4f8a38, 0x5c9a40, 0x6aa848, 0x8a9a3a, 0xc08a3a]; BIRCH = road2 ? [0xd8b84a, 0xc89a3a, 0xe0c060] : [0x8ab84e, 0x9ac85a, 0xb8c85a]; GRASS = road2 ? [0x8a9a3a, 0x7a8a34, 0x9aa844, 0x6a7a30] : [0x4f8a38, 0x62a043, 0x76b24e, 0x3f7a30];   // paleta: bosque verde o otoño (camino 2)
     function pick(a) { return a[Math.floor(R() * a.length)]; }
     function trunk(x, z, s, w, h, c0) { hard.add(cyl, col(c0, 1), x, h * s / 2, z, w * s, h * s, w * s); }
     function pine(x, z, s) { var gc = pick(PINE); trunk(x, z, s, 0.07, 0.6, 0x5a3e24); for (j = 0; j < 4; j++) hard.add(cone6, col(gc, 0.85 + j * 0.1), x, s * (0.55 + j * 0.42), z, (0.62 - j * 0.12) * s, 0.8 * s, (0.62 - j * 0.12) * s, 0, R() * 3, 0); }

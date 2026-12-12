@@ -326,3 +326,9 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - **Orden del nivel 1** (`runmap.js` `types()`): pisos 1-2 batallas · 3 hoguera · 4 carro/cabaña/batalla (orden al azar) · 5 batalla o élite · 6 élite (puente) · 7 hoguera/carro/batalla · 8 jefe. Tests: `map_test.js` (estructura y tipos), `nodes_test.js` (hoguera/carro/cabaña/swapMate).
 - **Río animado**: 34 franjas de espuma que avanzan en x (se envuelven) y brillo del agua que late (`lpmap_decor.js` `userData.flow`, `lpmap.js` `userData.water`, animado en `scene_map3d.js`).
 - Sin ver en 3D: revisar cabaña y carro con captura; el aviso de mapa (`note`) usa los textos nuevos.
+
+## v1207d — Espuma apagada, arco de madera, cabaña en el piso 2, «El camino 2» (orcos)
+- Espuma y brillo del río menos brillantes (colores azul grisáceo). Quitadas las torres de ladrillo del puente; ahora un arco de madera (postes, jabalcones y viga) a la entrada.
+- Cabaña (`inn`) pasa al piso 2 (cabaña + 2 batallas en orden al azar); piso 4 = carro + batalla + élite. Resto igual.
+- Nuevo nivel «Nivel 2 · El camino 2 (orcos)» en el módulo de pruebas (`TT.Lab.levels`, id `road2`; la torre pasa a «Nivel 3», desactivado). La run guarda `run.level`. Mismo mapa y estaciones; enemigos orcos (`orcsoldier/orcarcher/orcshaman/orccaptain`, stats de la run ×0,82; jefe «El señor de la horda») en `R.makeEnc`. Paisaje otoñal (hojas anaranjadas, suelo más seco; `LM.level` leído por `lpmap.js` y `lpmap_forest.js`).
+- Las partidas normales (sin pasar por el módulo de pruebas) siguen en el nivel «forest».

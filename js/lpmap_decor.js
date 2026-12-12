@@ -32,11 +32,11 @@ window.TT = window.TT || {};
       else { palisade(g, cx, cz, i * 3); }
     }
     [0].forEach(function (x) {                                                   // torres de guardia junto al puente
-      [-1, 1].forEach(function (s) { tower(g, x + s * 1.05, zr - 1.25, 0.34, 1.7, 0x8a4a32); box(g, 0.2, 0.5, 2.5, 0x8a8d99, x + s * 0.72, 0.32, zr); });
-      box(g, 2.1, 0.2, 0.28, 0x6b4a2a, x, 1.4, zr - 1.25); [-0.4, 0.4].forEach(function (a) { var t = K.put(g, geo('tfl', function () { return new THREE.ConeGeometry(0.07, 0.22, 5); }), 0xffb23d, x + a, 1.15, zr - 1.1, 0xff8a1f); fl.push(t); });
+      [-1, 1].forEach(function (s) { box(g, 0.2, 1.9, 0.2, 0x6b4a2a, x + s * 0.95, 0.95, zr - 1.2); box(g, 0.3, 0.12, 0.3, 0x5a3a22, x + s * 0.95, 0.06, zr - 1.2); var d = box(g, 0.12, 0.7, 0.12, 0x6b4a2a, x + s * 0.7, 1.75, zr - 1.2); d.rotation.z = -s * 0.75; });   // arco de madera a la entrada del puente: postes y jabalcones
+      box(g, 1.2, 0.16, 0.2, 0x7a5232, x, 2.02, zr - 1.2); box(g, 2.3, 0.1, 0.14, 0x5a3a22, x, 1.55, zr - 1.2); box(g, 0.05, 0.3, 0.05, 0x3a2a1a, x, 1.37, zr - 1.2);
     });
-    box(g, 11.6, 0.04, 1.8, 0x7ec8e8, 0, 0.06, zr).castShadow = false;           // brillo de agua
-    var flow = []; for (i = 0; i < 34; i++) { var len = 0.5 + rnd(i) * 1.2, fm = box(g, len, 0.03, 0.06 + rnd(i + 2) * 0.05, i % 3 ? 0xf2f8ff : 0xbfe4ff, 0, 0.09, zr + (rnd(i + 4) - 0.5) * 1.7); fm.castShadow = false; flow.push({ m: fm, x0: rnd(i + 9) * 26, sp: 0.4 + rnd(i + 7) * 0.9 }); }   // corriente: franjas de espuma que avanzan (se animan en scene_map3d)
+    box(g, 11.6, 0.04, 1.8, 0x5a9ac0, 0, 0.06, zr).castShadow = false;           // brillo de agua
+    var flow = []; for (i = 0; i < 34; i++) { var len = 0.5 + rnd(i) * 1.2, fm = box(g, len, 0.03, 0.06 + rnd(i + 2) * 0.05, i % 3 ? 0x9fbfd4 : 0x7fa8c4, 0, 0.09, zr + (rnd(i + 4) - 0.5) * 1.7); fm.castShadow = false; flow.push({ m: fm, x0: rnd(i + 9) * 26, sp: 0.4 + rnd(i + 7) * 0.9 }); }   // corriente: franjas de espuma que avanzan (se animan en scene_map3d)
     var zt = z1 + 0.6; tower(g, 0, zt - 1.2, 1.3, 5.5, 0x7a4a3a); tower(g, -2.6, zt - 0.4, 0.8, 3.2, 0x7a4a3a); tower(g, 2.6, zt - 0.4, 0.8, 3.2, 0x7a4a3a); box(g, 5.6, 2.2, 0.5, 0x8a8d99, 0, 1.1, zt - 0.2);   // castillo de fondo
     for (i = 0; i < 6; i++) { var m = new THREE.Mesh(new THREE.CircleGeometry(1.6 + rnd(i) * 0.8, 6), new THREE.MeshBasicMaterial({ color: 0xdfe8f5, transparent: true, opacity: 0.1, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.set((rnd(i + 2) - 0.5) * 8, 0.35 + i * 0.03, zr + (rnd(i + 6) - 0.5) * 3); g.add(m); }   // niebla
     scene.add(g); g.userData.flames = fl; g.userData.flow = flow; return g;

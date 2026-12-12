@@ -15,7 +15,7 @@ window.TT = window.TT || {};
       var R = TT.R, A = TT.Audio, C = TT.Cam, F = run.map.floors, m = run.map, time = 0, busy = false, move = null, oldPan = C.pan, oldFov = C.camera.fov;
       var scene = R.makeScene(); R.use(scene); scene.fog.near = 60; scene.fog.far = 140;
       var sun = scene.userData.sun; if (sun.castShadow) { var sc = sun.shadow.camera; sc.left = sc.bottom = -12; sc.right = sc.top = 12; sc.far = 50; sc.updateProjectionMatrix(); }
-      var wg = LM.world(scene, F), decoFl = (wg.userData.deco && wg.userData.deco.userData.flames) || [], flow = (wg.userData.deco && wg.userData.deco.userData.flow) || [], water = wg.userData.water;
+      LM.level = (TT.Run.cur() || {}).level || 'forest'; var wg = LM.world(scene, F), decoFl = (wg.userData.deco && wg.userData.deco.userData.flames) || [], flow = (wg.userData.deco && wg.userData.deco.userData.flow) || [], water = wg.userData.water;
       var dyn = new THREE.Group(); scene.add(dyn);
       var token = new THREE.Group(), people = []; scene.add(token);
       // El grupo viaja junto: hasta 4 héroes en fila.

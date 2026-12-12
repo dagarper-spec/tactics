@@ -11,7 +11,7 @@ window.TT = window.TT || {};
   // Terreno, río (entre los pisos 5 y 6), puentes, montañas, árboles y la aldea de salida.
   LM.world = function (scene, F) {
     var g = new THREE.Group(), z0 = 5.6, z1 = LM.zEnd(F), L = z0 - z1, zc = (z0 + z1) / 2, i, zr = -4.5 * Z;
-    box(g, 26, 0.5, L, 0x6fae4f, 0, -0.25, zc); box(g, 25.6, 0.9, L - 0.4, 0x7a5a3a, 0, -0.95, zc); box(g, 24.6, 0.9, L - 1.2, 0x5a4230, 0, -1.8, zc);
+    box(g, 26, 0.5, L, LM.level === 'road2' ? 0x8a9a48 : 0x6fae4f, 0, -0.25, zc); box(g, 25.6, 0.9, L - 0.4, 0x7a5a3a, 0, -0.95, zc); box(g, 24.6, 0.9, L - 1.2, 0x5a4230, 0, -1.8, zc);
     g.userData.water = box(g, 26.2, 0.08, 2.0, 0x4a8ad0, 0, 0.03, zr, 0x1a4a90);   // agua (su brillo late en scene_map3d)
     [-1, 1].forEach(function (sd) { box(g, 1.3, 0.05, 0.7, 0xc9a46a, 0, 0.025, zr + sd * 1.55); });   // desembarcos del puente: aquí acaban los caminos
     box(g, 1.8, 0.14, 2.5, 0x8a5a2a, 0, 0.12, zr); [-1, 1].forEach(function (sd) { box(g, 0.08, 0.3, 2.5, 0x6b4a2a, sd * 0.85, 0.3, zr); });   // un único puente, en el centro

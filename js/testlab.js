@@ -10,7 +10,7 @@ window.TT = window.TT || {};
       { id: 'skel', name: 'Esqueletos', t: { soldier: 'skelsoldier', captain: 'skelcaptain', archer: 'skelarcher', mage: 'skelmage' } },
       { id: 'ghost', name: 'Espectros', t: { soldier: 'ghostsoldier', captain: 'ghostcaptain', archer: 'ghostarcher', mage: 'ghostmage' } }
     ],
-    levels: [{ id: 'forest', name: 'Nivel 1 · El bosque' }, { id: 'tower', name: 'Nivel 2 · La torre (próximamente)', soon: true }],   // niveles de la run; los de la torre vendrán después
+    levels: [{ id: 'forest', name: 'Nivel 1 · El bosque' }, { id: 'road2', name: 'Nivel 2 · El camino 2 (orcos)' }, { id: 'tower', name: 'Nivel 3 · La torre (próximamente)', soon: true }],   // niveles de la run; los de la torre vendrán después
     arch: [['soldier', 'Soldado'], ['captain', 'Capitán'], ['archer', 'Arquero'], ['mage', 'Mago']],
     HLV: 8, ELV: 10, MAXE: 8
   };
@@ -48,7 +48,7 @@ window.TT = window.TT || {};
   L.levelParty = function (c) { var p = ['warrior']; ['archer', 'mage', 'cleric'].forEach(function (id) { if (c.heroes[id] && c.heroes[id].on && p.length < 4) p.push(id); }); if (p.length < 2) p.push('archer'); return p; };
   // Empieza una run nueva en el nivel elegido (el progreso permanente se conserva) y abre su mapa.
   L.level = function (id, c) {
-    if (id !== 'forest') return false;
+    if (id !== 'forest' && id !== 'road2') return false;
     if (!TT.Save.exists()) { TT.Save.fresh(); TT.Party.load(); }
     var party = L.levelParty(c), r = TT.Run.start(party[1]); r.party = party; r.level = id; party.forEach(function (h) { TT.Save.data.meta.seen[h] = true; }); TT.Save.commit(); TT.Menu.close(); TT.Scenes.go('map'); return true;
   };

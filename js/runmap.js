@@ -4,12 +4,13 @@ window.TT = window.TT || {};
 (function () {
   var M = TT.RunMap = {};
   function rng(seed) { var s = seed >>> 0; return function () { s = (s + 0x6D2B79F5) >>> 0; var t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-  // Nivel 1 (bosque), por pisos: 1-2 batallas · 3 hoguera · 4 carro / cabaña / batalla (en orden al azar) · 5 batalla o élite · 6 élite (guarda el puente) · 7 hoguera / carro / batalla · 8 jefe.
+  // Nivel 1 (bosque), por pisos: 1 batallas · 2 cabaña / batalla / batalla · 3 hoguera · 4 carro / batalla / élite · 5 batalla o élite · 6 élite (guarda el puente) · 7 hoguera / carro / batalla · 8 jefe.
   // Estaciones: camp = hoguera (como la casa + cura total), shop = carro (como la herrería), inn = cabaña (como la taberna). Los demás nodos no delatan qué son.
   function shuffle(r, a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function types(r, f, n) {
-    if (f <= 2) return ['battle', 'battle', 'battle'].slice(0, n);
-    if (f === 4) return shuffle(r, ['shop', 'inn', 'battle']);
+    if (f === 1) return ['battle', 'battle', 'battle'];
+    if (f === 2) return shuffle(r, ['inn', 'battle', 'battle']);
+    if (f === 4) return shuffle(r, ['shop', 'battle', 'elite']);
     if (f === 7) return shuffle(r, ['camp', 'shop', 'battle']);
     if (f === 5) return [r() < 0.5 ? 'elite' : 'battle'];
     if (f === 6) return ['elite'];
