@@ -88,7 +88,7 @@ window.TT = window.TT || {};
       });
 
       if (TT.Save.exists()) TT.Story.enter(a.id, function () { say(hint()); });
-      if (wakeRes) TT.Memories.wake(wakeRes, function () { say(hint()); }); else if (finale) TT.Memories.finale(function () { say(hint()); });
+      if (TT.CINE_OFF) say(hint()); else if (wakeRes) TT.Memories.wake(wakeRes, function () { say(hint()); }); else if (finale) TT.Memories.finale(function () { say(hint()); });
 
       return function (raw) {
         time += raw;

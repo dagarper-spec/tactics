@@ -45,6 +45,7 @@ window.TT = window.TT || {};
   };
   // Losas sueltas sobre un tramo de camino.
   LM.slabs = function (g, a, b, seed) {
+    if (LM.level === 'tower') return;
     for (var i = 0; i < 4; i++) { var t = (i + 0.5 + (rnd(seed + i) - 0.5) * 0.5) / 4, off = (rnd(seed + i + 9) - 0.5) * 0.32, dx = b.x - a.x, dz = b.z - a.z, ln = Math.sqrt(dx * dx + dz * dz) || 1;
       soft(ico(g, 0.16, 0xa7a49a, a.x + dx * t - dz / ln * off, 0.05, a.z + dz * t + dx / ln * off, 1, 0.22, 0.8, seed + i)); }
   };

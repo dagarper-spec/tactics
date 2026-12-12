@@ -125,7 +125,7 @@ window.TT = window.TT || {};
       });
 
       if (TT.Save.exists()) { busy = true; TT.Story.enter('house', after); }                           // introducción la primera vez
-      if (wakeRes) { busy = true; TT.Memories.wake(wakeRes, after); } else if (finale) { busy = true; TT.Memories.finale(after); }
+      if (TT.CINE_OFF) { if (wakeRes || finale) after(); } else if (wakeRes) { busy = true; TT.Memories.wake(wakeRes, after); } else if (finale) { busy = true; TT.Memories.finale(after); }
 
       return function (raw) {
         time += raw;

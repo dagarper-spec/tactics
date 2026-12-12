@@ -1,7 +1,7 @@
 // Recuerdos y finales: escenas (TT.Cine) que se desbloquean al morir, reacciones de los NPC y final del acto 1. Datos + lógica de guion.
 window.TT = window.TT || {};
 (function () {
-  var M = TT.Memories = {};
+  var M = TT.Memories = {}; TT.CINE_OFF = true;                       // escenas post-batalla desactivadas (se retomarán): poner false para reactivarlas
   var DARK = '#0c0a18,#2a2540', RED = '#1a0a0e,#4a1c26', WARM = '#1a120a,#4a3418', COLD = '#080e1a,#1c3550';
   function F(k, v) { return TT.Save.flag(k, v); }
 

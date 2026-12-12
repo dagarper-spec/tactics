@@ -353,3 +353,9 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 ## v1207h — Cuarto escenario «La loma de los orcos» (camino 2)
 - `mapdata.js` `orcridge`: meseta de altura 3 al sur (héroes) que baja en rampa de tierra hasta una hondonada de altura 0 al norte (enemigos); riscos laterales, algo de roca y árboles. Casillas de salida comprobadas en `lp_test` (y `orcridge`: héroes ≥3 niveles por encima de los enemigos).
 - `R.mapFor`: en «El camino 2» TODAS las batallas usan `orcridge`. También sale en la lista de escenarios del módulo de pruebas.
+
+## v1207i · Torre (prototipo) y escenas post-batalla apagadas
+- `TT.CINE_OFF = true` (en `memories.js`): no se lanzan Memories.wake/finale tras morir o vencer al jefe; el código sigue. Poner `false` para reactivarlas.
+- Nivel 3 «La torre» (`js/lpmap_tower.js`, id `tower`, en el módulo de pruebas): 4 terrazas de piedra apiladas (2 pisos de la run por terraza, altura 2.2), escaleras radiales, antorchas/tiendas/cajas en la parte trasera de los anillos, bosque alrededor. Pisos en zigzag por la mitad delantera (izq/der) para que nada quede tapado; jefe en la cima.
+- `LM.pos` devuelve `y` en la torre; `scene_map3d` usa `y` para token, props, pickers y rótulos; cámara más alejada (ancho 15) siguiendo la terraza actual.
+- Enemigos provisionales: orcos (como el camino 2); mapas hills/forest/orcridge. SIN VERIFICAR EN 3D REAL (pedir captura).
