@@ -46,13 +46,13 @@ window.TT = window.TT || {};
       } catch (e) { failed = true; return null; }
     },
     // Devuelve un lienzo nuevo (size x size) con el busto del tipo, o null si no hay modelo o falla WebGL (entonces se usa el retrato pixel).
-    get: function (type, size, fight) {                            // fight = true: ropa de batalla (cola de turnos)
-      size = size || 96; var ck = type + (fight ? '*' : '');
+    get: function (type, size, fight, tier) {                            // fight = true: ropa de batalla (cola de turnos)
+      size = size || 96; tier = fight && tier > 1 ? tier : 1; var ck = type + (fight ? '*' + tier : '');
       if (failed || !TT.LP || !TT.LPChar || !TT.LPChar.has(type)) return null;
       try {
         if (!cache[ck]) {
           if (!rig) init(128);                                           // se renderiza a 128 y se reduce al tamaño pedido
-          var ch = TT.LPChar.make(type, !!fight), s = ch.scale, g = ch.g; rig.sc.add(g); frame(ch, rig.cam, s);
+          if (TT.LPGear) TT.LPGear.cur = tier; var ch = TT.LPChar.make(type, !!fight); if (TT.LPGear) TT.LPGear.cur = 1; var s = ch.scale, g = ch.g; rig.sc.add(g); frame(ch, rig.cam, s);
           rig.r.render(rig.sc, rig.cam); rig.sc.remove(g);
           var c0 = document.createElement('canvas'); c0.width = c0.height = 128; c0.getContext('2d').drawImage(rig.cv, 0, 0, 128, 128); cache[ck] = c0;
         }

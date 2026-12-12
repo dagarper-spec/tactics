@@ -26,7 +26,7 @@ window.TT = window.TT || {};
       var items = [], byId = {}, picks = [], selected = null;
       var shadowTex = TT.Sprites.shadow(), ringGeo = new THREE.RingGeometry(0.34, 0.46, 24), shGeo = new THREE.PlaneGeometry(0.95, 0.95), lpShGeo = TT.LPFX.shadowGeo(0.42);
       TT.Units.list.forEach(function (u, i) {
-        var ch = TT.LPChar.make(u.type, true), v = { u: u, i: i, ch: ch, path: null, t: 0, idx: 0, done: null, pos: wpos(u.x, u.y), face: u.face, yaw: 0, clock: i * 1.7 };
+        if (TT.LPGear) TT.LPGear.cur = u.side === 'hero' ? TT.LPGear.of(u.lv) : 1; var ch = TT.LPChar.make(u.type, true); if (TT.LPGear) TT.LPGear.cur = 1; var v = { u: u, i: i, ch: ch, path: null, t: 0, idx: 0, done: null, pos: wpos(u.x, u.y), face: u.face, yaw: 0, clock: i * 1.7 };
         v.atk = 0; v.flash = 0; v.dying = 0; v.hurt = 0; v.dmax = 1.0; v.anim = null; v.gt = 0;
         v.group = new THREE.Group(); v.model = new THREE.Group(); v.model.add(ch.g);
         v.baseCol = hex(u.side === 'hero' ? P.side.hero : P.side.enemy);

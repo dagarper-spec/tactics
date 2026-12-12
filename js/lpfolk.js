@@ -80,7 +80,7 @@ window.TT = window.TT || {};
       if (fight) gear(type, src, P, left, mats);
       root.scale.setScalar(S);
       mats.forEach(function (m) { m.userData.em = m.emissive.getHex(); m.userData.ei = m.userData.keepEi ? m.emissiveIntensity : 1; });
-      merge(root, type + (fight ? '+' : ''));
+      merge(root, type + (fight ? '+' + (TT.LPGear ? TT.LPGear.cur : 1) : ''));
       return { g: root, mats: mats, P: P, raw: r, ks: k * S, scale: S, faceY: 1.29 * c, zoom: 0.65 };   // raw: pivotes originales (lados del usuario); ks: de unidades del modelo a las del juego   // faceY/zoom: encuadre del retrato
     }
   };
