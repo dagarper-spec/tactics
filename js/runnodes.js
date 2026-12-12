@@ -6,6 +6,11 @@ window.TT = window.TT || {};
   function sc(m, k) { var o = {}; ['hp', 'at', 'mg'].forEach(function (s) { o[s] = +(m * (k && k[s] || 1)).toFixed(2); }); return o; }
 
   // Encuentro de un nodo: héroes = grupo de la run; enemigos según piso y tipo (batalla / élite / jefe).
+  // Escenario de cada batalla: cerca del río del mapa (pisos 4-7 del bosque) = «El paso del río»; el resto alterna El Altozano y El claro del bosque.
+  R.mapFor = function (n) {
+    var lv = R.cur() && R.cur().level, nearRiver = lv !== 'road2' && n.floor >= 4 && n.floor <= 7;
+    return nearRiver ? 'river' : ['hills', 'forest'][(n.floor + (+String(n.id).split('.')[1] || 0)) % 2];
+  };
   R.makeEnc = function (n) {
     var f = n.floor, m = 0.5 + 0.04 * f, list = [], orcs = (R.cur() && R.cur().level) === 'road2';   // «El camino 2»: orcos (más duros, stats algo reducidos)
     if (orcs) m *= 0.82;
@@ -18,7 +23,7 @@ window.TT = window.TT || {};
     if (orcs) { var OM = { soldier: 'orcsoldier', crossbow: 'orcarcher', sorcerer: 'orcshaman', captain: 'orccaptain' }; list.forEach(function (e) { e[0] = OM[e[0]]; }); }
     var cnt = {}, tot = {}; list.forEach(function (e) { tot[e[0]] = (tot[e[0]] || 0) + 1; });
     return {
-      id: 'run' + n.id, name: n.type === 'boss' ? (orcs ? 'El señor de la horda' : 'El jefe del paso') : n.type === 'elite' ? 'Emboscada de élite' : 'Combate en el camino', run: true,
+      id: 'run' + n.id, map: R.mapFor(n), name: n.type === 'boss' ? (orcs ? 'El señor de la horda' : 'El jefe del paso') : n.type === 'elite' ? 'Emboscada de élite' : 'Combate en el camino', run: true,
       heroes: R.party().map(function (id, i) { return { id: id, x: HSLOT[i][0], y: HSLOT[i][1] }; }),
       enemies: list.map(function (e, i) { cnt[e[0]] = (cnt[e[0]] || 0) + 1; return { type: e[0], id: tot[e[0]] > 1 ? e[0] + cnt[e[0]] : undefined, x: ESLOT[i][0], y: ESLOT[i][1], mod: e[1] }; })
     };

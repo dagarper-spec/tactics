@@ -32,7 +32,19 @@ window.TT = window.TT || {};
       '0 0 0 D0 0 0 0 1 2 3',
       '0 1 0 D0 D0 0 T0 0 1 2',
       '0 0 0 0 D0 D0 0 0 0 1',
-      '0 0 0 0 0 D0 0 0 0 0'] }
+      '0 0 0 0 0 D0 0 0 0 0'] },
+    // El claro del bosque: mucha tierra, algún árbol y roca, alturas 0-3 con un risco al oeste (x1/x2, fila 3) y subida central de tierra.
+    forest: { id: 'forest', name: 'El claro del bosque', torches: [[2, 2, 0.3, 0.3, 0], [6, 2, -0.3, 0.3, 0], [4, 6, 0.4, 0, 0]], rows: [
+      'T2 2 2 3 3 3 2 T2 2 T1',
+      '2 2 D2 2 2 2 D2 2 1 1',
+      '3 2 2 D2 D2 2 2 1 1 0',
+      'T3 3 1 D1 D1 1 1 R1 0 0',
+      '1 1 1 D1 D1 D1 1 1 T1 0',
+      'R1 0 0 D0 D1 1 0 0 0 T0',
+      '0 D0 D0 D0 0 0 T0 0 1 2',
+      '0 T0 D0 D0 D0 0 0 0 1 2',
+      '0 0 D0 0 D0 D0 D0 0 0 1',
+      '0 R0 0 0 0 D0 D0 D0 0 0'] }
   };
   var LV = 0.5; // altura de un nivel en unidades de mundo
   var N = 10;

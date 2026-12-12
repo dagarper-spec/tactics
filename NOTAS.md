@@ -344,3 +344,8 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - Cabaña del mapa (`TavernUI.open(null, {inn:true})`): cada héroe que no viaja tiene «Añadir al grupo» (`Run.recruit`, máx. `Run.MAXGROUP` = 4); si está completo sale «Grupo completo». Quitado `Run.swapMate`. La taberna del pueblo sigue con «Elegir» (compañero único antes de salir).
 - Hoguera y botón Equipo del mapa (`HouseUI.open` con `camp` o `field` y run activa): las pestañas muestran solo los héroes del grupo (`Run.party()`); la casa del pueblo sigue mostrando los 4.
 - `?v=` de index.html a `1207f`.
+
+## v1207g — Nuevo escenario de batalla «El claro del bosque» y reparto por mapa
+- `mapdata.js` `forest`: mucha tierra (`D`), árboles y rocas sueltas, alturas 0-3, risco al oeste (fila 3, x1/x2) y subida central de tierra. Casillas de salida de la run comprobadas (`lp_test`). También en el módulo de pruebas (`TT.Lab.scenarios`).
+- Reparto en la run (`R.mapFor` en `runnodes.js`, el encuentro lleva `map`): batallas de los pisos 4-7 del bosque = «El paso del río» (cerca del río del mapa); el resto (pisos 1-3 y jefe) alterna «El Altozano» y «El claro del bosque» según piso+columna. En «El camino 2» (sin río) nunca sale el paso del río.
+- Sin ver en 3D: revisar altura/risco del nuevo mapa y colocación de antorchas.
