@@ -24,14 +24,6 @@ window.TT = window.TT || {};
   R.hpFrac = function (id) { var r = R.cur(); return r && r.hp && r.hp[id] !== undefined ? r.hp[id] : 1; };
   R.toast = '';
 
-  // Campamento (nodo Hoguera): subir de nivel y activar habilidades (la ventana de la casa) y comprar (tienda del mercader). Cada ventana vuelve a este menú al cerrarse.
-  R.campMenu = function () {
-    TT.Menu.show({ title: 'Hoguera', html: '<p>El grupo descansa y recupera toda la vida.</p><p class="dim">Aquí puedes subir de nivel, activar habilidades y comprar.</p>', buttons: [
-      { label: 'Niveles y habilidades', main: true, fn: function () { TT.HouseUI.open(R.campMenu, { camp: true }); } },
-      { label: 'Tienda', main: true, fn: function () { TT.ShopUI.open(R.campMenu, { cons: true }); } },
-      { label: 'Seguir el camino' }] });
-  };
-
   // Se llama al tocar un nodo. Devuelve null si cambia de escena (batalla) o un mensaje para mostrar en el mapa.
   R.onNode = function (n) {
     var run = R.cur(), g;
@@ -44,9 +36,10 @@ window.TT = window.TT || {};
       if (Math.random() < 0.6) { var ids = Object.keys(TT.Items), it = rnd(ids); R.addItem(it); return 'El cofre guarda: ' + TT.Items[it].name + ' (a la mochila).'; }
       g = 40 + 10 * n.floor; R.addGold(g); return 'El cofre guarda ' + g + ' monedas.';
     }
-    if (n.type === 'shop') { TT.ShopUI.open(null, { cons: true }); return 'Mercader ambulante: compra y mejora lo que necesites.'; }
-    R.party().forEach(function (id) { run.hp[id] = 1; }); R.save();             // Hoguera: cura todo y abre el menú de campamento
-    R.campMenu();
+    if (n.type === 'shop') { TT.ShopUI.open(null); return 'Carro del herrero: compra y mejora armas y armaduras.'; }                   // = herrería del pueblo
+    if (n.type === 'inn') { TT.TavernUI.open(null, { inn: true }); return 'Cabaña: elige compañero y compra consumibles.'; }       // = taberna del pueblo
+    R.party().forEach(function (id) { run.hp[id] = 1; }); R.save();             // Hoguera = la casa (niveles, habilidades, dones y equipo) + cura total
+    TT.HouseUI.open(null, { camp: true });
     return 'Descansáis en la hoguera: el grupo recupera toda la vida.';
   };
 

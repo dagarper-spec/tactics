@@ -1,22 +1,26 @@
 // Mapa de la run (tipo Slay the Spire): 8 pisos, 3 nodos por piso, caminos que se cruzan. Datos puros; se guarda en Run.cur().map.
-// Nodo: { id, floor, col, type, next: [ids] }. Piso 3 = hoguera (1 nodo), piso 8 = jefe (1 nodo). Tipos: battle elite rest chest shop camp boss.
+// Nodo: { id, floor, col, type, next: [ids] }. Piso 3 = hoguera (1 nodo), piso 8 = jefe (1 nodo). Tipos: battle elite shop(carro) inn(cabaña) camp(hoguera) boss (rest y chest ya no se generan; siguen soportados por partidas antiguas).
 window.TT = window.TT || {};
 (function () {
   var M = TT.RunMap = {};
   function rng(seed) { var s = seed >>> 0; return function () { s = (s + 0x6D2B79F5) >>> 0; var t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-  function pick(r, floor) {                       // tipo al azar según el piso (pisos 1-2 solo batallas)
-    if (floor <= 2) return 'battle';
-    var w = [['battle', 50], ['elite', floor >= 5 ? 14 : 6], ['rest', 14], ['chest', 14], ['shop', 10]], t = 0, i;
-    w.forEach(function (x) { t += x[1]; });
-    var v = r() * t; for (i = 0; i < w.length; i++) { v -= w[i][1]; if (v < 0) return w[i][0]; }
-    return 'battle';
+  // Nivel 1 (bosque), por pisos: 1-2 batallas · 3 hoguera · 4 carro / cabaña / batalla (en orden al azar) · 5 batalla o élite · 6 élite (guarda el puente) · 7 hoguera / carro / batalla · 8 jefe.
+  // Estaciones: camp = hoguera (como la casa + cura total), shop = carro (como la herrería), inn = cabaña (como la taberna). Los demás nodos no delatan qué son.
+  function shuffle(r, a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function types(r, f, n) {
+    if (f <= 2) return ['battle', 'battle', 'battle'].slice(0, n);
+    if (f === 4) return shuffle(r, ['shop', 'inn', 'battle']);
+    if (f === 7) return shuffle(r, ['camp', 'shop', 'battle']);
+    if (f === 5) return [r() < 0.5 ? 'elite' : 'battle'];
+    if (f === 6) return ['elite'];
+    return ['battle', 'elite', 'battle'].slice(0, n);
   }
   M.gen = function (seed) {
     var r = rng(seed), F = TT.Run.FLOORS, CAMP = TT.Run.CAMP, nodes = {}, rows = [], f, c;
     for (f = 1; f <= F; f++) {
-      var n = (f === F || f === CAMP || f === 5 || f === 6) ? 1 : 3, row = [];   // pisos de un solo nodo: hoguera, los dos del puente y el jefe
+      var n = (f === F || f === CAMP || f === 5 || f === 6) ? 1 : 3, row = [], ty = types(r, f, n);   // pisos de un solo nodo: hoguera, los dos del puente y el jefe
       
-      for (c = 0; c < n; c++) { var nd = { id: f + '.' + c, floor: f, col: n === 1 ? 1 : c, type: f === F ? 'boss' : f === CAMP ? 'camp' : pick(r, f), next: [] }; nodes[nd.id] = nd; row.push(nd); }
+      for (c = 0; c < n; c++) { var nd = { id: f + '.' + c, floor: f, col: n === 1 ? 1 : c, type: f === F ? 'boss' : f === CAMP ? 'camp' : ty[c], next: [] }; nodes[nd.id] = nd; row.push(nd); }
       rows.push(row);
     }
     for (f = 0; f < F - 1; f++) {                  // enlaces entre pisos contiguos: cada nodo sale a 1-2 vecinos y cada nodo del piso siguiente recibe al menos 1

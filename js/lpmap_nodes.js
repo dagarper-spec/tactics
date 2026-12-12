@@ -20,6 +20,13 @@ window.TT = window.TT || {};
       [-0.5, 0, 0.5].forEach(function (x, k) { var ar = cyl(p, 0.42, 0.42, 0.04, 8, 0x9a7a4a, x, 0.9 + (k === 1 ? 0.06 : 0), 0); ar.rotation.z = Math.PI / 2; ar.scale.set(1, 1, 1); });   // arcos del toldo
       box(p, 1.16, 0.04, 0.9, 0x8a6a3e, 0, 1.2, 0).rotation.z = 0; box(p, 1.1, 0.04, 0.9, 0x7a5c34, 0, 1.16, 0);
       ico(p, 0.2, 0xb89a6a, 0.35, 0.58, 0.05, 1, 1.2, 1); ico(p, 0.18, 0xa8895a, -0.1, 0.56, -0.1, 1, 1.1, 1); cyl(p, 0.17, 0.19, 0.34, 7, 0x6b4a2a, 0.85, 0.17, 0.5); box(p, 0.34, 0.34, 0.34, 0x8a6a3e, 0.75, 0.17, -0.55).rotation.y = 0.4;
+    } else if (type === 'inn') {                                                                      // cabaña de troncos con tejado a dos aguas, puerta, ventana encendida y chimenea
+      box(g, 1.7, 0.05, 1.5, dirt, 0, 0.025, 0).rotation.y = 0.12;
+      for (i = 0; i < 5; i++) { cyl(p, 0.1, 0.1, 1.2, 6, i % 2 ? 0x7a5232 : 0x6b4a2a, 0, 0.1 + i * 0.17, 0.4).rotation.z = Math.PI / 2; cyl(p, 0.1, 0.1, 1.2, 6, i % 2 ? 0x7a5232 : 0x6b4a2a, 0, 0.1 + i * 0.17, -0.4).rotation.z = Math.PI / 2; }   // paredes de troncos
+      [-1, 1].forEach(function (s) { box(p, 0.18, 0.9, 0.9, 0x6b4a2a, s * 0.55, 0.47, 0); });
+      var rf = box(p, 1.5, 0.06, 0.7, 0x8a6a3a, 0, 1.18, 0.34); rf.rotation.x = -0.6; rf = box(p, 1.5, 0.06, 0.7, 0x7a5c34, 0, 1.18, -0.34); rf.rotation.x = 0.6;   // tejado de paja
+      box(p, 1.3, 0.5, 0.06, 0x6b4a2a, 0, 1.0, 0.62).rotation.z = 0; box(p, 0.3, 0.55, 0.05, 0x3a2418, 0, 0.3, 0.62); box(p, 0.2, 0.2, 0.05, 0xffd070, 0.4, 0.55, 0.62).material = K.mat(0xffd070, 0xffa830);
+      box(p, 0.2, 0.55, 0.2, 0x8a8d99, -0.45, 1.45, -0.2); box(p, 0.35, 0.05, 0.3, 0x6b4a2a, 0, 0.05, 0.85);
     } else if (type === 'camp') {                                                                     // fuego en el centro rodeado de piedras
       box(g, 1.5, 0.05, 1.3, dirt, 0, 0.025, 0).rotation.y = 0.12;
       for (i = 0; i < 9; i++) ico(p, 0.11, i % 2 ? 0x7a7d89 : 0x8a8d99, Math.cos(i * 0.7) * 0.42, 0.06, Math.sin(i * 0.7) * 0.42, 1, 0.8, 1);

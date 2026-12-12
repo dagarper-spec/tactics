@@ -41,6 +41,7 @@ window.TT = window.TT || {};
   // Elegir compañero antes de salir: empieza la run o, si aún no se ha salido, cambia al compañero.
   R.canPick = function () { var r = R.cur(); return !r || (r.floor === 0 && !r.node); };
   R.begin = function (id) { var r = R.cur(); if (!r) return R.start(id); if (r.floor === 0 && !r.node) { r.party[1] = id; TT.Save.data.meta.seen[id] = true; R.save(); } return r; };
+  R.swapMate = function (id) { var r = R.cur(); if (!r || r.party.indexOf(id) >= 0) return false; r.party[1] = id; TT.Save.data.meta.seen[id] = true; R.save(); return true; };   // cabaña: cambia al compañero (el que sale conserva su vida)
   R.unequip = function (hero, slot) { var h = TT.Party.get(hero); if (!h.equip[slot]) return false; inv().bag.push(h.equip[slot]); h.equip[slot] = null; TT.Party.commit(); return true; };
   // Mejora +1..+3 de un objeto (en la mochila o equipado) pagando oro de la run.
   // Precio final tras descuentos de reliquias.

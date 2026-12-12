@@ -3,7 +3,7 @@ window.TT = window.TT || {};
 (function () {
   var S = null, LM = TT.LPMap, K = TT.LPHub.kit;
   function $(id) { return document.getElementById(id); }
-  var NAME = { battle: 'Batalla', elite: 'Élite', rest: 'Descanso', chest: 'Cofre', shop: 'Mercader', camp: 'Hoguera y tienda', boss: 'Jefe' };
+  var NAME = { shop: 'Carro del herrero', inn: 'Cabaña', camp: 'Hoguera', boss: 'Jefe' };
 
   TT.Scenes.add('map3d', {
     three: true,
@@ -15,7 +15,7 @@ window.TT = window.TT || {};
       var R = TT.R, A = TT.Audio, C = TT.Cam, F = run.map.floors, m = run.map, time = 0, busy = false, move = null, oldPan = C.pan, oldFov = C.camera.fov;
       var scene = R.makeScene(); R.use(scene); scene.fog.near = 60; scene.fog.far = 140;
       var sun = scene.userData.sun; if (sun.castShadow) { var sc = sun.shadow.camera; sc.left = sc.bottom = -12; sc.right = sc.top = 12; sc.far = 50; sc.updateProjectionMatrix(); }
-      var wg = LM.world(scene, F), decoFl = (wg.userData.deco && wg.userData.deco.userData.flames) || [];
+      var wg = LM.world(scene, F), decoFl = (wg.userData.deco && wg.userData.deco.userData.flames) || [], flow = (wg.userData.deco && wg.userData.deco.userData.flow) || [], water = wg.userData.water;
       var dyn = new THREE.Group(); scene.add(dyn);
       var token = new THREE.Group(), people = []; scene.add(token);
       // El grupo viaja junto: hasta 4 héroes en fila.
@@ -61,7 +61,7 @@ window.TT = window.TT || {};
           if (isAv) {
             picks.push(pk);
             for (var mi = 0; mi < 4; mi++) { var mo = K.put(pr.g, K.geo('mote', function () { return new THREE.IcosahedronGeometry(0.045, 0); }), 0xffe08a, 0, 1, 0, 0xffc040); mo.castShadow = false; motes.push({ m: mo, ph: mi * 1.57 + n.floor, r: (big ? 1.5 : 0.85) + (mi % 2) * 0.25 }); }   // luciérnagas: marca discreta de «disponible»
-            if (n.type === 'camp' || n.type === 'shop' || n.type === 'boss') { var e = document.createElement('div'); e.textContent = NAME[n.type]; lbl.appendChild(e); labels.push({ e: e, x: q.x, z: q.z, h: n.type === 'boss' ? 3.3 : 1.7 }); }   // los demás nodos no revelan lo que son
+            if (NAME[n.type]) { var e = document.createElement('div'); e.textContent = NAME[n.type]; lbl.appendChild(e); labels.push({ e: e, x: q.x, z: q.z, h: n.type === 'boss' ? 3.3 : 1.7 }); }   // los demás nodos no revelan lo que son
           }
         }
         $('m3Msg').textContent = note || (run.node ? 'Piso ' + run.floor + ' de ' + F : 'Elige tu primer camino');
@@ -93,6 +93,8 @@ window.TT = window.TT || {};
         } else people.forEach(function (c, i) { c.P.legL.rotation.x = c.P.legR.rotation.x = 0; c.P.body.position.y = 0.34 + Math.sin(time * 2.4 + i) * 0.012; });
         sun.target.position.set(C.target.x, 0, C.target.z); sun.position.set(C.target.x + 6, 11, C.target.z + 9);
         motes.forEach(function (o) { var a = time * 0.8 + o.ph; o.m.position.set(Math.cos(a) * o.r, 0.7 + 0.35 * Math.sin(time * 1.6 + o.ph * 2), Math.sin(a) * o.r); });
+        flow.forEach(function (o, i) { o.m.position.x = ((o.x0 + time * o.sp) % 26) - 13; o.m.scale.z = 0.8 + 0.4 * Math.sin(time * 2 + i); });   // el río corre
+        if (water && water.material) water.material.emissiveIntensity = 0.8 + 0.25 * Math.sin(time * 1.3);
         decoFl.forEach(function (f, i) { var kk = 1 + 0.2 * Math.sin(time * 12 + i * 2) + 0.08 * Math.sin(time * 27 + i); f.scale.set(kk, 1.1 - (kk - 1) * 1.2, kk); });
         flames.forEach(function (f, i) { var kk = 1 + 0.18 * Math.sin(time * 13 + i) + 0.08 * Math.sin(time * 29 + i); f.scale.set(kk, 1.1 - (kk - 1) * 1.2, kk); });
         C.update(raw);

@@ -316,3 +316,13 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - Según la captura del usuario (cruces rojas): los pisos 5 y 6 (los dos junto al puente) tienen 1 nodo central cada uno (`runmap.js`; el mapa pasa de 20 a 16 nodos; `map_test` y `map3d_test` actualizados).
 - Se quitan los caminos de tierra (`K.seg`); queda solo el ensanche de cada nodo, el desembarco del puente y piedras sueltas (`LM.slabs`) que insinúan la ruta. Las luciérnagas marcan los nodos disponibles.
 - Bosque: holgura mínima alrededor de las líneas de ruta (0,45) y de los nodos (1,25); el pie del mapa solo reserva el camino de salida y las dos casas. ~3600 piezas duras + ~2650 blandas (prueba en seco): vigilar FPS.
+
+## v1207c — Estaciones del nivel 1 (bosque): hoguera, carro y cabaña; río que corre
+- **Cofre y descanso eliminados** de la generación (`runmap.js`; `runnodes.js` los sigue entendiendo por partidas antiguas). Tipos: `battle`, `elite`, `camp`, `shop`, `inn`, `boss`.
+- **Estaciones** (se ven por su maqueta y rótulo; batallas/élites siguen sin delatarse):
+  - `camp` HOGUERA = la casa del pueblo (`HouseUI.open(null, {camp:true})`: niveles, habilidades, dones y equipo) + cura total del grupo.
+  - `shop` CARRO (medieval, madera/pardo) = herrería (`ShopUI.open(null)`: comprar y mejorar armas/armaduras; ya sin consumibles).
+  - `inn` CABAÑA (nueva maqueta de troncos con tejado de paja y ventana encendida) = taberna (`TavernUI.open(null, {inn:true})`: cambiar de compañero con `Run.swapMate` y comprar consumibles).
+- **Orden del nivel 1** (`runmap.js` `types()`): pisos 1-2 batallas · 3 hoguera · 4 carro/cabaña/batalla (orden al azar) · 5 batalla o élite · 6 élite (puente) · 7 hoguera/carro/batalla · 8 jefe. Tests: `map_test.js` (estructura y tipos), `nodes_test.js` (hoguera/carro/cabaña/swapMate).
+- **Río animado**: 34 franjas de espuma que avanzan en x (se envuelven) y brillo del agua que late (`lpmap_decor.js` `userData.flow`, `lpmap.js` `userData.water`, animado en `scene_map3d.js`).
+- Sin ver en 3D: revisar cabaña y carro con captura; el aviso de mapa (`note`) usa los textos nuevos.
