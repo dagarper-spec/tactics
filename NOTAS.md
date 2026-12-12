@@ -339,3 +339,8 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - Todos los `?v=` de index.html unificados a `1207e` (algunos scripts habían quedado con versiones antiguas y podían servirse de la caché).
 - Nivel 1: quitado el castillo de fondo (solo el camino 2 lo conserva). Camino 2: sin río, puente, arco ni desembarcos; `LM.via` va recto y el bosque ocupa esa franja (`LM.level` = `run.level`).
 - Sin ver en 3D: revisar colisiones de capa con el escudo de Tom / carcaj de John, tamaño de hombreras y del halo, y el brillo del tramo 4.
+
+## v1207f — Cabaña: añadir héroes al grupo; hoguera solo con el grupo
+- Cabaña del mapa (`TavernUI.open(null, {inn:true})`): cada héroe que no viaja tiene «Añadir al grupo» (`Run.recruit`, máx. `Run.MAXGROUP` = 4); si está completo sale «Grupo completo». Quitado `Run.swapMate`. La taberna del pueblo sigue con «Elegir» (compañero único antes de salir).
+- Hoguera y botón Equipo del mapa (`HouseUI.open` con `camp` o `field` y run activa): las pestañas muestran solo los héroes del grupo (`Run.party()`); la casa del pueblo sigue mostrando los 4.
+- `?v=` de index.html a `1207f`.

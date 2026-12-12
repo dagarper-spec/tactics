@@ -15,8 +15,10 @@ window.TT = window.TT || {};
   }
 
   H.open = function (done, o) {
-    o = o || {}; var field = !!o.field, q = TT.Party.get(SEL), id = SEL, can = TT.Party.canLevel(id), max = q.level >= TT.MAXLV, need = TT.Party.need(q.level), st = TT.Party.stats(q), comp = companion();
-    var tabs = '<div class="hh-tabs">' + IDS.map(function (h) {
+    o = o || {}; var ids = (o.camp || o.field) && TT.Run.active() ? TT.Run.party() : IDS;       // en la hoguera / el campo solo salen los héroes del grupo
+    if (ids.indexOf(SEL) < 0) SEL = ids[0];
+    var field = !!o.field, q = TT.Party.get(SEL), id = SEL, can = TT.Party.canLevel(id), max = q.level >= TT.MAXLV, need = TT.Party.need(q.level), st = TT.Party.stats(q), comp = companion();
+    var tabs = '<div class="hh-tabs">' + ids.map(function (h) {
       var x = TT.Party.get(h), n = (x.sp || 0) + (x.pk || 0) + (TT.Party.canLevel(h) ? 1 : 0);
       return '<button class="hh-tab' + (h === id ? ' on' : '') + '" data-hr="' + h + '">' + K.pic(h, 44) + '<b>' + x.name + '</b><small>Nv ' + x.level + '</small>' + (n ? '<i class="hh-dot">' + n + '</i>' : '') + '</button>';
     }).join('') + '</div>';
