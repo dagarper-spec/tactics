@@ -301,3 +301,8 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - Los 3 caminos iniciales usan el mismo color de tierra que el resto.
 - Un solo puente (centro) sobre el río; `LM.via(a,b)` hace que los caminos que cruzan el río pasen por él (también en `lpmap_forest.js` para dejar libre el paso). Una sola torre de guardia.
 - Cache de scripts `?v=1206y` (los archivos nuevos del mapa estaban en `1206w`; ahora unificado).
+
+## v1206z — Mapa: sin colores de ruta, hoguera en el piso 3, más bosque
+- Caminos: un solo color de tierra siempre (quitado el naranja de «puedes ir» y el marrón oscuro de lo ya recorrido; las luciérnagas marcan los nodos disponibles).
+- Hoguera en el piso 3 (`TT.Run.CAMP = 3`, `map_test` actualizado).
+- Bosque más denso (2600 intentos, árboles también entre caminos con menos holgura) y más variado: pino, abeto, roble (algunos otoñales), abedul, chopo, sauce llorón y árbol seco. ~1500 piezas duras + ~2500 blandas (prueba en seco). Vigilar rendimiento en el móvil.

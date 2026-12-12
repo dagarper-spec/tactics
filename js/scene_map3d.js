@@ -51,8 +51,8 @@ window.TT = window.TT || {};
         K.seg(dyn, { x: 0, z: 3 }, { x: 0, z: 2.2 }, 0.7, dirt);
         for (id in m.nodes) {
           n = m.nodes[id]; var p = at(n);
-          if (n.floor === 1) K.seg(dyn, { x: 0, z: 3 }, p, 0.7, run.node ? 0x8a7450 : dirt);
-          n.next.forEach(function (nx) { var q = at(m.nodes[nx]), hot = run.node === id && av.indexOf(nx) >= 0, past = n.floor < run.floor, vv = LM.via(p, q); for (var vi = 0; vi < vv.length - 1; vi++) { K.seg(dyn, vv[vi], vv[vi + 1], hot ? 0.8 : 0.6, hot ? 0xc99a3e : past ? 0x8a7450 : dirt); if (LM.slabs) LM.slabs(dyn, vv[vi], vv[vi + 1], id.length * 7 + nx.length + vi); } });
+          if (n.floor === 1) K.seg(dyn, { x: 0, z: 3 }, p, 0.7, dirt);
+          n.next.forEach(function (nx) { var q = at(m.nodes[nx]), hot = run.node === id && av.indexOf(nx) >= 0, past = n.floor < run.floor, vv = LM.via(p, q); for (var vi = 0; vi < vv.length - 1; vi++) { K.seg(dyn, vv[vi], vv[vi + 1], 0.6, dirt); if (LM.slabs) LM.slabs(dyn, vv[vi], vv[vi + 1], id.length * 7 + nx.length + vi); } });
         }
         for (id in m.nodes) {
           n = m.nodes[id]; var q = at(n), isAv = av.indexOf(id) >= 0, past = n.floor < run.floor || (run.node && n.floor === run.floor && run.node !== id);

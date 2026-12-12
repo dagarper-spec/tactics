@@ -1,7 +1,7 @@
 // Estado de la run roguelike: oro, grupo, piso, mochila. Datos puros (se guardan en Save.data.run); el progreso permanente va en Save.data.meta. Sin vista.
 window.TT = window.TT || {};
 (function () {
-  var MAXGROUP = 4, SEED_PCT = 0.5, FLOORS = 8, CAMP = 4;
+  var MAXGROUP = 4, SEED_PCT = 0.5, FLOORS = 8, CAMP = 3;
   var R = TT.Run = { SEED_PCT: SEED_PCT, FLOORS: FLOORS, CAMP: CAMP, MAXGROUP: MAXGROUP };
 
   function D() { if (!TT.Save.data) TT.Save.fresh(); return TT.Save.data; }

@@ -7,7 +7,7 @@ window.TT = window.TT || {};
   function rnd(i) { var t = Math.sin(i * 91.7 + 3.1) * 43758.5453; return t - Math.floor(t); }
 
   LM.prop = function (type, state) {
-    var g = new THREE.Group(), o = { g: g }, past = state === 'past', big = type === 'boss', i, dirt = past ? 0x8a7450 : 0xc9a46a;
+    var g = new THREE.Group(), o = { g: g }, past = state === 'past', big = type === 'boss', i, dirt = 0xc9a46a;
     var p = new THREE.Group(); p.position.y = 0.05; g.add(p); o.p = p;
     // Batalla, élite, descanso y cofre se ven IGUAL: un pequeño ensanche del camino (el jugador no sabe qué le toca).
     if (type === 'battle' || type === 'elite' || type === 'rest' || type === 'chest') {

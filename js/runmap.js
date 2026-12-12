@@ -1,5 +1,5 @@
 // Mapa de la run (tipo Slay the Spire): 8 pisos, 3 nodos por piso, caminos que se cruzan. Datos puros; se guarda en Run.cur().map.
-// Nodo: { id, floor, col, type, next: [ids] }. Piso 4 = hoguera (1 nodo), piso 8 = jefe (1 nodo). Tipos: battle elite rest chest shop camp boss.
+// Nodo: { id, floor, col, type, next: [ids] }. Piso 3 = hoguera (1 nodo), piso 8 = jefe (1 nodo). Tipos: battle elite rest chest shop camp boss.
 window.TT = window.TT || {};
 (function () {
   var M = TT.RunMap = {};

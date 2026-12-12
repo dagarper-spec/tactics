@@ -26,6 +26,10 @@ window.TT = window.TT || {};
     function pine(x, z, s) { var gc = pick(PINE); trunk(x, z, s, 0.07, 0.6, 0x5a3e24); for (j = 0; j < 4; j++) hard.add(cone6, col(gc, 0.85 + j * 0.1), x, s * (0.55 + j * 0.42), z, (0.62 - j * 0.12) * s, 0.8 * s, (0.62 - j * 0.12) * s, 0, R() * 3, 0); }
     function oak(x, z, s) { var gc = pick(OAK); trunk(x, z, s, 0.09, 0.8, 0x6b4a2a); for (j = 0; j < 3; j++) hard.add(ico, col(gc, 0.88 + j * 0.08), x + (j - 1) * 0.22 * s, s * (1.0 + (j % 2) * 0.22), z + (j % 2 ? 0.12 : -0.1) * s, 0.55 * s, 0.45 * s, 0.55 * s, R() * 3, R() * 3, 0); }
     function birch(x, z, s) { var gc = pick(BIRCH); trunk(x, z, s, 0.05, 1.1, 0xe4e0d4); hard.add(cyl, col(0x3a3a3a, 1), x, 0.5 * s, z, 0.052 * s, 0.05 * s, 0.052 * s); for (j = 0; j < 2; j++) hard.add(ico, col(gc, 0.9 + j * 0.1), x, s * (1.15 + j * 0.3), z, (0.38 - j * 0.08) * s, 0.36 * s, (0.38 - j * 0.08) * s, R() * 3, R() * 3, 0); }
+    function fir(x, z, s) { var gc = pick(PINE); trunk(x, z, s, 0.06, 0.5, 0x4a3420); for (j = 0; j < 5; j++) hard.add(cone6, col(gc, 0.8 + j * 0.08), x, s * (0.45 + j * 0.34), z, (0.42 - j * 0.07) * s, 0.7 * s, (0.42 - j * 0.07) * s, 0, R() * 3, 0); }          // abeto estrecho
+    function poplar(x, z, s) { var gc = pick(BIRCH); trunk(x, z, s, 0.05, 0.6, 0x6b5a3a); for (j = 0; j < 3; j++) hard.add(ico, col(gc, 0.85 + j * 0.1), x, s * (0.9 + j * 0.45), z, 0.26 * s, 0.5 * s, 0.26 * s, 0, R() * 3, 0); }   // chopo alto
+    function willow(x, z, s) { trunk(x, z, s, 0.1, 0.7, 0x5a4a30); hard.add(ico, col(0x6a9a4a, 1), x, s * 0.95, z, 0.6 * s, 0.4 * s, 0.6 * s); for (j = 0; j < 6; j++) { var a = j * 1.05; hard.add(cone4, col(0x5a8a40, 0.9), x + Math.cos(a) * 0.5 * s, s * 0.6, z + Math.sin(a) * 0.5 * s, 0.1 * s, 0.7 * s, 0.1 * s, Math.PI, 0, 0); } }   // sauce llorón
+    function dead(x, z, s) { trunk(x, z, s, 0.06, 1.0, 0x5a4a3a); [-1, 1].forEach(function (d) { hard.add(cyl, col(0x5a4a3a, 1), x + d * 0.14 * s, s * 0.75, z, 0.025 * s, 0.4 * s, 0.025 * s, 0, 0, d * 0.7); }); }   // árbol seco
     function bush(x, z, s) { var gc = pick(GRASS); for (j = 0; j < 3; j++) soft.add(ico, col(gc, 0.8 + j * 0.1), x + (j - 1) * 0.16 * s, 0.1 * s + (j % 2) * 0.04, z + (j % 2) * 0.1 * s, 0.2 * s, 0.14 * s, 0.18 * s, 0, R() * 3, 0); if (R() < 0.3) soft.add(ico, col(pick(FLOWER), 1), x, 0.22 * s, z + 0.1, 0.04, 0.04, 0.04); }
     function fern(x, z, s) { for (j = 0; j < 5; j++) { var a = j * 1.26; soft.add(cone4, col(0x3f8a3a, 0.9 + (j % 2) * 0.15), x + Math.cos(a) * 0.07 * s, 0.07 * s, z + Math.sin(a) * 0.07 * s, 0.035 * s, 0.22 * s, 0.035 * s, Math.sin(a) * 0.9, 0, -Math.cos(a) * 0.9); } }
     function rock(x, z, s) { var n = 1 + Math.floor(R() * 3); for (j = 0; j < n; j++) hard.add(ico, col(pick(STONE), 0.9 + R() * 0.2), x + j * 0.22 * s, 0.1 * s, z + (j % 2) * 0.15 * s, (0.26 - j * 0.05) * s, (0.17 - j * 0.03) * s, (0.22 - j * 0.04) * s, R() * 3, R() * 3, R() * 3); }
@@ -37,19 +41,17 @@ window.TT = window.TT || {};
     var placed = [];
     function room(x, z, r) { for (var k = 0; k < placed.length; k++) if (Math.hypot(x - placed[k][0], z - placed[k][1]) < r + placed[k][2]) return false; placed.push([x, z, r]); return true; }
     // Árboles y maleza a los lados (|x| > 3.8) y entre los caminos (solo cosas bajas o árboles jóvenes, lejos de caminos y nodos).
-    for (i = 0; i < 1500; i++) {
+    for (i = 0; i < 2600; i++) {
       var x = (R() - 0.5) * 25, z = z0 - 0.2 - R() * (L - 0.4), edge = Math.abs(x) > 3.8, r = R(), s;
       if (reserved(x, z)) continue;
       if (edge) {
-        if (r < 0.32) { s = 0.9 + R() * 0.9; if (room(x, z, 0.45 * s)) pine(x, z, s); }
-        else if (r < 0.5) { s = 0.9 + R() * 0.7; if (room(x, z, 0.5 * s)) oak(x, z, s); }
-        else if (r < 0.58) { s = 0.9 + R() * 0.6; if (room(x, z, 0.35 * s)) birch(x, z, s); }
-        else if (r < 0.7) bush(x, z, 0.8 + R() * 0.8); else if (r < 0.8) fern(x, z, 1 + R()); else if (r < 0.85) rock(x, z, 0.8 + R() * 0.8);
-        else if (r < 0.88) log(x, z, 0.8 + R() * 0.6, R() * 3); else if (r < 0.9) stump(x, z, 0.8 + R() * 0.6); else if (r < 0.94) mush(x, z); else flower(x, z);
-      } else if (free(x, z, 1.15, 1.7)) {
-        if (r < 0.08) { s = 0.5 + R() * 0.3; if (room(x, z, 0.4 * s)) (R() < 0.5 ? pine : birch)(x, z, s); }
-        else if (r < 0.3) bush(x, z, 0.7 + R() * 0.5); else if (r < 0.5) fern(x, z, 0.9 + R() * 0.6); else if (r < 0.58) rock(x, z, 0.5 + R() * 0.5);
-        else if (r < 0.63) log(x, z, 0.6 + R() * 0.4, R() * 3); else if (r < 0.66) stump(x, z, 0.7); else if (r < 0.74) mush(x, z); else flower(x, z);
+        if (r < 0.7) { s = 0.9 + R() * 0.9; if (room(x, z, 0.38 * s)) pick([pine, pine, oak, oak, birch, fir, fir, poplar, willow, dead, oak])(x, z, s); }
+        else if (r < 0.78) bush(x, z, 0.8 + R() * 0.8); else if (r < 0.85) fern(x, z, 1 + R()); else if (r < 0.9) rock(x, z, 0.8 + R() * 0.8);
+        else if (r < 0.93) log(x, z, 0.8 + R() * 0.6, R() * 3); else if (r < 0.95) stump(x, z, 0.8 + R() * 0.6); else if (r < 0.98) mush(x, z); else flower(x, z);
+      } else if (free(x, z, 0.85, 1.25)) {
+        if (r < 0.4) { s = 0.6 + R() * 0.6; if (room(x, z, 0.35 * s)) pick([pine, oak, birch, fir, poplar])(x, z, s); }
+        else if (r < 0.55) bush(x, z, 0.7 + R() * 0.5); else if (r < 0.7) fern(x, z, 0.9 + R() * 0.6); else if (r < 0.77) rock(x, z, 0.5 + R() * 0.5);
+        else if (r < 0.81) log(x, z, 0.6 + R() * 0.4, R() * 3); else if (r < 0.84) stump(x, z, 0.7); else if (r < 0.9) mush(x, z); else flower(x, z);
       }
     }
     for (i = 0; i < 700; i++) { var tx = (R() - 0.5) * 25, tz = z0 - R() * L; if ((Math.abs(tx) > 3.8 ? !reserved(tx, tz) : free(tx, tz, 0.8, 1.1))) (R() < 0.12 ? flower : tuft)(tx, tz); }   // hierba y flores
