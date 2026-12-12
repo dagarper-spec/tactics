@@ -288,3 +288,9 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 
 ## v1206w — Martha más guerrera
 - `lpm_martha.js`: sin toca, diadema, soles ni dorados; colores apagados (jubón grisáceo, tabardo liso, peto y hombreras de acero, cuero). Pelo canoso con casquete que cubre la frente + melena y trenza. Bastón de madera con garra de acero; el orbe sigue brillando según el hechizo. Sin ver en 3D.
+
+## v1206x — Martha con la cabeza del pueblo + mapa de la run en bosque
+- `lpm_martha.js`: la cabeza es la de Martha del pueblo (`CFG_AMIGA.head`: pelo rubio, pañuelo rojo, coletas); piel/pelo/acc iguales.
+- Mapa de la run (`scene_map3d`): sin la chapa gris ni el aro dorado. `js/lpmap_nodes.js` (`LM.prop`): cada nodo es una escena en un claro de tierra con matas y piedras (batalla = barricada rota con espadas y estandarte; élite = empalizada con cráneo, huesos y antorchas; descanso = tienda y troncos; cofre = entre rocas y arbusto; mercader = carreta con toldo; hoguera = fogata + puesto; jefe = fortaleza). Disponible = 4 luciérnagas doradas que orbitan + rótulo; ya pasado = claro musgoso.
+- `js/lpmap_forest.js` (`LM.forest`): bosque horneado en 2 mallas (`TT.LPDetail.Bake`, expuesto): pinos, robles (algunos otoñales), abedules, arbustos, helechos, troncos, tocones, rocas, setas, flores y hierba. Deja libres caminos y claros (posiciones deterministas), el río, la aldea, los campamentos de `lpmap_decor.js` y el castillo. Losa de suelo ensanchada a 26, montañas más lejos y `LPDetail.ring` alrededor. Se quitaron los pinos/rocas/matas sueltos de `lpmap.js` y `lpmap_decor.js`.
+- Prueba en seco del bosque con Bake falso: ~860 piezas duras + ~2200 blandas (unos 60-90k vértices). SIN VER en 3D: pedir captura (densidad, rendimiento, claridad de los nodos, brillo de las luciérnagas).

@@ -6,18 +6,23 @@ TT.LPModels = TT.LPModels || {};
 (function () {
 let T, V;
 const CFG_MARTHA_B={
- col:{skin:0xdcb08a,hair:0xb8b4ac,shirt:0x8a8470,cuff:0x6a6a70,top:0x8e8878,bot:0x7a7462,sock:0x6a6050,boot:0x4a3624,bootC:0x6a5038,belt:0x5a4028,gold:0x6a6a72,acc:0x6a6a72,dark:0x1d1510,lip:0xa8605a},
+ col:{skin:0xf0c8a4,hair:0xd2a24c,shirt:0x8a8470,cuff:0x6a6a70,top:0x8e8878,bot:0x7a7462,sock:0x6a6050,boot:0x4a3624,bootC:0x6a5038,belt:0x5a4028,gold:0x6a6a72,acc:0xb23a2e,dark:0x1d1510,lip:0xa8605a},
  kw:1.08,lw:1,aw:1,sc:.98,hipX:.085,
  skirt:[.17,.3,.74,.6],
  poseL:[[.235,1.36,0],[.34,1.1,.04],[.34,.87,.08]],
  poseR:[[-.235,1.36,0],[-.34,1.1,.04],[-.34,.86,.09]],
- head({add,mats,p}){
-  const h=mats.hair;
-  add(new T.SphereGeometry(.14,7,5,0,Math.PI*2,0,Math.PI*.46),h,0,1.645,-.005,p,k=>{k.rotation.x=.08;k.scale.z=1.03;});                                        // pelo canoso: casquete que cubre la frente (sin toca ni capucha)
-  add(new T.SphereGeometry(.142,7,5,Math.PI,Math.PI,0,Math.PI*.64),h,0,1.6,-.01,p,k=>k.scale.set(1.02,1.05,1.02));                                           // melena por detrás
-  [-1,1].forEach(s=>add(new T.BoxGeometry(.03,.09,.06),h,s*.118,1.6,.02,p,k=>k.rotation.z=s*.1));                                                            // mechones junto a las sienes
-  add(new T.IcosahedronGeometry(.045,0),h,.115,1.5,-.05,p,k=>k.scale.set(1,1.8,1));                                                                          // trenza corta al hombro
- },
+ head({add,limb,mats,p}){
+  const h=mats.hair,acc=mats.acc;
+  add(new T.SphereGeometry(.137,7,5,0,Math.PI*2,0,Math.PI*.56),h,0,1.625,-.015,p,k=>{k.rotation.x=-.62;k.scale.y=1.08;});
+  for(let i=0;i<7;i++){const a=-1.3+i*.43;
+   add(new T.ConeGeometry(.032,.08,4),h,Math.sin(a)*.1,1.69+Math.cos(a)*.015,Math.cos(a)*.085,p,k=>k.rotation.set(Math.cos(a)*.7,0,-Math.sin(a)*.7));}
+  add(new T.ConeGeometry(.04,.09,4),h,.06,1.705,.1,p,k=>k.rotation.x=1.9);
+  add(new T.ConeGeometry(.035,.08,4),h,-.05,1.71,.1,p,k=>k.rotation.x=1.7);
+  [-1,1].forEach(s=>add(new T.ConeGeometry(.04,.14,4),h,s*.118,1.56,.02,p,k=>{k.rotation.x=Math.PI;k.rotation.z=-s*.08;}));
+  add(new T.CylinderGeometry(.139,.143,.03,8,1,true),acc,0,1.7,-.01,p,k=>k.rotation.x=-.25);   // pañuelo
+  add(new T.BoxGeometry(.05,.04,.03),acc,.07,1.68,-.14,p,k=>k.rotation.z=.5);
+  [-1,1].forEach(s=>{limb([s*.105,1.585,-.1],[s*.15,1.42,-.12],.045,.02,h,5,p);add(new T.IcosahedronGeometry(.035,0),acc,s*.105,1.585,-.095,p);});   // coletas
+ },   // misma cabeza que Martha del pueblo (lpm_amigos.js)
  body(c){const {add,limb,grp,M,rig,mats}=c,ac=M('acero',0x8a9098),cu=M('cuero',0x5a4028),tab=M('tabardo',0x9c9684),E=(m,col,i=1)=>{m.emissive=new T.Color(col);m.emissiveIntensity=i;return m;};
   add(new T.CylinderGeometry(.226,.185,.46,1,1,true,-.35,.7),mats.top,0,1.115,0,undefined,k=>k.scale.z=.72);add(new T.CylinderGeometry(.185,.215,.07,1,1,true,-.35,.7),mats.top,0,1.395,0,undefined,k=>k.scale.z=.72);   // jubón cerrado
   add(new T.BoxGeometry(.24,.28,.03),ac,0,1.18,.155,undefined,k=>k.rotation.x=.05);add(new T.BoxGeometry(.25,.025,.035),cu,0,1.32,.158,undefined,k=>k.rotation.x=.05);add(new T.BoxGeometry(.25,.025,.035),cu,0,1.04,.152);   // peto de acero con correas de cuero

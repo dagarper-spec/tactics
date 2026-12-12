@@ -41,11 +41,11 @@ window.TT = window.TT || {};
       var hud = document.createElement('div'); hud.id = 'm3'; hud.innerHTML = '<div id="m3Msg"></div><div id="m3Sub"></div>'; document.body.appendChild(hud);
       var lbl = document.createElement('div'); lbl.id = 'hubLbl'; document.body.appendChild(lbl);
       $('title').textContent = 'El camino'; TT.HUD.buttons([]); A.list = false; A.playMusic('music_town', true);
-      var labels = [], rings = [], flames = [], bobs = [], v = new THREE.Vector3(), picks = [];
+      var labels = [], motes = [], flames = [], v = new THREE.Vector3(), picks = [];
 
       // Reconstruye caminos y maquetas según el estado actual de la run.
       function refresh() {
-        run = TT.Run.cur(); dyn.children.slice().forEach(function (c) { dyn.remove(c); }); lbl.innerHTML = ''; labels = []; rings = []; flames = []; bobs = []; picks = [];
+        run = TT.Run.cur(); dyn.children.slice().forEach(function (c) { dyn.remove(c); }); lbl.innerHTML = ''; labels = []; motes = []; flames = []; picks = [];
         var av = TT.RunMap.avail(run).map(function (n) { return n.id; }), id, n, dirt = 0xc9a46a;
         function at(n) { return LM.pos(n); }
         K.seg(dyn, { x: 0, z: 3 }, { x: 0, z: 2.2 }, 0.7, dirt);
@@ -56,12 +56,12 @@ window.TT = window.TT || {};
         }
         for (id in m.nodes) {
           n = m.nodes[id]; var q = at(n), isAv = av.indexOf(id) >= 0, past = n.floor < run.floor || (run.node && n.floor === run.floor && run.node !== id);
-          var pr = LM.prop(n.type, isAv ? 'av' : past ? 'past' : ''); pr.g.position.set(q.x, 0, q.z); if (past) pr.p.scale.setScalar(0.85); dyn.add(pr.g);
+          var big = n.type === 'boss', pr = LM.prop(n.type, isAv ? 'av' : past ? 'past' : ''); pr.g.position.set(q.x, 0, q.z); if (past) pr.p.scale.setScalar(0.85); dyn.add(pr.g);
           if (pr.flame) flames.push(pr.flame);
           var pk = new THREE.Mesh(new THREE.BoxGeometry(1.8, 1.6, 1.8), new THREE.MeshBasicMaterial({ visible: false })); pk.position.set(q.x, 0.8, q.z); pk.userData.node = id; dyn.add(pk);
           if (isAv) {
-            picks.push(pk); bobs.push(pr.p);
-            var rg = K.put(pr.g, K.geo('rg', function () { return new THREE.TorusGeometry(0.95, 0.07, 4, 20); }), 0xe8bd5a, 0, 0.2, 0, 0x6a4a10); rg.rotation.x = Math.PI / 2; rg.castShadow = false; rings.push(rg);
+            picks.push(pk);
+            for (var mi = 0; mi < 4; mi++) { var mo = K.put(pr.g, K.geo('mote', function () { return new THREE.IcosahedronGeometry(0.045, 0); }), 0xffe08a, 0, 1, 0, 0xffc040); mo.castShadow = false; motes.push({ m: mo, ph: mi * 1.57 + n.floor, r: (big ? 1.5 : 0.85) + (mi % 2) * 0.25 }); }   // luciérnagas: marca discreta de «disponible»
             var e = document.createElement('div'); e.textContent = NAME[n.type]; lbl.appendChild(e); labels.push({ e: e, x: q.x, z: q.z, h: n.type === 'boss' ? 3.3 : 1.7 });
           }
         }
@@ -93,8 +93,7 @@ window.TT = window.TT || {};
           if (move.t >= 1) { var n = move.n; move = null; token.position.y = 0.14; note = TT.Run.onNode(n); if (note === null) { note = ''; return; } busy = false; refresh(); }
         } else people.forEach(function (c, i) { c.P.legL.rotation.x = c.P.legR.rotation.x = 0; c.P.body.position.y = 0.34 + Math.sin(time * 2.4 + i) * 0.012; });
         sun.target.position.set(C.target.x, 0, C.target.z); sun.position.set(C.target.x + 6, 11, C.target.z + 9);
-        rings.forEach(function (r, i) { var k = 1 + 0.08 * Math.sin(time * 5 + i); r.scale.set(k, k, 1); });
-        bobs.forEach(function (b, i) { b.position.y = 0.14 + 0.08 * (1 + Math.sin(time * 3 + i * 2)); });
+        motes.forEach(function (o) { var a = time * 0.8 + o.ph; o.m.position.set(Math.cos(a) * o.r, 0.7 + 0.35 * Math.sin(time * 1.6 + o.ph * 2), Math.sin(a) * o.r); });
         decoFl.forEach(function (f, i) { var kk = 1 + 0.2 * Math.sin(time * 12 + i * 2) + 0.08 * Math.sin(time * 27 + i); f.scale.set(kk, 1.1 - (kk - 1) * 1.2, kk); });
         flames.forEach(function (f, i) { var kk = 1 + 0.18 * Math.sin(time * 13 + i) + 0.08 * Math.sin(time * 29 + i); f.scale.set(kk, 1.1 - (kk - 1) * 1.2, kk); });
         C.update(raw);

@@ -23,10 +23,6 @@ window.TT = window.TT || {};
 
   LM.decor = function (scene, F) {
     var g = new THREE.Group(), fl = [], z0 = 5.6, z1 = LM.zEnd(F), L = z0 - z1, zr = -4.5 * Z, i, n;
-    for (i = 0; i < 70; i++) {                                                   // bosque denso en los laterales
-      var sd = i % 2 ? 1 : -1, x = sd * (3.9 + rnd(i) * 1.9), z = z0 - 1 - rnd(i + 50) * (L - 2); if (Math.abs(z - zr) < 1.8 || z > 2.2 && Math.abs(x) < 4.6) continue; pine(g, x, z, 0.9 + rnd(i + 9) * 0.8, i);
-    }
-    for (i = 0; i < 16; i++) { var s2 = i % 2 ? 1 : -1, zz = z0 - 2 - i * (L - 4) / 16; if (Math.abs(zz - zr) < 2) continue; rock(g, s2 * (4.0 + rnd(i + 5) * 1.2), zz, 0.6 + rnd(i + 8) * 0.7, i); }
     var camps = Math.floor((L - 8) / 5);                                         // campamentos alternados cada ~5 unidades
     for (i = 0; i < camps; i++) {
       var cz = z0 - 5.2 - i * 5, cs = i % 2 ? 1 : -1, cx = cs * 4.5; if (Math.abs(cz - zr) < 2.6) continue; n = i % 4;
@@ -35,7 +31,6 @@ window.TT = window.TT || {};
       else if (n === 2) { ruin(g, cx, cz, cs, i * 7); }
       else { palisade(g, cx, cz, i * 3); }
     }
-    for (i = 0; i < 90; i++) { var gx = (rnd(i + 3) - 0.5) * 11, gz = z0 - rnd(i + 70) * L; if (Math.abs(gx) < 0.9 || Math.abs(gz - zr) < 1.3) continue; var gr = ico(g, 0.1, i % 5 ? 0x5fa13f : 0xe8c84a, gx, 0.06, gz, 1, 0.7, 1, i); soft(gr); }   // matas y flores
     [-XS, 0, XS].forEach(function (x) {                                          // torres de guardia junto a cada puente
       [-1, 1].forEach(function (s) { tower(g, x + s * 1.05, zr - 1.25, 0.34, 1.7, 0x8a4a32); box(g, 0.2, 0.5, 2.5, 0x8a8d99, x + s * 0.72, 0.32, zr); });
       box(g, 2.1, 0.2, 0.28, 0x6b4a2a, x, 1.4, zr - 1.25); [-0.4, 0.4].forEach(function (a) { var t = K.put(g, geo('tfl', function () { return new THREE.ConeGeometry(0.07, 0.22, 5); }), 0xffb23d, x + a, 1.15, zr - 1.1, 0xff8a1f); fl.push(t); });

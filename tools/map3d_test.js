@@ -12,7 +12,7 @@ var els = {}, el = id => els[id] || (els[id] = { id, style: {}, textContent: '',
 global.document = { getElementById: el, createElement: () => ({ style: {}, appendChild() {}, parentNode: null }), body: { appendChild(c) { c.parentNode = { removeChild() {} }; } } };
 global.window.innerWidth = 400; global.window.innerHeight = 800;
 require('./three_extra.js')(THREE);
-['palette', 'mapdata', 'balance', 'skills', 'party', 'perks', 'relics', 'save', 'encounters', 'units', 'lpchar', 'lpprops', 'lphub', 'items', 'run', 'runmap', 'runnodes', 'scenes', 'lpmap', 'lpmap_decor', 'scene_map3d'].forEach(f => { try { require('../js/' + f + '.js'); } catch (e) { console.log('carga', f, e.message); throw e; } });
+['palette', 'mapdata', 'balance', 'skills', 'party', 'perks', 'relics', 'save', 'encounters', 'units', 'lpchar', 'lpprops', 'lphub', 'items', 'run', 'runmap', 'runnodes', 'scenes', 'lpmap', 'lpmap_decor', 'lpmap_forest', 'lpmap_nodes', 'scene_map3d'].forEach(f => { try { require('../js/' + f + '.js'); } catch (e) { console.log('carga', f, e.message); throw e; } });
 var a = require('assert'), tap = null, goes = [];
 TT.Sprites = { shadow() { return { dispose() {} }; } }; TT.Audio = { play() {}, playMusic() {}, playThen() {} }; TT.HUD = { text() {}, buttons() {} };
 TT.Cam = { camera: { fov: 30, aspect: 0.5, updateProjectionMatrix() {} }, goal: new V(), target: new V(), bind(e, f) { tap = f; }, update() {}, pan() {}, minDist: 8, maxDist: 26 };

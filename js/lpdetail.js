@@ -85,5 +85,6 @@ window.TT = window.TT || {};
       if (!hardIn) group.add(hard.mesh(true));
     }
   };
+  TT.LPDetail.Bake = Bake; TT.LPDetail.col = col; TT.LPDetail.rng = rng; TT.LPDetail.geo = geo;   // para el bosque del mapa de la run (lpmap_forest.js)
 })();
 // FIN DE ARCHIVO
