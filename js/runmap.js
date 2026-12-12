@@ -14,7 +14,8 @@ window.TT = window.TT || {};
   M.gen = function (seed) {
     var r = rng(seed), F = TT.Run.FLOORS, CAMP = TT.Run.CAMP, nodes = {}, rows = [], f, c;
     for (f = 1; f <= F; f++) {
-      var n = (f === F || f === CAMP) ? 1 : 3, row = [];
+      var n = (f === F || f === CAMP || f === 5 || f === 6) ? 1 : 3, row = [];   // pisos de un solo nodo: hoguera, los dos del puente y el jefe
+      
       for (c = 0; c < n; c++) { var nd = { id: f + '.' + c, floor: f, col: n === 1 ? 1 : c, type: f === F ? 'boss' : f === CAMP ? 'camp' : pick(r, f), next: [] }; nodes[nd.id] = nd; row.push(nd); }
       rows.push(row);
     }

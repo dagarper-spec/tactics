@@ -14,7 +14,7 @@ window.TT = window.TT || {};
     for (c = 0; c < 3; c++) segs.push([0, 3, (c - 1) * XS, 0]);
     for (f = 1; f <= F; f++) for (c = 0; c < 3; c++) { pts.push([(c - 1) * XS, -(f - 1) * Z]); if (f < F) for (c2 = 0; c2 < 3; c2++) if (Math.abs(c - c2) < 2) { var A = { x: (c - 1) * XS, z: -(f - 1) * Z }, B = { x: (c2 - 1) * XS, z: -f * Z }, V = LM.via(A, B); for (j = 0; j < V.length - 1; j++) segs.push([V[j].x, V[j].z, V[j + 1].x, V[j + 1].z]); } }
     var camps = []; for (i = 0; i < Math.floor((L - 8) / 5); i++) camps.push([(i % 2 ? 1 : -1) * 4.5, z0 - 5.2 - i * 5]);   // campamentos de lpmap_decor.js
-    function reserved(x, z) { if (Math.abs(z - zr) < 1.7 || (z > 2.0 && Math.abs(x) < 5) || (z < z1 + 3.5 && Math.abs(x) < 4.6)) return true; for (var k = 0; k < camps.length; k++) if (Math.hypot(x - camps[k][0], z - camps[k][1]) < 1.9) return true; return false; }
+    function reserved(x, z) { if (Math.abs(z - zr) < 1.7 || (z > 2.0 && (Math.abs(x) < 1.2 || Math.hypot(Math.abs(x) - 3.1, z - 4.25) < 1.7)) || (z < z1 + 3.5 && Math.abs(x) < 4.6)) return true; for (var k = 0; k < camps.length; k++) if (Math.hypot(x - camps[k][0], z - camps[k][1]) < 1.9) return true; return false; }
     function free(x, z, rs, rn) {
       if (reserved(x, z)) return false;                       // río y aldea de salida
       for (var k = 0; k < segs.length; k++) if (dseg(x, z, segs[k]) < rs) return false;
@@ -49,13 +49,13 @@ window.TT = window.TT || {};
         if (r < 0.8) { s = 0.9 + R() * 0.9; if (room(x, z, 0.3 * s)) pick([pine, pine, oak, oak, birch, fir, fir, poplar, willow, dead, oak])(x, z, s); }
         else if (r < 0.86) bush(x, z, 0.8 + R() * 0.8); else if (r < 0.9) fern(x, z, 1 + R()); else if (r < 0.96) stones(x, z, 0.9 + R() * 0.8);
         else if (r < 0.975) log(x, z, 0.8 + R() * 0.6, R() * 3); else if (r < 0.985) stump(x, z, 0.8 + R() * 0.6); else mush(x, z);
-      } else if (free(x, z, 0.8, 1.2)) {
+      } else if (free(x, z, 0.45, 1.25)) {
         if (r < 0.5) { s = 0.6 + R() * 0.6; if (room(x, z, 0.28 * s)) pick([pine, oak, birch, fir, poplar, oak])(x, z, s); }
         else if (r < 0.6) bush(x, z, 0.7 + R() * 0.5); else if (r < 0.68) fern(x, z, 0.9 + R() * 0.6); else if (r < 0.78) stones(x, z, 0.6 + R() * 0.5); else if (r < 0.82) rock(x, z, 0.5 + R() * 0.5);
         else if (r < 0.85) log(x, z, 0.6 + R() * 0.4, R() * 3); else if (r < 0.88) stump(x, z, 0.7); else if (r < 0.93) mush(x, z); else flower(x, z);
       }
     }
-    for (i = 0; i < 450; i++) { var tx = (R() - 0.5) * 25, tz = z0 - R() * L; if ((Math.abs(tx) > 3.8 ? !reserved(tx, tz) : free(tx, tz, 0.8, 1.1))) (R() < 0.12 ? flower : tuft)(tx, tz); }   // hierba y flores
+    for (i = 0; i < 450; i++) { var tx = (R() - 0.5) * 25, tz = z0 - R() * L; if ((Math.abs(tx) > 3.8 ? !reserved(tx, tz) : free(tx, tz, 0.4, 1.0))) (R() < 0.12 ? flower : tuft)(tx, tz); }   // hierba y flores
     g.add(hard.mesh(true), soft.mesh(false));
   };
 })();

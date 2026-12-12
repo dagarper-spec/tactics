@@ -19,7 +19,7 @@ TT.Cam = { camera: { fov: 30, aspect: 0.5, updateProjectionMatrix() {} }, goal: 
 var sc = new Scene(); TT.R = { makeScene: () => sc, use() {} }; TT.VN = {}; TT.Menu = {}; TT.Cine = {};
 TT.Save.fresh(); TT.Party.load(); TT.Run.start('archer'); var run = TT.Run.cur(); run.map = TT.RunMap.gen(5);
 var def = TT.Scenes.defs.map3d, upd = def.enter({}); a.equal(typeof upd, 'function'); upd(0.016);
-var picks = []; sc.traverse(o => { if (o.userData.node) picks.push(o); }); a.equal(picks.length, 20);
+var picks = []; sc.traverse(o => { if (o.userData.node) picks.push(o); }); a.equal(picks.length, 16);
 var go0 = TT.Scenes.go; TT.Scenes.go = function (n, x) { goes.push(n); return true; };
 var cand = []; sc.traverse(o => { if (o.userData.node) cand.push(o); });
 // tocar un nodo disponible: el grupo camina y al llegar se lanza la batalla

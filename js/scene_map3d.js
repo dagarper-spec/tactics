@@ -48,11 +48,10 @@ window.TT = window.TT || {};
         run = TT.Run.cur(); dyn.children.slice().forEach(function (c) { dyn.remove(c); }); lbl.innerHTML = ''; labels = []; motes = []; flames = []; picks = [];
         var av = TT.RunMap.avail(run).map(function (n) { return n.id; }), id, n, dirt = 0xc9a46a;
         function at(n) { return LM.pos(n); }
-        K.seg(dyn, { x: 0, z: 3 }, { x: 0, z: 2.2 }, 0.7, dirt);
         for (id in m.nodes) {
           n = m.nodes[id]; var p = at(n);
-          if (n.floor === 1) K.seg(dyn, { x: 0, z: 3 }, p, 0.7, dirt);
-          n.next.forEach(function (nx) { var q = at(m.nodes[nx]), hot = run.node === id && av.indexOf(nx) >= 0, past = n.floor < run.floor, vv = LM.via(p, q); for (var vi = 0; vi < vv.length - 1; vi++) { K.seg(dyn, vv[vi], vv[vi + 1], 0.6, dirt); if (LM.slabs) LM.slabs(dyn, vv[vi], vv[vi + 1], id.length * 7 + nx.length + vi); } });
+          if (n.floor === 1 && LM.slabs) LM.slabs(dyn, { x: 0, z: 3 }, p, id.length * 5 + 1);   // sin caminos de tierra: solo piedras sueltas que insinúan la ruta
+          n.next.forEach(function (nx) { var q = at(m.nodes[nx]), hot = run.node === id && av.indexOf(nx) >= 0, past = n.floor < run.floor, vv = LM.via(p, q); for (var vi = 0; vi < vv.length - 1; vi++) { if (LM.slabs) LM.slabs(dyn, vv[vi], vv[vi + 1], id.length * 7 + nx.length + vi); } });
         }
         for (id in m.nodes) {
           n = m.nodes[id]; var q = at(n), isAv = av.indexOf(id) >= 0, past = n.floor < run.floor || (run.node && n.floor === run.floor && run.node !== id);
