@@ -4,6 +4,7 @@ window.TT = window.TT || {};
   var K = TT.LPHub.kit, box = K.box, cyl = K.cyl, cone = K.cone, Z = 3.2, XS = 2.7;
   var LM = TT.LPMap = { Z: Z, XS: XS };
   LM.pos = function (n) { return { x: (n.col - 1) * XS, z: -(n.floor - 1) * Z }; };
+  LM.via = function (a, b) { var zr = -4.5 * Z; return (a.z - zr) * (b.z - zr) < 0 ? [a, { x: 0, z: zr + 1.4 }, { x: 0, z: zr - 1.4 }, b] : [a, b]; };   // los caminos que cruzan el río pasan por el puente central
   LM.zEnd = function (F) { return -(F - 1) * Z - 4; };
   function rnd(i) { var t = Math.sin(i * 12.9898) * 43758.5453; return t - Math.floor(t); }
 
@@ -12,7 +13,7 @@ window.TT = window.TT || {};
     var g = new THREE.Group(), z0 = 5.6, z1 = LM.zEnd(F), L = z0 - z1, zc = (z0 + z1) / 2, i, zr = -4.5 * Z;
     box(g, 26, 0.5, L, 0x6fae4f, 0, -0.25, zc); box(g, 25.6, 0.9, L - 0.4, 0x7a5a3a, 0, -0.95, zc); box(g, 24.6, 0.9, L - 1.2, 0x5a4230, 0, -1.8, zc);
     box(g, 26.2, 0.08, 2.0, 0x4a8ad0, 0, 0.03, zr, 0x1a4a90);
-    [-XS, 0, XS].forEach(function (x) { box(g, 1.3, 0.14, 2.5, 0x8a5a2a, x, 0.12, zr); [-1, 1].forEach(function (sd) { box(g, 0.08, 0.3, 2.5, 0x6b4a2a, x + sd * 0.6, 0.3, zr); }); });
+    box(g, 1.8, 0.14, 2.5, 0x8a5a2a, 0, 0.12, zr); [-1, 1].forEach(function (sd) { box(g, 0.08, 0.3, 2.5, 0x6b4a2a, sd * 0.85, 0.3, zr); });   // un único puente, en el centro
     for (i = 0; i < 18; i++) {                                           // montañas a los lados y al fondo
       var sd = i % 2 ? 1 : -1, mz = z0 - 1 - (i >> 1) * (L / 9.2), h = 2 + rnd(i) * 2.4, r = 1.3 + rnd(i + 9) * 0.9, mx = sd * (13.2 + rnd(i + 3) * 1.6);
       cone(g, r, h, 5, 0x8a8d99, mx, h / 2 - 0.3, mz); cone(g, r * 0.42, h * 0.3, 5, 0xc6cad6, mx, h - 0.3 - h * 0.12, mz);

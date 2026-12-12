@@ -294,3 +294,10 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - Mapa de la run (`scene_map3d`): sin la chapa gris ni el aro dorado. `js/lpmap_nodes.js` (`LM.prop`): cada nodo es una escena en un claro de tierra con matas y piedras (batalla = barricada rota con espadas y estandarte; élite = empalizada con cráneo, huesos y antorchas; descanso = tienda y troncos; cofre = entre rocas y arbusto; mercader = carreta con toldo; hoguera = fogata + puesto; jefe = fortaleza). Disponible = 4 luciérnagas doradas que orbitan + rótulo; ya pasado = claro musgoso.
 - `js/lpmap_forest.js` (`LM.forest`): bosque horneado en 2 mallas (`TT.LPDetail.Bake`, expuesto): pinos, robles (algunos otoñales), abedules, arbustos, helechos, troncos, tocones, rocas, setas, flores y hierba. Deja libres caminos y claros (posiciones deterministas), el río, la aldea, los campamentos de `lpmap_decor.js` y el castillo. Losa de suelo ensanchada a 26, montañas más lejos y `LPDetail.ring` alrededor. Se quitaron los pinos/rocas/matas sueltos de `lpmap.js` y `lpmap_decor.js`.
 - Prueba en seco del bosque con Bake falso: ~860 piezas duras + ~2200 blandas (unos 60-90k vértices). SIN VER en 3D: pedir captura (densidad, rendimiento, claridad de los nodos, brillo de las luciérnagas).
+
+## v1206y — Mapa: nodos que no delatan lo que son
+- Batalla, élite, descanso y cofre son idénticos: solo un ensanche de camino (sin montículos ni objetos) y sin rótulo. Rótulo solo en hoguera, mercader y jefe.
+- Hoguera = fuego en el centro con anillo de piedras (sin tienda ni puesto). Mercader = carreta medieval de madera con toldo pardo (sin rojo ni blanco). Quitada la tienda de los campamentos decorativos (ahora ruinas).
+- Los 3 caminos iniciales usan el mismo color de tierra que el resto.
+- Un solo puente (centro) sobre el río; `LM.via(a,b)` hace que los caminos que cruzan el río pasen por él (también en `lpmap_forest.js` para dejar libre el paso). Una sola torre de guardia.
+- Cache de scripts `?v=1206y` (los archivos nuevos del mapa estaban en `1206w`; ahora unificado).

@@ -51,8 +51,8 @@ window.TT = window.TT || {};
         K.seg(dyn, { x: 0, z: 3 }, { x: 0, z: 2.2 }, 0.7, dirt);
         for (id in m.nodes) {
           n = m.nodes[id]; var p = at(n);
-          if (n.floor === 1) K.seg(dyn, { x: 0, z: 3 }, p, 0.7, run.node ? 0x8a7450 : 0xc99a3e);
-          n.next.forEach(function (nx) { var q = at(m.nodes[nx]), hot = run.node === id && av.indexOf(nx) >= 0, past = n.floor < run.floor; K.seg(dyn, p, q, hot ? 0.8 : 0.6, hot ? 0xc99a3e : past ? 0x8a7450 : dirt); if (LM.slabs) LM.slabs(dyn, p, q, id.length * 7 + nx.length); });
+          if (n.floor === 1) K.seg(dyn, { x: 0, z: 3 }, p, 0.7, run.node ? 0x8a7450 : dirt);
+          n.next.forEach(function (nx) { var q = at(m.nodes[nx]), hot = run.node === id && av.indexOf(nx) >= 0, past = n.floor < run.floor, vv = LM.via(p, q); for (var vi = 0; vi < vv.length - 1; vi++) { K.seg(dyn, vv[vi], vv[vi + 1], hot ? 0.8 : 0.6, hot ? 0xc99a3e : past ? 0x8a7450 : dirt); if (LM.slabs) LM.slabs(dyn, vv[vi], vv[vi + 1], id.length * 7 + nx.length + vi); } });
         }
         for (id in m.nodes) {
           n = m.nodes[id]; var q = at(n), isAv = av.indexOf(id) >= 0, past = n.floor < run.floor || (run.node && n.floor === run.floor && run.node !== id);
@@ -62,7 +62,7 @@ window.TT = window.TT || {};
           if (isAv) {
             picks.push(pk);
             for (var mi = 0; mi < 4; mi++) { var mo = K.put(pr.g, K.geo('mote', function () { return new THREE.IcosahedronGeometry(0.045, 0); }), 0xffe08a, 0, 1, 0, 0xffc040); mo.castShadow = false; motes.push({ m: mo, ph: mi * 1.57 + n.floor, r: (big ? 1.5 : 0.85) + (mi % 2) * 0.25 }); }   // luciérnagas: marca discreta de «disponible»
-            var e = document.createElement('div'); e.textContent = NAME[n.type]; lbl.appendChild(e); labels.push({ e: e, x: q.x, z: q.z, h: n.type === 'boss' ? 3.3 : 1.7 });
+            if (n.type === 'camp' || n.type === 'shop' || n.type === 'boss') { var e = document.createElement('div'); e.textContent = NAME[n.type]; lbl.appendChild(e); labels.push({ e: e, x: q.x, z: q.z, h: n.type === 'boss' ? 3.3 : 1.7 }); }   // los demás nodos no revelan lo que son
           }
         }
         $('m3Msg').textContent = note || (run.node ? 'Piso ' + run.floor + ' de ' + F : 'Elige tu primer camino');

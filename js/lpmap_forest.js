@@ -12,7 +12,7 @@ window.TT = window.TT || {};
     var cone6 = geo('c6', function () { return new T.ConeGeometry(1, 1, 6); }), cone4 = geo('c', function () { return new T.ConeGeometry(1, 1, 4); }), cyl = geo('y', function () { return new T.CylinderGeometry(1, 1, 1, 5); }), ico = geo('i', function () { return new T.IcosahedronGeometry(1, 0); });
     var segs = [[0, 3, 0, 2.2]], pts = [[0, 3]];                                                      // caminos y nodos posibles
     for (c = 0; c < 3; c++) segs.push([0, 3, (c - 1) * XS, 0]);
-    for (f = 1; f <= F; f++) for (c = 0; c < 3; c++) { pts.push([(c - 1) * XS, -(f - 1) * Z]); if (f < F) for (c2 = 0; c2 < 3; c2++) if (Math.abs(c - c2) < 2) segs.push([(c - 1) * XS, -(f - 1) * Z, (c2 - 1) * XS, -f * Z]); }
+    for (f = 1; f <= F; f++) for (c = 0; c < 3; c++) { pts.push([(c - 1) * XS, -(f - 1) * Z]); if (f < F) for (c2 = 0; c2 < 3; c2++) if (Math.abs(c - c2) < 2) { var A = { x: (c - 1) * XS, z: -(f - 1) * Z }, B = { x: (c2 - 1) * XS, z: -f * Z }, V = LM.via(A, B); for (j = 0; j < V.length - 1; j++) segs.push([V[j].x, V[j].z, V[j + 1].x, V[j + 1].z]); } }
     var camps = []; for (i = 0; i < Math.floor((L - 8) / 5); i++) camps.push([(i % 2 ? 1 : -1) * 4.5, z0 - 5.2 - i * 5]);   // campamentos de lpmap_decor.js
     function reserved(x, z) { if (Math.abs(z - zr) < 1.7 || (z > 2.0 && Math.abs(x) < 5) || (z < z1 + 3.5 && Math.abs(x) < 4.6)) return true; for (var k = 0; k < camps.length; k++) if (Math.hypot(x - camps[k][0], z - camps[k][1]) < 1.9) return true; return false; }
     function free(x, z, rs, rn) {

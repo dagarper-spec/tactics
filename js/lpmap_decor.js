@@ -26,12 +26,12 @@ window.TT = window.TT || {};
     var camps = Math.floor((L - 8) / 5);                                         // campamentos alternados cada ~5 unidades
     for (i = 0; i < camps; i++) {
       var cz = z0 - 5.2 - i * 5, cs = i % 2 ? 1 : -1, cx = cs * 4.5; if (Math.abs(cz - zr) < 2.6) continue; n = i % 4;
-      if (n === 0) { tent(g, cx, cz, cs * 0.8, 0xe0d2aa); fire(g, cx - cs * 0.2, cz + 1.2, fl); }
+      if (n === 0) { ruin(g, cx, cz, -cs, i * 5); }
       else if (n === 1) { wagon(g, cx, cz, cs * 0.5); box(g, 0.4, 0.4, 0.4, 0xa8783c, cx - cs * 1.1, 0.2, cz + 0.8); }
       else if (n === 2) { ruin(g, cx, cz, cs, i * 7); }
       else { palisade(g, cx, cz, i * 3); }
     }
-    [-XS, 0, XS].forEach(function (x) {                                          // torres de guardia junto a cada puente
+    [0].forEach(function (x) {                                                   // torres de guardia junto al puente
       [-1, 1].forEach(function (s) { tower(g, x + s * 1.05, zr - 1.25, 0.34, 1.7, 0x8a4a32); box(g, 0.2, 0.5, 2.5, 0x8a8d99, x + s * 0.72, 0.32, zr); });
       box(g, 2.1, 0.2, 0.28, 0x6b4a2a, x, 1.4, zr - 1.25); [-0.4, 0.4].forEach(function (a) { var t = K.put(g, geo('tfl', function () { return new THREE.ConeGeometry(0.07, 0.22, 5); }), 0xffb23d, x + a, 1.15, zr - 1.1, 0xff8a1f); fl.push(t); });
     });
