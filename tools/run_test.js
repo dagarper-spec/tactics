@@ -23,4 +23,4 @@ TT.Run.setNode(1,'1.0');TT.Run.begin('mage');a.deepEqual(TT.Run.party(),['warrio
 global.TT.Cons={potion:{name:'P',price:25},bomb:{name:'B',price:35}};TT.Run.addGold(100);var g=TT.Run.gold();a.ok(TT.Run.buyCons('potion'));a.equal(TT.Run.gold(),g-25);a.equal(TT.Run.cons('potion'),1);a.equal(TT.Run.consTotal(),1);a.ok(TT.Run.useCons('potion'));a.ok(!TT.Run.useCons('potion'));console.log('CONS OK');
 // habilidades por nivel
 TT.Save.fresh();TT.Party.load();var w=TT.Party.get('warrior');a.deepEqual(w.skills,[]);a.equal(w.sp,0);a.ok(!TT.Party.unlock('warrior','shield'));
-TT.Party.addXp('warrior',40);TT.Party.levelUp('warrior');a.equal(w.sp,1);a.ok(TT.Party.unlock('warrior','shield'));a.equal(w.sp,0);a.ok(!TT.Party.unlock('warrior','shield'));a.ok(!TT.Party.unlock('warrior','slash'));a.deepEqual(TT.Party.locked('warrior'),['taunt','whirl']);console.log('SKILLS OK');
+TT.Party.addXp('warrior',50);TT.Party.levelUp('warrior');a.equal(w.sp,1);a.ok(TT.Party.unlock('warrior','shield'));a.equal(w.sp,0);a.ok(!TT.Party.unlock('warrior','shield'));a.ok(!TT.Party.unlock('warrior','slash'));a.deepEqual(TT.Party.locked('warrior'),['taunt','whirl']);console.log('SKILLS OK');

@@ -8,9 +8,9 @@ window.TT = window.TT || {};
       R.use(R.makeScene()); TT.Cam.noPan = false; TT.Cam.yaw = TT.Cam.yawGoal = Math.PI / 4; TT.Cam.step = 0; TT.Cam.dist = TT.Cam.distGoal = TT.LP ? 21 : 23; TT.Cam.minDist = 8; TT.Cam.maxDist = TT.LP ? 30 : 26; TT.Cam.pitch = TT.LP ? 0.92 : 0.82;   // low poly: empieza más lejos y algo más cenital para ver todo el tablero
       $('title').textContent = TT.Encounters.get(arg && arg.enc).name;
       TT.Map.use(TT.Encounters.get(arg && arg.enc).map);                          // escenario de la batalla (por defecto El paso del río)
-      if (TT.Map.theme === 'grave') {                                              // cementerio: noche fría, niebla cercana, luces tenues azuladas
-        var sn = R.scene; sn.background = new THREE.Color(0x090c14); sn.fog.color = new THREE.Color(0x090c14); sn.fog.near = 24; sn.fog.far = 62;
-        sn.traverse(function (o) { if (o.isAmbientLight) { o.color = new THREE.Color(0x7684b4); o.intensity = 0.8; } });
+      if (TT.Map.theme === 'grave' || TT.Map.theme === 'cave') { var cv = TT.Map.theme === 'cave';                                              // cementerio: noche fría, niebla cercana, luces tenues azuladas
+        var sn = R.scene; var bg = cv ? 0x060d12 : 0x090c14; sn.background = new THREE.Color(bg); sn.fog.color = new THREE.Color(bg); sn.fog.near = 24; sn.fog.far = 62;
+        sn.traverse(function (o) { if (o.isAmbientLight) { o.color = new THREE.Color(cv ? 0x5f9aa8 : 0x7684b4); o.intensity = 0.8; } });
         if (sn.userData.sun) { sn.userData.sun.color = new THREE.Color(0x8ea2d8); sn.userData.sun.intensity = 0.6; }
       }
       var terrain = TT.Terrain.build(R.scene, R.q);

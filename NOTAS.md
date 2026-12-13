@@ -401,3 +401,8 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - Mapa del cementerio: árboles muertos más grandes y retorcidos (tronco inclinado, raíces, 6 ramas con ramitas) también entre los caminos; las estaciones (`LM.prop`) se oscurecen ×0,45 en `grave` (las llamas conservan su brillo). Captura del usuario: 60 FPS.
 - 3 escenarios de batalla con tema `grave` (`mapdata.js`, campo `theme` → `M.theme`): `crypt` La cripta olvidada (enemigos en plataforma de altura 2, pilares), `graves` El camposanto (campo abierto con lápidas y árboles muertos), `bonehill` La colina de los huesos (enemigos en lo alto, altura 3). En tema grave: terreno gris azulado oscuro (`terrain.js` `dusk`), árboles = árbol muerto (`LPProps.dead`), rocas = lápida/cruz/sarcófago (`LPProps.tomb`), matas apagadas, anillo exterior negro con árboles muertos y colinas oscuras (`lpdetail.js` `dark`), escena de noche (`scene_battle.js`). Se reparten al azar (estable por nodo) en el nivel 3 (`R.mapFor`); también en el módulo de pruebas. SIN VER EN 3D.
 - Equilibrio: `lvOff.grave` 0,3 (los escenarios con enemigos en lo alto lo hacían más duro).
+
+## v1207s
+- Cementerio: sin hexágonos de bruma; el jefe es una montaña con cueva (ojos y llamas verdes); sin panteón final.
+- Nuevo mapa de batalla `cavern` (La caverna, tema `cave`: oscuro azulado, cristales = árboles, estalagmitas = rocas). Solo en el laboratorio; aún no está en ningún nivel (futuro ejército de espectros).
+- Arreglado test run_test (XP del nivel 1 = 50).

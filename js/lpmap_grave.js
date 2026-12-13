@@ -50,7 +50,7 @@ window.TT = window.TT || {};
     function rock(x, z, s) { B(ico, pick(STONE), x, 0.1 * s, z, 0.26 * s, 0.17 * s, 0.22 * s, 0, R() * 3, 0); }
     var placed = []; function room(x, z, r) { for (var k = 0; k < placed.length; k++) if (Math.hypot(x - placed[k][0], z - placed[k][1]) < r + placed[k][2]) return false; placed.push([x, z, r]); return true; }
     for (i = 0; i < 6; i++) { var cz = z0 - 6 - i * (L - 14) / 5, cs = i % 2 ? 1 : -1; if (room(cs * 6.2, cz, 1.3)) crypt(cs * 6.2, cz, 1.2 + R() * 0.3, cs * -1.57 + (R() - 0.5) * 0.3); }   // panteones a los lados
-    crypt(0, z1 + 1.2, 2.2, 0); [-1, 1].forEach(function (d) { crypt(d * 3.2, z1 + 2.4, 1.2, 0); room(d * 3.2, z1 + 2.4, 1.5); });             // gran panteón al fondo, junto al jefe
+    room(0, z1 + 1.5, 4); [-1, 1].forEach(function (d) { room(d * 3.2, z1 + 2.4, 1.5); });   // zona reservada: montaña del jefe
     for (i = 0; i < 6200; i++) {
       var x = (R() - 0.5) * 26, z = z0 - 0.2 - R() * (L - 0.4), edge = Math.abs(x) > 3.8, r = R(), s;
       if (reserved(x, z)) continue;

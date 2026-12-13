@@ -33,7 +33,7 @@ window.TT = window.TT || {};
       var T = THREE, LV = M.LV, R = rng(M.id === 'river' ? 11 : 29), soft = new Bake(), hard = new Bake(), x, y, i, j;
       var cone = geo('c', function () { return new T.ConeGeometry(1, 1, 4); }), ico = geo('i', function () { return new T.IcosahedronGeometry(1, 0); }), cyl = geo('y', function () { return new T.CylinderGeometry(1, 1, 1, 5); }), cone6 = geo('c6', function () { return new T.ConeGeometry(1, 1, 6); });
       function pick(a) { return a[Math.floor(R() * a.length)]; }
-      var GV = M.theme === 'grave', DEADG = [0x45503f, 0x3a4536, 0x535c46];
+      var GV = M.theme === 'grave' || M.theme === 'cave', DEADG = [0x45503f, 0x3a4536, 0x535c46];
       for (y = 0; y < M.N; y++) for (x = 0; x < M.N; x++) {
         var c = M.cells[y][x], top = M.topY(x, y), lit = 0.92 + c.h * 0.05;
         if (c.type !== 'ground' && c.type !== 'tree' && c.type !== 'rock') continue;

@@ -43,7 +43,7 @@ window.TT = window.TT || {};
     if (LM.level === 'grave') {                                                  // faroles de hierro con llama fría y niebla baja
       for (i = 0; i < 14; i++) { var lx = (i % 2 ? 1 : -1) * (3.9 + rnd(i) * 1.2), lz = z0 - 2 - i * (L - 5) / 13, pv = box(g, 0.05, 1.1, 0.05, 0x23262e, lx, 0.55, lz); box(g, 0.16, 0.05, 0.16, 0x23262e, lx, 1.12, lz); var lf = cone(g, 0.07, 0.2, 5, 0x6affc8, lx, 1.25, lz); lf.material = new THREE.MeshBasicMaterial({ color: 0x6affc8 }); fl.push(lf); }
     }
-    for (i = 0; i < 6; i++) { var m = new THREE.Mesh(new THREE.CircleGeometry(1.6 + rnd(i) * 0.8, 6), new THREE.MeshBasicMaterial({ color: LM.level === 'grave' ? 0x9fb8c8 : 0xdfe8f5, transparent: true, opacity: LM.level === 'grave' ? 0.16 : 0.1, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.set((rnd(i + 2) - 0.5) * 8, 0.35 + i * 0.03, (LM.level === 'grave' ? z0 - rnd(i + 8) * L : zr + (rnd(i + 6) - 0.5) * 3)); g.add(m); }   // niebla
+    for (i = 0; i < (LM.level === 'grave' ? 0 : 6); i++) { var m = new THREE.Mesh(new THREE.CircleGeometry(1.6 + rnd(i) * 0.8, 6), new THREE.MeshBasicMaterial({ color: LM.level === 'grave' ? 0x9fb8c8 : 0xdfe8f5, transparent: true, opacity: LM.level === 'grave' ? 0.16 : 0.1, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.set((rnd(i + 2) - 0.5) * 8, 0.35 + i * 0.03, (LM.level === 'grave' ? z0 - rnd(i + 8) * L : zr + (rnd(i + 6) - 0.5) * 3)); g.add(m); }   // niebla
     scene.add(g); g.userData.flames = fl; g.userData.flow = flow || []; return g;
   };
   // Losas sueltas sobre un tramo de camino.

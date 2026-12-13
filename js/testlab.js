@@ -3,7 +3,7 @@
 window.TT = window.TT || {};
 (function () {
   var L = TT.Lab = {
-    scenarios: [{ id: 'river', name: 'El paso del río' }, { id: 'hills', name: 'El Altozano' }, { id: 'forest', name: 'El claro del bosque' }, { id: 'orcridge', name: 'La loma de los orcos' }, { id: 'crypt', name: 'La cripta olvidada' }, { id: 'graves', name: 'El camposanto' }, { id: 'bonehill', name: 'La colina de los huesos' }],
+    scenarios: [{ id: 'river', name: 'El paso del río' }, { id: 'hills', name: 'El Altozano' }, { id: 'forest', name: 'El claro del bosque' }, { id: 'orcridge', name: 'La loma de los orcos' }, { id: 'crypt', name: 'La cripta olvidada' }, { id: 'graves', name: 'El camposanto' }, { id: 'cavern', name: 'La caverna' }, { id: 'bonehill', name: 'La colina de los huesos' }],
     armies: [
       { id: 'human', name: 'Humanos', t: { soldier: 'soldier', captain: 'captain', archer: 'crossbow', mage: 'sorcerer' } },
       { id: 'orc', name: 'Orcos', t: { soldier: 'orcsoldier', captain: 'orccaptain', archer: 'orcarcher', mage: 'orcshaman' } },

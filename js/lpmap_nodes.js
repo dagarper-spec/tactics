@@ -49,6 +49,13 @@ window.TT = window.TT || {};
       for (i = 0; i < 9; i++) ico(p, 0.11, i % 2 ? 0x7a7d89 : 0x8a8d99, Math.cos(i * 0.7) * 0.42, 0.06, Math.sin(i * 0.7) * 0.42, 1, 0.8, 1);
       [0, 1, 2].forEach(function (k) { var lg = box(p, 0.5, 0.08, 0.08, 0x5a3a22, 0, 0.1 + k * 0.04, 0); lg.rotation.y = k * 1.05; });
       o.flame = fire(p, 0, 0.1, 0); o.smoke = smoke(p, 0, 0.95, 0, 4);                                // llama de varias lenguas + humo
+    } else if (type === 'boss' && LM.level === 'grave') {                                             // montaña con cueva
+      cone(p, 3.2, 3.6, 6, 0x6a7080, 0, 1.8, -3.2); cone(p, 2.0, 2.2, 6, 0x5d6372, -2.6, 1.1, -2.4); cone(p, 1.8, 2.0, 6, 0x636a7a, 2.5, 1.0, -2.2);
+      [[-1.4, 0.4, -0.2], [1.4, 0.35, -0.3], [-2.2, 0.3, 0.3], [2.1, 0.3, 0.2]].forEach(function (r) { var k = box(p, 0.7, 0.6, 0.6, 0x555b69, r[0], r[1], r[2]); k.rotation.y = r[0]; k.rotation.z = r[0] * 0.1; });
+      box(p, 0.3, 1.9, 0.5, 0x4a4f5c, -0.95, 0.95, -0.4); box(p, 0.3, 1.9, 0.5, 0x4a4f5c, 0.95, 0.95, -0.4); box(p, 2.2, 0.35, 0.5, 0x4a4f5c, 0, 1.9, -0.4);
+      box(p, 1.3, 1.5, 0.4, 0x07080c, 0, 0.75, -0.55);
+      [-0.3, 0.3].forEach(function (x) { var e = box(p, 0.12, 0.08, 0.05, 0x58ffb0, x, 1.1, -0.33); e.material = K.mat(0x58ffb0, 0x58ffb0); });
+      [-1.25, 1.25].forEach(function (x) { cyl(p, 0.05, 0.05, 0.9, 5, 0xc9c5b0, x, 0.45, 0.1); var sk = ico(p, 0.18, 0xd8d4c0, x, 1.0, 0.1); var fl = ico(p, 0.12, 0x58ffb0, x, 1.3, 0.1); fl.material = K.mat(0x58ffb0, 0x58ffb0); });
     } else if (type === 'boss') {                                                                     // fortaleza con torres
       box(p, 1.5, 1.4, 1.1, 0x8a8d99, 0, 0.7, 0); box(p, 0.5, 0.7, 0.06, 0x2a1e16, 0, 0.35, 0.57); cone(p, 1.0, 0.9, 4, 0x7a2330, 0, 1.85, 0).rotation.y = Math.PI / 4;
       [-0.95, 0.95].forEach(function (x) { [-0.6, 0.6].forEach(function (z) { cyl(p, 0.28, 0.3, 1.6, 7, 0x9a9daa, x, 0.8, z); cone(p, 0.38, 0.5, 7, 0xd9453a, x, 1.85, z); }); });

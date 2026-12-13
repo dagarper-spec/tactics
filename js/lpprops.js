@@ -31,6 +31,18 @@ window.TT = window.TT || {};
       else { g.add(part(geo('ts1', function () { return new THREE.BoxGeometry(0.85, 0.4, 0.5); }), s, 0, 0.2, 0), part(geo('ts2', function () { return new THREE.BoxGeometry(0.92, 0.1, 0.56); }), s2, 0, 0.45, 0)); }
       g.rotation.y = seed * 0.9; return g;
     },
+    // Caverna: racimo de cristales emisivos y estalagmitas.
+    crystal: function (seed) {
+      var g = new THREE.Group(), i, c = seed % 2 ? 0x4fd0ff : 0x9a6bff;
+      for (i = 0; i < 4; i++) { var h = 0.6 + Math.abs(Math.sin(seed * 3 + i * 2.3)) * 0.9, k = part(geo('cr' + i, function () { return new THREE.ConeGeometry(0.16, 1, 5); }), mat(c, c), Math.cos(i * 1.7) * 0.22, h / 2, Math.sin(i * 1.7) * 0.22); k.scale.set(1, h, 1); k.rotation.z = Math.sin(i * 2.1) * 0.25; g.add(k); }
+      g.add(part(geo('crb', function () { return new THREE.IcosahedronGeometry(0.3, 0); }), mat(0x2a3038), 0, 0.1, 0));
+      g.rotation.y = seed; return g;
+    },
+    stalag: function (seed) {
+      var g = new THREE.Group(), h = 0.7 + Math.abs(Math.sin(seed * 5.3)) * 0.6;
+      var a = part(geo('sg1', function () { return new THREE.ConeGeometry(0.3, 1, 6); }), mat(0x4a525e), 0, h / 2, 0); a.scale.set(1, h, 1);
+      var b = part(geo('sg2', function () { return new THREE.ConeGeometry(0.18, 0.6, 6); }), mat(0x3d444f), 0.32, 0.3, 0.12); g.add(a, b); g.rotation.y = seed; return g;
+    },
     rock: function (seed) {
       var g = new THREE.Group(), a = part(geo('r1', function () { return new THREE.IcosahedronGeometry(0.4, 0); }), mat(0x8a8d99), 0, 0.26, 0); a.scale.set(1, 0.8, 1.1); a.rotation.set(seed, seed * 2, 0);
       var b = part(geo('r2', function () { return new THREE.IcosahedronGeometry(0.2, 0); }), mat(0x767986), 0.3, 0.12, 0.2); g.add(a, b); g.rotation.y = seed; return g;
