@@ -10,7 +10,8 @@ window.TT = window.TT || {};
   function types(r, f, n, lv) {
     if (f === 1) return ['battle', 'battle', 'battle'];
     if (f === 2) return (!lv || lv === 'forest') ? shuffle(r, ['inn', 'battle', 'battle']) : ['battle', 'battle', 'battle'];   // la cabaña solo está en el nivel 1 (el camino)
-    if (f === 4) return shuffle(r, ['shop', 'battle', 'elite']);
+    if (f === 3) return ['battle', 'battle', 'battle'];
+    if (f === 4) return shuffle(r, ['camp', 'battle', 'elite']);                  // la hoguera ocupa el sitio del primer carro
     if (f === 7) return shuffle(r, ['camp', 'shop', 'battle']);
     if (f === 5) return [r() < 0.5 ? 'elite' : 'battle'];
     if (f === 6) return ['elite'];

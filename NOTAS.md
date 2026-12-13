@@ -382,3 +382,7 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 
 ## v1207m
 - Cabaña (`inn`) de vuelta en el piso 2, solo en el nivel 1 «El camino» (`RunMap.gen(seed, level)`; en «El bosque» y la torre no sale). Las runs ya empezadas conservan su mapa.
+
+## v1207n
+- Nivel 1: el piso 3 deja de ser la hoguera única (3 batallas) y la hoguera pasa a una de las 3 opciones del piso 4 (sustituye al primer carro): piso 4 = hoguera/batalla/élite al azar. `Run.CAMP = 0` (sin piso de hoguera única). Quedan 18 nodos. El segundo carro (piso 7) sigue.
+- Bug: las batallas cerca del río no usaban «El paso del río» en partidas normales (`run.level` indefinido); ahora indefinido = nivel 1.
