@@ -359,3 +359,11 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - Nivel 3 «La torre» (`js/lpmap_tower.js`, id `tower`, en el módulo de pruebas): 4 terrazas de piedra apiladas (2 pisos de la run por terraza, altura 2.2), escaleras radiales, antorchas/tiendas/cajas en la parte trasera de los anillos, bosque alrededor. Pisos en zigzag por la mitad delantera (izq/der) para que nada quede tapado; jefe en la cima.
 - `LM.pos` devuelve `y` en la torre; `scene_map3d` usa `y` para token, props, pickers y rótulos; cámara más alejada (ancho 15) siguiendo la terraza actual.
 - Enemigos provisionales: orcos (como el camino 2); mapas hills/forest/orcridge. SIN VERIFICAR EN 3D REAL (pedir captura).
+
+## v1207j · Guardar/cargar, opciones, limpieza de textos, mapa
+- `js/slots.js` (`TT.Slots`): partidas con nombre en localStorage (`tt_slots` índice + `tt_slot_<id>`; máx. 20; mismo nombre = sobrescribe con confirmación). `openSave()` (campo de nombre + lista), `openLoad(done)` (Cargar / Borrar con doble toque). Test: `tools/slots_test.js`.
+- Título: botones Cargar, Nueva partida, Opciones (`js/options.js`: sonido, calidad, Idioma y Dificultad = solo botones «próximamente»). Rueda dentada (#cfg): Guardar, Inicio y Salir (Salir intenta `window.close()` y muestra «ya puedes cerrar»). `camera.js` ignora teclas dentro de un input.
+- Casa: sin «protagonista/viaja contigo», sin texto bajo la EXP en campo, sin amuleto del renacer, habilidades sin aprender = «Pendiente».
+- Mapa: caminito de piedras muy sutil (`LM.stonePath`, 1 InstancedMesh, doble fila, sin pisar los nodos). Fuego de hoguera con 7 lenguas que bailan + brillo; humo en hoguera y en la chimenea de la cabaña (`o.smoke`). Piso 2 sin cabaña (3 batallas; la cabaña queda sin generar, el código sigue).
+- Nombres: nivel 1 «El camino», nivel 2 «El bosque (orcos)», nivel 3 «La torre» (se rehará).
+- SIN VER EN 3D: piedras, llama, humo.

@@ -28,7 +28,7 @@ module.exports = function (T) {
   Object.assign(T.Color.prototype, { getHex() { return this.h || 0; }, setHex(h) { this.h = h; return this; } });
   O.updateMatrix = function () { this.matrix = this.matrix || {}; };
   T.InstancedMesh = class extends T.Group { constructor(g, m, n) { super(); this.geometry = g; this.material = m; this.count = n; this.n = { m: 0, c: 0 }; this.instanceMatrix = {}; this.instanceColor = {}; } setMatrixAt() { this.n.m++; } setColorAt() { this.n.c++; } };
-  T.MeshLambertMaterial = T.MeshLambertMaterial || class { constructor(o) { Object.assign(this, o); } };
+  T.MeshLambertMaterial = T.MeshLambertMaterial || class { constructor(o) { Object.assign(this, o); } dispose() {} };
   Object.assign(T, { noMerge: true, AdditiveBlending: 2, NormalBlending: 1, DoubleSide: 2 });
 };
 // FIN DE ARCHIVO

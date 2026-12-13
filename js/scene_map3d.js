@@ -40,23 +40,25 @@ window.TT = window.TT || {};
       // Interfaz DOM: mensaje, oro y grupo arriba; rótulos sobre los nodos disponibles.
       var hud = document.createElement('div'); hud.id = 'm3'; hud.innerHTML = '<div id="m3Msg"></div><div id="m3Sub"></div>'; document.body.appendChild(hud);
       var lbl = document.createElement('div'); lbl.id = 'hubLbl'; document.body.appendChild(lbl);
-      $('title').textContent = 'El camino'; TT.HUD.buttons([]); A.list = false; A.playMusic('music_town', true);
-      var labels = [], motes = [], flames = [], v = new THREE.Vector3(), picks = [];
+      $('title').textContent = { road2: 'El bosque', tower: 'La torre' }[LM.level] || 'El camino'; TT.HUD.buttons([]); A.list = false; A.playMusic('music_town', true);
+      var labels = [], motes = [], flames = [], smokes = [], v = new THREE.Vector3(), picks = [];
 
       // Reconstruye caminos y maquetas según el estado actual de la run.
       function refresh() {
-        run = TT.Run.cur(); dyn.children.slice().forEach(function (c) { dyn.remove(c); }); lbl.innerHTML = ''; labels = []; motes = []; flames = []; picks = [];
+        run = TT.Run.cur(); dyn.children.slice().forEach(function (c) { dyn.remove(c); }); lbl.innerHTML = ''; labels = []; motes = []; flames = []; smokes = []; picks = [];
         var av = TT.RunMap.avail(run).map(function (n) { return n.id; }), id, n, dirt = 0xc9a46a;
         function at(n) { return LM.pos(n); }
+        var segs = [];
         for (id in m.nodes) {
           n = m.nodes[id]; var p = at(n);
-          if (n.floor === 1 && LM.slabs) LM.slabs(dyn, { x: 0, z: 3 }, p, id.length * 5 + 1);   // sin caminos de tierra: solo piedras sueltas que insinúan la ruta
-          n.next.forEach(function (nx) { var q = at(m.nodes[nx]), hot = run.node === id && av.indexOf(nx) >= 0, past = n.floor < run.floor, vv = LM.via(p, q); for (var vi = 0; vi < vv.length - 1; vi++) { if (LM.slabs) LM.slabs(dyn, vv[vi], vv[vi + 1], id.length * 7 + nx.length + vi); } });
+          if (n.floor === 1) segs.push([TW ? LM.towerStart : { x: 0, z: 3 }, p, id.length * 5 + 1]);   // sin caminos de tierra: solo un caminito sutil de piedras entre estaciones
+          n.next.forEach(function (nx) { var q = at(m.nodes[nx]), hot = run.node === id && av.indexOf(nx) >= 0, past = n.floor < run.floor, vv = LM.via(p, q); for (var vi = 0; vi < vv.length - 1; vi++) { segs.push([vv[vi], vv[vi + 1], id.length * 7 + nx.length + vi]); } });
         }
+        if (LM.stonePath) LM.stonePath(dyn, segs);
         for (id in m.nodes) {
           n = m.nodes[id]; var q = at(n), isAv = av.indexOf(id) >= 0, past = n.floor < run.floor || (run.node && n.floor === run.floor && run.node !== id);
           var big = n.type === 'boss', pr = LM.prop(n.type, isAv ? 'av' : past ? 'past' : ''); pr.g.position.set(q.x, q.y || 0, q.z); if (past) pr.p.scale.setScalar(0.85); dyn.add(pr.g);
-          if (pr.flame) flames.push(pr.flame);
+          if (pr.flame) flames.push(pr.flame); if (pr.smoke) smokes.push(pr.smoke);
           var pk = new THREE.Mesh(new THREE.BoxGeometry(1.8, 1.6, 1.8), new THREE.MeshBasicMaterial({ visible: false })); pk.position.set(q.x, (q.y || 0) + 0.8, q.z); pk.userData.node = id; dyn.add(pk);
           if (isAv) {
             picks.push(pk);
@@ -96,7 +98,8 @@ window.TT = window.TT || {};
         flow.forEach(function (o, i) { o.m.position.x = ((o.x0 + time * o.sp) % 26) - 13; o.m.scale.z = 0.8 + 0.4 * Math.sin(time * 2 + i); });   // el río corre
         if (water && water.material) water.material.emissiveIntensity = 0.8 + 0.25 * Math.sin(time * 1.3);
         decoFl.forEach(function (f, i) { var kk = 1 + 0.2 * Math.sin(time * 12 + i * 2) + 0.08 * Math.sin(time * 27 + i); f.scale.set(kk, 1.1 - (kk - 1) * 1.2, kk); });
-        flames.forEach(function (f, i) { var kk = 1 + 0.18 * Math.sin(time * 13 + i) + 0.08 * Math.sin(time * 29 + i); f.scale.set(kk, 1.1 - (kk - 1) * 1.2, kk); });
+        flames.forEach(function (f, i) { f.children.forEach(function (t, j) { var w = time * (8 + j * 2.1) + i * 3 + j * 1.9; t.scale.set(1 + 0.12 * Math.sin(w * 1.3), 1 + 0.32 * Math.sin(w) + 0.12 * Math.sin(w * 2.7), 1 + 0.12 * Math.sin(w * 1.3)); t.rotation.z = -(t.userData.tz || 0) + 0.14 * Math.sin(w * 0.7); }); });   // lenguas que bailan
+        smokes.forEach(function (sm, i) { sm.p.forEach(function (q) { var u = (time * 0.3 + q.ph) % 1, k = Math.max(0.02, Math.sin(Math.PI * u) * (0.45 + u * 1.1)); q.m.position.set(sm.x + u * 0.5 + 0.08 * Math.sin(time * 1.5 + q.ph * 9 + i), sm.y + u * 1.5, sm.z + 0.05 * Math.sin(time + q.ph * 7)); q.m.scale.setScalar(k); }); });
         C.update(raw);
         var W = window.innerWidth, H = window.innerHeight;
         labels.forEach(function (l) { v.set(l.x, l.h, l.z).project(C.camera); l.e.style.transform = 'translate(' + ((v.x * 0.5 + 0.5) * W).toFixed(1) + 'px,' + ((-v.y * 0.5 + 0.5) * H).toFixed(1) + 'px) translate(-50%,-100%)'; l.e.className = 'goal'; });

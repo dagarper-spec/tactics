@@ -1,0 +1,13 @@
+global.window=global;var st={};global.localStorage={getItem:k=>k in st?st[k]:null,setItem:(k,v)=>st[k]=String(v),removeItem:k=>delete st[k]};global.document={getElementById:()=>({})};
+var a=require('assert');global.TT={};require(__dirname+'/../js/save.js');require(__dirname+'/../js/slots.js');
+TT.Party={load(){TT.pl=(TT.pl||0)+1}};
+TT.Save.fresh();TT.Save.data.meta.gold=77;
+a.equal(TT.Slots.list().length,0);
+a.ok(TT.Slots.save('  Mi   partida '));a.equal(TT.Slots.list()[0].name,'Mi partida');a.ok(/77 monedas/.test(TT.Slots.list()[0].info));
+a.ok(TT.Slots.exists('mi PARTIDA'));
+TT.Save.data.meta.gold=5;a.ok(TT.Slots.save('mi partida'));a.equal(TT.Slots.list().length,1,'mismo nombre sobrescribe');
+a.ok(TT.Slots.save('Otra'));a.equal(TT.Slots.list().length,2);a.equal(TT.Slots.save(''),false);
+var id=TT.Slots.list().filter(e=>e.name==='mi partida')[0].id;
+TT.Save.data.meta.gold=999;a.ok(TT.Slots.load(id));a.equal(TT.Save.data.meta.gold,5,'carga lo guardado');a.equal(TT.pl>0,true);
+TT.Slots.del(id);a.equal(TT.Slots.list().length,1);a.equal(st['tt_slot_'+id],undefined);
+console.log('SLOTS OK');

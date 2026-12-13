@@ -9,7 +9,7 @@ window.TT = window.TT || {};
   function shuffle(r, a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function types(r, f, n) {
     if (f === 1) return ['battle', 'battle', 'battle'];
-    if (f === 2) return shuffle(r, ['inn', 'battle', 'battle']);
+    if (f === 2) return ['battle', 'battle', 'battle'];                  // la cabaña (inn) queda fuera de momento
     if (f === 4) return shuffle(r, ['shop', 'battle', 'elite']);
     if (f === 7) return shuffle(r, ['camp', 'shop', 'battle']);
     if (f === 5) return [r() < 0.5 ? 'elite' : 'battle'];

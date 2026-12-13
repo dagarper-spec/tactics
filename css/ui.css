@@ -81,3 +81,4 @@ body.scene-title #top { justify-content: flex-end; z-index: 6; }
 /* FIN DE ARCHIVO */
 
 .qi canvas.lp { image-rendering: auto; }
+#cfg { flex-wrap: wrap; justify-content: flex-end; max-width: min(92vw, 340px); }

@@ -10,7 +10,7 @@ window.TT = window.TT || {};
   // Una tarjeta de habilidad: ataque básico, aprendida, aprender (1 punto) o bloqueada.
   function skill(q, id, i, field) {
     var learned = i === 0 || (q.skills || []).indexOf(id) >= 0, can = !learned && !field && (q.sp || 0) > 0;
-    var st = i === 0 ? '<span class="hh-tag">Ataque básico</span>' : learned ? '<span class="hh-tag ok">Aprendida</span>' : can ? K.btn('sk', q.id + ':' + id, 'Aprender · 1 ★', true, 'go') : '<span class="hh-tag lock">' + (field ? 'En la casa' : 'Necesita 1 ★') + '</span>';
+    var st = i === 0 ? '<span class="hh-tag">Ataque básico</span>' : learned ? '<span class="hh-tag ok">Aprendida</span>' : can ? K.btn('sk', q.id + ':' + id, 'Aprender · 1 ★', true, 'go') : '<span class="hh-tag lock">' + 'Pendiente' + '</span>';
     return '<div class="hh-sk' + (learned ? ' on' : can ? ' can' : '') + '">' + K.skIcon(id) + '<span><b>' + TT.Skills[id].name + '</b><small>' + K.skDesc(id) + '</small></span>' + st + '</div>';
   }
 
@@ -23,8 +23,8 @@ window.TT = window.TT || {};
       return '<button class="hh-tab' + (h === id ? ' on' : '') + '" data-hr="' + h + '">' + K.pic(h, 44) + '<b>' + x.name + '</b><small>Nv ' + x.level + '</small>' + (n ? '<i class="hh-dot">' + n + '</i>' : '') + '</button>';
     }).join('') + '</div>';
     var pct = max ? 100 : Math.min(100, Math.round(100 * q.xp / need));
-    var lv = field ? '<span class="dim">Sube de nivel en tu casa o en la hoguera</span>' : max ? '<span class="hh-tag ok">Nivel máximo</span>' : K.btn('lv', id, can ? '¡Subir de nivel!' : 'Faltan ' + (need - q.xp) + ' EXP', can, can ? 'go big' : '');
-    var card = '<div class="hh-card">' + K.pic(id, 84, 'big') + '<div class="hh-info"><b class="hh-name">' + q.name + '</b><span class="dim">' + K.CLS[q.cls] + ' · Nivel ' + q.level + (comp === id ? ' · viaja contigo' : id === 'warrior' ? ' · protagonista' : '') + '</span>' +
+    var lv = field ? '' : max ? '<span class="hh-tag ok">Nivel máximo</span>' : K.btn('lv', id, can ? '¡Subir de nivel!' : 'Faltan ' + (need - q.xp) + ' EXP', can, can ? 'go big' : '');
+    var card = '<div class="hh-card">' + K.pic(id, 84, 'big') + '<div class="hh-info"><b class="hh-name">' + q.name + '</b><span class="dim">' + K.CLS[q.cls] + ' · Nivel ' + q.level + '</span>' +
       '<div class="hh-xp"><i style="width:' + pct + '%"></i><span>' + (max ? 'EXP al máximo' : q.xp + ' / ' + need + ' EXP') + '</span></div>' + lv + '</div></div>';
     var stats = '<div class="hh-stats">' + KEYS.map(function (k) { var b = bonus(q, k); return '<div><small>' + K.N[k] + '</small><b>' + st[k] + '</b>' + (b ? '<em class="' + (b > 0 ? 'up' : 'dn') + '">' + (b > 0 ? '+' : '') + b + '</em>' : '') + '</div>'; }).join('') + '</div>';
     var slots = '<div class="hh-slots">' + ['weapon', 'armor'].map(function (sl) {
@@ -37,7 +37,7 @@ window.TT = window.TT || {};
     var own = (q.perks || []).length ? '<p class="dim">Dones: ' + q.perks.map(function (pid) { return PD[pid].name; }).join(', ') + '</p>' : '';
     var sks = '<div class="hh-sec">Habilidades</div>' + TT.Kit[q.cls].map(function (s, i) { return skill(q, s, i, field); }).join('');
     var bag = TT.Run.bag(), r = TT.Run.cur(), rl = r && (r.relics || []).length ? '<p class="dim">Reliquias: ' + r.relics.map(function (x) { return TT.Relics.defs[x].name; }).join(', ') + '</p>' : '';
-    var foot = '<p class="dim">Mochila: ' + (bag.length ? bag.map(K.nm).join(', ') : 'vacía') + '</p>' + rl + (TT.Save.flag('amulet') ? '<p class="dim">Amuleto del renacer: si el grupo cae, despertáis en el pueblo.</p>' : '');
+    var foot = '<p class="dim">Mochila: ' + (bag.length ? bag.map(K.nm).join(', ') : 'vacía') + '</p>' + rl;
     TT.Menu.show({ title: field ? 'Equipo' : o.camp ? 'Hoguera: niveles y habilidades' : 'Tu casa', cls: 'wide', html: (MSG ? '<div class="hh-msg">' + MSG + '</div>' : '') + tabs + card + stats + '<div class="hh-sec">Equipo</div>' + slots + (field ? '' : pts) + gift + own + sks + foot,
       buttons: [{ label: 'Cerrar', fn: function () { MSG = ''; if (done) done(); } }],
       after: function (el) {

@@ -106,6 +106,7 @@ window.TT = window.TT || {};
         e.preventDefault(); C.zoom(e.deltaY > 0 ? 1.1 : 0.9);
       }, { passive: false });
       window.addEventListener('keydown', function (e) {
+        if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;     // escribir nombres no mueve la cámara
         var k = e.key.toLowerCase();
         if (k === 'q') C.rotate(-1); else if (k === 'e') C.rotate(1);
         else if (k === '+' || k === '=') C.zoom(0.9); else if (k === '-') C.zoom(1.1);

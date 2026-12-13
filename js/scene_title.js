@@ -10,9 +10,12 @@ window.TT = window.TT || {};
       var S = TT.Save; S.load(); TT.Party.load(); armed = false;
       if (TT.Intro) TT.Intro.preload();
       var cont = $('hCont'), nw = $('hNew');
-      cont.disabled = !S.exists(); nw.textContent = 'Nueva partida';
+      cont.disabled = !S.exists(); $('hLoad').disabled = !TT.Slots.list().length; nw.textContent = 'Nueva partida';
       $('hSave').textContent = S.summary();
-      cont.onclick = function () { TT.Audio.unlock(); TT.Audio.play('ui_confirm'); TT.Scenes.go(TT.Run.active() ? 'map' : 'area', { id: S.flag('area') || 'village' }); };
+      function enter() { TT.Scenes.go(TT.Run.active() ? 'map' : 'area', { id: S.flag('area') || 'village' }); }
+      cont.onclick = function () { TT.Audio.unlock(); TT.Audio.play('ui_confirm'); enter(); };
+      $('hLoad').onclick = function () { TT.Audio.unlock(); TT.Audio.play('ui_select'); TT.Slots.openLoad(enter); };      // cargar una partida guardada con nombre
+      $('hOpt').onclick = function () { TT.Audio.unlock(); TT.Audio.play('ui_select'); TT.Options.open(); };
       nw.onclick = function () {
         TT.Audio.unlock();
         if (S.exists() && !armed) { armed = true; nw.textContent = 'Pulsa otra vez: se borra la partida'; return; }

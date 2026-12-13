@@ -10,7 +10,7 @@ window.TT = window.TT || {};
       { id: 'skel', name: 'Esqueletos', t: { soldier: 'skelsoldier', captain: 'skelcaptain', archer: 'skelarcher', mage: 'skelmage' } },
       { id: 'ghost', name: 'Espectros', t: { soldier: 'ghostsoldier', captain: 'ghostcaptain', archer: 'ghostarcher', mage: 'ghostmage' } }
     ],
-    levels: [{ id: 'forest', name: 'Nivel 1 · El bosque' }, { id: 'road2', name: 'Nivel 2 · El camino 2 (orcos)' }, { id: 'tower', name: 'Nivel 3 · La torre (prototipo)' }],   // niveles de la run; los de la torre vendrán después
+    levels: [{ id: 'forest', name: 'Nivel 1 · El camino' }, { id: 'road2', name: 'Nivel 2 · El bosque (orcos)' }, { id: 'tower', name: 'Nivel 3 · La torre (prototipo)' }],   // niveles de la run; los de la torre vendrán después
     arch: [['soldier', 'Soldado'], ['captain', 'Capitán'], ['archer', 'Arquero'], ['mage', 'Mago']],
     HLV: 8, ELV: 10, MAXE: 8
   };

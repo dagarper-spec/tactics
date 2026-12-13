@@ -44,6 +44,22 @@ window.TT = window.TT || {};
     scene.add(g); g.userData.flames = fl; g.userData.flow = flow || []; return g;
   };
   // Losas sueltas sobre un tramo de camino.
+  // Caminito de piedras (muy sutil) entre estaciones: una sola malla instanciada; piedras planas pequeñas en doble fila, sin pisar los ensanches de los nodos.
+  LM.stonePath = function (g, segs) {
+    if (LM.level === 'tower' || !THREE.InstancedMesh || !segs.length) return null;
+    var list = [];
+    segs.forEach(function (sg) {
+      var a = sg[0], b = sg[1], sd = sg[2], dx = b.x - a.x, dz = b.z - a.z, ln = Math.sqrt(dx * dx + dz * dz) || 1, ux = dx / ln, uz = dz / ln, d, k = 0;
+      for (d = 0.85; d < ln - 0.85; d += 0.36 + rnd(sd + k) * 0.18, k++) {
+        var off = (k % 2 ? 1 : -1) * (0.07 + rnd(sd + k + 5) * 0.09);
+        list.push({ x: a.x + ux * d - uz * off, z: a.z + uz * d + ux * off, r: 0.07 + rnd(sd + k + 11) * 0.07, ry: rnd(sd + k + 3) * 3.14, c: k % 3 ? 0xb4b0a2 : 0x9f9b8e });
+      }
+    });
+    if (!list.length) return null;
+    var mat = new THREE.MeshLambertMaterial({ flatShading: true }), m = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), mat, list.length), dm = new THREE.Object3D(), col = new THREE.Color();
+    list.forEach(function (o, i) { dm.position.set(o.x, 0.03, o.z); dm.rotation.set(0, o.ry, 0); dm.scale.set(o.r * 1.3, o.r * 0.32, o.r); dm.updateMatrix(); m.setMatrixAt(i, dm.matrix); m.setColorAt(i, col.set(o.c)); });
+    m.frustumCulled = false; m.castShadow = false; m.receiveShadow = true; g.add(m); return m;
+  };
   LM.slabs = function (g, a, b, seed) {
     if (LM.level === 'tower') return;
     for (var i = 0; i < 4; i++) { var t = (i + 0.5 + (rnd(seed + i) - 0.5) * 0.5) / 4, off = (rnd(seed + i + 9) - 0.5) * 0.32, dx = b.x - a.x, dz = b.z - a.z, ln = Math.sqrt(dx * dx + dz * dz) || 1;

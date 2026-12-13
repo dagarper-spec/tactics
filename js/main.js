@@ -19,6 +19,15 @@ window.TT = window.TT || {};
     $('rotL').addEventListener('click', function () { TT.Cam.rotate(-1); });
     $('rotR').addEventListener('click', function () { TT.Cam.rotate(1); });
     $('cfgBtn').addEventListener('click', function () { var c = $('cfg'); c.hidden = !c.hidden; });
+    function ask(title, txt, fn) { $('cfg').hidden = true; TT.Menu.show({ title: title, html: txt, buttons: [{ label: 'Sí', main: true, fn: fn }, { label: 'No' }] }); }
+    $('cfgSave').addEventListener('click', function () { $('cfg').hidden = true; TT.Slots.openSave(); });
+    $('cfgHome').addEventListener('click', function () { ask('Volver al inicio', 'Se conserva el progreso de la partida actual. ¿Volver al menú de inicio?', function () { TT.Scenes.go('title'); }); });
+    $('cfgQuit').addEventListener('click', function () {
+      ask('Salir', 'Se conserva el progreso. ¿Salir del juego?', function () {
+        TT.Scenes.go('title'); try { window.close(); } catch (e) {}
+        setTimeout(function () { TT.Menu.show({ title: 'Hasta pronto', html: 'Ya puedes cerrar esta pestaña o la aplicación.' }); }, 350);
+      });
+    });
     var A = TT.Audio; A.init();
     var sb = $('snd');
     function sndLook() { sb.style.opacity = A.enabled ? 1 : 0.4; sb.textContent = (A.enabled ? '\u266A ' : '\u2715 ') + 'Sonido'; }

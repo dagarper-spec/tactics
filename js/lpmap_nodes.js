@@ -4,6 +4,22 @@ window.TT = window.TT || {};
 (function () {
   var K = TT.LPHub.kit, box = K.box, cyl = K.cyl, cone = K.cone, put = K.put, geo = K.geo, LM = TT.LPMap;
   function ico(g, r, col, x, y, z, sx, sy, sz) { var o = put(g, geo('ni' + r, function () { return new THREE.IcosahedronGeometry(r, 0); }), col, x, y, z); o.scale.set(sx || 1, sy || 1, sz || 1); return o; }
+  // Llama: pivote en la base con 7 lenguas de distinta altura/color (rojo exterior → amarillo en el núcleo) y un brillo; scene_map3d las agita.
+  function fire(g, x, y, z) {
+    var f = new THREE.Group(); f.position.set(x, y, z); g.add(f);
+    [[0, 0, 0.17, 0.62, 0xffd24a], [0.1, 0.02, 0.13, 0.42, 0xffb23d], [-0.09, 0.05, 0.13, 0.46, 0xff9a2a], [0.04, -0.1, 0.12, 0.38, 0xff7a1f], [-0.05, -0.08, 0.11, 0.34, 0xff5a1a], [0.14, -0.05, 0.09, 0.28, 0xff6a20], [-0.14, 0.0, 0.09, 0.3, 0xff6a20]].forEach(function (d, i) {
+      var pv = new THREE.Group(); pv.position.set(d[0], 0, d[1]); pv.userData.tz = (d[0] * 0.8); pv.rotation.z = -d[0] * 0.9; pv.rotation.x = d[1] * 0.9; f.add(pv);
+      var c = cone(pv, d[2], d[3], 6, d[4], 0, d[3] / 2, 0); c.material = K.mat(d[4], 0xff7a10); c.castShadow = false;
+    });
+    var gl = ico(f, 0.1, 0xfff0a0, 0, 0.12, 0, 1, 0.8, 1); gl.material = K.mat(0xfff0a0, 0xffe070); gl.castShadow = false;
+    return f;
+  }
+  // Humo: 5 bolitas grises que suben, se ensanchan y se desvanecen encogiéndose; el ciclo lo anima scene_map3d (o.smoke = {p:[{m,ph}], x,y,z}).
+  function smoke(g, x, y, z, n) {
+    var o = { p: [], x: x, y: y, z: z }, i;
+    for (i = 0; i < (n || 5); i++) { var m = ico(g, 0.14, 0xb9b9b4, x, y, z); m.castShadow = false; o.p.push({ m: m, ph: i / (n || 5) }); }
+    return o;
+  }
   function rnd(i) { var t = Math.sin(i * 91.7 + 3.1) * 43758.5453; return t - Math.floor(t); }
 
   LM.prop = function (type, state) {
@@ -27,11 +43,12 @@ window.TT = window.TT || {};
       var rf = box(p, 1.5, 0.06, 0.7, 0x8a6a3a, 0, 1.18, 0.34); rf.rotation.x = -0.6; rf = box(p, 1.5, 0.06, 0.7, 0x7a5c34, 0, 1.18, -0.34); rf.rotation.x = 0.6;   // tejado de paja
       box(p, 1.3, 0.5, 0.06, 0x6b4a2a, 0, 1.0, 0.62).rotation.z = 0; box(p, 0.3, 0.55, 0.05, 0x3a2418, 0, 0.3, 0.62); box(p, 0.2, 0.2, 0.05, 0xffd070, 0.4, 0.55, 0.62).material = K.mat(0xffd070, 0xffa830);
       box(p, 0.2, 0.55, 0.2, 0x8a8d99, -0.45, 1.45, -0.2); box(p, 0.35, 0.05, 0.3, 0x6b4a2a, 0, 0.05, 0.85);
+      o.smoke = smoke(p, -0.45, 1.78, -0.2, 5);                                                       // humo de la chimenea
     } else if (type === 'camp') {                                                                     // fuego en el centro rodeado de piedras
       box(g, 1.5, 0.05, 1.3, dirt, 0, 0.025, 0).rotation.y = 0.12;
       for (i = 0; i < 9; i++) ico(p, 0.11, i % 2 ? 0x7a7d89 : 0x8a8d99, Math.cos(i * 0.7) * 0.42, 0.06, Math.sin(i * 0.7) * 0.42, 1, 0.8, 1);
       [0, 1, 2].forEach(function (k) { var lg = box(p, 0.5, 0.08, 0.08, 0x5a3a22, 0, 0.1 + k * 0.04, 0); lg.rotation.y = k * 1.05; });
-      o.flame = cone(p, 0.2, 0.5, 5, 0xffb23d, 0, 0.42, 0); o.flame.material = K.mat(0xffb23d, 0xff8a1f); o.flame.castShadow = false;
+      o.flame = fire(p, 0, 0.1, 0); o.smoke = smoke(p, 0, 0.95, 0, 4);                                // llama de varias lenguas + humo
     } else if (type === 'boss') {                                                                     // fortaleza con torres
       box(p, 1.5, 1.4, 1.1, 0x8a8d99, 0, 0.7, 0); box(p, 0.5, 0.7, 0.06, 0x2a1e16, 0, 0.35, 0.57); cone(p, 1.0, 0.9, 4, 0x7a2330, 0, 1.85, 0).rotation.y = Math.PI / 4;
       [-0.95, 0.95].forEach(function (x) { [-0.6, 0.6].forEach(function (z) { cyl(p, 0.28, 0.3, 1.6, 7, 0x9a9daa, x, 0.8, z); cone(p, 0.38, 0.5, 7, 0xd9453a, x, 1.85, z); }); });
