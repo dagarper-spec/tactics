@@ -10,7 +10,10 @@ TT.Bal = {
   boostMax: 3,          // máximo de puntos acumulables
   cap: 3.5,             // tope del multiplicador total
   minDmg: 1,
-  friendlyFire: false   // el área no daña a aliados (Hito 4); cambiable
+  friendlyFire: false,  // el área no daña a aliados (Hito 4); cambiable
+  // Ritmo de la run (ajustado con tools/sim.js): fuerza de los enemigos, EXP por batalla y EXP necesaria por nivel.
+  enemyBase: 0.5, enemyFloor: 0.04, orcMul: 0.82, bossHp: 1.25, bossAt: 1.1,
+  xpBase: 20, xpFloor: 4, xpElite: 60, needBase: 15, needLv: 35
 };
 
 TT.TypeNames = { slash: 'Tajo', blunt: 'Contundente', pierce: 'Perforante', fire: 'Fuego', ice: 'Hielo', light: 'Luz' };

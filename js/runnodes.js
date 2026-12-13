@@ -16,13 +16,18 @@ window.TT = window.TT || {};
     for (k = 0; k < str.length; k++) h = (Math.imul(h ^ str.charCodeAt(k), 2654435761) + 0x9e3779b9) >>> 0;
     return ['hills', 'forest'][(h >>> 7) % 2];
   };
+  R.xpFor = function (n) { var B = TT.Bal; return n.type === 'elite' ? B.xpElite : B.xpBase + B.xpFloor * n.floor; };
+  // Cuántos enemigos: depende del tamaño del grupo (con 2 héroes no se juega contra 4). Pisos 1-4: 2 (3 con 4 héroes); pisos 5+: uno por héroe. La élite cambia un enemigo normal por un capitán.
+  R.enemyCount = function (f, np) { return f <= 4 ? Math.max(2, np - 1) : Math.max(2, np); };
   R.makeEnc = function (n) {
-    var f = n.floor, m = 0.5 + 0.04 * f, list = [], orcs = ['road2', 'tower'].indexOf(R.cur() && R.cur().level) >= 0;   // «El camino 2»: orcos (más duros, stats algo reducidos)
-    if (orcs) m *= 0.82;
-    if (n.type === 'boss') list = [['captain', sc(m, { hp: 2, at: 1.25 })], ['sorcerer', sc(m, { hp: 1.3 })], ['crossbow', sc(m, { hp: 1.3 })], ['crossbow', sc(m, { hp: 1.3 })]];
-    else {
-      var pool = f >= 3 ? ['soldier', 'crossbow', 'sorcerer'] : ['soldier', 'crossbow'], c = f <= 4 ? 2 : 3, i;
-      if (n.type === 'elite' && f >= 5 && f <= 6) c = 2;                                              // junto al río: la élite son 3 enemigos (2 + capitán), no 4
+    var f = n.floor, B = TT.Bal, m = B.enemyBase + B.enemyFloor * f, np = R.party().length, list = [], orcs = ['road2', 'tower'].indexOf(R.cur() && R.cur().level) >= 0;   // «El camino 2»: orcos (más duros, stats algo reducidos)
+    if (orcs) m *= B.orcMul;
+    if (n.type === 'boss') {                                                                              // el jefe crece con el grupo: capitán + hechicero (+ ballesteros)
+      list = [['captain', sc(m, { hp: B.bossHp, at: B.bossAt })], ['sorcerer', sc(m, { hp: 1.15 })], ['crossbow', sc(m, { hp: 1.15 })], ['crossbow', sc(m, { hp: 1.15 })]].slice(0, np >= 4 ? 4 : 3);
+      var up = 1 + 0.12 * Math.max(0, np - 2); list.forEach(function (e) { e[1].hp = +(e[1].hp * up).toFixed(2); });   // más héroes = jefe algo más duro
+    } else {
+      var pool = f >= 3 ? ['soldier', 'crossbow', 'sorcerer'] : ['soldier', 'crossbow'], c = R.enemyCount(f, np), i;
+      if (n.type === 'elite') c = Math.max(1, c - 1);
       for (i = 0; i < c; i++) list.push([rnd(pool), sc(m)]);
       if (n.type === 'elite') list.push(['captain', sc(m, { hp: 1.1 })]);
     }
@@ -62,7 +67,7 @@ window.TT = window.TT || {};
     TT.Units.list.forEach(function (u) { if (u.side === 'hero') { var f = u.hp > 0 ? u.hp / u.maxHp : 0; run.hp[u.id] = win ? Math.min(1, Math.max(0.4, f + 0.4 + TT.Relics.sum('heal'))) : f; } });   // al ganar se recuperan 40 % (los caídos vuelven al 40 %)
     if (win) {
       res.gold = node.type === 'boss' ? 250 : node.type === 'elite' ? 50 + 10 * node.floor : 20 + 8 * node.floor + Math.floor(Math.random() * 10);
-      res.xp = node.type === 'elite' ? 60 : 20 + 4 * node.floor;
+      res.xp = R.xpFor(node);
       res.gold = Math.round(res.gold * (1 + TT.Relics.sum('gold'))); res.xp = Math.round(res.xp * (1 + TT.Relics.sum('xp'))); R.addGold(res.gold);
       R.party().forEach(function (id) { if (TT.Party.addXp(id, res.xp)) res.ups.push(TT.Party.get(id).name + ' ya puede subir de nivel (en la Hoguera o en la Casa)'); });
       if (node.type === 'elite') TT.Relics.offer(run);   // la élite da a elegir 1 de 3 reliquias al continuar

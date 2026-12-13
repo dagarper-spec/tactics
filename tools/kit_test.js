@@ -3,7 +3,7 @@ global.window=global;var st={};global.localStorage={getItem:k=>st[k]||null,setIt
 TT.Save.fresh();TT.Party.load();var hero={side:'hero',type:'cleric',id:'cleric'},foe={side:'enemy',type:'captain',id:'captain'};
 a.equal(TT.Actions.kit(hero).length,4);                       // sin run: kit completo (batalla de prueba)
 TT.Run.start('cleric');a.deepEqual(TT.Actions.kit(hero).map(s=>s.id),['ray']);a.equal(TT.Actions.kit(foe).length,1);
-TT.Party.addXp('cleric',40);TT.Party.levelUp('cleric');TT.Party.unlock('cleric','heal');a.deepEqual(TT.Actions.kit(hero).map(s=>s.id),['ray','heal']);
+TT.Party.addXp('cleric',80);TT.Party.levelUp('cleric');TT.Party.unlock('cleric','heal');a.deepEqual(TT.Actions.kit(hero).map(s=>s.id),['ray','heal']);
 // batalla de prueba: cada héroe con el kit completo de su clase (aunque haya run); enemigos sin cambios
 var prev = TT.Encounters.cur; TT.Encounters.cur = { test: true }; a.deepEqual(TT.Actions.kit(hero).map(s => s.id), TT.Kit.cleric); a.equal(TT.Actions.kit(foe).length, 1); TT.Encounters.cur = prev;
 // regalo de la tabernera pendiente al empezar la run

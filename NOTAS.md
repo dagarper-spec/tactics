@@ -372,3 +372,10 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - Escenarios del nivel 1: pisos 4-7 = «El paso del río»; el resto aleatorio entre El Altozano y El claro del bosque, estable por nodo (hash de `map.seed` + id; si se recarga repite).
 - Pisos 5-6 (río): la élite lleva 2 + capitán = 3 enemigos (antes 4).
 - Rueda dentada: abre un menú normal (`TT.Menu`, cls `gear`): Guardar, Cargar, Opciones, Inicio, Salir, Cerrar. Ya no se usa el panel `#cfg`.
+
+## v1207l · Equilibrio con simulador (`tools/sim.js`)
+- Simulador sin vista: `node tools/sim.js tabla [reps] [vida]` (victoria %/vida perdida % por grupo, nivel y nodo), `camp [n] [runs]` (campañas de runs seguidas con progreso permanente), `run`. `NOVICE=0.4` hace que el héroe juegue al azar el 40 % de los turnos (jugador torpe). No simula equipo, consumibles ni dones: es conservador.
+- Hallazgos: subir de nivel era muy rápido (nivel 8 en ~2 runs) y la IA ganaba todo salvo el jefe; las batallas normales/élite no eran el problema con el grupo completo, sí el jefe con 4 enemigos y los pisos 5-6 con 2 héroes.
+- Ajustes (todo en `TT.Bal`, balance.js): EXP necesaria = 15 + 35·nivel (antes 30 + 10·nivel; nivel 8 en ~4 runs); EXP por batalla sin cambios. Enemigos por grupo (`R.enemyCount`): pisos 1-4 = max(2, héroes-1), pisos 5+ = héroes; la élite cambia un enemigo normal por un capitán (mismo total). Jefe: 3 enemigos con 2-3 héroes, 4 con 4 héroes; vida del capitán ×1,25 y +12 % por héroe extra.
+- Resultado (jugador torpe, run 1/2/3): 2 héroes 43/70/~90 % de ganar al jefe; 3 héroes ~88/100; 4 héroes ~63/100.
+- OJO: sin la cabaña (quitada del piso 2) el grupo es de 2 héroes; con más héroes la dificultad sube sola.
