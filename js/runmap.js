@@ -7,19 +7,19 @@ window.TT = window.TT || {};
   // Nivel 1 (bosque), por pisos: 1 batallas · 2 cabaña / batalla / batalla · 3 hoguera · 4 carro / batalla / élite · 5 batalla o élite · 6 élite (guarda el puente) · 7 hoguera / carro / batalla · 8 jefe.
   // Estaciones: camp = hoguera (como la casa + cura total), shop = carro (como la herrería), inn = cabaña (como la taberna). Los demás nodos no delatan qué son.
   function shuffle(r, a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  function types(r, f, n) {
+  function types(r, f, n, lv) {
     if (f === 1) return ['battle', 'battle', 'battle'];
-    if (f === 2) return ['battle', 'battle', 'battle'];                  // la cabaña (inn) queda fuera de momento
+    if (f === 2) return (!lv || lv === 'forest') ? shuffle(r, ['inn', 'battle', 'battle']) : ['battle', 'battle', 'battle'];   // la cabaña solo está en el nivel 1 (el camino)
     if (f === 4) return shuffle(r, ['shop', 'battle', 'elite']);
     if (f === 7) return shuffle(r, ['camp', 'shop', 'battle']);
     if (f === 5) return [r() < 0.5 ? 'elite' : 'battle'];
     if (f === 6) return ['elite'];
     return ['battle', 'elite', 'battle'].slice(0, n);
   }
-  M.gen = function (seed) {
+  M.gen = function (seed, level) {
     var r = rng(seed), F = TT.Run.FLOORS, CAMP = TT.Run.CAMP, nodes = {}, rows = [], f, c;
     for (f = 1; f <= F; f++) {
-      var n = (f === F || f === CAMP || f === 5 || f === 6) ? 1 : 3, row = [], ty = types(r, f, n);   // pisos de un solo nodo: hoguera, los dos del puente y el jefe
+      var n = (f === F || f === CAMP || f === 5 || f === 6) ? 1 : 3, row = [], ty = types(r, f, n, level);   // pisos de un solo nodo: hoguera, los dos del puente y el jefe
       
       for (c = 0; c < n; c++) { var nd = { id: f + '.' + c, floor: f, col: n === 1 ? 1 : c, type: f === F ? 'boss' : f === CAMP ? 'camp' : ty[c], next: [] }; nodes[nd.id] = nd; row.push(nd); }
       rows.push(row);

@@ -9,7 +9,7 @@ window.TT = window.TT || {};
     three: true,
     enter: function () {
       var run = TT.Run.cur(); if (!run) return TT.Scenes.go('area', { id: 'village' }, true);
-      if (!run.map) { run.map = TT.RunMap.gen((Math.random() * 4294967296) >>> 0); TT.Run.save(); }
+      if (!run.map) { run.map = TT.RunMap.gen((Math.random() * 4294967296) >>> 0, run.level); TT.Run.save(); }
       var note = TT.Run.toast; TT.Run.toast = '';
       if (run.pending) { return TT.Run.onNode(run.map.nodes[run.pending]); }             // batalla sin terminar (recarga): se repite
       var R = TT.R, A = TT.Audio, C = TT.Cam, F = run.map.floors, m = run.map, time = 0, busy = false, move = null, oldPan = C.pan, oldFov = C.camera.fov;

@@ -30,7 +30,7 @@ window.TT = window.TT || {};
     three: false,
     enter: function () {
       var run = TT.Run.cur(); if (!run) return TT.Scenes.go('area', { id: 'village' }, true);
-      if (!run.map) { run.map = TT.RunMap.gen((Math.random() * 4294967296) >>> 0); TT.Run.save(); }
+      if (!run.map) { run.map = TT.RunMap.gen((Math.random() * 4294967296) >>> 0, run.level); TT.Run.save(); }
       note = TT.Run.toast; TT.Run.toast = '';
       if (run.pending) { var pn = run.map.nodes[run.pending]; return TT.Run.onNode(pn); }       // batalla sin terminar (recarga): se repite
       draw();

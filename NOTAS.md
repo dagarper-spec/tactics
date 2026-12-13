@@ -379,3 +379,6 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - Ajustes (todo en `TT.Bal`, balance.js): EXP necesaria = 15 + 35·nivel (antes 30 + 10·nivel; nivel 8 en ~4 runs); EXP por batalla sin cambios. Enemigos por grupo (`R.enemyCount`): pisos 1-4 = max(2, héroes-1), pisos 5+ = héroes; la élite cambia un enemigo normal por un capitán (mismo total). Jefe: 3 enemigos con 2-3 héroes, 4 con 4 héroes; vida del capitán ×1,25 y +12 % por héroe extra.
 - Resultado (jugador torpe, run 1/2/3): 2 héroes 43/70/~90 % de ganar al jefe; 3 héroes ~88/100; 4 héroes ~63/100.
 - OJO: sin la cabaña (quitada del piso 2) el grupo es de 2 héroes; con más héroes la dificultad sube sola.
+
+## v1207m
+- Cabaña (`inn`) de vuelta en el piso 2, solo en el nivel 1 «El camino» (`RunMap.gen(seed, level)`; en «El bosque» y la torre no sale). Las runs ya empezadas conservan su mapa.
