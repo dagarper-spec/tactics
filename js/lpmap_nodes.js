@@ -54,6 +54,12 @@ window.TT = window.TT || {};
       [-0.95, 0.95].forEach(function (x) { [-0.6, 0.6].forEach(function (z) { cyl(p, 0.28, 0.3, 1.6, 7, 0x9a9daa, x, 0.8, z); cone(p, 0.38, 0.5, 7, 0xd9453a, x, 1.85, z); }); });
       box(p, 0.05, 0.9, 0.05, 0x4a3a2a, 0, 2.7, 0); box(p, 0.5, 0.3, 0.04, 0xe8bd5a, 0.28, 3.0, 0);
     }
+    if (LM.level === 'grave') {                                                  // cementerio: estaciones apagadas para que no sobresalgan (las llamas conservan su brillo)
+      o.g.traverse(function (m) {
+        if (!m.material || !m.material.color || !m.material.clone || (m.material.emissive && m.material.emissive.getHex() > 0)) return;
+        m.material = m.material.clone(); m.material.color.multiplyScalar(0.45);
+      });
+    }
     return o;
   };
 })();

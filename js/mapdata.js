@@ -56,7 +56,41 @@ window.TT = window.TT || {};
       '3 3 3 D3 D3 3 3 3 3 3',
       'T3 3 D3 D3 D3 3 3 3 T3 3',
       '3 3 3 D3 3 D3 3 3 3 3',
-      '3 R3 3 3 3 3 3 3 3 3'] }
+      '3 R3 3 3 3 3 3 3 3 3'] },
+    // Escenarios del cementerio (tema 'grave': todo oscuro; árboles = árboles muertos, rocas = lápidas y sarcófagos).
+    crypt: { id: 'crypt', theme: 'grave', name: 'La cripta olvidada', torches: [[1, 3, 0.3, 0.3, 0], [8, 3, -0.3, 0.3, 0], [4, 6, 0, -0.3, 0]], rows: [
+      'R2 2 T2 2 2 2 2 T2 2 R2',
+      '2 2 2 2 D2 2 2 2 2 2',
+      '2 R2 2 2 2 2 2 2 R2 2',
+      '1 1 D1 D1 D1 D1 D1 D1 1 1',
+      'R1 1 1 R1 1 1 R1 1 1 R1',
+      '1 0 0 D0 D0 D0 0 0 0 1',
+      '0 R0 0 0 0 0 0 0 R0 0',
+      '0 0 0 R0 D0 0 R0 0 0 0',
+      '0 0 0 D0 0 D0 0 0 0 0',
+      'R0 0 0 0 0 0 0 0 0 R0'] },
+    graves: { id: 'graves', theme: 'grave', name: 'El camposanto', torches: [[2, 4, 0.3, 0, 0], [7, 5, -0.3, 0, 0], [4, 0, 0, 0.3, 0]], rows: [
+      'T0 0 0 R0 0 0 R0 0 0 T0',
+      '0 R0 0 0 0 0 0 0 R0 0',
+      '0 0 0 0 D0 0 0 0 0 T0',
+      '2 2 1 1 D1 1 1 0 0 0',
+      '2 0 1 R1 1 1 R1 1 0 R0',
+      '0 0 D0 0 0 D0 0 0 T0 0',
+      'T0 0 0 R0 0 0 0 R0 0 0',
+      '0 R0 0 0 D0 0 0 0 R0 0',
+      '0 0 0 D0 0 D0 0 0 0 T0',
+      'R0 0 T0 0 0 0 R0 0 0 0'] },
+    bonehill: { id: 'bonehill', theme: 'grave', name: 'La colina de los huesos', torches: [[1, 1, 0.3, 0.3, 0], [8, 1, -0.3, 0.3, 0], [3, 5, 0.4, 0, 0]], rows: [
+      '3 3 T3 3 3 3 3 T3 3 3',
+      '3 R3 3 3 D3 3 3 3 R3 3',
+      '3 3 3 3 3 D3 3 3 3 3',
+      '1 1 D2 D2 D2 D2 D2 1 1 1',
+      '0 0 1 D1 D1 D1 1 0 0 0',
+      '0 R0 0 0 D0 0 0 0 R0 0',
+      'T0 0 0 0 0 0 0 0 0 T0',
+      '0 0 0 R0 D0 0 R0 0 0 0',
+      '0 0 0 D0 0 D0 0 0 0 0',
+      'R0 0 0 0 0 0 0 0 0 R0'] }
   };
   var LV = 0.5; // altura de un nivel en unidades de mundo
   var N = 10;
@@ -75,7 +109,7 @@ window.TT = window.TT || {};
     N: N, LV: LV, cells: cells, id: 'river', maps: MAPS,
     // Cambia de escenario (TT.Map.cells y TT.Props.torches se sustituyen; los módulos de vista leen M.cells al construir).
     use: function (id) {
-      var d = MAPS[id] || MAPS.river; M.id = d.id; M.name = d.name; wallFn = d.wall || null;
+      var d = MAPS[id] || MAPS.river; M.id = d.id; M.name = d.name; M.theme = d.theme || ''; wallFn = d.wall || null;
       var out = [];
       for (var y = 0; y < N; y++) { var row = [], toks = d.rows[y].split(' '); for (var x = 0; x < N; x++) { var c = parse(toks[x]); c.x = x; c.y = y; row.push(c); } out.push(row); }
       M.cells = out; if (TT.Props) TT.Props.torches = (d.torches || []).slice();

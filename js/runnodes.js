@@ -10,7 +10,11 @@ window.TT = window.TT || {};
   R.mapFor = function (n) {
     var lv = R.cur() && R.cur().level, nearRiver = (!lv || lv === 'forest') && n.floor >= 4 && n.floor <= 7;
     if (lv === 'road2') return 'orcridge';                                  // el nivel de los orcos: ellos abajo, los héroes en lo alto
-    if (lv === 'grave') return ['hills', 'forest', 'orcridge'][(n.floor + (+String(n.id).split('.')[1] || 0)) % 3];   // el cementerio: sin río, escenarios variados
+    if (lv === 'grave') {                                                    // el cementerio: 3 escenarios oscuros, aleatorios pero estables por nodo
+      var hg = ((R.cur().map && R.cur().map.seed || 7) >>> 0) + n.floor * 131, sg = String(n.id), kg;
+      for (kg = 0; kg < sg.length; kg++) hg = (Math.imul(hg ^ sg.charCodeAt(kg), 2654435761) + 0x9e3779b9) >>> 0;
+      return ['crypt', 'graves', 'bonehill'][(hg >>> 7) % 3];
+    }
     if (nearRiver) return 'river';
     var h = (R.cur().map && R.cur().map.seed || 7) >>> 0, str = String(n.id), k;                    // aleatorio pero estable (si se recarga, la misma batalla repite escenario)
     for (k = 0; k < str.length; k++) h = (Math.imul(h ^ str.charCodeAt(k), 2654435761) + 0x9e3779b9) >>> 0;

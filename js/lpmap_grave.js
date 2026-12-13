@@ -34,9 +34,15 @@ window.TT = window.TT || {};
       for (k = 0; k < n; k++) if (R() > 0.15) B(cone4, 0x23262e, x + ox * k, 0.32 * s, z + oz * k, 0.04 * s, 0.64 * s, 0.04 * s, 0, 0.78, (R() - 0.5) * 0.15);
       B(bx, 0x23262e, x + ox * (n - 1) / 2, 0.22 * s, z + oz * (n - 1) / 2, 0.2 * s * n, 0.03 * s, 0.03 * s, 0, a, 0);
     }
-    function dead(x, z, s) {                                            // árbol muerto retorcido
-      var c0 = pick(DEADW); B(cyl, c0, x, 0.55 * s, z, 0.08 * s, 1.1 * s, 0.08 * s, (R() - 0.5) * 0.2, 0, (R() - 0.5) * 0.2);
-      for (j = 0; j < 4; j++) { var a = j * 1.6 + R(); B(cyl, c0, x + Math.cos(a) * 0.15 * s, (0.7 + j * 0.15) * s, z + Math.sin(a) * 0.15 * s, 0.025 * s, 0.5 * s, 0.025 * s, Math.sin(a) * 0.9, 0, -Math.cos(a) * 0.9); }
+    function dead(x, z, s) {                                            // árbol muerto retorcido: tronco inclinado, raíces, 6 ramas con ramitas
+      var c0 = pick(DEADW), lx = (R() - 0.5) * 0.3, lz = (R() - 0.5) * 0.3, k;
+      B(cyl, c0, x, 0.6 * s, z, 0.1 * s, 1.2 * s, 0.1 * s, lz, 0, lx); B(cone6, c0, x, 0.08 * s, z, 0.2 * s, 0.25 * s, 0.2 * s);
+      for (k = 0; k < 3; k++) { var ra = k * 2.1 + R(); B(cyl, c0, x + Math.cos(ra) * 0.16 * s, 0.05 * s, z + Math.sin(ra) * 0.16 * s, 0.03 * s, 0.34 * s, 0.03 * s, Math.sin(ra) * 1.2, 0, -Math.cos(ra) * 1.2); }
+      for (j = 0; j < 6; j++) {
+        var a = j * 1.1 + R(), hy = (0.55 + j * 0.13) * s, bl = (0.5 - j * 0.03) * s, bx2 = x + Math.cos(a) * 0.2 * s, bz2 = z + Math.sin(a) * 0.2 * s;
+        B(cyl, c0, bx2, hy, bz2, 0.028 * s, bl, 0.028 * s, Math.sin(a) * 1.0, 0, -Math.cos(a) * 1.0);
+        B(cyl, c0, bx2 + Math.cos(a) * 0.3 * s, hy + 0.2 * s, bz2 + Math.sin(a) * 0.3 * s, 0.014 * s, 0.3 * s, 0.014 * s, Math.sin(a + 0.9) * 0.7, 0, -Math.cos(a + 0.9) * 0.7);
+      }
     }
     function bramble(x, z, s) { var gc = pick(BRAMBLE); for (j = 0; j < 3; j++) soft.add(ico, col(gc, 0.8 + j * 0.12), x + (j - 1) * 0.15 * s, 0.1 * s, z + (j % 2) * 0.1 * s, 0.2 * s, 0.14 * s, 0.18 * s, 0, R() * 3, 0); }
     function bones(x, z) { soft.add(ico, col(0xcfc8b4, 1), x, 0.04, z, 0.06, 0.05, 0.06, 0, R() * 3, 0); soft.add(cyl, col(0xcfc8b4, 1), x + 0.08, 0.02, z, 0.014, 0.2, 0.014, 1.57, R() * 3, 0); }
@@ -45,17 +51,17 @@ window.TT = window.TT || {};
     var placed = []; function room(x, z, r) { for (var k = 0; k < placed.length; k++) if (Math.hypot(x - placed[k][0], z - placed[k][1]) < r + placed[k][2]) return false; placed.push([x, z, r]); return true; }
     for (i = 0; i < 6; i++) { var cz = z0 - 6 - i * (L - 14) / 5, cs = i % 2 ? 1 : -1; if (room(cs * 6.2, cz, 1.3)) crypt(cs * 6.2, cz, 1.2 + R() * 0.3, cs * -1.57 + (R() - 0.5) * 0.3); }   // panteones a los lados
     crypt(0, z1 + 1.2, 2.2, 0); [-1, 1].forEach(function (d) { crypt(d * 3.2, z1 + 2.4, 1.2, 0); room(d * 3.2, z1 + 2.4, 1.5); });             // gran panteón al fondo, junto al jefe
-    for (i = 0; i < 5600; i++) {
+    for (i = 0; i < 6200; i++) {
       var x = (R() - 0.5) * 26, z = z0 - 0.2 - R() * (L - 0.4), edge = Math.abs(x) > 3.8, r = R(), s;
       if (reserved(x, z)) continue;
       if (edge) {
         if (r < 0.34) { s = 0.8 + R() * 0.7; if (room(x, z, 0.3 * s)) pick([headstone, headstone, cross, cross, mound, chest])(x, z, s); }
-        else if (r < 0.42) { s = 0.9 + R() * 0.8; if (room(x, z, 0.4 * s)) pick([dead, dead, obelisk, statue])(x, z, s); }
+        else if (r < 0.5) { s = 1.0 + R() * 1.0; if (room(x, z, 0.45 * s)) pick([dead, dead, dead, obelisk, statue])(x, z, s); }
         else if (r < 0.48) fence(x, z, 0.9 + R() * 0.4, R() * 3.14); else if (r < 0.62) bramble(x, z, 0.8 + R() * 0.8); else if (r < 0.7) rock(x, z, 0.8 + R() * 0.8);
         else if (r < 0.74) bones(x, z); else tuft(x, z);
       } else if (free(x, z, 0.45, 1.25)) {
-        if (r < 0.4) { s = 0.7 + R() * 0.5; if (room(x, z, 0.25 * s)) pick([headstone, cross, mound, headstone, cross])(x, z, s); }
-        else if (r < 0.46) { s = 0.8; if (room(x, z, 0.4)) pick([chest, obelisk, dead])(x, z, s); }
+        if (r < 0.3) { s = 0.7 + R() * 0.5; if (room(x, z, 0.25 * s)) pick([headstone, cross, mound, headstone, cross])(x, z, s); }
+        else if (r < 0.46) { s = 1.0 + R() * 0.9; if (room(x, z, 0.5 * s)) pick([dead, dead, dead, chest, obelisk])(x, z, s); }
         else if (r < 0.54) fence(x, z, 0.8, R() * 3.14); else if (r < 0.64) bramble(x, z, 0.7 + R() * 0.5); else if (r < 0.7) rock(x, z, 0.6); else if (r < 0.74) bones(x, z); else tuft(x, z);
       }
     }

@@ -35,7 +35,7 @@ window.TT = window.TT || {};
         for (var x = 0; x < M.N; x++) {
           var c = M.cells[y][x], ty = M.topY(x, y);
           if (TT.LP && (c.type === 'tree' || c.type === 'rock')) {
-            var lp = c.type === 'tree' ? TT.LPProps.tree(seed++) : TT.LPProps.rock(seed++); lp.position.set(x, ty, y); group.add(lp);
+            var gv = M.theme === 'grave', lp = c.type === 'tree' ? (gv ? TT.LPProps.dead(seed++) : TT.LPProps.tree(seed++)) : (gv ? TT.LPProps.tomb(seed++) : TT.LPProps.rock(seed++)); lp.position.set(x, ty, y); group.add(lp);
           } else if (c.type === 'tree') {
             billboard(S.tree(seed++), 1 / 20, x, ty, y);
             blobShadow(x, ty, y, 0.55);
