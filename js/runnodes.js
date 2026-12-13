@@ -11,7 +11,10 @@ window.TT = window.TT || {};
     var lv = R.cur() && R.cur().level, nearRiver = lv === 'forest' && n.floor >= 4 && n.floor <= 7;
     if (lv === 'road2') return 'orcridge';                                  // el nivel de los orcos: ellos abajo, los héroes en lo alto
     if (lv === 'tower') return ['hills', 'forest', 'orcridge'][(n.floor + (+String(n.id).split('.')[1] || 0)) % 3];   // la torre (prototipo): sin río
-    return nearRiver ? 'river' : ['hills', 'forest'][(n.floor + (+String(n.id).split('.')[1] || 0)) % 2];
+    if (nearRiver) return 'river';
+    var h = (R.cur().map && R.cur().map.seed || 7) >>> 0, str = String(n.id), k;                    // aleatorio pero estable (si se recarga, la misma batalla repite escenario)
+    for (k = 0; k < str.length; k++) h = (Math.imul(h ^ str.charCodeAt(k), 2654435761) + 0x9e3779b9) >>> 0;
+    return ['hills', 'forest'][(h >>> 7) % 2];
   };
   R.makeEnc = function (n) {
     var f = n.floor, m = 0.5 + 0.04 * f, list = [], orcs = ['road2', 'tower'].indexOf(R.cur() && R.cur().level) >= 0;   // «El camino 2»: orcos (más duros, stats algo reducidos)
@@ -19,6 +22,7 @@ window.TT = window.TT || {};
     if (n.type === 'boss') list = [['captain', sc(m, { hp: 2, at: 1.25 })], ['sorcerer', sc(m, { hp: 1.3 })], ['crossbow', sc(m, { hp: 1.3 })], ['crossbow', sc(m, { hp: 1.3 })]];
     else {
       var pool = f >= 3 ? ['soldier', 'crossbow', 'sorcerer'] : ['soldier', 'crossbow'], c = f <= 4 ? 2 : 3, i;
+      if (n.type === 'elite' && f >= 5 && f <= 6) c = 2;                                              // junto al río: la élite son 3 enemigos (2 + capitán), no 4
       for (i = 0; i < c; i++) list.push([rnd(pool), sc(m)]);
       if (n.type === 'elite') list.push(['captain', sc(m, { hp: 1.1 })]);
     }

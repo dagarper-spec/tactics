@@ -47,3 +47,4 @@ body.scene-map3d #eqBtn, body.scene-map #eqBtn { display: block; }   /* en el pu
 #menuBox.slots #slMsg { min-height: 1.2em; color: #8a2a1a; }
 #menuBox.opts #opBtns { display: flex; flex-direction: column; gap: 8px; }
 #menuBox.opts #opBtns .plank { min-height: 44px; font-size: 16px; }
+#menuBox.gear #menuBtns { display: flex; flex-direction: column; gap: 8px; }

@@ -21,3 +21,5 @@ var el=TT.Run.makeEnc({type:'elite',floor:6,id:'6.0'});a.ok(el.enemies.some(x=>x
 run.pending='8.0';TT.Units={list:[]};TT.Run.finish(true);a.equal(run.pending,'8.0');TT.Run.after(true);a.ok(!TT.Run.active());a.equal(TT.Save.data.meta.wins,1);a.equal(go.pop()[1].id,'village');
 TT.Run.start('mage');run=TT.Run.cur();run.map=TT.RunMap.gen(9);run.pending='1.0';TT.Run.finish(false);TT.Run.after(false);a.ok(!TT.Run.active());a.equal(TT.Save.data.meta.deaths,1);a.equal(go.pop()[1].id,'house');
 console.log('TODO OK');
+// piso 5-6 (río): la élite lleva 3 enemigos como máximo; escenario aleatorio estable fuera del río
+(function(){if(!TT.Run.cur())TT.Run.start('archer');var r=TT.Run.cur();r.level='forest';var el=TT.Run.makeEnc({floor:5,id:'5.0',type:'elite',next:[]});a.equal(el.enemies.length,3);var b=TT.Run.makeEnc({floor:5,id:'5.0',type:'battle',next:[]});a.equal(b.enemies.length,3);var m1=TT.Run.mapFor({floor:1,id:'1.1'});a.equal(m1,TT.Run.mapFor({floor:1,id:'1.1'}));console.log('RIO OK')})();

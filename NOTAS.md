@@ -367,3 +367,8 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - Mapa: caminito de piedras muy sutil (`LM.stonePath`, 1 InstancedMesh, doble fila, sin pisar los nodos). Fuego de hoguera con 7 lenguas que bailan + brillo; humo en hoguera y en la chimenea de la cabaña (`o.smoke`). Piso 2 sin cabaña (3 batallas; la cabaña queda sin generar, el código sigue).
 - Nombres: nivel 1 «El camino», nivel 2 «El bosque (orcos)», nivel 3 «La torre» (se rehará).
 - SIN VER EN 3D: piedras, llama, humo.
+
+## v1207k
+- Escenarios del nivel 1: pisos 4-7 = «El paso del río»; el resto aleatorio entre El Altozano y El claro del bosque, estable por nodo (hash de `map.seed` + id; si se recarga repite).
+- Pisos 5-6 (río): la élite lleva 2 + capitán = 3 enemigos (antes 4).
+- Rueda dentada: abre un menú normal (`TT.Menu`, cls `gear`): Guardar, Cargar, Opciones, Inicio, Salir, Cerrar. Ya no se usa el panel `#cfg`.
