@@ -18,8 +18,10 @@ a.equal(TT.Run.mapFor({floor:5,id:'5.0'}),'river');a.ok(['hills','forest'].index
 // elite y jefe
 var el=TT.Run.makeEnc({type:'elite',floor:6,id:'6.0'});a.ok(el.enemies.some(x=>x.type==='captain'));var bo=TT.Run.makeEnc({type:'boss',floor:8,id:'8.0'});a.equal(bo.enemies.length,3);
 // jefe vencido termina la run; derrota también
-run.pending='8.0';TT.Units={list:[]};TT.Run.finish(true);a.equal(run.pending,'8.0');TT.Run.after(true);a.ok(!TT.Run.active());a.equal(TT.Save.data.meta.wins,1);a.equal(go.pop()[1].id,'village');
+run.pending='8.0';TT.Units={list:[]};TT.Run.finish(true);a.equal(run.pending,'8.0');TT.Run.after(true);a.ok(TT.Run.active());a.equal(TT.Run.cur().level,'road2');a.equal(go.pop()[0],'map');TT.Run.cur().level='tower';TT.Run.cur().pending='8.0';TT.Run.cur().map=TT.RunMap.gen(3,'tower');TT.Run.cur().map.nodes['8.0']=TT.Run.cur().map.nodes['8.0']||{type:'boss'};TT.Run.after(true);a.ok(!TT.Run.active());a.equal(TT.Save.data.meta.wins,1);a.equal(go.pop()[1].id,'village');
 TT.Run.start('mage');run=TT.Run.cur();run.map=TT.RunMap.gen(9);run.pending='1.0';TT.Run.finish(false);TT.Run.after(false);a.ok(!TT.Run.active());a.equal(TT.Save.data.meta.deaths,1);a.equal(go.pop()[1].id,'house');
 console.log('TODO OK');
 // piso 5-6 (río): la élite lleva 3 enemigos como máximo; escenario aleatorio estable fuera del río
 (function(){if(!TT.Run.cur())TT.Run.start('archer');var r=TT.Run.cur();r.level='forest';var el=TT.Run.makeEnc({floor:5,id:'5.0',type:'elite',next:[]});a.equal(el.enemies.length,Math.max(2,TT.Run.party().length));var b=TT.Run.makeEnc({floor:5,id:'5.0',type:'battle',next:[]});a.equal(b.enemies.length,Math.max(2,TT.Run.party().length));var m1=TT.Run.mapFor({floor:1,id:'1.1'});a.equal(m1,TT.Run.mapFor({floor:1,id:'1.1'}));console.log('RIO OK')})();
+// fin del nivel: la run continúa en el siguiente (forest → road2 → tower → fin)
+(function(){var r=TT.Run.cur()||TT.Run.start('archer');r.level='forest';r.map=TT.RunMap.gen(5,'forest');r.floor=8;r.node='8.0';r.pending='8.0';var n=TT.Run.nextLevel(r);a.equal(n.id,'road2');a.equal(r.level,'road2');a.equal(r.map,null);a.equal(r.floor,0);a.equal(r.node,null);a.equal(TT.Run.nextLevel(r).id,'tower');a.equal(TT.Run.nextLevel(r),null);console.log('NIVELES OK')})();

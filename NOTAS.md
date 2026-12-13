@@ -386,3 +386,6 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 ## v1207n
 - Nivel 1: el piso 3 deja de ser la hoguera única (3 batallas) y la hoguera pasa a una de las 3 opciones del piso 4 (sustituye al primer carro): piso 4 = hoguera/batalla/élite al azar. `Run.CAMP = 0` (sin piso de hoguera única). Quedan 18 nodos. El segundo carro (piso 7) sigue.
 - Bug: las batallas cerca del río no usaban «El paso del río» en partidas normales (`run.level` indefinido); ahora indefinido = nivel 1.
+
+## v1207o · Los niveles encadenados
+- Al vencer al jefe ya no se vuelve al pueblo: `R.nextLevel(run)` (runnodes.js, `R.LEVELS` = camino → bosque → torre) mueve la MISMA run al siguiente nivel (grupo, reliquias y banderas se conservan; vida al máximo; mapa nuevo; aviso «Has llegado a …»). Solo tras la torre (último nivel) se acaba la run con victoria y vuelta al pueblo. Hueco previsto para una cinemática entre niveles en esa rama de `R.after`.

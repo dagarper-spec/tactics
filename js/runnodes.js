@@ -88,11 +88,22 @@ window.TT = window.TT || {};
   };
 
   // Botón del panel de fin de batalla en la run.
+  R.LEVELS = [{ id: 'forest', name: 'El camino' }, { id: 'road2', name: 'El bosque' }, { id: 'tower', name: 'La torre' }];
+  // Pasa la misma run al nivel siguiente (mismo grupo, reliquias y banderas; vida al máximo; mapa nuevo). Devuelve el nivel o null si era el último.
+  R.nextLevel = function (run) {
+    var i = 0; R.LEVELS.forEach(function (l, k) { if (l.id === (run.level || 'forest')) i = k; });
+    var nx = R.LEVELS[i + 1]; if (!nx) return null;
+    run.level = nx.id; run.map = null; run.floor = 0; run.node = null; run.pending = null; run.hp = {}; run.relicOffer = null; R.save(); return nx;
+  };
   R.after = function (win) {
     var run = R.cur(), node = run.map.nodes[run.pending];
     document.getElementById('end').hidden = true;
     if (!win) { R.lastEnd = R.end(false); R.toast = ''; R.wake = true; return TT.Scenes.go('area', { id: 'house' }); }
-    if (node && node.type === 'boss') { R.end(true); R.finale = true; return TT.Scenes.go('area', { id: 'village', spawn: 'x' }); }
+    if (node && node.type === 'boss') {
+      var nx = R.nextLevel(run);                                                                         // al vencer al jefe se sigue en el siguiente nivel (camino → bosque → torre)
+      if (nx) { R.toast = 'Has llegado a ' + nx.name + '. Los héroes recuperan fuerzas.'; return TT.Scenes.go('map'); }
+      R.end(true); R.finale = true; return TT.Scenes.go('area', { id: 'village', spawn: 'x' });
+    }
     var go = function () { R.toast = 'Seguís adelante. Elige tu próximo camino.'; TT.Scenes.go('map'); };
     if (run.relicOffer) return R.relicPick(go);
     go();
