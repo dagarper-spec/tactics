@@ -12,7 +12,7 @@ var els = {}, el = id => els[id] || (els[id] = { id, style: {}, textContent: '',
 global.document = { getElementById: el, createElement: () => ({ style: {}, appendChild() {}, parentNode: null }), body: { appendChild(c) { c.parentNode = { removeChild() {} }; } } };
 global.window.innerWidth = 400; global.window.innerHeight = 800;
 require('./three_extra.js')(THREE);
-['palette', 'mapdata', 'balance', 'skills', 'party', 'perks', 'relics', 'save', 'encounters', 'units', 'lpchar', 'lpprops', 'lphub', 'items', 'run', 'runmap', 'runnodes', 'scenes', 'lpmap', 'lpmap_tower', 'lpmap_decor', 'lpmap_forest', 'lpmap_nodes', 'scene_map3d'].forEach(f => { try { require('../js/' + f + '.js'); } catch (e) { console.log('carga', f, e.message); throw e; } });
+['palette', 'mapdata', 'balance', 'skills', 'party', 'perks', 'relics', 'save', 'encounters', 'units', 'lpchar', 'lpprops', 'lphub', 'items', 'run', 'runmap', 'runnodes', 'scenes', 'lpmap', 'lpmap_grave', 'lpmap_decor', 'lpmap_forest', 'lpmap_nodes', 'scene_map3d'].forEach(f => { try { require('../js/' + f + '.js'); } catch (e) { console.log('carga', f, e.message); throw e; } });
 var a = require('assert'), tap = null, goes = [];
 TT.Sprites = { shadow() { return { dispose() {} }; } }; TT.Audio = { play() {}, playMusic() {}, playThen() {} }; TT.HUD = { text() {}, buttons() {} };
 TT.Cam = { camera: { fov: 30, aspect: 0.5, updateProjectionMatrix() {} }, goal: new V(), target: new V(), bind(e, f) { tap = f; }, update() {}, pan() {}, minDist: 8, maxDist: 26 };
@@ -26,9 +26,7 @@ var cand = []; sc.traverse(o => { if (o.userData.node) cand.push(o); });
 hit = null; tap(1, 1); hit = cand.filter(o => o.userData.node === '1.0')[0]; tap(1, 1);
 for (var i = 0; i < 80; i++) upd(0.016);
 a.equal(goes.pop(), 'battle'); def.leave(); 
-// Nivel 3 · la torre: posiciones por terrazas y escena completa
-TT.LPMap.level = 'tower'; var ys = {}; for (var id in run.map.nodes) { var q = TT.LPMap.towerPos(run.map.nodes[id]); a.ok(isFinite(q.x + q.y + q.z)); ys[run.map.nodes[id].floor] = q.y; }
-a.ok(ys[1] === 0 && ys[2] === 0 && ys[3] === 2.2 && ys[5] === 4.4 && Math.abs(ys[8] - 6.6) < 1e-9, 'terrazas');
-run.level = 'tower'; run.pending = null; run.node = null; run.floor = 0; TT.Scenes.go = go0; TT.Scenes.go = function () { return true; };
-var up2 = def.enter({}); up2(0.016); var pk2 = []; sc.traverse(o => { if (o.userData.node) pk2.push(o); }); a.ok(pk2.length >= 3); up2(0.016); def.leave(); TT.LPMap.level = 'forest';
+// Nivel 3 · el cementerio: la escena se construye y se libera
+TT.LPMap.level = 'grave'; run.level = 'grave'; run.map = null; run.pending = null; run.node = null; run.floor = 0; TT.Scenes.go = function () { return true; };
+var up2 = def.enter({}); up2(0.016); var pk2 = []; sc.traverse(o => { if (o.userData.node) pk2.push(o); }); a.ok(pk2.length >= 3); up2(0.016); def.leave(); TT.LPMap.level = 'forest'; run.level = 'forest';
 console.log('MAP3D OK');

@@ -24,14 +24,14 @@ window.TT = window.TT || {};
   LM.decor = function (scene, F) {
     var g = new THREE.Group(), fl = [], z0 = 5.6, z1 = LM.zEnd(F), L = z0 - z1, zr = -4.5 * Z, i, n;
     var camps = Math.floor((L - 8) / 5);                                         // campamentos alternados cada ~5 unidades
-    for (i = 0; i < camps; i++) {
+    for (i = 0; i < (LM.level === 'grave' ? 0 : camps); i++) {
       var cz = z0 - 5.2 - i * 5, cs = i % 2 ? 1 : -1, cx = cs * 4.5; if (Math.abs(cz - zr) < 2.6) continue; n = i % 4;
       if (n === 0) { ruin(g, cx, cz, -cs, i * 5); }
       else if (n === 1) { wagon(g, cx, cz, cs * 0.5); box(g, 0.4, 0.4, 0.4, 0xa8783c, cx - cs * 1.1, 0.2, cz + 0.8); }
       else if (n === 2) { ruin(g, cx, cz, cs, i * 7); }
       else { palisade(g, cx, cz, i * 3); }
     }
-    if (LM.level !== 'road2') {
+    if (!LM.dry()) {
     [0].forEach(function (x) {                                                   // torres de guardia junto al puente
       [-1, 1].forEach(function (s) { box(g, 0.2, 1.9, 0.2, 0x6b4a2a, x + s * 0.95, 0.95, zr - 1.2); box(g, 0.3, 0.12, 0.3, 0x5a3a22, x + s * 0.95, 0.06, zr - 1.2); var d = box(g, 0.12, 0.7, 0.12, 0x6b4a2a, x + s * 0.7, 1.75, zr - 1.2); d.rotation.z = -s * 0.75; });   // arco de madera a la entrada del puente: postes y jabalcones
       box(g, 1.2, 0.16, 0.2, 0x7a5232, x, 2.02, zr - 1.2); box(g, 2.3, 0.1, 0.14, 0x5a3a22, x, 1.55, zr - 1.2); box(g, 0.05, 0.3, 0.05, 0x3a2a1a, x, 1.37, zr - 1.2);
@@ -40,13 +40,16 @@ window.TT = window.TT || {};
     var flow = []; for (i = 0; i < 34; i++) { var len = 0.5 + rnd(i) * 1.2, fm = box(g, len, 0.03, 0.06 + rnd(i + 2) * 0.05, i % 3 ? 0x9fbfd4 : 0x7fa8c4, 0, 0.09, zr + (rnd(i + 4) - 0.5) * 1.7); fm.castShadow = false; flow.push({ m: fm, x0: rnd(i + 9) * 26, sp: 0.4 + rnd(i + 7) * 0.9 }); }   // corriente: franjas de espuma que avanzan (se animan en scene_map3d)
     }   // río: arco del puente, brillo y corriente (el camino 2 no tiene río)
     if (LM.level === 'road2') { var zt = z1 + 0.6; tower(g, 0, zt - 1.2, 1.3, 5.5, 0x7a4a3a); tower(g, -2.6, zt - 0.4, 0.8, 3.2, 0x7a4a3a); tower(g, 2.6, zt - 0.4, 0.8, 3.2, 0x7a4a3a); box(g, 5.6, 2.2, 0.5, 0x8a8d99, 0, 1.1, zt - 0.2); }   // castillo de fondo (solo camino 2; quitado en el bosque)
-    for (i = 0; i < 6; i++) { var m = new THREE.Mesh(new THREE.CircleGeometry(1.6 + rnd(i) * 0.8, 6), new THREE.MeshBasicMaterial({ color: 0xdfe8f5, transparent: true, opacity: 0.1, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.set((rnd(i + 2) - 0.5) * 8, 0.35 + i * 0.03, zr + (rnd(i + 6) - 0.5) * 3); g.add(m); }   // niebla
+    if (LM.level === 'grave') {                                                  // faroles de hierro con llama fría y niebla baja
+      for (i = 0; i < 14; i++) { var lx = (i % 2 ? 1 : -1) * (3.9 + rnd(i) * 1.2), lz = z0 - 2 - i * (L - 5) / 13, pv = box(g, 0.05, 1.1, 0.05, 0x23262e, lx, 0.55, lz); box(g, 0.16, 0.05, 0.16, 0x23262e, lx, 1.12, lz); var lf = cone(g, 0.07, 0.2, 5, 0x6affc8, lx, 1.25, lz); lf.material = new THREE.MeshBasicMaterial({ color: 0x6affc8 }); fl.push(lf); }
+    }
+    for (i = 0; i < 6; i++) { var m = new THREE.Mesh(new THREE.CircleGeometry(1.6 + rnd(i) * 0.8, 6), new THREE.MeshBasicMaterial({ color: LM.level === 'grave' ? 0x9fb8c8 : 0xdfe8f5, transparent: true, opacity: LM.level === 'grave' ? 0.16 : 0.1, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.set((rnd(i + 2) - 0.5) * 8, 0.35 + i * 0.03, (LM.level === 'grave' ? z0 - rnd(i + 8) * L : zr + (rnd(i + 6) - 0.5) * 3)); g.add(m); }   // niebla
     scene.add(g); g.userData.flames = fl; g.userData.flow = flow || []; return g;
   };
   // Losas sueltas sobre un tramo de camino.
   // Caminito de piedras (muy sutil) entre estaciones: una sola malla instanciada; piedras planas pequeñas en doble fila, sin pisar los ensanches de los nodos.
   LM.stonePath = function (g, segs) {
-    if (LM.level === 'tower' || !THREE.InstancedMesh || !segs.length) return null;
+    if (!THREE.InstancedMesh || !segs.length) return null;
     var list = [];
     segs.forEach(function (sg) {
       var a = sg[0], b = sg[1], sd = sg[2], dx = b.x - a.x, dz = b.z - a.z, ln = Math.sqrt(dx * dx + dz * dz) || 1, ux = dx / ln, uz = dz / ln, d, k = 0;
@@ -61,7 +64,6 @@ window.TT = window.TT || {};
     m.frustumCulled = false; m.castShadow = false; m.receiveShadow = true; g.add(m); return m;
   };
   LM.slabs = function (g, a, b, seed) {
-    if (LM.level === 'tower') return;
     for (var i = 0; i < 4; i++) { var t = (i + 0.5 + (rnd(seed + i) - 0.5) * 0.5) / 4, off = (rnd(seed + i + 9) - 0.5) * 0.32, dx = b.x - a.x, dz = b.z - a.z, ln = Math.sqrt(dx * dx + dz * dz) || 1;
       soft(ico(g, 0.16, 0xa7a49a, a.x + dx * t - dz / ln * off, 0.05, a.z + dz * t + dx / ln * off, 1, 0.22, 0.8, seed + i)); }
   };

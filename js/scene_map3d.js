@@ -14,6 +14,11 @@ window.TT = window.TT || {};
       if (run.pending) { return TT.Run.onNode(run.map.nodes[run.pending]); }             // batalla sin terminar (recarga): se repite
       var R = TT.R, A = TT.Audio, C = TT.Cam, F = run.map.floors, m = run.map, time = 0, busy = false, move = null, oldPan = C.pan, oldFov = C.camera.fov;
       var scene = R.makeScene(); R.use(scene); scene.fog.near = 60; scene.fog.far = 140;
+      if (run.level === 'grave') {                                              // cementerio: noche fría, niebla cercana y luces tenues azuladas
+        scene.background = new THREE.Color(0x0a0d16); scene.fog.color = new THREE.Color(0x0a0d16); scene.fog.near = 22; scene.fog.far = 58;
+        scene.traverse(function (o) { if (o.isAmbientLight) { o.color = new THREE.Color(0x7684b4); o.intensity = 0.85; } });
+        if (scene.userData.sun) { scene.userData.sun.color = new THREE.Color(0x8ea2d8); scene.userData.sun.intensity = 0.6; }
+      }
       var sun = scene.userData.sun; if (sun.castShadow) { var sc = sun.shadow.camera; sc.left = sc.bottom = -17; sc.right = sc.top = 17; sc.far = 50; sc.updateProjectionMatrix(); }
       LM.level = (TT.Run.cur() || {}).level || 'forest'; var wg = LM.world(scene, F), decoFl = (wg.userData.deco && wg.userData.deco.userData.flames) || [], flow = (wg.userData.deco && wg.userData.deco.userData.flow) || [], water = wg.userData.water;
       var dyn = new THREE.Group(); scene.add(dyn);
@@ -22,25 +27,25 @@ window.TT = window.TT || {};
       var party = TT.Run.party(); party.forEach(function (id, i) {
         var ch = TT.LPChar.make(id), g = new THREE.Group(); g.add(ch.g); g.position.set((i - (party.length - 1) / 2) * 0.55, 0, (i % 2) * 0.25); g.scale.setScalar(0.85); token.add(g); people.push(ch);
       });
-      var TW = LM.level === 'tower', here = run.node ? LM.pos(m.nodes[run.node]) : (TW ? LM.towerStart : { x: 0, y: 0, z: 3 }); token.position.set(here.x, (here.y || 0) + 0.14, here.z + (run.node ? 0.9 : 0));
-      var oldZ = TW ? function (z) { return Math.max(-3, Math.min(12, z)); } : function (z) { return Math.max(LM.zEnd(F) + 7, Math.min(3, z)); };
+      var here = run.node ? LM.pos(m.nodes[run.node]) : { x: 0, y: 0, z: 3 }; token.position.set(here.x, (here.y || 0) + 0.14, here.z + (run.node ? 0.9 : 0));
+      var oldZ = function (z) { return Math.max(LM.zEnd(F) + 7, Math.min(3, z)); };
 
       // Cámara: fija en diorama, arrastre vertical para recorrer el mapa.
       C.camera.fov = 40; C.camera.updateProjectionMatrix(); C.noPan = true; C.pitch = 1.0; C.yaw = C.yawGoal = 0; C.step = 0;
       var lastAsp = 0;
       function frame() {
-        var asp = Math.max(0.3, C.camera.aspect || 0.6), tf = Math.tan(20 * Math.PI / 180), fit = (TW ? 15 : 8.6) / (2 * tf * asp);
+        var asp = Math.max(0.3, C.camera.aspect || 0.6), tf = Math.tan(20 * Math.PI / 180), fit = 8.6 / (2 * tf * asp);
         C.minDist = fit * 0.6; C.maxDist = fit * 1.3; C.distGoal = Math.min(C.maxDist, Math.max(C.minDist, fit)); lastAsp = C.camera.aspect;
       }
       frame(); C.dist = C.distGoal;
       C.pan = function (dx, dy) { var k = (2 * C.dist * Math.tan(C.camera.fov * Math.PI / 360)) / C.viewH / Math.sin(C.pitch); C.goal.z = oldZ(C.goal.z - dy * k); };
       var av0 = TT.RunMap.avail(run), zf = av0.length ? LM.pos(av0[0]).z : here.z, yf = av0.length ? LM.pos(av0[0]).y || 0 : here.y || 0;
-      C.goal.set(0, TW ? yf + 0.4 : 0.4, TW ? oldZ(zf * 0.6) : oldZ(zf - 1.5)); C.target.copy(C.goal);
+      C.goal.set(0, 0.4, oldZ(zf - 1.5)); C.target.copy(C.goal);
 
       // Interfaz DOM: mensaje, oro y grupo arriba; rótulos sobre los nodos disponibles.
       var hud = document.createElement('div'); hud.id = 'm3'; hud.innerHTML = '<div id="m3Msg"></div><div id="m3Sub"></div>'; document.body.appendChild(hud);
       var lbl = document.createElement('div'); lbl.id = 'hubLbl'; document.body.appendChild(lbl);
-      $('title').textContent = { road2: 'El bosque', tower: 'La torre' }[LM.level] || 'El camino'; TT.HUD.buttons([]); A.list = false; A.playMusic('music_town', true);
+      $('title').textContent = { road2: 'El bosque', grave: 'El cementerio' }[LM.level] || 'El camino'; TT.HUD.buttons([]); A.list = false; A.playMusic('music_town', true);
       var labels = [], motes = [], flames = [], smokes = [], v = new THREE.Vector3(), picks = [];
 
       // Reconstruye caminos y maquetas según el estado actual de la run.
@@ -51,7 +56,7 @@ window.TT = window.TT || {};
         var segs = [];
         for (id in m.nodes) {
           n = m.nodes[id]; var p = at(n);
-          if (n.floor === 1) segs.push([TW ? LM.towerStart : { x: 0, z: 3 }, p, id.length * 5 + 1]);   // sin caminos de tierra: solo un caminito sutil de piedras entre estaciones
+          if (n.floor === 1) segs.push([{ x: 0, z: 3 }, p, id.length * 5 + 1]);   // sin caminos de tierra: solo un caminito sutil de piedras entre estaciones
           n.next.forEach(function (nx) { var q = at(m.nodes[nx]), hot = run.node === id && av.indexOf(nx) >= 0, past = n.floor < run.floor, vv = LM.via(p, q); for (var vi = 0; vi < vv.length - 1; vi++) { segs.push([vv[vi], vv[vi + 1], id.length * 7 + nx.length + vi]); } });
         }
         if (LM.stonePath) LM.stonePath(dyn, segs);
@@ -73,7 +78,7 @@ window.TT = window.TT || {};
         var n = TT.RunMap.choose(run, id); if (!n) return;
         A.play('ui_confirm'); busy = true; var q = LM.pos(n);
         move = { from: token.position.clone(), to: new THREE.Vector3(q.x, (q.y || 0) + 0.14, q.z + 0.9), t: 0, n: n, y0: (q.y || 0) + 0.14 };
-        if (TW) C.goal.set(0, (q.y || 0) + 0.4, oldZ(q.z * 0.6)); else C.goal.set(0, 0.4, oldZ(q.z - 1.5));
+        C.goal.set(0, 0.4, oldZ(q.z - 1.5));
       }
       var ray = new THREE.Raycaster();
       C.bind($('game'), function (cx, cy) {

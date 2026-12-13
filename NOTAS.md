@@ -389,3 +389,10 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 
 ## v1207o · Los niveles encadenados
 - Al vencer al jefe ya no se vuelve al pueblo: `R.nextLevel(run)` (runnodes.js, `R.LEVELS` = camino → bosque → torre) mueve la MISMA run al siguiente nivel (grupo, reliquias y banderas se conservan; vida al máximo; mapa nuevo; aviso «Has llegado a …»). Solo tras la torre (último nivel) se acaba la run con victoria y vuelta al pueblo. Hueco previsto para una cinemática entre niveles en esa rama de `R.after`.
+
+## v1207p · Nivel 3 = El cementerio (esqueletos) y equilibrio por niveles
+- La torre se elimina (`lpmap_tower.js` borrado). Nivel 3 = «El cementerio» (`run.level = 'grave'`, `R.LEVELS`, lab «Nivel 3 · El cementerio (esqueletos)»). Mismo mapa de 8 pisos que los otros, sin río (`LM.dry()`), sin castillo ni aldea de salida.
+- Aspecto (`js/lpmap_grave.js`, `LM.grave`, horneado en 2 mallas como el bosque): lápidas, cruces, tumbas con túmulo, sarcófagos, obeliscos, estatuas, panteones a los lados y gran panteón al fondo, verjas de hierro rotas, árboles muertos, zarzas, huesos y piedras. Escena nocturna (`scene_map3d`: fondo/niebla azul oscuro cerca, luces tenues frías), suelo oscuro, montañas apagadas, faroles de hierro con llama verdosa y niebla baja. Dry-run: ~3000 piezas duras + ~4000 blandas. SIN VER EN 3D: pedir captura (oscuridad, densidad, rendimiento).
+- Enemigos: esqueletos (`skelsoldier/skelarcher/skelmage/skelcaptain`), jefe «El rey de los huesos». Escenarios de batalla: hills/forest/orcridge alternados.
+- Equilibrio (`tools/sim.js jour`: viaje completo camino→bosque→cementerio con progreso permanente; `NOVICE=0.4`): `TT.Bal.lvOff` = fuerza extra de los enemigos por nivel (0 / 0,2 / 0,4) y `perHero` = +0,12 por héroe sobre 2. Resultado (jugador torpe, sin equipo): 2 héroes ganan el viaje entero ~15 % en la run 1, ~65 % en la 2, ~75-90 % de la 3 en adelante; 3 héroes ~20 % / 85 % / 98 %. Los jefes de cada nivel son los puntos de muerte.
+- Bug cazado: en `lpmap_grave.js` una `var B` del bucle pisaba la función `B` (hoisting); ahora `E`.

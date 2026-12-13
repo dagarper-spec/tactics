@@ -4,6 +4,7 @@ global.document = { getElementById: () => ({ hidden: false }) }; global.TT = {};
 ['palette', 'mapdata', 'balance', 'skills', 'party', 'perks', 'relics', 'save', 'encounters', 'units', 'combat', 'actions', 'ai', 'turns', 'items', 'run', 'runmap', 'runnodes'].forEach(f => require(__dirname + '/../js/' + f + '.js'));
 TT.Scenes = { go() {} }; var U = TT.Units, T = TT.Turns, A = TT.Actions, R = TT.Run, P = TT.Party;
 var CLS = ['warrior', 'archer', 'mage', 'cleric'];
+if (process.env.LVOFF) { var lo = process.env.LVOFF.split(',').map(Number); TT.Bal.lvOff = { forest: 0, road2: lo[0], grave: lo[1] }; }
 var NOV = +process.env.NOVICE || 0;                                 // jugador torpe: con esa probabilidad el héroe hace una jugada al azar (casilla y habilidad aleatorias)
 function randomPlan(u) {
   var kit = A.kit(u).filter(s => (s.kind === 'dmg' || s.kind === 'mix') && A.available(u, s)), reach = U.reach(u), tries = 0;
@@ -93,7 +94,28 @@ function campaign(ids, runs) {
   }
   return out;
 }
+// Viaje completo: camino → bosque → cementerio en la misma run, con progreso permanente entre runs.
+function journey(ids, runs) {
+  TT.Save.fresh(); P.load(); var out = [];
+  for (var k = 0; k < runs; k++) {
+    var r = R.start(ids[1]); r.party = ids.slice(); r.level = 'forest'; r.hp = {}; levelAll(ids); var res = null, lvStart = P.get(ids[0]).level, lvAt = [];
+    for (var L = 0; L < 3 && !res; L++) {
+      r.map = TT.RunMap.gen((Math.random() * 1e9) | 0, r.level); r.floor = 0; r.node = null; r.hp = {}; lvAt.push(P.get(ids[0]).level);
+      for (var f = 1; f <= 8 && !res; f++) {
+        var n = pick(r, TT.RunMap.avail(r)); TT.RunMap.choose(r, n.id);
+        if (n.type === 'camp') { ids.forEach(id => r.hp[id] = 1); levelAll(ids); continue; } if (n.type !== 'battle' && n.type !== 'elite' && n.type !== 'boss') continue;
+        var rr = fight(R.makeEnc(n)); ids.forEach(id => { var fr = rr.hp[id]; r.hp[id] = rr.win ? Math.min(1, Math.max(0.4, fr + 0.4)) : fr; });
+        if (!rr.win) { res = 'muere ' + (L + 1) + '-' + f; break; } ids.forEach(id => P.addXp(id, R.xpFor(n)));
+        if (f === 8) { if (!R.nextLevel(r)) res = 'GANA'; }
+      }
+    }
+    out.push({ lvStart: lvStart, lvAt: lvAt, res: res, lvEnd: P.get(ids[0]).level });
+    R.end(res === 'GANA'); levelAll(ids);
+  }
+  return out;
+}
 var cmd = process.argv[2] || 'tabla';
+if (cmd === 'jour') { var Nj = +process.argv[3] || 30, RJ = +process.argv[4] || 6, szj = { 2: ['warrior', 'archer'], 3: ['warrior', 'archer', 'cleric'] }; Object.keys(szj).forEach(k => { var acc = []; for (var i = 0; i < Nj; i++) acc.push(journey(szj[k], RJ)); console.log(k + ' héroes'); for (var j = 0; j < RJ; j++) { var w = acc.filter(a => a[j].res === 'GANA').length, d = {}; acc.forEach(a => { if (a[j].res !== 'GANA') d[a[j].res.slice(6)] = (d[a[j].res.slice(6)] || 0) + 1; }); var avg = x => (acc.reduce((s, a) => s + (x(a[j]) || 0), 0) / Nj).toFixed(1); console.log('  run ' + (j + 1) + ': nivel ' + avg(a => a.lvStart) + ' · gana ' + Math.round(100 * w / Nj) + ' % · muertes (nivel-piso) ' + JSON.stringify(d)); } }); return; }
 if (cmd === 'camp') { var Nn = +process.argv[3] || 30, RN = +process.argv[4] || 6, szs = { 2: ['warrior', 'archer'], 3: ['warrior', 'archer', 'cleric'], 4: CLS }; Object.keys(szs).forEach(k => { var acc = []; for (var i = 0; i < Nn; i++) acc.push(campaign(szs[k], RN)); console.log(k + ' héroes'); for (var j = 0; j < RN; j++) { var w = acc.filter(a => a[j].res === 'GANA').length, deaths = {}; acc.forEach(a => { if (a[j].res !== 'GANA') deaths[a[j].res.slice(-1)] = (deaths[a[j].res.slice(-1)] || 0) + 1; }); console.log('  run ' + (j + 1) + ': nivel inicio ' + (acc.reduce((s, a) => s + a[j].lvStart, 0) / Nn).toFixed(1) + ' → fin ' + (acc.reduce((s, a) => s + a[j].lvEnd, 0) / Nn).toFixed(1) + ' · gana ' + Math.round(100 * w / Nn) + ' % · muertes por piso ' + JSON.stringify(deaths)); } }); return; } if (require.main !== module) { module.exports = { fight: fight, setup: setup, NODES: NODES }; return; }
 if (cmd === 'tabla') tabla(+process.argv[3] || 40, +process.argv[4] || 0.8);
 if (cmd === 'run') {
