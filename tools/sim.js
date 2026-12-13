@@ -58,7 +58,7 @@ function tabla(reps, hp0) {
   });
 }
 // Run completa: política = ir siempre al camino más fácil (batalla > élite), subir de nivel en hogueras/inicio y aprender habilidades; sin equipo ni consumibles.
-function pick(run, avail) { var o = { battle: 0, shop: 1, camp: 1, inn: 1, elite: 2, boss: 0 }; return avail.slice().sort((a, b) => o[a.type] - o[b.type])[0]; }
+function pick(run, avail) { var o = { battle: 0, shop: 1, camp: -1, inn: 1, elite: 2, boss: 0 }; return avail.slice().sort((a, b) => o[a.type] - o[b.type])[0]; }
 function levelAll(ids) { ids.forEach(id => { while (P.canLevel(id)) { P.levelUp(id); } var h = P.get(id); while (h.sp > 0 && P.locked(id).length) P.unlock(id, P.locked(id)[0]); }); }
 function runComplete(ids, opt) {
   TT.Save.fresh(); P.load(); var r = R.start(ids[1] || 'archer'); r.party = ids.slice(); r.map = TT.RunMap.gen((Math.random() * 1e9) | 0); r.level = 'forest'; r.hp = {};
