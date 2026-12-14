@@ -43,6 +43,17 @@ window.TT = window.TT || {};
       var a = part(geo('sg1', function () { return new THREE.ConeGeometry(0.3, 1, 6); }), mat(0x4a525e), 0, h / 2, 0); a.scale.set(1, h, 1);
       var b = part(geo('sg2', function () { return new THREE.ConeGeometry(0.18, 0.6, 6); }), mat(0x3d444f), 0.32, 0.3, 0.12); g.add(a, b); g.rotation.y = seed; return g;
     },
+    // Sala de la torre: brasero (soporte + llama emisiva) y columna de piedra.
+    brazier: function (seed) {
+      var g = new THREE.Group();
+      g.add(part(geo('bz1', function () { return new THREE.CylinderGeometry(0.1, 0.16, 0.7, 6); }), mat(0x2a2630), 0, 0.35, 0), part(geo('bz2', function () { return new THREE.CylinderGeometry(0.3, 0.18, 0.18, 7); }), mat(0x3a3640), 0, 0.78, 0));
+      var f = part(geo('bz3', function () { return new THREE.ConeGeometry(0.2, 0.5, 6); }), mat(0xffa030, 0xff6a10), 0, 1.1, 0); f.castShadow = false; g.add(f); g.rotation.y = seed; return g;
+    },
+    pillar: function (seed) {
+      var g = new THREE.Group(), s = mat(0x6a6670), s2 = mat(0x7d7985);
+      g.add(part(geo('pl1', function () { return new THREE.BoxGeometry(0.62, 0.2, 0.62); }), s2, 0, 0.1, 0), part(geo('pl2', function () { return new THREE.CylinderGeometry(0.22, 0.26, 1.6, 7); }), s, 0, 1.0, 0), part(geo('pl3', function () { return new THREE.BoxGeometry(0.66, 0.2, 0.66); }), s2, 0, 1.9, 0));
+      g.rotation.y = seed; return g;
+    },
     rock: function (seed) {
       var g = new THREE.Group(), a = part(geo('r1', function () { return new THREE.IcosahedronGeometry(0.4, 0); }), mat(0x8a8d99), 0, 0.26, 0); a.scale.set(1, 0.8, 1.1); a.rotation.set(seed, seed * 2, 0);
       var b = part(geo('r2', function () { return new THREE.IcosahedronGeometry(0.2, 0); }), mat(0x767986), 0.3, 0.12, 0.2); g.add(a, b); g.rotation.y = seed; return g;

@@ -14,9 +14,9 @@ window.TT = window.TT || {};
       if (run.pending) { return TT.Run.onNode(run.map.nodes[run.pending]); }             // batalla sin terminar (recarga): se repite
       var R = TT.R, A = TT.Audio, C = TT.Cam, F = run.map.floors, m = run.map, time = 0, busy = false, move = null, oldPan = C.pan, oldFov = C.camera.fov;
       var scene = R.makeScene(); R.use(scene); scene.fog.near = 60; scene.fog.far = 140;
-      if (run.level === 'grave' || run.level === 'cavern') { var cvn = run.level === 'cavern';                                              // cementerio: noche fría, niebla cercana y luces tenues azuladas
-        var bgc = cvn ? 0x060d12 : 0x0a0d16; scene.background = new THREE.Color(bgc); scene.fog.color = new THREE.Color(bgc); scene.fog.near = 22; scene.fog.far = 58;
-        scene.traverse(function (o) { if (o.isAmbientLight) { o.color = new THREE.Color(cvn ? 0x5f9aa8 : 0x7684b4); o.intensity = 0.85; } });
+      if (run.level === 'grave' || run.level === 'cavern' || run.level === 'tower') { var cvn = run.level === 'cavern', twr = run.level === 'tower';                                              // cementerio: noche fría, niebla cercana y luces tenues azuladas
+        var bgc = twr ? 0x0b0910 : cvn ? 0x060d12 : 0x0a0d16; scene.background = new THREE.Color(bgc); scene.fog.color = new THREE.Color(bgc); scene.fog.near = 22; scene.fog.far = 58;
+        scene.traverse(function (o) { if (o.isAmbientLight) { o.color = new THREE.Color(twr ? 0xb09a8a : cvn ? 0x5f9aa8 : 0x7684b4); o.intensity = twr ? 1.0 : 0.85; } });
         if (scene.userData.sun) { scene.userData.sun.color = new THREE.Color(0x8ea2d8); scene.userData.sun.intensity = 0.6; }
       }
       var sun = scene.userData.sun; if (sun.castShadow) { var sc = sun.shadow.camera; sc.left = sc.bottom = -17; sc.right = sc.top = 17; sc.far = 50; sc.updateProjectionMatrix(); }
@@ -28,24 +28,25 @@ window.TT = window.TT || {};
         var ch = TT.LPChar.make(id), g = new THREE.Group(); g.add(ch.g); g.position.set((i - (party.length - 1) / 2) * 0.55, 0, (i % 2) * 0.25); g.scale.setScalar(0.85); token.add(g); people.push(ch);
       });
       var here = run.node ? LM.pos(m.nodes[run.node]) : { x: 0, y: 0, z: 3 }; token.position.set(here.x, (here.y || 0) + 0.14, here.z + (run.node ? 0.9 : 0));
+      var TW = LM.level === 'tower';
       var oldZ = function (z) { return Math.max(LM.zEnd(F) + 7, Math.min(3, z)); };
 
       // Cámara: fija en diorama, arrastre vertical para recorrer el mapa.
       C.camera.fov = 40; C.camera.updateProjectionMatrix(); C.noPan = true; C.pitch = 1.0; C.yaw = C.yawGoal = 0; C.step = 0;
       var lastAsp = 0;
       function frame() {
-        var asp = Math.max(0.3, C.camera.aspect || 0.6), tf = Math.tan(20 * Math.PI / 180), fit = 8.6 / (2 * tf * asp);
+        var asp = Math.max(0.3, C.camera.aspect || 0.6), tf = Math.tan(20 * Math.PI / 180), fit = (TW ? 13 : 8.6) / (2 * tf * asp);
         C.minDist = fit * 0.6; C.maxDist = fit * 1.3; C.distGoal = Math.min(C.maxDist, Math.max(C.minDist, fit)); lastAsp = C.camera.aspect;
       }
       frame(); C.dist = C.distGoal;
-      C.pan = function (dx, dy) { var k = (2 * C.dist * Math.tan(C.camera.fov * Math.PI / 360)) / C.viewH / Math.sin(C.pitch); C.goal.z = oldZ(C.goal.z - dy * k); };
+      C.pan = TW ? function () {} : function (dx, dy) { var k = (2 * C.dist * Math.tan(C.camera.fov * Math.PI / 360)) / C.viewH / Math.sin(C.pitch); C.goal.z = oldZ(C.goal.z - dy * k); };
       var av0 = TT.RunMap.avail(run), zf = av0.length ? LM.pos(av0[0]).z : here.z, yf = av0.length ? LM.pos(av0[0]).y || 0 : here.y || 0;
-      C.goal.set(0, 0.4, oldZ(zf - 1.5)); C.target.copy(C.goal);
+      if (TW) { var ta = LM.towerAim(av0.length ? av0[0] : m.nodes[run.node]); C.goal.set(ta.x, ta.y, ta.z); } else C.goal.set(0, 0.4, oldZ(zf - 1.5)); C.target.copy(C.goal);
 
       // Interfaz DOM: mensaje, oro y grupo arriba; rótulos sobre los nodos disponibles.
       var hud = document.createElement('div'); hud.id = 'm3'; hud.innerHTML = '<div id="m3Msg"></div><div id="m3Sub"></div>'; document.body.appendChild(hud);
       var lbl = document.createElement('div'); lbl.id = 'hubLbl'; document.body.appendChild(lbl);
-      $('title').textContent = { road2: 'El bosque', grave: 'El cementerio', cavern: 'La caverna' }[LM.level] || 'El camino'; TT.HUD.buttons([]); A.list = false; A.playMusic('music_town', true);
+      $('title').textContent = { road2: 'El bosque', grave: 'El cementerio', cavern: 'La caverna', tower: 'La torre' }[LM.level] || 'El camino'; TT.HUD.buttons([]); A.list = false; A.playMusic('music_town', true);
       var labels = [], motes = [], flames = [], smokes = [], v = new THREE.Vector3(), picks = [];
 
       // Reconstruye caminos y maquetas según el estado actual de la run.
@@ -59,7 +60,7 @@ window.TT = window.TT || {};
           if (n.floor === 1) segs.push([{ x: 0, z: 3 }, p, id.length * 5 + 1]);   // sin caminos de tierra: solo un caminito sutil de piedras entre estaciones
           n.next.forEach(function (nx) { var q = at(m.nodes[nx]), hot = run.node === id && av.indexOf(nx) >= 0, past = n.floor < run.floor, vv = LM.via(p, q); for (var vi = 0; vi < vv.length - 1; vi++) { segs.push([vv[vi], vv[vi + 1], id.length * 7 + nx.length + vi]); } });
         }
-        if (LM.stonePath) LM.stonePath(dyn, segs);
+        if (LM.stonePath && !TW) LM.stonePath(dyn, segs);
         for (id in m.nodes) {
           n = m.nodes[id]; var q = at(n), isAv = av.indexOf(id) >= 0, past = n.floor < run.floor || (run.node && n.floor === run.floor && run.node !== id);
           var big = n.type === 'boss', pr = LM.prop(n.type, isAv ? 'av' : past ? 'past' : ''); pr.g.position.set(q.x, q.y || 0, q.z); if (past) pr.p.scale.setScalar(0.85); dyn.add(pr.g);
@@ -68,7 +69,7 @@ window.TT = window.TT || {};
           if (isAv) {
             picks.push(pk);
             for (var mi = 0; mi < 4; mi++) { var mo = K.put(pr.g, K.geo('mote', function () { return new THREE.IcosahedronGeometry(0.045, 0); }), 0xffe08a, 0, 1, 0, 0xffc040); mo.castShadow = false; motes.push({ m: mo, ph: mi * 1.57 + n.floor, r: (big ? 1.5 : 0.85) + (mi % 2) * 0.25 }); }   // luciérnagas: marca discreta de «disponible»
-            if (NAME[n.type]) { var e = document.createElement('div'); e.textContent = NAME[n.type]; lbl.appendChild(e); labels.push({ e: e, x: q.x, z: q.z, h: (q.y || 0) + (n.type === 'boss' ? 3.3 : 1.7) }); }   // los demás nodos no revelan lo que son
+            if (NAME[n.type] && !TW) { var e = document.createElement('div'); e.textContent = NAME[n.type]; lbl.appendChild(e); labels.push({ e: e, x: q.x, z: q.z, h: (q.y || 0) + (n.type === 'boss' ? 3.3 : 1.7) }); }   // los demás nodos no revelan lo que son
           }
         }
         $('m3Msg').textContent = note || (run.node ? 'Piso ' + run.floor + ' de ' + F : 'Elige tu primer camino');
@@ -77,8 +78,10 @@ window.TT = window.TT || {};
       function pick(id) {
         var n = TT.RunMap.choose(run, id); if (!n) return;
         A.play('ui_confirm'); busy = true; var q = LM.pos(n);
-        move = { from: token.position.clone(), to: new THREE.Vector3(q.x, (q.y || 0) + 0.14, q.z + 0.9), t: 0, n: n, y0: (q.y || 0) + 0.14 };
-        C.goal.set(0, 0.4, oldZ(q.z - 1.5));
+        var pts = TW ? LM.towerPath(token.position, n) : [token.position.clone(), new THREE.Vector3(q.x, (q.y || 0) + 0.14, q.z + 0.9)], len = 0, k;
+        for (k = 1; k < pts.length; k++) len += pts[k].distanceTo(pts[k - 1]);
+        move = { pts: pts, len: len, speed: TW ? 4.5 : len / 0.9, d: 0, n: n };
+        if (TW) { var ta = LM.towerAim(n); C.goal.set(ta.x, ta.y, ta.z); } else C.goal.set(0, 0.4, oldZ(q.z - 1.5));
       }
       var ray = new THREE.Raycaster();
       C.bind($('game'), function (cx, cy) {
@@ -94,9 +97,10 @@ window.TT = window.TT || {};
         time += raw;
         if (C.camera.aspect !== lastAsp) frame();
         if (move) {                                                                                  // el grupo camina hasta el nodo y entonces se resuelve
-          move.t = Math.min(1, move.t + raw / 0.9); token.position.lerpVectors(move.from, move.to, move.t); token.position.y = move.from.y + (move.to.y - move.from.y) * move.t + Math.abs(Math.sin(move.t * 14)) * 0.06;
+          move.d = Math.min(move.len, move.d + raw * move.speed); var rem = move.d, sg = 1; while (sg < move.pts.length - 1 && rem > move.pts[sg].distanceTo(move.pts[sg - 1])) { rem -= move.pts[sg].distanceTo(move.pts[sg - 1]); sg++; }
+          token.position.lerpVectors(move.pts[sg - 1], move.pts[sg], Math.min(1, rem / Math.max(0.001, move.pts[sg].distanceTo(move.pts[sg - 1])))); token.position.y += Math.abs(Math.sin(move.d * 4)) * 0.06; move.t = move.len ? move.d / move.len : 1;
           people.forEach(function (c, i) { var sw = Math.sin(time * 12 + i); c.P.legL.rotation.x = sw * 0.7; c.P.legR.rotation.x = -sw * 0.7; });
-          if (move.t >= 1) { var n = move.n; token.position.y = move.to.y; move = null; note = TT.Run.onNode(n); if (note === null) { note = ''; return; } busy = false; refresh(); }
+          if (move.t >= 1) { var n = move.n; token.position.copy(move.pts[move.pts.length - 1]); move = null; note = TT.Run.onNode(n); if (note === null) { note = ''; return; } busy = false; refresh(); }
         } else people.forEach(function (c, i) { c.P.legL.rotation.x = c.P.legR.rotation.x = 0; c.P.body.position.y = 0.34 + Math.sin(time * 2.4 + i) * 0.012; });
         sun.target.position.set(C.target.x, 0, C.target.z); sun.position.set(C.target.x + 6, 11, C.target.z + 9);
         motes.forEach(function (o) { var a = time * 0.8 + o.ph; o.m.position.set(Math.cos(a) * o.r, 0.7 + 0.35 * Math.sin(time * 1.6 + o.ph * 2), Math.sin(a) * o.r); });

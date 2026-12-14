@@ -12,7 +12,7 @@ var els = {}, el = id => els[id] || (els[id] = { id, style: {}, textContent: '',
 global.document = { getElementById: el, createElement: () => ({ style: {}, appendChild() {}, parentNode: null }), body: { appendChild(c) { c.parentNode = { removeChild() {} }; } } };
 global.window.innerWidth = 400; global.window.innerHeight = 800;
 require('./three_extra.js')(THREE);
-['palette', 'mapdata', 'balance', 'skills', 'party', 'perks', 'relics', 'save', 'encounters', 'units', 'lpchar', 'lpprops', 'lphub', 'items', 'run', 'runmap', 'runnodes', 'scenes', 'lpmap', 'lpmap_grave', 'lpmap_cave', 'lpmap_decor', 'lpmap_forest', 'lpmap_nodes', 'scene_map3d'].forEach(f => { try { require('../js/' + f + '.js'); } catch (e) { console.log('carga', f, e.message); throw e; } });
+['palette', 'mapdata', 'balance', 'skills', 'party', 'perks', 'relics', 'save', 'encounters', 'units', 'lpchar', 'lpprops', 'lphub', 'items', 'run', 'runmap', 'runnodes', 'scenes', 'lpmap', 'lpmap_grave', 'lpmap_cave', 'lpmap_tower', 'lpmap_decor', 'lpmap_forest', 'lpmap_nodes', 'scene_map3d'].forEach(f => { try { require('../js/' + f + '.js'); } catch (e) { console.log('carga', f, e.message); throw e; } });
 var a = require('assert'), tap = null, goes = [];
 TT.Sprites = { shadow() { return { dispose() {} }; } }; TT.Audio = { play() {}, playMusic() {}, playThen() {} }; TT.HUD = { text() {}, buttons() {} };
 TT.Cam = { camera: { fov: 30, aspect: 0.5, updateProjectionMatrix() {} }, goal: new V(), target: new V(), bind(e, f) { tap = f; }, update() {}, pan() {}, minDist: 8, maxDist: 26 };
@@ -29,4 +29,10 @@ a.equal(goes.pop(), 'battle'); def.leave();
 // Nivel 3 · el cementerio: la escena se construye y se libera
 TT.LPMap.level = 'grave'; run.level = 'grave'; run.map = null; run.pending = null; run.node = null; run.floor = 0; TT.Scenes.go = function () { return true; };
 var up2 = def.enter({}); up2(0.016); var pk2 = []; sc.traverse(o => { if (o.userData.node) pk2.push(o); }); a.ok(pk2.length >= 3); up2(0.016); def.leave(); TT.LPMap.level = 'forest'; run.level = 'forest';
+// Nivel 5 · la torre: mapa de 7 rellanos, el grupo sube por la escalera y llega a la puerta elegida
+TT.LPMap.level = 'tower'; run.level = 'tower'; run.map = null; run.pending = null; run.node = null; run.floor = 0;
+var up3 = def.enter({}); up3(0.016); a.equal(run.map.floors, 7); a.equal(Object.keys(run.map.nodes).length, 3 + 3 + 2 + 3 + 2 + 3 + 1);
+var pk3 = []; sc.traverse(o => { if (o.userData.node) pk3.push(o); }); a.ok(pk3.length >= 16); up3(0.016);
+var tp = TT.LPMap.towerPath({ x: 0, y: 0.14, z: 0.9, clone() { return { x: 0, y: 0.14, z: 0.9 }; } }, run.map.nodes['2.0']); a.equal(tp.length, 4); a.ok(Math.abs(tp[2].y - tp[1].y - 1.8) < 1e-9 && tp[3].y > tp[2].y - 0.01);
+def.leave(); TT.LPMap.level = 'forest'; run.level = 'forest';
 console.log('MAP3D OK');

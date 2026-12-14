@@ -4,6 +4,7 @@ module.exports = function (T) {
   ['add', 'sub', 'addScaledVector', 'normalize', 'crossVectors', 'multiplyScalar'].forEach(k => V[k] = function () { return this; });
   V.length = function () { return 1; };
   V.lerpVectors = function (a, b, u) { this.x = a.x + (b.x - a.x) * u; this.y = a.y + (b.y - a.y) * u; this.z = a.z + (b.z - a.z) * u; return this; };
+  V.distanceTo = function (o) { return Math.hypot(this.x - o.x, this.y - o.y, this.z - o.z); };
   if (!V.setScalar) V.setScalar = function (s) { return this.set(s, s, s); };
   class Q { constructor() { this.x = 0; this.y = 0; this.z = 0; this.w = 1; } set() { return this; } copy() { return this; } clone() { return new Q(); } slerp() { return this; } multiply() { return this; } invert() { return this; } setFromEuler() { return this; } setFromUnitVectors() { return this; } setFromRotationMatrix() { return this; } }
   Object.defineProperty(O, 'quaternion', { get() { return this._q || (this._q = new Q()); } });

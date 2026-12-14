@@ -414,3 +414,9 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 
 ## v1207u
 - Caverna: el jefe es una torre oscura con ventanas violetas (antes portal). Nivel 5 (torre de pisos con puertas) en diseño.
+
+## v1207v · Nivel 5 = La torre
+- `R.LEVELS` termina en `tower`; al vencer a su jefe la run acaba con victoria. `RunMap.gen(seed,'tower')`: 7 rellanos (3,3,2,3,2,3 puertas + jefe), `col` 0/1/2 = izq/centro/der; f2 cabaña posible, f3/f5 élite o batalla, f4 hoguera/carro, f6 hoguera/élite/carro.
+- Vista (`js/lpmap_tower.js`): `LM.pos` da y (1,8 por rellano) y z (-3,4); la pared trasera de cada rellano lleva las puertas y su borde superior es el suelo del siguiente; escalera a la izquierda (x -5,5). Puertas con símbolo siempre visible (`LM.door`): espadas = batalla, calavera = élite, llama = hoguera, moneda = carro, casita = cabaña; marco dorado = disponible; la del jefe es una puerta grande con braseros. El grupo sube por la escalera (`LM.towerPath`, movimiento por tramos en `scene_map3d`), cámara `LM.towerAim`, ancho 13, sin arrastre.
+- Batalla: escenario `hall` (tema `hall`: suelo de piedra, braseros = árboles, columnas = rocas, sin hierba ni anillo), `lvOff.tower` 0,5. Enemigos PROVISIONALES: humanos (cambiar por golems cuando lleguen: mapping en `R.makeEnc`, como `GM`/`SM`). Jefe «El guardián de la torre».
+- SIN VER EN 3D: pedir captura (encuadre, escalera, si la pared tapa el rellano de arriba, legibilidad de símbolos).

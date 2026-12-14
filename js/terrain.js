@@ -7,7 +7,7 @@ window.TT = window.TT || {};
   // Low poly: color liso con variación leve por casilla (sin texturas pixel).
   function shade(c, k) { var r = Math.min(255, Math.round(((c >> 16) & 255) * k)), g = Math.min(255, Math.round(((c >> 8) & 255) * k)), b = Math.min(255, Math.round((c & 255) * k)); return (r << 16) | (g << 8) | b; }
   function dusk(c) { var r = (c >> 16) & 255, g = (c >> 8) & 255, b = c & 255, m = (r + g + b) / 3; return (Math.round((r * 0.4 + m * 0.6) * 0.5 + 8) << 16) | (Math.round((g * 0.4 + m * 0.6) * 0.5 + 10) << 8) | Math.round((b * 0.4 + m * 0.6) * 0.52 + 22); }   // gris azulado oscuro
-  function flat(c, k) { var v = typeof c === 'string' ? hex(c) : c; if (M.theme === 'grave' || M.theme === 'cave') v = dusk(v); return new THREE.MeshLambertMaterial({ color: shade(v, k || 1) }); }
+  function flat(c, k) { var v = typeof c === 'string' ? hex(c) : c; if (M.theme === 'grave' || M.theme === 'cave' || M.theme === 'hall') v = dusk(v); return new THREE.MeshLambertMaterial({ color: shade(v, k || 1) }); }
 
   function lambert(canvas, repeatY) {
     var t = PX.tex(canvas, !!repeatY);

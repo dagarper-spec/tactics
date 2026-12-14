@@ -3,15 +3,16 @@ window.TT = window.TT || {};
 (function () {
   var K = TT.LPHub.kit, box = K.box, cyl = K.cyl, cone = K.cone, Z = 3.2, XS = 2.7;
   var LM = TT.LPMap = { Z: Z, XS: XS };
-  LM.pos = function (n) { return { x: (n.col - 1) * XS, z: -(n.floor - 1) * Z }; };
-  LM.dry = function () { return LM.level === 'road2' || LM.level === 'grave' || LM.level === 'cavern'; };
-  LM.night = function () { return LM.level === 'grave' || LM.level === 'cavern'; };   // niveles oscuros sin aldea ni anillo exterior   // niveles sin río
+  LM.pos = function (n) { if (LM.level === 'tower') return { x: (n.col - 1) * XS, y: (n.floor - 1) * 1.8, z: -(n.floor - 1) * 3.4 }; return { x: (n.col - 1) * XS, z: -(n.floor - 1) * Z }; };
+  LM.dry = function () { return LM.level === 'road2' || LM.level === 'grave' || LM.level === 'cavern' || LM.level === 'tower'; };
+  LM.night = function () { return LM.level === 'grave' || LM.level === 'cavern' || LM.level === 'tower'; };   // niveles oscuros sin aldea ni anillo exterior   // niveles sin río
   LM.via = function (a, b) { var zr = -4.5 * Z; if (LM.dry()) return [a, b]; return (a.z - zr) * (b.z - zr) < 0 ? [a, { x: 0, z: zr + 1.4 }, { x: 0, z: zr - 1.4 }, b] : [a, b]; };   // los caminos que cruzan el río pasan por el puente central
   LM.zEnd = function (F) { return -(F - 1) * Z - 4; };
   function rnd(i) { var t = Math.sin(i * 12.9898) * 43758.5453; return t - Math.floor(t); }
 
   // Terreno, río (entre los pisos 5 y 6), puentes, montañas, árboles y la aldea de salida.
   LM.world = function (scene, F) {
+    if (LM.level === 'tower' && LM.tower) return LM.tower(scene, F);
     var g = new THREE.Group(), z0 = 5.6, z1 = LM.zEnd(F), L = z0 - z1, zc = (z0 + z1) / 2, i, zr = -4.5 * Z;
     box(g, 26, 0.5, L, LM.level === 'cavern' ? 0x262e38 : LM.level === 'grave' ? 0x3d4540 : LM.level === 'road2' ? 0x8a9a48 : 0x6fae4f, 0, -0.25, zc); box(g, 25.6, 0.9, L - 0.4, 0x7a5a3a, 0, -0.95, zc); box(g, 24.6, 0.9, L - 1.2, 0x5a4230, 0, -1.8, zc);
     var river = !LM.dry();                                   // el camino 2 no tiene río

@@ -92,6 +92,18 @@ window.TT = window.TT || {};
       '0 0 0 0 D0 0 0 0 0 0',
       '0 R0 0 D0 0 D0 0 R0 0 0',
       'R0 0 0 0 0 0 0 0 0 R0'] },
+    // Sala de la torre (tema 'hall': suelo de piedra, braseros = árboles, columnas = rocas). Escenario del nivel 5.
+    hall: { id: 'hall', theme: 'hall', name: 'La sala de la torre', torches: [[1, 3, 0.3, 0.3, 0], [8, 3, -0.3, 0.3, 0], [4, 6, 0, -0.3, 0]], rows: [
+      'R1 1 T1 1 1 1 1 T1 1 R1',
+      '1 1 1 1 D1 D1 1 1 1 1',
+      '1 R1 1 1 1 1 1 1 R1 1',
+      '1 1 1 1 1 1 1 1 1 1',
+      '0 0 D0 D0 D0 D0 D0 D0 0 0',
+      '0 0 0 0 D0 D0 0 0 0 0',
+      '0 R0 0 0 0 0 0 0 R0 0',
+      'T0 0 0 0 0 0 0 0 0 T0',
+      '0 R0 0 0 D0 D0 0 R0 0 0',
+      'R0 0 0 0 0 0 0 0 0 R0'] },
     bonehill: { id: 'bonehill', theme: 'grave', name: 'La colina de los huesos', torches: [[1, 1, 0.3, 0.3, 0], [8, 1, -0.3, 0.3, 0], [3, 5, 0.4, 0, 0]], rows: [
       '3 3 T3 3 3 3 3 T3 3 3',
       '3 R3 3 3 D3 3 3 3 R3 3',

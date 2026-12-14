@@ -17,7 +17,21 @@ window.TT = window.TT || {};
     if (f === 6) return ['elite'];
     return ['battle', 'elite', 'battle'].slice(0, n);
   }
+  // Nivel 5 (la torre): 7 rellanos con 2-3 puertas cada uno (col 0/1/2 = izquierda/centro/derecha); el último es la puerta del jefe.
+  function genTower(seed) {
+    var r = rng(seed), plan = [['battle', 'battle', 'battle'], shuffle(r, ['battle', 'battle', 'inn']), shuffle(r, ['battle', 'elite']), shuffle(r, ['camp', 'battle', 'shop']), shuffle(r, ['battle', 'elite']), shuffle(r, ['camp', 'elite', 'shop']), ['boss']], nodes = {}, rows = [];
+    plan.forEach(function (ty, i) {
+      var f = i + 1, row = ty.map(function (t, c) { var nd = { id: f + '.' + c, floor: f, col: ty.length === 1 ? 1 : ty.length === 2 ? c * 2 : c, type: t, next: [] }; nodes[nd.id] = nd; return nd; }); rows.push(row);
+    });
+    rows.forEach(function (A, f) {                  // cada puerta lleva a las más cercanas del rellano siguiente y todas las del siguiente reciben alguna
+      var B = rows[f + 1]; if (!B) return;
+      A.forEach(function (a) { var s = B.slice().sort(function (x, y) { return Math.abs(x.col - a.col) - Math.abs(y.col - a.col); }); a.next.push(s[0].id); if (s[1] && Math.abs(s[1].col - a.col) <= 1 && r() < 0.5) a.next.push(s[1].id); });
+      B.forEach(function (b) { if (!A.some(function (a) { return a.next.indexOf(b.id) >= 0; })) A.slice().sort(function (x, y) { return Math.abs(x.col - b.col) - Math.abs(y.col - b.col); })[0].next.push(b.id); });
+    });
+    return { seed: seed, nodes: nodes, floors: plan.length };
+  }
   M.gen = function (seed, level) {
+    if (level === 'tower') return genTower(seed);
     var r = rng(seed), F = TT.Run.FLOORS, CAMP = TT.Run.CAMP, nodes = {}, rows = [], f, c;
     for (f = 1; f <= F; f++) {
       var n = (f === F || f === CAMP || f === 5 || f === 6) ? 1 : 3, row = [], ty = types(r, f, n, level);   // pisos de un solo nodo: hoguera, los dos del puente y el jefe

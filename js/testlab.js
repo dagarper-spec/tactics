@@ -3,14 +3,14 @@
 window.TT = window.TT || {};
 (function () {
   var L = TT.Lab = {
-    scenarios: [{ id: 'river', name: 'El paso del río' }, { id: 'hills', name: 'El Altozano' }, { id: 'forest', name: 'El claro del bosque' }, { id: 'orcridge', name: 'La loma de los orcos' }, { id: 'crypt', name: 'La cripta olvidada' }, { id: 'graves', name: 'El camposanto' }, { id: 'cavern', name: 'La caverna' }, { id: 'bonehill', name: 'La colina de los huesos' }],
+    scenarios: [{ id: 'river', name: 'El paso del río' }, { id: 'hills', name: 'El Altozano' }, { id: 'forest', name: 'El claro del bosque' }, { id: 'orcridge', name: 'La loma de los orcos' }, { id: 'crypt', name: 'La cripta olvidada' }, { id: 'graves', name: 'El camposanto' }, { id: 'cavern', name: 'La caverna' }, { id: 'hall', name: 'La sala de la torre' }, { id: 'bonehill', name: 'La colina de los huesos' }],
     armies: [
       { id: 'human', name: 'Humanos', t: { soldier: 'soldier', captain: 'captain', archer: 'crossbow', mage: 'sorcerer' } },
       { id: 'orc', name: 'Orcos', t: { soldier: 'orcsoldier', captain: 'orccaptain', archer: 'orcarcher', mage: 'orcshaman' } },
       { id: 'skel', name: 'Esqueletos', t: { soldier: 'skelsoldier', captain: 'skelcaptain', archer: 'skelarcher', mage: 'skelmage' } },
       { id: 'ghost', name: 'Espectros', t: { soldier: 'ghostsoldier', captain: 'ghostcaptain', archer: 'ghostarcher', mage: 'ghostmage' } }
     ],
-    levels: [{ id: 'forest', name: 'Nivel 1 · El camino' }, { id: 'road2', name: 'Nivel 2 · El bosque (orcos)' }, { id: 'grave', name: 'Nivel 3 · El cementerio (esqueletos)' }, { id: 'cavern', name: 'Nivel 4 · La caverna (espectros)' }],   // niveles de la run; los de la torre vendrán después
+    levels: [{ id: 'forest', name: 'Nivel 1 · El camino' }, { id: 'road2', name: 'Nivel 2 · El bosque (orcos)' }, { id: 'grave', name: 'Nivel 3 · El cementerio (esqueletos)' }, { id: 'cavern', name: 'Nivel 4 · La caverna (espectros)' }, { id: 'tower', name: 'Nivel 5 · La torre (golems, provisional)' }],   // niveles de la run; los de la torre vendrán después
     arch: [['soldier', 'Soldado'], ['captain', 'Capitán'], ['archer', 'Arquero'], ['mage', 'Mago']],
     HLV: 8, ELV: 10, MAXE: 8
   };
@@ -48,7 +48,7 @@ window.TT = window.TT || {};
   L.levelParty = function (c) { var p = ['warrior']; ['archer', 'mage', 'cleric'].forEach(function (id) { if (c.heroes[id] && c.heroes[id].on && p.length < 4) p.push(id); }); if (p.length < 2) p.push('archer'); return p; };
   // Empieza una run nueva en el nivel elegido (el progreso permanente se conserva) y abre su mapa.
   L.level = function (id, c) {
-    if (['forest', 'road2', 'grave', 'cavern'].indexOf(id) < 0) return false;
+    if (['forest', 'road2', 'grave', 'cavern', 'tower'].indexOf(id) < 0) return false;
     if (!TT.Save.exists()) { TT.Save.fresh(); TT.Party.load(); }
     var party = L.levelParty(c), r = TT.Run.start(party[1]); r.party = party; r.level = id; party.forEach(function (h) { TT.Save.data.meta.seen[h] = true; }); TT.Save.commit(); TT.Menu.close(); TT.Scenes.go('map'); return true;
   };
