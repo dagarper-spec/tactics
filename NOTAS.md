@@ -431,3 +431,6 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - `js/lpmap_tower.js` (`room`): muro de sillares con juntas (hiladas desplazadas, color variado), frente del rellano, losas, alfombra roja con ribete, escalera con barandilla y poste, columna, vigas, estandartes, aspillera, barril y cajas, molduras, 3 antorchas con llama y `PointLight` con parpadeo (`deco.userData.lights`). ~385 piezas horneadas por rellano.
 - `js/lpmap_door.js` (`LM.door`): jambas de sillares, arco de dovelas con clave, hoja de tablones con bandas y remaches, umbral, medallón en el tímpano con símbolo detallado (espadas, calavera con espadas, hoguera con troncos, monedas, jarra, calavera con cuernos y braseros para el jefe). Disponible = medallón brillante + luz; no elegible = apagado; pasada = abierta y oscura.
 - Dry-run con THREE falso OK (`/tmp/tower_dry.js`). SIN VER EN 3D: pedir captura (encuadre, escala de puertas, luz).
+
+## v1207y
+- Torre: quitadas las vigas del techo (tapaban las puertas), puertas más grandes (1,8×1,9), medallones y símbolos ×1,3, héroes ×1,15 en la torre, ancho 9,6.

@@ -26,7 +26,7 @@ window.TT = window.TT || {};
       // El grupo viaja junto: hasta 4 héroes en fila.
       var TW = LM.level === 'tower', party = TT.Run.party(); if (TW && party.length > 3) party = party.slice(0, 1);   // en la torre, si son muchos solo se ve a Tom
       party.forEach(function (id, i) {
-        var ch = TT.LPChar.make(id), g = new THREE.Group(); g.add(ch.g); g.position.set((i - (party.length - 1) / 2) * 0.55, 0, (i % 2) * 0.25); g.scale.setScalar(0.85); token.add(g); people.push(ch);
+        var ch = TT.LPChar.make(id), g = new THREE.Group(); g.add(ch.g); g.position.set((i - (party.length - 1) / 2) * 0.55, 0, (i % 2) * 0.25); g.scale.setScalar(TW ? 1.15 : 0.85); token.add(g); people.push(ch);
       });
       var here = run.node ? LM.pos(m.nodes[run.node]) : { x: 0, y: 0, z: 3 }; token.position.set(here.x, (here.y || 0) + 0.14, here.z + (run.node ? 0.9 : 0));
       var oldZ = function (z) { return Math.max(LM.zEnd(F) + 7, Math.min(3, z)); };
@@ -35,7 +35,7 @@ window.TT = window.TT || {};
       C.camera.fov = 40; C.camera.updateProjectionMatrix(); C.noPan = true; C.pitch = TW ? 0.5 : 1.0; C.yaw = C.yawGoal = 0; C.step = 0;
       var lastAsp = 0;
       function frame() {
-        var asp = Math.max(0.3, C.camera.aspect || 0.6), tf = Math.tan(20 * Math.PI / 180), fit = (TW ? 10.4 : 8.6) / (2 * tf * asp);
+        var asp = Math.max(0.3, C.camera.aspect || 0.6), tf = Math.tan(20 * Math.PI / 180), fit = (TW ? 9.6 : 8.6) / (2 * tf * asp);
         C.minDist = fit * 0.6; C.maxDist = fit * 1.3; C.distGoal = Math.min(C.maxDist, Math.max(C.minDist, fit)); lastAsp = C.camera.aspect;
       }
       frame(); C.dist = C.distGoal;

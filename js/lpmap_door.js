@@ -23,9 +23,9 @@ window.TT = window.TT || {};
   }
 
   LM.door = function (type, state) {
-    var g = new THREE.Group(), o = { g: g }, p = new THREE.Group(), boss = type === 'boss', st = state === 'av' ? 'av' : state === 'past' ? 'past' : 'off', ow = boss ? 2.4 : 1.5, oh = boss ? 2.5 : 1.8, i;
+    var g = new THREE.Group(), o = { g: g }, p = new THREE.Group(), boss = type === 'boss', st = state === 'av' ? 'av' : state === 'past' ? 'past' : 'off', ow = boss ? 2.4 : 1.8, oh = boss ? 2.5 : 1.9, i;
     g.add(p); o.p = p;
-    var S = new THREE.Group(); S.position.set(0, oh + ow * 0.26, 0.16); S.scale.setScalar(boss ? 1.45 : 1.0); p.add(S);
+    var S = new THREE.Group(); S.position.set(0, oh + ow * 0.18, 0.16); S.scale.setScalar(boss ? 1.5 : 1.3); p.add(S);
     var rim = cyl(S, 0.46, 0.46, 0.08, 18, 0x8a6a30, 0, 0, -0.03); rim.rotation.x = Math.PI / 2; var bk = cyl(S, 0.4, 0.4, 0.1, 18, 0x14121a, 0, 0, -0.02); bk.rotation.x = Math.PI / 2;
     symbol(S, type, st, o);
     if (st === 'av' && THREE.PointLight) { var l = new THREE.PointLight(GLOW[type][1], 0.8, 5, 1.5); l.position.set(0, oh + 0.3, 0.9); p.add(l); }
