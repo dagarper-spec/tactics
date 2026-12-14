@@ -14,9 +14,9 @@ window.TT = window.TT || {};
       if (run.pending) { return TT.Run.onNode(run.map.nodes[run.pending]); }             // batalla sin terminar (recarga): se repite
       var R = TT.R, A = TT.Audio, C = TT.Cam, F = run.map.floors, m = run.map, time = 0, busy = false, move = null, oldPan = C.pan, oldFov = C.camera.fov;
       var scene = R.makeScene(); R.use(scene); scene.fog.near = 60; scene.fog.far = 140;
-      if (run.level === 'grave') {                                              // cementerio: noche fría, niebla cercana y luces tenues azuladas
-        scene.background = new THREE.Color(0x0a0d16); scene.fog.color = new THREE.Color(0x0a0d16); scene.fog.near = 22; scene.fog.far = 58;
-        scene.traverse(function (o) { if (o.isAmbientLight) { o.color = new THREE.Color(0x7684b4); o.intensity = 0.85; } });
+      if (run.level === 'grave' || run.level === 'cavern') { var cvn = run.level === 'cavern';                                              // cementerio: noche fría, niebla cercana y luces tenues azuladas
+        var bgc = cvn ? 0x060d12 : 0x0a0d16; scene.background = new THREE.Color(bgc); scene.fog.color = new THREE.Color(bgc); scene.fog.near = 22; scene.fog.far = 58;
+        scene.traverse(function (o) { if (o.isAmbientLight) { o.color = new THREE.Color(cvn ? 0x5f9aa8 : 0x7684b4); o.intensity = 0.85; } });
         if (scene.userData.sun) { scene.userData.sun.color = new THREE.Color(0x8ea2d8); scene.userData.sun.intensity = 0.6; }
       }
       var sun = scene.userData.sun; if (sun.castShadow) { var sc = sun.shadow.camera; sc.left = sc.bottom = -17; sc.right = sc.top = 17; sc.far = 50; sc.updateProjectionMatrix(); }
@@ -45,7 +45,7 @@ window.TT = window.TT || {};
       // Interfaz DOM: mensaje, oro y grupo arriba; rótulos sobre los nodos disponibles.
       var hud = document.createElement('div'); hud.id = 'm3'; hud.innerHTML = '<div id="m3Msg"></div><div id="m3Sub"></div>'; document.body.appendChild(hud);
       var lbl = document.createElement('div'); lbl.id = 'hubLbl'; document.body.appendChild(lbl);
-      $('title').textContent = { road2: 'El bosque', grave: 'El cementerio' }[LM.level] || 'El camino'; TT.HUD.buttons([]); A.list = false; A.playMusic('music_town', true);
+      $('title').textContent = { road2: 'El bosque', grave: 'El cementerio', cavern: 'La caverna' }[LM.level] || 'El camino'; TT.HUD.buttons([]); A.list = false; A.playMusic('music_town', true);
       var labels = [], motes = [], flames = [], smokes = [], v = new THREE.Vector3(), picks = [];
 
       // Reconstruye caminos y maquetas según el estado actual de la run.

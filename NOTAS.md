@@ -406,3 +406,8 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - Cementerio: sin hexágonos de bruma; el jefe es una montaña con cueva (ojos y llamas verdes); sin panteón final.
 - Nuevo mapa de batalla `cavern` (La caverna, tema `cave`: oscuro azulado, cristales = árboles, estalagmitas = rocas). Solo en el laboratorio; aún no está en ningún nivel (futuro ejército de espectros).
 - Arreglado test run_test (XP del nivel 1 = 50).
+
+## v1207t · Nivel 4 = La caverna (espectros)
+- `R.LEVELS` añade `cavern` tras el cementerio (ahora el final de la run es la caverna). Enemigos `ghost*`, jefe «El señor de los espectros», escenario de batalla único `cavern`, `lvOff.cavern` 0,4 (SIN equilibrar con el simulador: pendiente).
+- Mapa 3D (`js/lpmap_cave.js`, `LM.cave`): suelo y montañas oscuros azulados, estalagmitas, rocas, racimos de cristales, setas luminosas, huesos; faroles = cristales brillantes cian/violeta; jefe = portal espectral entre cristales. Escena de noche verdosa. `LM.night()` = grave o cavern (sin aldea, sin bruma, estaciones apagadas).
+- Lab: «Nivel 4 · La caverna (espectros)». SIN VER EN 3D.

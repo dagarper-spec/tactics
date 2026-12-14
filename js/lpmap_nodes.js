@@ -49,6 +49,11 @@ window.TT = window.TT || {};
       for (i = 0; i < 9; i++) ico(p, 0.11, i % 2 ? 0x7a7d89 : 0x8a8d99, Math.cos(i * 0.7) * 0.42, 0.06, Math.sin(i * 0.7) * 0.42, 1, 0.8, 1);
       [0, 1, 2].forEach(function (k) { var lg = box(p, 0.5, 0.08, 0.08, 0x5a3a22, 0, 0.1 + k * 0.04, 0); lg.rotation.y = k * 1.05; });
       o.flame = fire(p, 0, 0.1, 0); o.smoke = smoke(p, 0, 0.95, 0, 4);                                // llama de varias lenguas + humo
+    } else if (type === 'boss' && LM.level === 'cavern') {                                            // portal espectral entre cristales
+      box(p, 0.5, 2.4, 0.5, 0x3a4350, -1.1, 1.2, -0.6); box(p, 0.5, 2.4, 0.5, 0x3a4350, 1.1, 1.2, -0.6); box(p, 2.7, 0.5, 0.5, 0x3a4350, 0, 2.5, -0.6); box(p, 1.7, 2.2, 0.2, 0x0b0f1a, 0, 1.1, -0.62);
+      var pc = box(p, 1.5, 2.0, 0.06, 0x9a6bff, 0, 1.1, -0.5); pc.material = K.mat(0x9a6bff, 0x7a4bdf); pc.castShadow = false;
+      [-2.2, -1.7, 1.7, 2.2].forEach(function (x, k) { var c = cone(p, 0.3, 1.4 + k % 2 * 0.8, 6, k % 2 ? 0x9a6bff : 0x4fd0ff, x, 0.8, -0.2 - k * 0.1); c.material = K.mat(k % 2 ? 0x9a6bff : 0x4fd0ff, k % 2 ? 0x6a3bdf : 0x1f90c0); });
+      [-1.5, 1.5].forEach(function (x) { ico(p, 0.2, 0xd8d4c0, x, 0.2, 0.3); });
     } else if (type === 'boss' && LM.level === 'grave') {                                             // montaña con cueva
       cone(p, 3.2, 3.6, 6, 0x6a7080, 0, 1.8, -3.2); cone(p, 2.0, 2.2, 6, 0x5d6372, -2.6, 1.1, -2.4); cone(p, 1.8, 2.0, 6, 0x636a7a, 2.5, 1.0, -2.2);
       [[-1.4, 0.4, -0.2], [1.4, 0.35, -0.3], [-2.2, 0.3, 0.3], [2.1, 0.3, 0.2]].forEach(function (r) { var k = box(p, 0.7, 0.6, 0.6, 0x555b69, r[0], r[1], r[2]); k.rotation.y = r[0]; k.rotation.z = r[0] * 0.1; });
@@ -61,7 +66,7 @@ window.TT = window.TT || {};
       [-0.95, 0.95].forEach(function (x) { [-0.6, 0.6].forEach(function (z) { cyl(p, 0.28, 0.3, 1.6, 7, 0x9a9daa, x, 0.8, z); cone(p, 0.38, 0.5, 7, 0xd9453a, x, 1.85, z); }); });
       box(p, 0.05, 0.9, 0.05, 0x4a3a2a, 0, 2.7, 0); box(p, 0.5, 0.3, 0.04, 0xe8bd5a, 0.28, 3.0, 0);
     }
-    if (LM.level === 'grave') {                                                  // cementerio: estaciones apagadas para que no sobresalgan (las llamas conservan su brillo)
+    if (LM.night()) {                                                  // cementerio y caverna: estaciones apagadas para que no sobresalgan (las llamas conservan su brillo)
       o.g.traverse(function (m) {
         if (!m.material || !m.material.color || !m.material.clone || (m.material.emissive && m.material.emissive.getHex() > 0)) return;
         m.material = m.material.clone(); m.material.color.multiplyScalar(0.45);
