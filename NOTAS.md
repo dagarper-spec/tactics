@@ -425,3 +425,9 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - Solo se ve el rellano actual (`userData.fg[f]` en `LM.tower`; `showStage` en `scene_map3d`): pared con 3 puertas (la del jefe, 1 grande) con el símbolo encima, escalera que llega desde abajo a la izquierda, antorchas y paredes laterales. Cámara baja (pitch 0,5, ancho 9,8) como las escenas de la taberna. Puertas más grandes (×1,25) y zona de toque mayor.
 - Los héroes llegan subiendo la escalera (`LM.towerArrive`) hasta su sitio (`towerStand`); con más de 3 héroes solo se ve a Tom. Al tocar una puerta caminan hasta ella y se resuelve el nodo; al volver, se cambia al rellano siguiente con la misma llegada. Puertas x = (col-1)*2,3.
 - SIN VER EN 3D: ajustar cámara (distancia/altura), tamaño de puertas y escalera con captura.
+
+## v1207x · La torre con más detalle y la escalera de lado
+- Captura: se veía lejos, tosco y la escalera iba de frente. Ahora: cámara más cerca (ancho 10,4), escalera que SUBE de izquierda (abajo, fuera de pantalla) a derecha hasta el rellano (`NS` 9 peldaños de 0,62 en x), puertas separadas 2,6.
+- `js/lpmap_tower.js` (`room`): muro de sillares con juntas (hiladas desplazadas, color variado), frente del rellano, losas, alfombra roja con ribete, escalera con barandilla y poste, columna, vigas, estandartes, aspillera, barril y cajas, molduras, 3 antorchas con llama y `PointLight` con parpadeo (`deco.userData.lights`). ~385 piezas horneadas por rellano.
+- `js/lpmap_door.js` (`LM.door`): jambas de sillares, arco de dovelas con clave, hoja de tablones con bandas y remaches, umbral, medallón en el tímpano con símbolo detallado (espadas, calavera con espadas, hoguera con troncos, monedas, jarra, calavera con cuernos y braseros para el jefe). Disponible = medallón brillante + luz; no elegible = apagado; pasada = abierta y oscura.
+- Dry-run con THREE falso OK (`/tmp/tower_dry.js`). SIN VER EN 3D: pedir captura (encuadre, escala de puertas, luz).

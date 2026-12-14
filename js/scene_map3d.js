@@ -20,7 +20,7 @@ window.TT = window.TT || {};
         if (scene.userData.sun) { scene.userData.sun.color = new THREE.Color(0x8ea2d8); scene.userData.sun.intensity = 0.6; }
       }
       var sun = scene.userData.sun; if (sun.castShadow) { var sc = sun.shadow.camera; sc.left = sc.bottom = -17; sc.right = sc.top = 17; sc.far = 50; sc.updateProjectionMatrix(); }
-      LM.level = (TT.Run.cur() || {}).level || 'forest'; var wg = LM.world(scene, F), decoFl = (wg.userData.deco && wg.userData.deco.userData.flames) || [], flow = (wg.userData.deco && wg.userData.deco.userData.flow) || [], water = wg.userData.water;
+      LM.level = (TT.Run.cur() || {}).level || 'forest'; var wg = LM.world(scene, F), decoFl = (wg.userData.deco && wg.userData.deco.userData.flames) || [], decoLt = (wg.userData.deco && wg.userData.deco.userData.lights) || [], flow = (wg.userData.deco && wg.userData.deco.userData.flow) || [], water = wg.userData.water;
       var dyn = new THREE.Group(); scene.add(dyn);
       var token = new THREE.Group(), people = []; scene.add(token);
       // El grupo viaja junto: hasta 4 héroes en fila.
@@ -35,7 +35,7 @@ window.TT = window.TT || {};
       C.camera.fov = 40; C.camera.updateProjectionMatrix(); C.noPan = true; C.pitch = TW ? 0.5 : 1.0; C.yaw = C.yawGoal = 0; C.step = 0;
       var lastAsp = 0;
       function frame() {
-        var asp = Math.max(0.3, C.camera.aspect || 0.6), tf = Math.tan(20 * Math.PI / 180), fit = (TW ? 9.8 : 8.6) / (2 * tf * asp);
+        var asp = Math.max(0.3, C.camera.aspect || 0.6), tf = Math.tan(20 * Math.PI / 180), fit = (TW ? 10.4 : 8.6) / (2 * tf * asp);
         C.minDist = fit * 0.6; C.maxDist = fit * 1.3; C.distGoal = Math.min(C.maxDist, Math.max(C.minDist, fit)); lastAsp = C.camera.aspect;
       }
       frame(); C.dist = C.distGoal;
@@ -75,7 +75,7 @@ window.TT = window.TT || {};
           if (TW && m.nodes[id].floor !== sfNow) continue;
           n = m.nodes[id]; var q = at(n), isAv = av.indexOf(id) >= 0, past = n.floor < run.floor || (run.node && n.floor === run.floor && run.node !== id);
           var big = n.type === 'boss', pr = LM.prop(n.type, isAv ? 'av' : past ? 'past' : ''); pr.g.position.set(q.x, q.y || 0, q.z); if (past) pr.p.scale.setScalar(0.85); dyn.add(pr.g);
-          if (pr.flame) flames.push(pr.flame); if (pr.smoke) smokes.push(pr.smoke);
+          if (pr.flame) flames.push(pr.flame); if (pr.flames) pr.flames.forEach(function (f) { flames.push(f); }); if (pr.smoke) smokes.push(pr.smoke);
           var pk = new THREE.Mesh(new THREE.BoxGeometry(TW ? 2.2 : 1.8, TW ? 3 : 1.6, 1.8), new THREE.MeshBasicMaterial({ visible: false })); pk.position.set(q.x, (q.y || 0) + (TW ? 1.4 : 0.8), q.z); pk.userData.node = id; dyn.add(pk);
           if (isAv) {
             picks.push(pk);
@@ -118,6 +118,7 @@ window.TT = window.TT || {};
         motes.forEach(function (o) { var a = time * 0.8 + o.ph; o.m.position.set(Math.cos(a) * o.r, 0.7 + 0.35 * Math.sin(time * 1.6 + o.ph * 2), Math.sin(a) * o.r); });
         flow.forEach(function (o, i) { o.m.position.x = ((o.x0 + time * o.sp) % 26) - 13; o.m.scale.z = 0.8 + 0.4 * Math.sin(time * 2 + i); });   // el río corre
         if (water && water.material) water.material.emissiveIntensity = 0.8 + 0.25 * Math.sin(time * 1.3);
+        decoLt.forEach(function (l, i) { l.intensity = l.userData.i0 * (0.88 + 0.12 * Math.sin(time * 9 + i * 2) + 0.05 * Math.sin(time * 23 + i)); });
         decoFl.forEach(function (f, i) { var kk = 1 + 0.2 * Math.sin(time * 12 + i * 2) + 0.08 * Math.sin(time * 27 + i); f.scale.set(kk, 1.1 - (kk - 1) * 1.2, kk); });
         flames.forEach(function (f, i) { f.children.forEach(function (t, j) { var w = time * (8 + j * 2.1) + i * 3 + j * 1.9; t.scale.set(1 + 0.12 * Math.sin(w * 1.3), 1 + 0.32 * Math.sin(w) + 0.12 * Math.sin(w * 2.7), 1 + 0.12 * Math.sin(w * 1.3)); t.rotation.z = -(t.userData.tz || 0) + 0.14 * Math.sin(w * 0.7); }); });   // lenguas que bailan
         smokes.forEach(function (sm, i) { sm.p.forEach(function (q) { var u = (time * 0.3 + q.ph) % 1, k = Math.max(0.02, Math.sin(Math.PI * u) * (0.45 + u * 1.1)); q.m.position.set(sm.x + u * 0.5 + 0.08 * Math.sin(time * 1.5 + q.ph * 9 + i), sm.y + u * 1.5, sm.z + 0.05 * Math.sin(time + q.ph * 7)); q.m.scale.setScalar(k); }); });

@@ -1,54 +1,68 @@
-// Nivel 5 del mapa de la run: la torre (solo vista). Rellanos apilados (cada pared trasera = la puerta del piso; su borde superior es el suelo del siguiente),
-// escalera a la izquierda y puertas con el símbolo de lo que hay detrás. LM.pos (lpmap.js) coloca los nodos; aquí van el mundo, las puertas y el camino del grupo.
+// Nivel 5 del mapa de la run: la torre (solo vista). Un decorado por rellano (`userData.fg[f]`; scene_map3d muestra solo el actual): muro de sillares,
+// suelo de losas, escalera de piedra que sube desde la izquierda de la pantalla, columna, vigas, estandartes y antorchas con luz. Las puertas están en lpmap_door.js.
 window.TT = window.TT || {};
 (function () {
-  var K = TT.LPHub.kit, box = K.box, cyl = K.cyl, cone = K.cone, put = K.put, geo = K.geo, LM = TT.LPMap, TZ = 3.4, TH = 1.8, SX = -4.5, CX = -0.9, W = 9.2;
-  function ico(g, r, col, x, y, z, em) { return put(g, geo('ti' + r, function () { return new THREE.IcosahedronGeometry(r, 0); }), col, x, y, z, em); }
-  function glow(m, c, e) { m.material = K.mat(c, e); m.castShadow = false; return m; }
+  var D = TT.LPDetail, K = TT.LPHub.kit, box = K.box, cone = K.cone, LM = TT.LPMap, TZ = 3.4, TH = 1.8, XL = -4.3, XR = 4.6, NS = 9, SW = 0.62;
   function zw(f) { return -(f - 1) * TZ; }
+  function glow(m, c, e) { m.material = K.mat(c, e); m.castShadow = false; return m; }
+  var ST = [0x5a5560, 0x625d6a, 0x4e4a56, 0x6a6574, 0x56525f];
 
-  // Mundo: un decorado por rellano (grupo `userData.fg[f]`; scene_map3d solo muestra el del rellano actual): losa, pared con las puertas, escalera que llega desde abajo a la izquierda y antorchas.
   LM.tower = function (scene, F) {
-    var g = new THREE.Group(), fl = [], f, k, fg = {};
-    for (f = 1; f <= F; f++) {
-      var y = (f - 1) * TH, z = zw(f), last = f === F, wh = last ? 4.4 : 3.4, col = f % 2 ? 0x6a6670 : 0x5f5b66, s = new THREE.Group(); fg[f] = s; g.add(s);
-      box(s, W, 2.4, TZ, col, CX, y - 1.2, z + TZ / 2).castShadow = false;                                        // masa de piedra bajo el rellano
-      box(s, W, 0.12, TZ - 0.02, f % 2 ? 0x7a7682 : 0x6f6b78, CX, y + 0.02, z + TZ / 2);                          // suelo
-      box(s, W, wh, 0.5, 0x4a4650, CX, y + wh / 2, z - 0.25);                                                     // pared trasera (con las puertas)
-      box(s, W + 0.4, 0.3, 0.7, 0x3d3a44, CX, y + wh + 0.1, z - 0.15); box(s, W, 0.1, 0.16, 0x8a8590, CX, y + 0.05, z + TZ - 0.06);   // viga superior y borde delantero
-      box(s, 0.4, wh + 0.2, TZ + 0.5, 0x3d3a44, CX + W / 2 + 0.1, y + wh / 2, z + TZ / 2 - 0.2); box(s, 0.4, wh + 0.2, 1.2, 0x3d3a44, CX - W / 2 - 0.1, y + wh / 2, z + 0.4);   // paredes laterales
-      [-1.15, 1.15].forEach(function (x) { box(s, 0.08, 0.5, 0.08, 0x2a2630, x, y + 1.7, z + 0.1); fl.push(glow(cone(s, 0.1, 0.3, 5, 0xffa030, x, y + 2.08, z + 0.1), 0xffa030, 0xff7a10)); });   // antorchas entre puertas
-      for (k = 0; k < 9; k++) { var st = (k + 1) * (TH / 9); box(s, 1.5, st, TZ / 9, k % 2 ? 0x77737f : 0x6c6875, SX, y - TH + st / 2, z + 2 * TZ - (k + 0.5) * (TZ / 9)); }   // escalera que llega desde el rellano de abajo
-      box(s, 0.12, 0.5, TZ, 0x3d3a44, SX - 0.8, y - TH + 1.3, z + TZ * 1.5).rotation.x = -0.5;                   // barandilla
+    var g = new THREE.Group(), fg = {}, fl = [], lights = [], f;
+    g.userData.fg = fg; g.userData.deco = new THREE.Group(); g.userData.deco.userData.flames = fl; g.userData.deco.userData.lights = lights; scene.add(g);
+    for (f = 1; f <= F; f++) { var s = new THREE.Group(); fg[f] = s; g.add(s); room(s, f, F, fl, lights); }
+    return g;
+  };
+
+  function room(s, f, F, fl, lights) {
+    var y = (f - 1) * TH, z = zw(f), wh = f === F ? 4.4 : 3.4, i, k;
+    [-6.6, -4.2, 4.2].forEach(function (x, n) {                                                            // antorchas: soporte, llama y luz
+      var ty = y + 2.0; box(s, 0.1, 0.5, 0.1, 0x4a3524, x, ty, z + 0.14); box(s, 0.24, 0.08, 0.24, 0x23222a, x, ty + 0.27, z + 0.14); box(s, 0.05, 0.16, 0.18, 0x23222a, x, ty - 0.2, z + 0.06);
+      fl.push(glow(cone(s, 0.13, 0.36, 6, 0xff8a28, x, ty + 0.48, z + 0.14), 0xff8a28, 0xff6a10), glow(cone(s, 0.07, 0.22, 5, 0xffd860, x, ty + 0.42, z + 0.14), 0xffd860, 0xffc030));
+      if (THREE.PointLight) { var l = new THREE.PointLight(0xffa860, 0.9, 9, 1.6); l.position.set(x, ty + 0.5, z + 0.9); l.userData.i0 = 0.9; s.add(l); lights.push(l); }
+    });
+    if (!(THREE.BufferGeometry && THREE.Matrix4) || THREE.noMerge || !D || !D.Bake) return;                 // pruebas con THREE falso
+    var T = THREE, R = D.rng(f * 31 + 7), col = D.col, geo = D.geo, hard = new D.Bake();
+    var bx = geo('b', function () { return new T.BoxGeometry(1, 1, 1); }), cy = geo('y8', function () { return new T.CylinderGeometry(1, 1, 1, 8); }), ic = geo('i', function () { return new T.IcosahedronGeometry(1, 0); });
+    function B(gm, c, x, yy, zz, w, h, d, rx, ry, rz) { hard.add(gm, col(c, 0.88 + R() * 0.24), x, yy, zz, w, h, d, rx || 0, ry || 0, rz || 0); }
+    function pk() { return ST[Math.floor(R() * ST.length)]; }
+    function course(x0, x1, y0, y1, zf, depth, skip) {                                                      // hiladas de sillares desplazadas, con juntas
+      var yy = y0, x, h, w, r = 0;
+      while (yy < y1 - 0.05) { h = Math.min(0.36 + R() * 0.12, y1 - yy); x = x0 - (r % 2) * 0.45;
+        while (x < x1) { w = 0.55 + R() * 0.55; var xa = Math.max(x, x0), xb = Math.min(x + w, x1), ym = yy + h / 2;
+          if (xb - xa > 0.15 && !(skip && skip(xa, xb, yy + h))) B(bx, pk(), (xa + xb) / 2, ym, zf + (R() - 0.5) * 0.04, (xb - xa) * 0.95, h * 0.93, depth);
+          x += w; }
+        yy += h; r++; }
     }
-    scene.add(g); var deco = new THREE.Group(); deco.userData.flames = fl; g.userData.deco = deco; g.userData.fg = fg; return g;
-  };
+    B(bx, 0x1e1c24, -3.5, y + wh / 2 - 1.1, z - 0.55, 16, wh + 2.2, 0.4);                                    // fondo oscuro (juntas)
+    course(-11.5, XR, y - 2.2, y + wh, z - 0.25, 0.5, function (a, b, top) { return a >= XL && top <= y + 0.02; });   // muro trasero con puertas y escalera
+    course(XL, XR, y - 2.4, y, z + TZ - 0.2, 0.4);                                                           // frente del rellano
+    B(bx, 0x3a3640, (XL + XR) / 2, y - 0.5, z + TZ / 2, XR - XL, 1.0, TZ - 0.1);                             // masa bajo el suelo
+    for (i = 0; XL + i * 1.1 < XR - 0.1; i++) for (k = 0; k < 3; k++) B(bx, pk(), XL + 0.55 + i * 1.1, y - 0.06, z + 0.55 + k * 1.1, 1.05, 0.12, 1.05);   // losas
+    B(bx, 0x6a2a34, -0.4, y + 0.02, z + 1.9, 2.4, 0.03, 3.0); B(bx, 0xc9a24a, -1.65, y + 0.04, z + 1.9, 0.08, 0.02, 3.0); B(bx, 0xc9a24a, 0.85, y + 0.04, z + 1.9, 0.08, 0.02, 3.0);   // alfombra con ribete
+    B(bx, 0x3d3a44, (XR + 0.4), y + wh / 2 - 1.1, z + TZ / 2 - 0.3, 0.8, wh + 2.2, TZ + 0.4);                // muro derecho
+    B(bx, 0x7a7480, -3.5, y + 0.58, z + 0.07, 16, 0.1, 0.16); B(bx, 0x7a7480, -3.5, y + wh - 0.42, z + 0.07, 16, 0.14, 0.2);   // molduras
+    for (i = 0; i < NS; i++) {                                                                               // escalera: sube de izquierda (abajo) a derecha (rellano)
+      var top = y - TH + (i + 1) * (TH / NS), x1 = XL - (NS - 1 - i) * SW, h = top - (y - 2.4);
+      B(bx, i % 2 ? 0x77737f : 0x6c6875, x1 - SW / 2, y - 2.4 + h / 2, z + 1.8, SW + 0.02, h, 2.2); B(bx, 0x8a8590, x1 - SW / 2 + 0.03, top + 0.01, z + 1.8, SW + 0.06, 0.05, 2.28);
+      if (i % 2 === 0) { B(bx, 0x3a2a1e, x1 - SW / 2, top + 0.4, z + 2.82, 0.09, 0.8, 0.09); }
+    }
+    B(bx, 0x3a2a1e, XL - NS * SW / 2, y - TH / 2 + 0.78, z + 2.82, NS * SW * 1.02, 0.08, 0.08, 0, 0, Math.atan2(TH, NS * SW)); B(bx, 0x4a3524, XL, y + 0.45, z + 2.82, 0.16, 0.9, 0.16); B(ic, 0x8a7a50, XL, y + 0.98, z + 2.82, 0.1, 0.1, 0.1);   // barandilla y poste
+    B(cy, 0x3d3a44, XR - 0.35, y + 0.15, z + TZ - 0.6, 0.38, 0.3, 0.38); B(cy, 0x6a6674, XR - 0.35, y + wh / 2, z + TZ - 0.6, 0.26, wh - 0.5, 0.26); B(bx, 0x3d3a44, XR - 0.35, y + wh - 0.2, z + TZ - 0.6, 0.7, 0.3, 0.7); B(cy, 0x4a4650, XR - 0.35, y + 1.2, z + TZ - 0.6, 0.31, 0.12, 0.31);   // columna
+    for (i = 0; i < 5; i++) B(bx, 0x2e2018, -9 + i * 3.3, y + wh - 0.2, z + TZ / 2 + 0.4, 0.3, 0.34, TZ + 1.2);   // vigas
+    B(bx, 0x2e2018, -3.5, y + wh - 0.5, z + TZ + 0.1, 16, 0.26, 0.3);
+    [-7.2, -9.4].forEach(function (x) {                                                                      // estandartes
+      B(bx, 0x3a2a1e, x, y + 2.95, z + 0.12, 1.0, 0.07, 0.07); B(bx, 0x7a1f2e, x, y + 2.05, z + 0.1, 0.8, 1.7, 0.04); B(bx, 0xc9a24a, x, y + 2.9, z + 0.13, 0.8, 0.07, 0.03); B(bx, 0xc9a24a, x, y + 1.45, z + 0.13, 0.8, 0.05, 0.03);
+      B(ic, 0xc9a24a, x, y + 2.15, z + 0.15, 0.17, 0.2, 0.05); B(bx, 0x7a1f2e, x - 0.27, y + 1.15, z + 0.1, 0.26, 0.3, 0.04, 0, 0, 0.78); B(bx, 0x7a1f2e, x + 0.27, y + 1.15, z + 0.1, 0.26, 0.3, 0.04, 0, 0, 0.78);
+    });
+    B(bx, 0x10141e, -8.3, y + 2.0, z + 0.03, 0.34, 1.1, 0.2); B(bx, 0x3a4a7a, -8.3, y + 2.0, z + 0.1, 0.16, 0.95, 0.02);   // aspillera
+    B(cy, 0x5a3a24, 3.75, y + 0.35, z + 2.55, 0.34, 0.7, 0.34); B(cy, 0x2a2630, 3.75, y + 0.2, z + 2.55, 0.37, 0.07, 0.37); B(cy, 0x2a2630, 3.75, y + 0.52, z + 2.55, 0.36, 0.07, 0.36);   // barril y cajas
+    B(bx, 0x6a4a2e, 3.0, y + 0.28, z + 2.95, 0.55, 0.5, 0.55, 0, 0.3, 0); B(bx, 0x7a5a38, 3.05, y + 0.72, z + 2.95, 0.36, 0.34, 0.36, 0, 0.7, 0);
+    s.add(hard.mesh(true));
+  }
 
-  // Llegada del grupo: sube por la escalera desde abajo a la izquierda hasta su sitio frente a las puertas del rellano f.
-  LM.towerArrive = function (f) { var V = THREE.Vector3, y = (f - 1) * TH + 0.14; return [new V(SX, y - TH, zw(f) + 2 * TZ - 0.2), new V(SX, y, zw(f) + TZ - 0.1), LM.towerStand(f)]; };
-  LM.towerStand = function (f) { return new THREE.Vector3(-1.2, (f - 1) * TH + 0.14, zw(f) + 1.7); };
-  LM.towerAim = function (f) { return { x: CX + 0.3, y: (f - 1) * TH + (f === 7 ? 2.0 : 1.4), z: zw(f) + 1.0 }; };
-
-  // Puerta de un nodo: marco de piedra, hoja de madera y su símbolo luminoso encima; disponible = marco dorado, ya pasada = abierta y oscura.
-  LM.door = function (type, state) {
-    var g = new THREE.Group(), o = { g: g }, p = new THREE.Group(), boss = type === 'boss', past = state === 'past', av = state === 'av', w = boss ? 2.6 : 1.4, h = boss ? 2.9 : 1.4, i;
-    g.add(p); o.p = p; if (!boss) p.scale.setScalar(1.25);
-    box(p, 0.3, h + 0.1, 0.4, 0x8a8590, -w / 2 - 0.15, h / 2, 0.1); box(p, 0.3, h + 0.1, 0.4, 0x8a8590, w / 2 + 0.15, h / 2, 0.1); box(p, w + 0.9, 0.3, 0.44, 0x9a95a0, 0, h + 0.15, 0.1);
-    if (av) { var tr = glow(box(p, w + 0.9, 0.06, 0.46, 0xffc040, 0, h + 0.33, 0.1), 0xffc040, 0xffa010); }
-    box(p, w, h, 0.08, past ? 0x0b0b10 : boss ? 0x2a1a1a : 0x5a3a24, 0, h / 2, 0.02);
-    if (!past) { for (i = -1; i <= 1; i += 2) box(p, 0.08, h, 0.06, 0x2a1e16, i * w / 4, h / 2, 0.08); box(p, w, 0.07, 0.06, 0x2a1e16, 0, h * 0.35, 0.08); box(p, w, 0.07, 0.06, 0x2a1e16, 0, h * 0.7, 0.08); }
-    var sy = h + 0.62, sc = boss ? 1.6 : 1, S = new THREE.Group(); S.position.set(0, sy, 0.3); S.scale.setScalar(sc * (past ? 0.8 : 1)); p.add(S);
-    var wc = past ? 0x555560 : 0xd8dce8, we = past ? 0 : 0x8890a8;
-    if (type === 'battle') { [0.78, -0.78].forEach(function (a) { var s = box(S, 0.09, 0.8, 0.05, wc, 0, 0, 0, we); s.rotation.z = a; s.castShadow = false; }); }
-    else if (type === 'elite' || boss) {
-      var sk = ico(S, 0.2, past ? 0x555560 : 0xe8d8c0, 0, 0.05, 0, past ? 0 : 0xa03020), jw = box(S, 0.22, 0.1, 0.16, past ? 0x555560 : 0xe8d8c0, 0, -0.17, 0, past ? 0 : 0xa03020);
-      [-0.08, 0.08].forEach(function (x) { box(S, 0.07, 0.08, 0.05, 0x000000, x, 0.07, 0.18); });
-      [0.78, -0.78].forEach(function (a) { var s = box(S, 0.07, 0.8, 0.04, 0xb04030, 0, 0, -0.1, past ? 0 : 0x801810); s.rotation.z = a; });
-    } else if (type === 'camp') { o.flame = LM.fire(S, 0, -0.25, 0); o.flame.scale.setScalar(0.8); box(S, 0.4, 0.07, 0.07, 0x5a3a22, 0, -0.26, 0).rotation.z = 0.2; box(S, 0.4, 0.07, 0.07, 0x5a3a22, 0, -0.26, 0).rotation.z = -0.2; }
-    else if (type === 'shop') { var cn = cyl(S, 0.3, 0.3, 0.07, 10, past ? 0x6a6050 : 0xe8bd5a, 0, 0, 0, past ? 0 : 0xc09020); cn.rotation.x = Math.PI / 2; box(S, 0.08, 0.34, 0.09, 0x9a7a20, 0, 0, 0.02); }
-    else if (type === 'inn') { box(S, 0.5, 0.32, 0.08, past ? 0x6a6050 : 0xffcf70, 0, -0.1, 0, past ? 0 : 0xd09030); var rf = cone(S, 0.42, 0.28, 4, past ? 0x4a4038 : 0xd9453a, 0, 0.2, 0); rf.rotation.y = Math.PI / 4; }
-    if (boss) { [-1, 1].forEach(function (d) { box(p, 0.1, 1.0, 0.1, 0x2a2630, d * (w / 2 + 0.9), 0.5, 0.2); var bf = glow(cone(p, 0.16, 0.45, 5, 0xff5a20, d * (w / 2 + 0.9), 1.25, 0.2), 0xff5a20, 0xff3a10); }); box(p, 0.7, 0.05, 0.05, 0xd9453a, 0, h * 0.5, 0.09, 0x801810); }
-    return o;
-  };
+  LM.towerStand = function (f) { return new THREE.Vector3(-1.2, (f - 1) * TH + 0.14, zw(f) + 1.8); };
+  LM.towerArrive = function (f) { var V = THREE.Vector3, y = (f - 1) * TH + 0.14, z = zw(f) + 1.8; return [new V(XL - NS * SW - 0.5, y - TH, z), new V(XL + 0.2, y, z), LM.towerStand(f)]; };
+  LM.towerAim = function (f) { return { x: -0.9, y: (f - 1) * TH + (f === 7 ? 2.1 : 1.45), z: zw(f) + 1.0 }; };
 })();
 // FIN DE ARCHIVO
