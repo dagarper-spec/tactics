@@ -3,7 +3,8 @@ window.TT = window.TT || {};
 (function () {
   var K = TT.LPHub.kit, box = K.box, cyl = K.cyl, cone = K.cone, Z = 3.2, XS = 2.7;
   var LM = TT.LPMap = { Z: Z, XS: XS };
-  LM.pos = function (n) { if (LM.level === 'tower') return { x: (n.col - 1) * 2.2, y: (n.floor - 1) * 1.8, z: -(n.floor - 1) * 3.4 }; return { x: (n.col - 1) * XS, z: -(n.floor - 1) * Z }; };
+  // Torre: puertas izquierda y derecha en las paredes laterales, central al fondo.
+  LM.pos = function (n) { if (LM.level === 'tower') return { x: (n.col - 1) * 2.4, y: (n.floor - 1) * 1.8, z: -(n.floor - 1) * 3.4 + (n.col === 1 ? 0 : 1.7), ry: (1 - n.col) * Math.PI / 2 }; return { x: (n.col - 1) * XS, z: -(n.floor - 1) * Z }; };
   LM.dry = function () { return LM.level === 'road2' || LM.level === 'grave' || LM.level === 'cavern' || LM.level === 'tower'; };
   LM.night = function () { return LM.level === 'grave' || LM.level === 'cavern' || LM.level === 'tower'; };   // niveles oscuros sin aldea ni anillo exterior   // niveles sin río
   LM.via = function (a, b) { var zr = -4.5 * Z; if (LM.dry()) return [a, b]; return (a.z - zr) * (b.z - zr) < 0 ? [a, { x: 0, z: zr + 1.4 }, { x: 0, z: zr - 1.4 }, b] : [a, b]; };   // los caminos que cruzan el río pasan por el puente central

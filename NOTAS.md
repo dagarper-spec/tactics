@@ -440,3 +440,8 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - Puertas con 3 variantes (`LM.door(type,state,node)`, v = (floor*5+col*3)%3): lisa, oscura con reja y 2 bandas, clara con musgo y aldaba grande; arco de piedra de distinto tono. Medallón con símbolo ×1,15.
 - Los rellanos se construyen al mostrarse (`userData.build(f)`, ~760 piezas cada uno).
 - Compromiso: en pantalla vertical, 3 puertas + cercanía como la taberna no caben a la vez; se usa fov amplio. Alternativa si no gusta: sala en U (puerta izquierda, central y derecha en tres paredes).
+
+## v1207za · La torre en U (prueba)
+- Sala en U: puerta central en la pared del fondo y puertas izquierda/derecha en las paredes laterales (`LM.pos` devuelve `ry`; `LM.towerFront(n)` = casilla frente a cada puerta). Sala de 4,8 de ancho y 7 de fondo; bloque grueso a la izquierda y la escalera (9 peldaños en x, de izquierda abajo a derecha) entra por el frente-izquierda; fov 64, ancho 7,4, aim x -0,5. Héroes ×1,35, se giran hacia donde andan (de lado en la escalera) y vuelven a mirar a la cámara al parar.
+- Luces rebajadas (antorchas 0,55, lámpara 0,7, puerta disponible 0,4 a 2,2 de distancia; ambiente 0,75): las puertas salían quemadas.
+- Sin ver en 3D: la escalera puede quedar casi fuera de pantalla por el borde izquierdo (si es así, mover aim o ensanchar fov).

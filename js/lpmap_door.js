@@ -28,7 +28,7 @@ window.TT = window.TT || {};
     var S = new THREE.Group(); S.position.set(0, oh + ow * 0.18, 0.16); S.scale.setScalar(boss ? 1.4 : 1.15); p.add(S);
     var rim = cyl(S, 0.46, 0.46, 0.08, 18, 0x8a6a30, 0, 0, -0.03); rim.rotation.x = Math.PI / 2; var bk = cyl(S, 0.4, 0.4, 0.1, 18, 0x14121a, 0, 0, -0.02); bk.rotation.x = Math.PI / 2;
     symbol(S, type, st, o);
-    if (st === 'av' && THREE.PointLight) { var l = new THREE.PointLight(GLOW[type][1], 0.8, 5, 1.5); l.position.set(0, oh + 0.3, 0.9); p.add(l); }
+    if (st === 'av' && THREE.PointLight) { var l = new THREE.PointLight(GLOW[type][1], 0.4, 5, 1.5); l.position.set(0, oh + 0.3, 2.2); p.add(l); }
     if (THREE.BufferGeometry && THREE.Matrix4 && !THREE.noMerge && D && D.Bake) {                       // marco, arco y hoja horneados
       var T = THREE, R = D.rng(boss ? 5 : 11), col = D.col, bx = D.geo('b', function () { return new T.BoxGeometry(1, 1, 1); }), cy = D.geo('y8', function () { return new T.CylinderGeometry(1, 1, 1, 14); }), ic = D.geo('i', function () { return new T.IcosahedronGeometry(1, 0); }), bk2 = new D.Bake();
       var B = function (gm, c, x, y, z, w, h, d, rx, ry, rz) { bk2.add(gm, col(c, 0.88 + R() * 0.24), x, y, z, w, h, d, rx || 0, ry || 0, rz || 0); }, STN = [[0x8a8590, 0x7a7580, 0x9a95a0, 0x6f6a78], [0x6a6a7c, 0x5f5f72, 0x77778a, 0x55556a], [0x9a8f80, 0x8a8072, 0xa89c8a, 0x7a7064]][v], WOOD = [[0x5a3a24, 0x4e3220, 0x654229], [0x3a2a24, 0x30221c, 0x40302a], [0x7a5a34, 0x6e4f2e, 0x846238]][v], pick = function (a) { return a[Math.floor(R() * a.length)]; };
