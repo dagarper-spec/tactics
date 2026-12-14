@@ -411,3 +411,6 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - `R.LEVELS` añade `cavern` tras el cementerio (ahora el final de la run es la caverna). Enemigos `ghost*`, jefe «El señor de los espectros», escenario de batalla único `cavern`, `lvOff.cavern` 0,4 (SIN equilibrar con el simulador: pendiente).
 - Mapa 3D (`js/lpmap_cave.js`, `LM.cave`): suelo y montañas oscuros azulados, estalagmitas, rocas, racimos de cristales, setas luminosas, huesos; faroles = cristales brillantes cian/violeta; jefe = portal espectral entre cristales. Escena de noche verdosa. `LM.night()` = grave o cavern (sin aldea, sin bruma, estaciones apagadas).
 - Lab: «Nivel 4 · La caverna (espectros)». SIN VER EN 3D.
+
+## v1207u
+- Caverna: el jefe es una torre oscura con ventanas violetas (antes portal). Nivel 5 (torre de pisos con puertas) en diseño.

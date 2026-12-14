@@ -49,11 +49,12 @@ window.TT = window.TT || {};
       for (i = 0; i < 9; i++) ico(p, 0.11, i % 2 ? 0x7a7d89 : 0x8a8d99, Math.cos(i * 0.7) * 0.42, 0.06, Math.sin(i * 0.7) * 0.42, 1, 0.8, 1);
       [0, 1, 2].forEach(function (k) { var lg = box(p, 0.5, 0.08, 0.08, 0x5a3a22, 0, 0.1 + k * 0.04, 0); lg.rotation.y = k * 1.05; });
       o.flame = fire(p, 0, 0.1, 0); o.smoke = smoke(p, 0, 0.95, 0, 4);                                // llama de varias lenguas + humo
-    } else if (type === 'boss' && LM.level === 'cavern') {                                            // portal espectral entre cristales
-      box(p, 0.5, 2.4, 0.5, 0x3a4350, -1.1, 1.2, -0.6); box(p, 0.5, 2.4, 0.5, 0x3a4350, 1.1, 1.2, -0.6); box(p, 2.7, 0.5, 0.5, 0x3a4350, 0, 2.5, -0.6); box(p, 1.7, 2.2, 0.2, 0x0b0f1a, 0, 1.1, -0.62);
-      var pc = box(p, 1.5, 2.0, 0.06, 0x9a6bff, 0, 1.1, -0.5); pc.material = K.mat(0x9a6bff, 0x7a4bdf); pc.castShadow = false;
+    } else if (type === 'boss' && LM.level === 'cavern') {                                            // torre oscura entre cristales
+      cyl(p, 1.15, 1.3, 3.4, 8, 0x4a5260, 0, 1.7, -1.0); cyl(p, 0.95, 1.0, 1.6, 8, 0x555e6c, 0, 4.2, -1.0); cone(p, 1.15, 1.4, 8, 0x2a2f3c, 0, 5.7, -1.0);
+      [0, 1.6, 3.2].forEach(function (y) { cyl(p, 1.2 + (y ? 0 : 0.1), 1.2, 0.14, 8, 0x353c48, 0, 0.1 + y, -1.0); });
+      box(p, 0.7, 1.1, 0.12, 0x07080c, 0, 0.55, -0.0); var wn = box(p, 0.18, 0.4, 0.08, 0x9a6bff, 0, 2.4, -0.02); wn.material = K.mat(0x9a6bff, 0x7a4bdf); var w2 = box(p, 0.18, 0.4, 0.08, 0x9a6bff, 0, 4.2, -0.08); w2.material = K.mat(0x9a6bff, 0x7a4bdf);
+      var ft = cone(p, 0.3, 0.8, 5, 0x9a6bff, 0, 6.5, -1.0); ft.material = K.mat(0x9a6bff, 0x7a4bdf);
       [-2.2, -1.7, 1.7, 2.2].forEach(function (x, k) { var c = cone(p, 0.3, 1.4 + k % 2 * 0.8, 6, k % 2 ? 0x9a6bff : 0x4fd0ff, x, 0.8, -0.2 - k * 0.1); c.material = K.mat(k % 2 ? 0x9a6bff : 0x4fd0ff, k % 2 ? 0x6a3bdf : 0x1f90c0); });
-      [-1.5, 1.5].forEach(function (x) { ico(p, 0.2, 0xd8d4c0, x, 0.2, 0.3); });
     } else if (type === 'boss' && LM.level === 'grave') {                                             // montaña con cueva
       cone(p, 3.2, 3.6, 6, 0x6a7080, 0, 1.8, -3.2); cone(p, 2.0, 2.2, 6, 0x5d6372, -2.6, 1.1, -2.4); cone(p, 1.8, 2.0, 6, 0x636a7a, 2.5, 1.0, -2.2);
       [[-1.4, 0.4, -0.2], [1.4, 0.35, -0.3], [-2.2, 0.3, 0.3], [2.1, 0.3, 0.2]].forEach(function (r) { var k = box(p, 0.7, 0.6, 0.6, 0x555b69, r[0], r[1], r[2]); k.rotation.y = r[0]; k.rotation.z = r[0] * 0.1; });
