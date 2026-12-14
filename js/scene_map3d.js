@@ -26,16 +26,16 @@ window.TT = window.TT || {};
       // El grupo viaja junto: hasta 4 héroes en fila.
       var TW = LM.level === 'tower', party = TT.Run.party(); if (TW && party.length > 3) party = party.slice(0, 1);   // en la torre, si son muchos solo se ve a Tom
       party.forEach(function (id, i) {
-        var ch = TT.LPChar.make(id), g = new THREE.Group(); g.add(ch.g); g.position.set((i - (party.length - 1) / 2) * 0.55, 0, (i % 2) * 0.25); g.scale.setScalar(TW ? 1.15 : 0.85); token.add(g); people.push(ch);
+        var ch = TT.LPChar.make(id), g = new THREE.Group(); g.add(ch.g); g.position.set((i - (party.length - 1) / 2) * 0.55, 0, (i % 2) * 0.25); g.scale.setScalar(TW ? 1.2 : 0.85); token.add(g); people.push(ch);
       });
       var here = run.node ? LM.pos(m.nodes[run.node]) : { x: 0, y: 0, z: 3 }; token.position.set(here.x, (here.y || 0) + 0.14, here.z + (run.node ? 0.9 : 0));
       var oldZ = function (z) { return Math.max(LM.zEnd(F) + 7, Math.min(3, z)); };
 
       // Cámara: fija en diorama, arrastre vertical para recorrer el mapa.
-      C.camera.fov = 40; C.camera.updateProjectionMatrix(); C.noPan = true; C.pitch = TW ? 0.5 : 1.0; C.yaw = C.yawGoal = 0; C.step = 0;
+      C.camera.fov = TW ? 58 : 40; C.camera.updateProjectionMatrix(); C.noPan = true; C.pitch = TW ? 0.2 : 1.0; C.yaw = C.yawGoal = 0; C.step = 0;
       var lastAsp = 0;
       function frame() {
-        var asp = Math.max(0.3, C.camera.aspect || 0.6), tf = Math.tan(20 * Math.PI / 180), fit = (TW ? 9.6 : 8.6) / (2 * tf * asp);
+        var asp = Math.max(0.3, C.camera.aspect || 0.6), tf = Math.tan((TW ? 29 : 20) * Math.PI / 180), fit = (TW ? 6.9 : 8.6) / (2 * tf * asp);
         C.minDist = fit * 0.6; C.maxDist = fit * 1.3; C.distGoal = Math.min(C.maxDist, Math.max(C.minDist, fit)); lastAsp = C.camera.aspect;
       }
       frame(); C.dist = C.distGoal;
@@ -46,7 +46,7 @@ window.TT = window.TT || {};
       function stageOf() { var av = TT.RunMap.avail(run); return av.length ? av[0].floor : run.node ? m.nodes[run.node].floor : 1; }
       function showStage(f) {                                                                      // torre: solo se ve el rellano actual; el grupo llega subiendo la escalera
         var fg = wg.userData.fg, k, ta = LM.towerAim(f), pts = LM.towerArrive(f), len = 0; curStage = f;
-        for (k in fg) fg[k].visible = +k === f;
+        if (wg.userData.build) wg.userData.build(f); for (k in fg) fg[k].visible = +k === f;
         C.goal.set(ta.x, ta.y, ta.z); if (!move) C.target.copy(C.goal); token.position.copy(pts[0]);
         for (k = 1; k < pts.length; k++) len += pts[k].distanceTo(pts[k - 1]);
         busy = true; move = { pts: pts, len: len, speed: 3.2, d: 0, n: null };
@@ -74,7 +74,7 @@ window.TT = window.TT || {};
         for (id in m.nodes) {
           if (TW && m.nodes[id].floor !== sfNow) continue;
           n = m.nodes[id]; var q = at(n), isAv = av.indexOf(id) >= 0, past = n.floor < run.floor || (run.node && n.floor === run.floor && run.node !== id);
-          var big = n.type === 'boss', pr = LM.prop(n.type, isAv ? 'av' : past ? 'past' : ''); pr.g.position.set(q.x, q.y || 0, q.z); if (past) pr.p.scale.setScalar(0.85); dyn.add(pr.g);
+          var big = n.type === 'boss', pr = LM.prop(n.type, isAv ? 'av' : past ? 'past' : '', n); pr.g.position.set(q.x, q.y || 0, q.z); if (past && !TW) pr.p.scale.setScalar(0.85); dyn.add(pr.g);
           if (pr.flame) flames.push(pr.flame); if (pr.flames) pr.flames.forEach(function (f) { flames.push(f); }); if (pr.smoke) smokes.push(pr.smoke);
           var pk = new THREE.Mesh(new THREE.BoxGeometry(TW ? 2.2 : 1.8, TW ? 3 : 1.6, 1.8), new THREE.MeshBasicMaterial({ visible: false })); pk.position.set(q.x, (q.y || 0) + (TW ? 1.4 : 0.8), q.z); pk.userData.node = id; dyn.add(pk);
           if (isAv) {

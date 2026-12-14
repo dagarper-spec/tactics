@@ -434,3 +434,9 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 
 ## v1207y
 - Torre: quitadas las vigas del techo (tapaban las puertas), puertas más grandes (1,8×1,9), medallones y símbolos ×1,3, héroes ×1,15 en la torre, ancho 9,6.
+
+## v1207z · La torre: cámara tipo taberna
+- Referencia del usuario: escena de la taberna (cámara baja y cercana, el decorado llena la pantalla vertical, personajes de cara a la pantalla). Torre: fov 58, pitch 0,2, ancho de la pared 6,9 (3 puertas, separación 2,2), `TD` = 8,6 de fondo de rellano, pared de 9,5 con piso alto (sillares grandes, 5 ventanales, 3 estandartes largos, vigas, lámpara de aro con velas y luz), gran escalera de ancho completo que sube de izquierda a derecha, barandilla en el borde, columna, losas. Alfombra quitada. Héroes ×1,2, quietos y caminando mirando a la cámara (sin giro).
+- Puertas con 3 variantes (`LM.door(type,state,node)`, v = (floor*5+col*3)%3): lisa, oscura con reja y 2 bandas, clara con musgo y aldaba grande; arco de piedra de distinto tono. Medallón con símbolo ×1,15.
+- Los rellanos se construyen al mostrarse (`userData.build(f)`, ~760 piezas cada uno).
+- Compromiso: en pantalla vertical, 3 puertas + cercanía como la taberna no caben a la vez; se usa fov amplio. Alternativa si no gusta: sala en U (puerta izquierda, central y derecha en tres paredes).
