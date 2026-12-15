@@ -51,7 +51,7 @@ window.TT = window.TT || {};
         busy: function () { return items.some(function (v) { return !!v.path || v.atk > 0; }); },
         select: function (u) { selected = u; },
         face: function (u) { byId[u.id].face = u.face; },
-        flash: function (u) { var v = byId[u.id]; v.flash = 0.3; v.hurt = TT.HurtAnim && TT.HurtAnim.can(v.ch) ? TT.HurtAnim.dur : 0.35; v.hurtT = 0; },
+        flash: function (u) { var v = byId[u.id]; v.flash = 0.3; v.hurt = TT.HurtAnim && TT.HurtAnim.can(v.ch) ? TT.HurtAnim.dur : 0.35; v.hurtT = 0; if (v.tom && v.tom.hurt) v.tom.hurt(); },
         kill: function (u) { var v = byId[u.id]; v.dmax = 1.0; if (v.tom) { v.tom.die(); v.dmax = TT.TomAnim.dieTime; } v.dying = v.dmax; },
         attack: function (u, skillId, aim) {
           var v = byId[u.id], E = v.enemy ? TT.EnemyAnim : v.john ? TT.JohnAnim : v.helen ? TT.HelenAnim : v.martha ? TT.MarthaAnim : TT.TomAnim;

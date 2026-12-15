@@ -31,6 +31,10 @@ window.TT = window.TT || {};
     ghostsoldier:  { weak: ['light', 'fire'], name: 'Espectro', side: 'enemy', hp: 70, at: 16, mg: 4, df: 6, rs: 14, vl: 9, mv: 4 },
     ghostarcher:   { weak: ['light', 'fire'], name: 'Arquero espectral', side: 'enemy', hp: 55, at: 17, mg: 4, df: 4, rs: 12, vl: 11, mv: 3 },
     ghostmage:     { weak: ['light', 'fire'], name: 'Alma en pena', side: 'enemy', hp: 55, at: 5, mg: 22, df: 4, rs: 16, vl: 9, mv: 3 },
+    golemsoldier:  { weak: ['blunt', 'ice'], name: 'Gólem de arena', side: 'enemy', hp: 130, at: 20, mg: 3, df: 15, rs: 6, vl: 7, mv: 3 },
+    golemarcher:   { weak: ['blunt', 'ice'], name: 'Gólem arquero', side: 'enemy', hp: 85, at: 21, mg: 3, df: 9, rs: 7, vl: 9, mv: 3 },
+    golemmage:     { weak: ['blunt', 'pierce'], name: 'Gólem invocador', side: 'enemy', hp: 80, at: 5, mg: 23, df: 8, rs: 13, vl: 8, mv: 3 },
+    golemcaptain:  { weak: ['blunt', 'ice'], name: 'Coloso de dunas', side: 'enemy', hp: 175, at: 24, mg: 5, df: 20, rs: 9, vl: 6, mv: 3 },
     ghostcaptain:  { weak: ['light', 'fire'], name: 'Caballero fantasma', side: 'enemy', hp: 110, at: 20, mg: 5, df: 9, rs: 15, vl: 7, mv: 3 },
     skelcaptain: { weak: ['blunt', 'light', 'fire'], name: 'Capitán esqueleto', side: 'enemy', hp: 130, at: 21, mg: 5, df: 14, rs: 12, vl: 6, mv: 3 }
   };

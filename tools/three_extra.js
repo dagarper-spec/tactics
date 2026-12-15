@@ -24,7 +24,7 @@ module.exports = function (T) {
   T.BufferAttribute = class { constructor(a) { this.array = a; } };
   T.ShaderMaterial = class { constructor(o) { Object.assign(this, o); this.color = { setHex() {} }; } };
   T.Points = class extends T.Group { constructor(g, m) { super(); this.geometry = g; this.material = m; } };
-  ['CircleGeometry', 'TetrahedronGeometry', 'OctahedronGeometry'].forEach(k => T[k] = T[k] || T.PlaneGeometry);
+  ['CircleGeometry', 'TetrahedronGeometry', 'OctahedronGeometry', 'DodecahedronGeometry'].forEach(k => T[k] = T[k] || T.PlaneGeometry);
   T.Color = T.Color || class { constructor() { this.r = this.g = this.b = 1; } set() { return this; } setRGB(r, g, b) { this.r = r; this.g = g; this.b = b; return this; } };
   Object.assign(T.Color.prototype, { getHex() { return this.h || 0; }, setHex(h) { this.h = h; return this; } });
   O.updateMatrix = function () { this.matrix = this.matrix || {}; };

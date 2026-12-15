@@ -10,7 +10,11 @@ window.TT = window.TT || {};
   R.mapFor = function (n) {
     var lv = R.cur() && R.cur().level, nearRiver = (!lv || lv === 'forest') && n.floor >= 4 && n.floor <= 7;
     if (lv === 'road2') return 'orcridge';                                  // el nivel de los orcos: ellos abajo, los héroes en lo alto
-    if (lv === 'tower') return 'hall';                                      // la torre: una sala de piedra
+    if (lv === 'tower') {                                                    // la torre de arena: 4 escenarios de desierto, aleatorios pero estables por nodo
+      var ht = ((R.cur().map && R.cur().map.seed || 7) >>> 0) + n.floor * 131, st = String(n.id), kt;
+      for (kt = 0; kt < st.length; kt++) ht = (Math.imul(ht ^ st.charCodeAt(kt), 2654435761) + 0x9e3779b9) >>> 0;
+      return TT.Map.desert[(ht >>> 7) % TT.Map.desert.length];
+    }
     if (lv === 'cavern') return 'cavern';                                   // la caverna de los espectros: un solo escenario
     if (lv === 'grave') {                                                    // el cementerio: 3 escenarios oscuros, aleatorios pero estables por nodo
       var hg = ((R.cur().map && R.cur().map.seed || 7) >>> 0) + n.floor * 131, sg = String(n.id), kg;
@@ -38,11 +42,12 @@ window.TT = window.TT || {};
       if (n.type === 'elite') list.push(['captain', sc(m, { hp: 1.1 })]);
     }
     if (skel) { var SM = { soldier: 'skelsoldier', crossbow: 'skelarcher', sorcerer: 'skelmage', captain: 'skelcaptain' }; list.forEach(function (e) { e[0] = SM[e[0]]; }); }
+    if (tower) { var GL = { soldier: 'golemsoldier', crossbow: 'golemarcher', sorcerer: 'golemmage', captain: 'golemcaptain' }; list.forEach(function (e) { e[0] = GL[e[0]]; }); }
     if (ghost) { var GM = { soldier: 'ghostsoldier', crossbow: 'ghostarcher', sorcerer: 'ghostmage', captain: 'ghostcaptain' }; list.forEach(function (e) { e[0] = GM[e[0]]; }); }
     if (orcs) { var OM = { soldier: 'orcsoldier', crossbow: 'orcarcher', sorcerer: 'orcshaman', captain: 'orccaptain' }; list.forEach(function (e) { e[0] = OM[e[0]]; }); }
     var cnt = {}, tot = {}; list.forEach(function (e) { tot[e[0]] = (tot[e[0]] || 0) + 1; });
     return {
-      id: 'run' + n.id, map: R.mapFor(n), name: n.type === 'boss' ? (orcs ? 'El señor de la horda' : skel ? 'El rey de los huesos' : ghost ? 'El señor de los espectros' : tower ? 'El guardián de la torre' : 'El jefe del paso') : n.type === 'elite' ? 'Emboscada de élite' : 'Combate en el camino', run: true,
+      id: 'run' + n.id, map: R.mapFor(n), name: n.type === 'boss' ? (orcs ? 'El señor de la horda' : skel ? 'El rey de los huesos' : ghost ? 'El señor de los espectros' : tower ? 'El coloso de la torre' : 'El jefe del paso') : n.type === 'elite' ? 'Emboscada de élite' : 'Combate en el camino', run: true,
       heroes: R.party().map(function (id, i) { return { id: id, x: HSLOT[i][0], y: HSLOT[i][1] }; }),
       enemies: list.map(function (e, i) { cnt[e[0]] = (cnt[e[0]] || 0) + 1; return { type: e[0], id: tot[e[0]] > 1 ? e[0] + cnt[e[0]] : undefined, x: ESLOT[i][0], y: ESLOT[i][1], mod: e[1] }; })
     };

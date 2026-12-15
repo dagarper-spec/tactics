@@ -48,7 +48,12 @@ window.TT = window.TT || {};
     ghostcut:   { name: 'Tajo espectral', type: 'slash', stat: 'phys', pot: 1.0, range: 1, melee: true },
     knightcut:  { name: 'Tajo del caballero', type: 'slash', stat: 'phys', pot: 1.2, range: 1, melee: true },
     ghostarrow: { name: 'Flecha fantasma', type: 'pierce', stat: 'phys', pot: 1.0, range: 4 },
-    wail:       { name: 'Aullido espectral', type: 'ice', stat: 'mag', pot: 1.0, range: 4 }
+    wail:       { name: 'Aullido espectral', type: 'ice', stat: 'mag', pot: 1.0, range: 4 },
+    // Ejército de gólems de arena
+    golemcut:   { name: 'Tajo de arenisca', type: 'slash', stat: 'phys', pot: 1.0, range: 1, melee: true },
+    dunehammer: { name: 'Martillo de duna', type: 'blunt', stat: 'phys', pot: 1.25, range: 1, melee: true },
+    sanddart:   { name: 'Dardo de arena', type: 'pierce', stat: 'phys', pot: 1.0, range: 4 },
+    sandstorm:  { name: 'Tormenta de arena', type: 'blunt', stat: 'mag', pot: 1.0, range: 4 }
   };
   Object.keys(S).forEach(function (id) {       // valores por defecto
     var s = S[id];
@@ -78,7 +83,11 @@ window.TT = window.TT || {};
     ghostsoldier: ['ghostcut'],
     ghostcaptain: ['knightcut'],
     ghostarcher:  ['ghostarrow'],
-    ghostmage:    ['wail']
+    ghostmage:    ['wail'],
+    golemsoldier: ['golemcut'],
+    golemcaptain: ['dunehammer'],
+    golemarcher:  ['sanddart'],
+    golemmage:    ['sandstorm']
   };
   TT.Basic = {};
   Object.keys(TT.Kit).forEach(function (t) { TT.Basic[t] = TT.Kit[t][0]; });

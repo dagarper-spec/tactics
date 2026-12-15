@@ -30,6 +30,7 @@ window.TT = window.TT || {};
     // group: grupo del terreno; M: TT.Map; shadows: ¿hay sombras reales?
     build: function (group, M, shadows) {
       if (!THREE.BufferGeometry || !THREE.Matrix4 || THREE.noMerge) return;            // pruebas con THREE falso
+      if (M.theme === 'desert' && TT.LPDetail.desert) return TT.LPDetail.desert(group, M, shadows);   // escenarios del desierto: js/lpdetail_desert.js
       var T = THREE, LV = M.LV, R = rng(M.id === 'river' ? 11 : 29), soft = new Bake(), hard = new Bake(), x, y, i, j;
       var cone = geo('c', function () { return new T.ConeGeometry(1, 1, 4); }), ico = geo('i', function () { return new T.IcosahedronGeometry(1, 0); }), cyl = geo('y', function () { return new T.CylinderGeometry(1, 1, 1, 5); }), cone6 = geo('c6', function () { return new T.ConeGeometry(1, 1, 6); });
       function pick(a) { return a[Math.floor(R() * a.length)]; }
