@@ -8,6 +8,7 @@ window.TT = window.TT || {};
   var GLOW = { battle: [0xdde2ee, 0x6a7ab0], elite: [0xe8d8c0, 0xc02818], boss: [0xe8d8c0, 0xd02010], camp: [0xffb040, 0xff7a10], shop: [0xf0c850, 0xc89418], inn: [0xffd070, 0xd09030] };
 
   // Símbolo (z hacia fuera, y arriba), centrado en el origen y de ~0.7 de alto.
+  var BACK = { battle: 0x1c2848, elite: 0x4a1010, boss: 0x4a1010, camp: 0x5a2a0a, shop: 0x4a3a0a, inn: 0x4a2a14 };   // fondo del medallón por tipo: contraste con el símbolo
   function symbol(S, type, st, o) {
     var g = GLOW[type], c = st === 'past' ? 0x55555f : g[0], e = st === 'av' ? g[1] : st === 'past' ? 0 : 0x15151c, a;
     function blade(rz, col, ee) { var b = new THREE.Group(); b.rotation.z = rz; S.add(b); box(b, 0.085, 0.56, 0.03, col, 0, 0.05, 0, ee); cone(b, 0.0425, 0.12, 4, col, 0, 0.39, 0).material = K.mat(col, ee); box(b, 0.3, 0.05, 0.06, col, 0, -0.22, 0, ee); box(b, 0.05, 0.16, 0.05, 0x4a3524, 0, -0.33, 0); ico(b, 0.05, col, 0, -0.43, 0, ee); }
@@ -25,8 +26,8 @@ window.TT = window.TT || {};
   LM.door = function (type, state, node) {
     var g = new THREE.Group(), o = { g: g }, p = new THREE.Group(), boss = type === 'boss', st = state === 'av' ? 'av' : state === 'past' ? 'past' : 'off', ow = boss ? 2.2 : 1.5, oh = boss ? 2.4 : 1.8, i, v = node ? (node.floor * 5 + node.col * 3) % 3 : 0;   // v = variante: 0 lisa, 1 oscura con reja, 2 clara con musgo
     g.add(p); o.p = p;
-    var S = new THREE.Group(); S.position.set(0, oh + ow * 0.18, 0.16); S.scale.setScalar(boss ? 1.4 : 1.15); p.add(S);
-    var rim = cyl(S, 0.46, 0.46, 0.08, 18, 0x8a6a30, 0, 0, -0.03); rim.rotation.x = Math.PI / 2; var bk = cyl(S, 0.4, 0.4, 0.1, 18, 0x14121a, 0, 0, -0.02); bk.rotation.x = Math.PI / 2;
+    var S = new THREE.Group(); S.position.set(0, oh + ow * (boss ? 0.2 : 0.27), 0.16); S.scale.setScalar(boss ? 1.9 : 1.55);   // medallón grande para que se lea el símbolo p.add(S);
+    var rim = cyl(S, 0.5, 0.5, 0.08, 18, 0xc89c40, 0, 0, -0.03); rim.rotation.x = Math.PI / 2; var bk = cyl(S, 0.4, 0.4, 0.1, 18, BACK[type] || 0x14121a, 0, 0, -0.02); bk.rotation.x = Math.PI / 2;
     symbol(S, type, st, o);
     if (st === 'av' && THREE.PointLight) { var l = new THREE.PointLight(GLOW[type][1], 0.4, 5, 1.5); l.position.set(0, oh + 0.3, 2.2); p.add(l); }
     if (THREE.BufferGeometry && THREE.Matrix4 && !THREE.noMerge && D && D.Bake) {                       // marco, arco y hoja horneados
@@ -42,7 +43,6 @@ window.TT = window.TT || {};
         (v === 1 ? [0.18, 0.8] : [0.2, 0.52, 0.84]).forEach(function (k) { B(bx, 0x23222a, 0, oh * k, 0.13, ow, 0.1, 0.05); for (var r = 0; r < np + 1; r++) B(ic, 0x4a4a54, -ow / 2 + pw * r, oh * k, 0.17, 0.035, 0.035, 0.035); });
         var hx = boss ? -0.12 : (v === 1 ? -0.45 : 0.45); B(bx, 0x23222a, hx, oh * 0.45, 0.14, 0.1, 0.22, 0.06); B(cy, 0x23222a, hx, oh * 0.45, 0.18, v === 2 ? 0.11 : 0.07, 0.03, v === 2 ? 0.11 : 0.07, Math.PI / 2, 0, 0);
         if (v === 1 && !boss) { B(bx, 0x050408, 0, oh * 0.64, 0.12, 0.44, 0.3, 0.05); for (var gb = -1; gb <= 1; gb++) B(bx, 0x6a6a74, gb * 0.12, oh * 0.64, 0.16, 0.03, 0.32, 0.03); }
-        if (v === 2 && !boss) { for (var mo = 0; mo < 6; mo++) B(ic, 0x4a6a3a, -ow / 2 - 0.1 + R() * (ow + 0.2), 0.08 + R() * 0.4, 0.22, 0.12, 0.08, 0.06); }
         if (boss) { B(bx, 0x14121a, 0, oh / 2, 0.14, 0.06, oh, 0.05); B(bx, 0x23222a, 0.12, oh * 0.45, 0.14, 0.1, 0.22, 0.06); } }
       p.add(bk2.mesh(true));
     } else { box(p, ow, oh, 0.1, 0x5a3a24, 0, oh / 2, 0.06); box(p, 0.4, oh, 0.4, 0x8a8590, -ow / 2 - 0.2, oh / 2, 0.1); box(p, 0.4, oh, 0.4, 0x8a8590, ow / 2 + 0.2, oh / 2, 0.1); }

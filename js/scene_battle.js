@@ -14,9 +14,9 @@ window.TT = window.TT || {};
         if (sn.userData.sun) { sn.userData.sun.color = new THREE.Color(0x8ea2d8); sn.userData.sun.intensity = 0.6; }
       }
       if (TT.Map.theme === 'desert') {                                              // desierto: cielo de polvo cálido, luz dorada y niebla lejana
-        var sd = R.scene, bgd = 0xcfa66e; sd.background = new THREE.Color(bgd); sd.fog.color = new THREE.Color(bgd); sd.fog.near = 30; sd.fog.far = 75;
-        sd.traverse(function (o) { if (o.isAmbientLight) { o.color = new THREE.Color(0xffe2c0); o.intensity = 0.85; } });
-        if (sd.userData.sun) { sd.userData.sun.color = new THREE.Color(0xffe2c0); sd.userData.sun.intensity = 1.0; }
+        var sd = R.scene, bgd = 0x9a7648; sd.background = new THREE.Color(bgd); sd.fog.color = new THREE.Color(bgd); sd.fog.near = 30; sd.fog.far = 75;
+        sd.traverse(function (o) { if (o.isAmbientLight) { o.color = new THREE.Color(0xffe2c0); o.intensity = 0.4; } });
+        if (sd.userData.sun) { sd.userData.sun.color = new THREE.Color(0xffe2c0); sd.userData.sun.intensity = 0.62; }
       }
       var terrain = TT.Terrain.build(R.scene, R.q);
       var scenery = TT.Scenery.build(R.scene, R.q);
