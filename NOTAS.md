@@ -457,3 +457,11 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - Escenarios (tema `desert`): `js/mapdata_desert.js` (`dunes` Las dunas, `ruins` Las ruinas, `canyon` El cañón, `quarry` La cantera; `TT.Map.desert`), `js/lpdetail_desert.js` (suelo de arena, anillo de dunas, ondulaciones, riscos de arenisca), `js/lpprops_desert.js` (`cactus`, `sandrock`, `ruin`), `terrain.js` `sandy()`, luz cálida en `scene_battle.js`. `R.mapFor` del nivel `tower` elige uno de los 4 (estable por nodo). `hall` sigue en el módulo de pruebas.
 - Sin verificar en 3D real (solo THREE falso): pendiente captura del móvil de gólems y escenarios.
 - v1207zd: desierto menos brillante (ambiente .4, sol .62, cielo 0x9a7648); puertas de la torre: medallón x1.5 con fondo de color por tipo y aro dorado; quitadas las bolas verdes de musgo de las puertas.
+
+## v1207ze — Ajustes tras partida completa
+- Derrota: ya no vuelve al pueblo; se reinicia el nivel actual (piso 0, vida completa, se conserva todo; `meta.deaths++`). Tras vencer al jefe se abre la hoguera (`HouseUI camp`) al llegar al nivel siguiente.
+- Mapa de run: cabaña (`inn`) en el piso 2 de todos los niveles; nunca dos estaciones en una fila (piso 7 solo carro; torre: hoguera en piso 4, carro en 6). Aviso rojo de la hoguera usa `EqKit.sp(q)` (0 si ya aprendió todas).
+- Enemigos: `js/runspawn.js` `TT.Run.spawn` = salidas aleatorias agrupadas (filas 0-3) en cada combate; `ESLOT` solo de reserva.
+- Escenarios nuevos (`js/mapdata_more.js`, `TT.Map.sets`): nivel 2 → orcridge/glade/ravine/stump; cementerio → crypt/graves/bonehill/chapel/mausoleum.
+- Brillos: John (`johnanim.js`) luz ×0.45 y sin ondas en la lluvia de flechas; desierto: `FXTier.dim` 0.4 + `AdditiveBlending`→Normal solo en esa batalla (`scene_battle.js`, `TT.ADD` guarda el original); golems emisivo ×0.28; montón de arena de la muerte más pequeño y se hunde.
+- Pendiente (plan del usuario): más escenas de historia, jefes finales por nivel, sonido, dificultad.

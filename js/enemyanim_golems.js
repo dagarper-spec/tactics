@@ -7,13 +7,13 @@ window.TT = window.TT || {};
   function ease(u) { return u * u * (3 - 2 * u); }
   // 'sandhit': estallido de arena al ser golpeado, goteo de las junturas y montón de arena que crece mientras el cuerpo se deshace.
   X.sandhit = function (c) {
-    var T = THREE, v = c.view, ch = v.ch.g, r = v.ch.raw, s0 = ch.scale.x, joints = [r.kneeL, r.kneeR, r.elbowL, r.elbowR, r.armL, r.armR], p = new T.Vector3(), t = 0;
+    var T = THREE, v = c.view, ch = v.ch.g, r = v.ch.raw, s0 = ch.scale.x, joints = [r.kneeL, r.kneeR, r.elbowL, r.elbowR, r.armL, r.armR], p = new T.Vector3(), t = 0, gone = 0;
     var mon = new T.Mesh(new T.DodecahedronGeometry(1, 1), new T.MeshStandardMaterial({ color: 0xc9a060, flatShading: true, roughness: 1 })); mon.visible = false; c.scene.add(mon);
     return {
-      fire: function () { var x = v.pos.x, z = v.pos.z, y = v.pos.y; c.fx.dust(x, z, 14, 2.2, A, 0.5); c.fx.sparks(x, y + 1.1, z, 8, 2.4, AC); },
+      fire: function () { var x = v.pos.x, z = v.pos.z, y = v.pos.y; c.fx.dust(x, z, 7, 2, A, 0.4); c.fx.sparks(x, y + 1.1, z, 4, 2.2, AC); },
       update: function (dt) {
-        var k = 1 - ch.scale.x / s0; t += dt; mon.visible = k > 0.03;
-        if (mon.visible) { mon.scale.set(Math.max(0.01, 0.55 * k * s0 * 1.6), Math.max(0.01, 0.2 * k * s0 * 1.6), Math.max(0.01, 0.55 * k * s0 * 1.6)); mon.position.set(v.pos.x, v.pos.y, v.pos.z); if (Math.random() < 0.4) c.fx.puff(v.pos.x + Q(-0.3, 0.3), v.pos.y + 0.2 + Q(0, 0.5), v.pos.z + Q(-0.3, 0.3), Q(-0.4, 0.4), Q(-0.5, 0.5), Q(-0.4, 0.4), 0.7, 0.2, Math.random() < 0.5 ? A : AD); }
+        var k = 1 - ch.scale.x / s0, f; t += dt; gone = k > 0.9 ? gone + dt : 0; f = Math.max(0, 1 - gone / 0.9); k *= f; mon.visible = k > 0.03;   // el montón de arena se hunde y desaparece tras la muerte
+        if (mon.visible) { mon.scale.set(Math.max(0.01, 0.3 * k * s0 * 1.6), Math.max(0.01, 0.09 * k * s0 * 1.6), Math.max(0.01, 0.3 * k * s0 * 1.6)); mon.position.set(v.pos.x, v.pos.y, v.pos.z); if (Math.random() < 0.08) c.fx.puff(v.pos.x + Q(-0.3, 0.3), v.pos.y + 0.2 + Q(0, 0.5), v.pos.z + Q(-0.3, 0.3), Q(-0.4, 0.4), Q(-0.5, 0.5), Q(-0.4, 0.4), 0.7, 0.2, Math.random() < 0.5 ? A : AD); }
         if (ch.visible && k < 0.03 && Math.random() < 0.12) { var j = joints[(Math.random() * joints.length) | 0]; j.getWorldPosition(p); c.fx.puff(p.x, p.y, p.z, Q(-0.1, 0.1), 0, Q(-0.1, 0.1), 0.8, 0.07, A); }   // arena que gotea de las juntas
       }
     };
@@ -47,7 +47,7 @@ window.TT = window.TT || {};
   var ARCO = [{ d: 0.35, p: { wz: -0.1, arx: 0.35, erx: -0.6, urx: -0.04, hdz: -0.12, hy: -0.04, lgl: -0.15, lgr: 0.2, kl: 0.15, kr: 0.25 } }, { d: 0.3, p: { wz: -0.14, arx: 0.5, erx: -0.8, urx: -0.05, hdz: -0.12, hy: -0.04, lgl: -0.15, lgr: 0.2, kl: 0.15, kr: 0.25 } }, { d: 0.08, e: 'in', p: { wz: 0, arx: 0.05, urx: -0.1, hdz: -0.1, hy: -0.04, lgl: -0.15, lgr: 0.2, kl: 0.15, kr: 0.25 } }, { d: 0.3, e: 'out', p: { wz: 0, urx: -0.04 } }, { d: 0.4, p: {} }];
   var CONJURO = [{ d: 0.5, p: { arx: -1.2, erx: -0.4, wx: -0.9, alx: -1.1, hy: -0.04, urx: -0.12, hdx: -0.12, lgl: 0.15, lgr: -0.2, kl: 0.2, kr: 0.2 } }, { d: 0.4, p: { arx: -1.35, erx: -0.5, wx: -1, alx: -1.3, urx: -0.22, hdx: -0.2, hy: -0.06, lgl: 0.15, lgr: -0.2, kl: 0.2, kr: 0.2 } }, { d: 0.12, e: 'in', p: { arx: -1.1, erx: -0.2, wx: -0.6, alx: -1.45, urx: 0.2, hdx: 0.1, hz: 0.15, lgl: -0.4, kl: 0.3, lgr: 0.25 } }, { d: 0.45, e: 'out', p: { arx: -1, wx: -0.5, alx: -1.3, urx: 0.12, hz: 0.15, lgl: -0.35, kl: 0.25, lgr: 0.2 } }, { d: 0.5, p: {} }];
   var DEATH = { keys: [{ d: 0.25, e: 'out', p: { urx: -0.2, hdx: -0.2, hz: -0.1, arx: 0.2, alx: 0.2 } }, { d: 0.55, p: { hy: -0.3, kl: 1.2, kr: 1.1, lgl: -0.3, lgr: -0.3, urx: 0.15, hdx: 0.3, arx: 0.3, alx: 0.3, elx: -0.3, erx: -0.3, esc: 0.85 } },
-    { d: 0.75, e: 'in', p: { hy: -0.55, kl: 1.4, kr: 1.4, lgl: -0.4, lgr: -0.4, urx: 0.25, hdx: 0.5, arx: 0.4, alx: 0.4, esc: 0.35 } }, { d: 0.55, e: 'out', p: { hy: -0.65, kl: 1.5, kr: 1.5, lgl: -0.4, lgr: -0.4, urx: 0.3, hdx: 0.55, esc: 0.02 } }], ev: [[0.25, 'sandhit'], [1.0, 'sandhit'], [1.0, 'ring']] };   // las rodillas ceden y el cuerpo se deshace en arena
+    { d: 0.75, e: 'in', p: { hy: -0.55, kl: 1.4, kr: 1.4, lgl: -0.4, lgr: -0.4, urx: 0.25, hdx: 0.5, arx: 0.4, alx: 0.4, esc: 0.35 } }, { d: 0.55, e: 'out', p: { hy: -0.65, kl: 1.5, kr: 1.5, lgl: -0.4, lgr: -0.4, urx: 0.3, hdx: 0.55, esc: 0.02 } }], ev: [[0.25, 'sandhit']] };   // las rodillas ceden y el cuerpo se deshace en arena
   var E = ['sandhit'];
   R('golemsoldier', { base: { wx: -1.2 }, skills: ['golemcut'], keys: TAJO, ev: [[0.36, 'trailOn'], [0.52, 'hit'], [0.86, 'trailOff']], fire: 0.52, trail: [-0.95, -0.3], k: K, dc: A, dn: 12, sink: true, extra: E, rc: A, death: DEATH });
   R('golemcaptain', { base: { wx: -1.2 }, skills: ['dunehammer'], keys: MARTILLO, ev: [[0.52, 'trailOn'], [0.72, 'smash'], [1.02, 'trailOff']], fire: 0.72, trail: [-1.25, -0.3], k: K, dc: A, dn: 12, sm: [3.4, 60, 24], heavy: 1.2, sink: true, extra: E, rc: A, death: DEATH });

@@ -84,7 +84,7 @@ const CFG_G_SOLDADO={
  }
 };
 
-TT.LPGolem = { COLG, hojaG, grp0, make: function (cfg) { T = THREE; V = T.Vector3; const m = crearGolem(cfg); Object.keys(m.mats).forEach(n => { m.mats[n].userData.keepEi = true; }); return m; } };   // keepEi: las juntas de arena conservan su brillo
+TT.LPGolem = { COLG, hojaG, grp0, make: function (cfg) { T = THREE; V = T.Vector3; const m = crearGolem(cfg); Object.keys(m.mats).forEach(n => { m.mats[n].userData.keepEi = true; m.mats[n].emissiveIntensity = (m.mats[n].emissiveIntensity || 1) * 0.28; });  return m; } };   // brillo de arena/veta/emblema muy rebajado; keepEi: las juntas conservan su brillo   // keepEi: las juntas de arena conservan su brillo
 const G = TT.LPGolem;
 TT.LPModels.golemsoldier = function () { return G.make(CFG_G_SOLDADO); };
 })();

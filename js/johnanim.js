@@ -19,7 +19,8 @@ window.TT = window.TT || {};
       var T = THREE, V = T.Vector3, r = view.ch.raw, ks = view.ch.ks, ch = view.ch.g, EASE = TT.TomAnim.EASE;
       TT.JohnAnim.live = true;
       var fx = scene.userData.enemyFx || (scene.userData.enemyFx = TT.TomFX.make(scene, view, true));
-      var lt = TT.FXTier.light(scene), tier = 1, K = 1, E = { busy: false }, act = null, hold = null, P = {}, tgt = new V(), hasT = false, yawOff = 0, hide = false, charging = false, pw = new V(), pd = new V(), kind = 'shot', rainQ = [];
+      var lt0 = TT.FXTier.light(scene), lt = { pulse: function (x, y, z, c, i, d) { lt0.pulse(x, y, z, c, i * 0.45, d); }, hold: function (x, y, z, c, i) { lt0.hold(x, y, z, c, i * 0.45); }, update: lt0.update },   // brillo de John a menos de la mitad
+           tier = 1, K = 1, E = { busy: false }, act = null, hold = null, P = {}, tgt = new V(), hasT = false, yawOff = 0, hide = false, charging = false, pw = new V(), pd = new V(), kind = 'shot', rainQ = [];
       CHN.forEach(function (c) { P[c] = 0; });
       r.armL.rotation.order = r.armR.rotation.order = 'XZY';           // giro del brazo sobre su propio eje (aly/ary)
       r.head.rotation.order = 'ZYX';                                   // cabeza: primero girar hacia el blanco, luego mirar arriba (hdz)
@@ -65,9 +66,8 @@ window.TT = window.TT || {};
           var q = fly(p, b, FLY[kind] || 0.25, 0, 1, light); q.hit = light; },
         charge: function () { charging = true; },
         sky: function () { var p = tip(), d = dir(); hide = true; fx.sparks(p.x, p.y, p.z, 8, 2.5, AMBAR); fly(p, p.clone().addScaledVector(d, 7), 0.35, 0, 2, false); },
-        rain: function () { var b = target(), g0 = ground(), k, n; if (tier > 1) lt.pulse(b.x, g0 + 2, b.z, AMBAR, 1 + tier, 0.5); if (tier > 2) fx.ring({ x: b.x, y: g0 + 0.05, z: b.z, s0: 0.3, s1: 3, dur: 0.9, color: LUZ, delay: 0.25 });
-          fx.ring({ x: b.x, y: g0 + 0.05, z: b.z, s0: 0.3, s1: 1.9, dur: 0.7, color: 0xff9a4a });
-          for (k = 0, n = [18, 18, 26, 36][tier]; k < n; k++) { var x = b.x + (Math.random() - 0.5) * 2.2, z = b.z + (Math.random() - 0.5) * 2.2, q = fly(new V(x - 0.7, g0 + 7, z), new V(x, g0, z), 0.3, 0.3 + k * 0.03 + Math.random() * 0.18, 3, false); q.hit = k % 5 === 0; } },
+        rain: function () { var b = target(), g0 = ground(), k, n; if (tier > 1) lt.pulse(b.x, g0 + 2, b.z, AMBAR, 1 + tier, 0.5); 
+          for (k = 0, n = [18, 18, 26, 36][tier]; k < n; k++) { var x = b.x + (Math.random() - 0.5) * 2.2, z = b.z + (Math.random() - 0.5) * 2.2, q = fly(new V(x - 0.7, g0 + 7, z), new V(x, g0, z), 0.3, 0.3 + k * 0.03 + Math.random() * 0.18, 3, false); q.hit = false; } },
         land: function () { var p = view.pos, f = fwd(); fx.dust(p.x - f.x * 1.1, p.z - f.z * 1.1, 14, 2.2, 0xb8a98a, 0.5); fx.ring({ x: p.x - f.x * 1.1, y: p.y + 0.05, z: p.z - f.z * 1.1, s0: 0.3, s1: 1.6, dur: 0.45, color: 0xe8dcc0 }); },
         dust: function () { var p = view.pos, f = fwd(); fx.dust(p.x - f.x * 0.9, p.z - f.z * 0.9, 26, 2.8, 0xa89a7a, 0.6); fx.ring({ x: p.x - f.x * 0.9, y: p.y + 0.05, z: p.z - f.z * 0.9, s0: 0.3, s1: 2, dur: 0.6, color: 0xa89a7a }); }
       };
@@ -93,7 +93,7 @@ window.TT = window.TT || {};
           if (q.stay > 0) { q.stay -= dt; if (q.stay <= 0) { q.on = false; q.m.visible = false; } continue; }
           q.t += dt; var u = clamp(q.t / q.dur); q.m.position.lerpVectors(q.a, q.b, u);
           if (q.kind !== 3) fx.puff(q.m.position.x, q.m.position.y, q.m.position.z, 0, 0.1, 0, 0.3, q.hit ? 0.22 : 0.1, q.hit ? LUZ : AMBAR);
-          if (u >= 1) { if (q.kind === 1) { hit(q.b, q.hit); q.stay = 4; } else if (q.kind === 3) { hit(q.b, q.hit); q.stay = 0.6; if (q.hit) fx.ring({ x: q.b.x, y: q.b.y + 0.05, z: q.b.z, s0: 0.2, s1: 0.9, dur: 0.35, color: AMBAR }); } else { fx.sparks(q.b.x, q.b.y, q.b.z, 10, 2.2, AMBAR); q.on = false; q.m.visible = false; } }
+          if (u >= 1) { if (q.kind === 1) { hit(q.b, q.hit); q.stay = 4; } else if (q.kind === 3) { hit(q.b, q.hit); q.stay = 0.6; } else { fx.sparks(q.b.x, q.b.y, q.b.z, 10, 2.2, AMBAR); q.on = false; q.m.visible = false; } }
         }
         if (charging) { var t0 = tip(), rr = Math.random, c; for (c = 0; c < Math.round(K); c++) fx.puff(t0.x + (rr() - 0.5) * 0.7, t0.y + (rr() - 0.5) * 0.7, t0.z + (rr() - 0.5) * 0.7, 0, 0, 0, 0.35, 0.13, LUZ); if (tier > 1) lt.hold(t0.x, t0.y, t0.z, LUZ, 1 + tier * 0.8); }
         var a = act, p = hold;

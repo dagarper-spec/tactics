@@ -13,6 +13,7 @@ window.TT = window.TT || {};
         sn.traverse(function (o) { if (o.isAmbientLight) { o.color = new THREE.Color(hl ? 0xb09a8a : cv ? 0x5f9aa8 : 0x7684b4); o.intensity = 0.8; } });
         if (sn.userData.sun) { sn.userData.sun.color = new THREE.Color(0x8ea2d8); sn.userData.sun.intensity = 0.6; }
       }
+      TT.ADD = TT.ADD || THREE.AdditiveBlending; TT.FXTier.dim = TT.Map.theme === 'desert' ? 0.4 : 1; THREE.AdditiveBlending = TT.Map.theme === 'desert' ? THREE.NormalBlending : TT.ADD;   // desierto: efectos sin mezcla aditiva ni luz fuerte
       if (TT.Map.theme === 'desert') {                                              // desierto: cielo de polvo cálido, luz dorada y niebla lejana
         var sd = R.scene, bgd = 0x9a7648; sd.background = new THREE.Color(bgd); sd.fog.color = new THREE.Color(bgd); sd.fog.near = 30; sd.fog.far = 75;
         sd.traverse(function (o) { if (o.isAmbientLight) { o.color = new THREE.Color(0xffe2c0); o.intensity = 0.4; } });

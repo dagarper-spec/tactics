@@ -31,7 +31,9 @@ window.TT = window.TT || {};
     if (src === undefined) { try { var c = TT.LPPortrait && TT.LPPortrait.get(cls, 96); src = c ? c.toDataURL() : null; } catch (e) { src = null; } if (src) pics[cls] = src; }
     return src ? '<img class="hh-pic ' + (cls2 || '') + '" style="width:' + size + 'px;height:' + size + 'px" src="' + src + '" alt="">' : '<span class="hh-pic hh-ini ' + (cls2 || '') + '" style="width:' + size + 'px;height:' + size + 'px;line-height:' + size + 'px">' + (TT.Party.get(cls).name || '?').charAt(0) + '</span>';
   };
-  K.pending = function () { var n = 0; ['warrior', 'archer', 'mage', 'cleric'].forEach(function (id) { var q = TT.Party.get(id); n += (q.sp || 0) + (q.pk || 0) + (TT.Party.canLevel(id) ? 1 : 0); }); return n; };
+  // Puntos de habilidad que se pueden gastar: 0 si ya se han aprendido todas las habilidades (el aviso rojo no debe salir).
+  K.sp = function (q) { return (q.sp || 0) > 0 && TT.Kit[q.cls].some(function (s, i) { return i > 0 && (q.skills || []).indexOf(s) < 0; }) ? q.sp : 0; };
+  K.pending = function () { var n = 0; ['warrior', 'archer', 'mage', 'cleric'].forEach(function (id) { var q = TT.Party.get(id); n += K.sp(q) + (q.pk || 0) + (TT.Party.canLevel(id) ? 1 : 0); }); return n; };
 
   // Botón «Equipo» de la barra superior (solo en el mapa de la run): abre la Casa en modo campo (equipar; subir de nivel y habilidades solo en la casa).
   window.addEventListener('load', function () {

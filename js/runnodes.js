@@ -9,7 +9,8 @@ window.TT = window.TT || {};
   // Escenario de cada batalla (camino 2: siempre «La loma de los orcos»): cerca del río del mapa (pisos 4-7 del bosque) = «El paso del río»; el resto alterna El Altozano y El claro del bosque.
   R.mapFor = function (n) {
     var lv = R.cur() && R.cur().level, nearRiver = (!lv || lv === 'forest') && n.floor >= 4 && n.floor <= 7;
-    if (lv === 'road2') return 'orcridge';                                  // el nivel de los orcos: ellos abajo, los héroes en lo alto
+    function pk(list) { var h = ((R.cur().map && R.cur().map.seed || 7) >>> 0) + n.floor * 131, s = String(n.id), k; for (k = 0; k < s.length; k++) h = (Math.imul(h ^ s.charCodeAt(k), 2654435761) + 0x9e3779b9) >>> 0; return list[(h >>> 7) % list.length]; }   // aleatorio pero estable por nodo
+    if (lv === 'road2') return pk(TT.Map.sets.road2);                      // el bosque: 4 escenarios (la loma de los orcos y 3 más)
     if (lv === 'tower') {                                                    // la torre de arena: 4 escenarios de desierto, aleatorios pero estables por nodo
       var ht = ((R.cur().map && R.cur().map.seed || 7) >>> 0) + n.floor * 131, st = String(n.id), kt;
       for (kt = 0; kt < st.length; kt++) ht = (Math.imul(ht ^ st.charCodeAt(kt), 2654435761) + 0x9e3779b9) >>> 0;
@@ -19,7 +20,7 @@ window.TT = window.TT || {};
     if (lv === 'grave') {                                                    // el cementerio: 3 escenarios oscuros, aleatorios pero estables por nodo
       var hg = ((R.cur().map && R.cur().map.seed || 7) >>> 0) + n.floor * 131, sg = String(n.id), kg;
       for (kg = 0; kg < sg.length; kg++) hg = (Math.imul(hg ^ sg.charCodeAt(kg), 2654435761) + 0x9e3779b9) >>> 0;
-      return ['crypt', 'graves', 'bonehill'][(hg >>> 7) % 3];
+      return pk(TT.Map.sets.grave);
     }
     if (nearRiver) return 'river';
     var h = (R.cur().map && R.cur().map.seed || 7) >>> 0, str = String(n.id), k;                    // aleatorio pero estable (si se recarga, la misma batalla repite escenario)
@@ -46,10 +47,11 @@ window.TT = window.TT || {};
     if (ghost) { var GM = { soldier: 'ghostsoldier', crossbow: 'ghostarcher', sorcerer: 'ghostmage', captain: 'ghostcaptain' }; list.forEach(function (e) { e[0] = GM[e[0]]; }); }
     if (orcs) { var OM = { soldier: 'orcsoldier', crossbow: 'orcarcher', sorcerer: 'orcshaman', captain: 'orccaptain' }; list.forEach(function (e) { e[0] = OM[e[0]]; }); }
     var cnt = {}, tot = {}; list.forEach(function (e) { tot[e[0]] = (tot[e[0]] || 0) + 1; });
+    var mp = R.mapFor(n), sp = R.spawn && R.spawn(mp, list.length, n.id + ':' + (R.cur().map && R.cur().map.seed) + ':' + (R.cur().deaths || 0) + ':' + Math.floor(Math.random() * 1e6));
     return {
-      id: 'run' + n.id, map: R.mapFor(n), name: n.type === 'boss' ? (orcs ? 'El señor de la horda' : skel ? 'El rey de los huesos' : ghost ? 'El señor de los espectros' : tower ? 'El coloso de la torre' : 'El jefe del paso') : n.type === 'elite' ? 'Emboscada de élite' : 'Combate en el camino', run: true,
+      id: 'run' + n.id, map: mp, name: n.type === 'boss' ? (orcs ? 'El señor de la horda' : skel ? 'El rey de los huesos' : ghost ? 'El señor de los espectros' : tower ? 'El coloso de la torre' : 'El jefe del paso') : n.type === 'elite' ? 'Emboscada de élite' : 'Combate en el camino', run: true,
       heroes: R.party().map(function (id, i) { return { id: id, x: HSLOT[i][0], y: HSLOT[i][1] }; }),
-      enemies: list.map(function (e, i) { cnt[e[0]] = (cnt[e[0]] || 0) + 1; return { type: e[0], id: tot[e[0]] > 1 ? e[0] + cnt[e[0]] : undefined, x: ESLOT[i][0], y: ESLOT[i][1], mod: e[1] }; })
+      enemies: list.map(function (e, i) { cnt[e[0]] = (cnt[e[0]] || 0) + 1; return { type: e[0], id: tot[e[0]] > 1 ? e[0] + cnt[e[0]] : undefined, x: (sp || ESLOT)[i][0], y: (sp || ESLOT)[i][1], mod: e[1] }; })
     };
   };
   R.hpFrac = function (id) { var r = R.cur(); return r && r.hp && r.hp[id] !== undefined ? r.hp[id] : 1; };
@@ -111,10 +113,11 @@ window.TT = window.TT || {};
   R.after = function (win) {
     var run = R.cur(), node = run.map.nodes[run.pending];
     document.getElementById('end').hidden = true;
-    if (!win) { R.lastEnd = R.end(false); R.toast = ''; R.wake = true; return TT.Scenes.go('area', { id: 'house' }); }
+    if (!win) { var rn = R.cur(), lv = R.LEVELS.filter(function (l) { return l.id === (rn.level || 'forest'); })[0]; TT.Save.data.meta.deaths++;   // derrota: se reinicia el nivel actual (no el pueblo); se conserva todo lo conseguido
+      rn.floor = 0; rn.node = null; rn.pending = null; rn.hp = {}; rn.relicOffer = null; R.save(); R.toast = 'Los héroes han caído. Volvéis al inicio de ' + lv.name + '.'; return TT.Scenes.go('map'); }
     if (node && node.type === 'boss') {
       var nx = R.nextLevel(run);                                                                         // al vencer al jefe se sigue en el siguiente nivel (camino → bosque → torre)
-      if (nx) { R.toast = 'Has llegado a ' + nx.name + '. Los héroes recuperan fuerzas.'; return TT.Scenes.go('map'); }
+      if (nx) { R.toast = 'Has llegado a ' + nx.name + '. Los héroes recuperan fuerzas.'; TT.Scenes.go('map'); setTimeout(function () { if (TT.HouseUI) TT.HouseUI.open(null, { camp: true }); }, 700); return; }   // hoguera de descanso entre niveles
       R.end(true); R.finale = true; return TT.Scenes.go('area', { id: 'village', spawn: 'x' });
     }
     var go = function () { R.toast = 'Seguís adelante. Elige tu próximo camino.'; TT.Scenes.go('map'); };
