@@ -445,3 +445,8 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - Sala en U: puerta central en la pared del fondo y puertas izquierda/derecha en las paredes laterales (`LM.pos` devuelve `ry`; `LM.towerFront(n)` = casilla frente a cada puerta). Sala de 4,8 de ancho y 7 de fondo; bloque grueso a la izquierda y la escalera (9 peldaños en x, de izquierda abajo a derecha) entra por el frente-izquierda; fov 64, ancho 7,4, aim x -0,5. Héroes ×1,35, se giran hacia donde andan (de lado en la escalera) y vuelven a mirar a la cámara al parar.
 - Luces rebajadas (antorchas 0,55, lámpara 0,7, puerta disponible 0,4 a 2,2 de distancia; ambiente 0,75): las puertas salían quemadas.
 - Sin ver en 3D: la escalera puede quedar casi fuera de pantalla por el borde izquierdo (si es así, mover aim o ensanchar fov).
+
+## v1207zb · Torre: U abierta, escalera de lado en el frente, Tom civil
+- Sala más ancha (6,4) y de 5 de fondo; la escalera ya no está a un lado fuera de pantalla: cruza el FRENTE de la sala, baja a la izquierda y sube a la derecha (9 peldaños en x, `LM.towerArrive`: entra por la izquierda fuera de pantalla, sube de lado y gira hacia las puertas). Tom usa el modelo civil (`traveler`) en la torre; los héroes acaban mirando a las puertas (giro π). Cámara fov 66, pitch 0,25, ancho 7,9.
+- Lámpara rehecha (cadena, cubo, aro de 12 segmentos, 6 radios, portavelas con velas y llama). Las «banderas negras» eran ventanas: ahora ventanales ojivales con marco de piedra, cristal azul luminoso y parteluz (`win`). Puertas en x = (col-1)*3,2.
+- Sin ver en 3D: revisar escalera visible, encuadre y colocación de las puertas laterales.

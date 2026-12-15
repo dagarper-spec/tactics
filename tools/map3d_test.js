@@ -33,7 +33,7 @@ var up2 = def.enter({}); up2(0.016); var pk2 = []; sc.traverse(o => { if (o.user
 TT.LPMap.level = 'tower'; run.level = 'tower'; run.map = null; run.pending = null; run.node = null; run.floor = 0;
 var up3 = def.enter({}); up3(0.016); a.equal(run.map.floors, 7); a.equal(Object.keys(run.map.nodes).length, 3 + 3 + 2 + 3 + 2 + 3 + 1);
 var pk3 = []; sc.traverse(o => { if (o.userData.node) pk3.push(o); }); a.ok(pk3.length >= 16); up3(0.016);
-var tp = TT.LPMap.towerArrive(3); a.equal(tp.length, 3); a.ok(Math.abs(tp[1].y - tp[0].y - 1.8) < 1e-9); up3(1); up3(1); up3(1); up3(1);
+var tp = TT.LPMap.towerArrive(3); a.equal(tp.length, 5); a.ok(Math.abs(tp[2].y - tp[1].y - 1.8) < 1e-9); up3(1); up3(1); up3(1); up3(1);
 var tr = {}; sc.traverse(o => { if (o.userData && o.userData.fg) tr = o.userData.fg; }); a.equal(Object.keys(tr).length, 7); a.equal(Object.keys(tr).filter(k => tr[k].visible).length, 1);
 def.leave(); TT.LPMap.level = 'forest'; run.level = 'forest';
 console.log('MAP3D OK');

@@ -26,16 +26,16 @@ window.TT = window.TT || {};
       // El grupo viaja junto: hasta 4 héroes en fila.
       var TW = LM.level === 'tower', party = TT.Run.party(); if (TW && party.length > 3) party = party.slice(0, 1);   // en la torre, si son muchos solo se ve a Tom
       party.forEach(function (id, i) {
-        var ch = TT.LPChar.make(id), g = new THREE.Group(); g.add(ch.g); g.position.set((i - (party.length - 1) / 2) * 0.55, 0, (i % 2) * 0.25); g.scale.setScalar(TW ? 1.35 : 0.85); token.add(g); people.push(ch);
+        var ch = TT.LPChar.make(TW && id === 'warrior' ? 'traveler' : id), g = new THREE.Group(); g.add(ch.g); g.position.set((i - (party.length - 1) / 2) * 0.55, 0, (i % 2) * 0.25); g.scale.setScalar(TW ? 1.3 : 0.85); if (TW) g.rotation.y = Math.PI; token.add(g); people.push(ch);
       });
       var here = run.node ? LM.pos(m.nodes[run.node]) : { x: 0, y: 0, z: 3 }; token.position.set(here.x, (here.y || 0) + 0.14, here.z + (run.node ? 0.9 : 0));
       var oldZ = function (z) { return Math.max(LM.zEnd(F) + 7, Math.min(3, z)); };
 
       // Cámara: fija en diorama, arrastre vertical para recorrer el mapa.
-      C.camera.fov = TW ? 64 : 40; C.camera.updateProjectionMatrix(); C.noPan = true; C.pitch = TW ? 0.2 : 1.0; C.yaw = C.yawGoal = 0; C.step = 0;
+      C.camera.fov = TW ? 66 : 40; C.camera.updateProjectionMatrix(); C.noPan = true; C.pitch = TW ? 0.25 : 1.0; C.yaw = C.yawGoal = 0; C.step = 0;
       var lastAsp = 0;
       function frame() {
-        var asp = Math.max(0.3, C.camera.aspect || 0.6), tf = Math.tan((TW ? 32 : 20) * Math.PI / 180), fit = (TW ? 7.4 : 8.6) / (2 * tf * asp);
+        var asp = Math.max(0.3, C.camera.aspect || 0.6), tf = Math.tan((TW ? 33 : 20) * Math.PI / 180), fit = (TW ? 7.9 : 8.6) / (2 * tf * asp);
         C.minDist = fit * 0.6; C.maxDist = fit * 1.3; C.distGoal = Math.min(C.maxDist, Math.max(C.minDist, fit)); lastAsp = C.camera.aspect;
       }
       frame(); C.dist = C.distGoal;
@@ -113,7 +113,7 @@ window.TT = window.TT || {};
           if (TW) { var hd = Math.atan2(move.pts[sg].x - move.pts[sg - 1].x, move.pts[sg].z - move.pts[sg - 1].z); token.children.forEach(function (c) { var dd = hd - c.rotation.y; dd = Math.atan2(Math.sin(dd), Math.cos(dd)); c.rotation.y += dd * Math.min(1, raw * 10); }); }
           token.position.lerpVectors(move.pts[sg - 1], move.pts[sg], Math.min(1, rem / Math.max(0.001, move.pts[sg].distanceTo(move.pts[sg - 1])))); token.position.y += Math.abs(Math.sin(move.d * 4)) * 0.06; move.t = move.len ? move.d / move.len : 1;
           people.forEach(function (c, i) { var sw = Math.sin(time * 12 + i); c.P.legL.rotation.x = sw * 0.7; c.P.legR.rotation.x = -sw * 0.7; });
-          if (move.t >= 1) { var n = move.n; token.position.copy(move.pts[move.pts.length - 1]); move = null; if (TW) token.children.forEach(function (c) { c.rotation.y = 0; }); if (!n) { busy = false; return; } note = TT.Run.onNode(n); if (note === null) { note = ''; return; } busy = false; refresh(); }
+          if (move.t >= 1) { var n = move.n; token.position.copy(move.pts[move.pts.length - 1]); move = null; if (TW) token.children.forEach(function (c) { c.rotation.y = Math.PI; }); if (!n) { busy = false; return; } note = TT.Run.onNode(n); if (note === null) { note = ''; return; } busy = false; refresh(); }
         } else people.forEach(function (c, i) { c.P.legL.rotation.x = c.P.legR.rotation.x = 0; c.P.body.position.y = 0.34 + Math.sin(time * 2.4 + i) * 0.012; });
         sun.target.position.set(C.target.x, 0, C.target.z); sun.position.set(C.target.x + 6, 11, C.target.z + 9);
         motes.forEach(function (o) { var a = time * 0.8 + o.ph; o.m.position.set(Math.cos(a) * o.r, 0.7 + 0.35 * Math.sin(time * 1.6 + o.ph * 2), Math.sin(a) * o.r); });
