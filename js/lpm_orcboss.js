@@ -8,7 +8,7 @@ let T;
 const O = TT.LPOrc, EO = O.EO, emblemaO = O.emblemaO, rasgosOrco = O.rasgosOrco, pielesO = O.pielesO, taparrabosO = O.taparrabosO, calaveraO = O.calaveraO, brazalesO = O.brazalesO;
 const CFG_O_JEFE={
  col:{skin:0x54702e,hair:EO.pelo,shirt:0x4a3a2a,cuff:EO.cueroD,top:EO.hierro,bot:0x3a3228,boot:0x241a15,bootC:0x34261f,belt:EO.cueroD,gold:EO.hierroC,acc:EO.hueso,dark:0x1d1510},
- kw:1.5,lw:1.35,aw:1.7,sc:2.4,hipX:.125,
+ kw:1.5,lw:1.35,aw:1.7,sc:1.6,hipX:.125,
  poseL:[[.34,1.36,0],[.46,1.1,.04],[.46,.87,.08]],
  poseR:[[-.34,1.36,0],[-.46,1.1,.04],[-.46,.86,.09]],
  head(c){const {add,M,p}=c,fe=M('casco',EO.hierro),hu=M('cuerno',EO.hueso);rasgosOrco(c);
