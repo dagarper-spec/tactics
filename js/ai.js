@@ -43,6 +43,7 @@ window.TT = window.TT || {};
   }
 
   AI.plan = function (u) {
+    var sp = TT.Mech && TT.Mech.plan(u); if (sp) return sp;                // rasgo propio (invocar / desvanecerse)
     var foes = foesOf(u), kit = A.kit(u), reach = U.reach(u);
     var radius = TT.Skills.taunt.radius;
     var taunters = foes.filter(function (f) { return f.taunt > 0 && dist(u, f) <= radius; });
@@ -56,7 +57,7 @@ window.TT = window.TT || {};
         aims.forEach(function (aim) {
           var fx = dmgFx(u, sk, aim, 0);
           if (!fx.length) return;
-          var s = score(fx, taunters) + 4 * C.levelAt(r.x, r.y) - 0.3 * r.c;   // altura sí, caminar poco
+          var s = score(fx, taunters) + 4 * C.levelAt(r.x, r.y) - 0.3 * r.c + (u.trait === 'charge' && r.c >= 3 ? 14 : 0);   // altura sí, caminar poco
           if (!best || s > best.score) best = { score: s, tile: r, skill: sk, aim: aim };
         });
       });
@@ -95,6 +96,8 @@ window.TT = window.TT || {};
 
   // Descripción corta para el panel durante el turno enemigo.
   AI.describe = function (u, plan) {
+    if (plan.summon) return '<b>' + u.name + '</b> alza un esqueleto.';
+    if (plan.blink) return '<b>' + u.name + '</b> se desvanece y reaparece a la espalda de ' + (U.at(plan.aim.x, plan.aim.y) || { name: 'un héroe' }).name + '.';
     if (!plan.skill) return '<b>' + u.name + '</b> avanza.';
     var tg = plan.aim ? U.at(plan.aim.x, plan.aim.y) : null;
     return '<b>' + u.name + '</b> usa <b>' + plan.skill.name + '</b>' + (tg ? ' sobre ' + tg.name : '') + '.';

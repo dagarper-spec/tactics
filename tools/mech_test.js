@@ -1,0 +1,19 @@
+// Mecánicas de enemigos: carga del Orco, invocación del Nigromante, rearme del Gólem, desvanecimiento del Espectro, héroes caídos y dificultad.
+global.window=global;var st={};global.localStorage={getItem:k=>st[k]||null,setItem:(k,v)=>st[k]=v,removeItem:k=>delete st[k]};global.document={getElementById:()=>({})};global.THREE={};
+['palette','mapdata','mapdata_desert','mapdata_more','balance','skills','units','party','perks','relics','save','encounters','combat','mech','actions','turns','ai','items','run','runmap','runnodes','runspawn'].forEach(f=>require(__dirname+'/../js/'+f+'.js'));var a=require('assert');
+TT.Save.fresh();TT.Party.load();
+function setup(enemies){TT.Encounters.cur=null;TT.Units.init({id:'t',map:'river',heroes:[{id:'warrior',x:4,y:7},{id:'archer',x:6,y:7}],enemies:enemies});TT.Turns.init&&TT.Turns.init();}
+// Orco: carga solo si corre 3+ casillas
+setup([{type:'orcsoldier',x:4,y:3}]);var o=TT.Units.list[2],h=TT.Units.list[0],sk=TT.Combat.skill(o);o.charged=false;var n0=TT.Combat.calc(o,h,sk).dmg;o.charged=true;var c=TT.Combat.calc(o,h,sk);a.ok(c.charge&&c.dmg>n0);
+// Gólem: se rearma 2 veces y a la tercera cae
+setup([{type:'golemsoldier',x:4,y:3}]);var g=TT.Units.list[2],ar=TT.Units.list[1];g.hp=1;var r=TT.Combat.apply(ar,g,TT.Combat.skill(ar));a.ok(!r.kill&&r.rearm===1&&g.hp===Math.round(g.maxHp*0.5));
+g.hp=1;r=TT.Combat.apply(ar,g,TT.Combat.skill(ar));a.ok(r.rearm===2&&g.hp>0);g.hp=1;r=TT.Combat.apply(ar,g,TT.Combat.skill(ar));a.ok(r.kill&&g.hp===0);
+// Nigromante: alza un esqueleto (máx. 2) con recarga
+setup([{type:'skelmage',x:4,y:2}]);var nm=TT.Units.list[2],p=TT.AI.plan(nm);a.ok(p.summon&&p.summon.type==='skelsoldier');var len=TT.Units.list.length,nu=TT.Mech.apply(nm,p);a.equal(TT.Units.list.length,len+1);a.ok(nu.hp>0&&nu.side==='enemy'&&TT.Turns.order.indexOf(nu)>=0);a.ok(!TT.AI.plan(nm).summon);nm.cd.mech=0;nm.summons=2;a.ok(!TT.AI.plan(nm).summon);
+// Espectro: reaparece a la espalda de un héroe
+setup([{type:'ghostsoldier',x:4,y:1}]);var gs=TT.Units.list[2];p=TT.AI.plan(gs);a.ok(p.blink&&p.skill&&p.aim);TT.Mech.apply(gs,p);a.ok(Math.abs(gs.x-p.aim.x)+Math.abs(gs.y-p.aim.y)===1);a.ok(gs.cd.mech>0);
+// Héroe caído de una batalla anterior: empieza con 0 de vida
+TT.Run.start('archer');var run=TT.Run.cur();run.hp.warrior=0;var e=TT.Encounters.cur=null;TT.Units.init({id:'t2',run:true,map:'river',heroes:[{id:'warrior',x:4,y:7},{id:'archer',x:6,y:7}],enemies:[{type:'soldier',x:4,y:3}]});a.equal(TT.Units.list[0].hp,0);a.ok(TT.Units.list[1].hp>0);
+// Dificultad
+a.equal(TT.Run.diff(),'normal');a.ok(TT.Run.setDiff('hard'));a.equal(TT.Run.diff(),'hard');a.ok(!TT.Run.setDiff('x'));TT.Run.setDiff('normal');
+console.log('MECH OK');

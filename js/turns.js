@@ -44,13 +44,15 @@ window.TT = window.TT || {};
       u.broken = false; u.shield = u.shieldMax; T.skipped.push(u);
     }
     T.cur = T.order[T.idx];
-    T.cur.moved = false; T.cur.undo = null;
+    T.cur.moved = false; T.cur.undo = null; T.cur.charged = false;
     T.cur.boost = Math.min(TT.Bal.boostMax, T.cur.boost + 1);   // +1 punto de Potenciar por turno
     Object.keys(T.cur.cd).forEach(function (k) { if (T.cur.cd[k] > 0) T.cur.cd[k]--; });   // recargas
     if (T.cur.taunt > 0) T.cur.taunt--;
     T.phase = 'act'; T.acted = false;
   };
 
+  // Añade una unidad nacida en combate (invocación) al orden de turnos: actuará al final de esta ronda.
+  T.add = function (u) { T.order.push(u); };
   T.wait = function () { if (T.phase === 'act') T.phase = 'face'; };
   T.attackDone = function () { T.acted = true; T.phase = T.checkOver() ? 'over' : 'face'; };
   T.endTurn = function () { if (T.phase === 'face') T.next(); };

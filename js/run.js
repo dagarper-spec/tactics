@@ -29,6 +29,9 @@ window.TT = window.TT || {};
     if (d.flags.potionPending) { m.cons.potion = (m.cons.potion || 0) + 1; d.run.flags.potion = 1; d.flags.potionPending = 0; }          // regalo de la tabernera antes de salir
     m.seen[companion] = true; TT.Save.commit(); return d.run;
   };
+  // Dificultad elegible (permanente): 'easy' | 'normal' | 'hard'.
+  R.diff = function () { return (meta().diff) || 'normal'; };
+  R.setDiff = function (d) { if (TT.Bal.diffOff[d] === undefined) return false; meta().diff = d; R.save(); return true; };
   R.gold = function () { return inv().gold; };
   R.addGold = function (n) { var r = R.cur(); inv().gold += n; if (r) r.earned += Math.max(0, n); R.save(); };
   R.spend = function (n) { var m = inv(); if (m.gold < n) return false; m.gold -= n; R.save(); return true; };

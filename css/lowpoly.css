@@ -41,3 +41,4 @@ html.lp #hud, html.lp #end { border: 5px solid var(--wood); border-image: none; 
 html.lp .ic { width: 16px; height: 16px; image-rendering: auto; vertical-align: -3px; }
 html.lp #info .ic.big { width: 20px; height: 20px; vertical-align: -5px; }
 /* FIN DE ARCHIVO */
+#end table.sum { margin: 6px auto; border-collapse: collapse; font-size: 0.85em; } #end table.sum th { font-weight: 600; opacity: .7; padding: 2px 8px; } #end table.sum td { padding: 2px 8px; text-align: center; } #end table.sum td:first-child { text-align: left; } #end .lose { color: #c0392b; }

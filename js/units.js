@@ -19,19 +19,19 @@ window.TT = window.TT || {};
     sorcerer: { weak: ['blunt', 'pierce'], name: 'Hechicero',  side: 'enemy', hp: 65,  at: 5,  mg: 20, df: 6,  rs: 14, vl: 9,  mv: 3 },
     captain:  { weak: ['ice', 'light', 'blunt'], name: 'Capitán',    side: 'enemy', hp: 140, at: 20, mg: 6,  df: 18, rs: 10, vl: 6,  mv: 3 },
     // Ejército orco (más bruto y menos protegido que el humano)
-    orcsoldier: { weak: ['pierce', 'ice'], name: 'Orco', side: 'enemy', hp: 115, at: 19, mg: 3, df: 12, rs: 5, vl: 7, mv: 4 },
+    orcsoldier: { trait: 'charge', weak: ['pierce', 'ice'], name: 'Orco', side: 'enemy', hp: 115, at: 19, mg: 3, df: 12, rs: 5, vl: 7, mv: 4 },
     orcarcher:  { weak: ['slash', 'light'], name: 'Arquero orco', side: 'enemy', hp: 75, at: 19, mg: 3, df: 7, rs: 7, vl: 11, mv: 3 },
     orcshaman:  { weak: ['blunt', 'ice'], name: 'Chamán orco', side: 'enemy', hp: 70, at: 5, mg: 21, df: 6, rs: 13, vl: 9, mv: 3 },
     orccaptain: { weak: ['ice', 'light', 'pierce'], name: 'Señor de la guerra', side: 'enemy', hp: 155, at: 22, mg: 4, df: 16, rs: 8, vl: 6, mv: 3 },
     // Ejército de esqueletos (frágiles ante lo contundente y la luz, resistentes a lo punzante)
     skelsoldier: { weak: ['blunt', 'light', 'fire'], name: 'Esqueleto', side: 'enemy', hp: 85, at: 17, mg: 3, df: 10, rs: 8, vl: 8, mv: 4 },
     skelarcher:  { weak: ['blunt', 'light', 'fire'], name: 'Arquero esqueleto', side: 'enemy', hp: 60, at: 18, mg: 3, df: 6, rs: 8, vl: 11, mv: 3 },
-    skelmage:    { weak: ['blunt', 'light', 'fire'], name: 'Nigromante', side: 'enemy', hp: 60, at: 5, mg: 20, df: 5, rs: 14, vl: 9, mv: 3 },
+    skelmage:    { trait: 'summon', weak: ['blunt', 'light', 'fire'], name: 'Nigromante', side: 'enemy', hp: 60, at: 5, mg: 20, df: 5, rs: 14, vl: 9, mv: 3 },
     // Ejército espectral (flotan; débiles a la luz y al fuego, resistentes a lo físico)
-    ghostsoldier:  { weak: ['light', 'fire'], name: 'Espectro', side: 'enemy', hp: 70, at: 16, mg: 4, df: 6, rs: 14, vl: 9, mv: 4 },
+    ghostsoldier:  { trait: 'blink', weak: ['light', 'fire'], name: 'Espectro', side: 'enemy', hp: 70, at: 16, mg: 4, df: 6, rs: 14, vl: 9, mv: 4 },
     ghostarcher:   { weak: ['light', 'fire'], name: 'Arquero espectral', side: 'enemy', hp: 55, at: 17, mg: 4, df: 4, rs: 12, vl: 11, mv: 3 },
     ghostmage:     { weak: ['light', 'fire'], name: 'Alma en pena', side: 'enemy', hp: 55, at: 5, mg: 22, df: 4, rs: 16, vl: 9, mv: 3 },
-    golemsoldier:  { weak: ['blunt', 'ice'], name: 'Gólem de arena', side: 'enemy', hp: 130, at: 20, mg: 3, df: 15, rs: 6, vl: 7, mv: 3 },
+    golemsoldier:  { trait: 'rearm', weak: ['blunt', 'ice'], name: 'Gólem de arena', side: 'enemy', hp: 92, at: 20, mg: 3, df: 15, rs: 6, vl: 7, mv: 3 },
     golemarcher:   { weak: ['blunt', 'ice'], name: 'Gólem arquero', side: 'enemy', hp: 85, at: 21, mg: 3, df: 9, rs: 7, vl: 9, mv: 3 },
     golemmage:     { weak: ['blunt', 'pierce'], name: 'Gólem invocador', side: 'enemy', hp: 80, at: 5, mg: 23, df: 8, rs: 13, vl: 8, mv: 3 },
     golemcaptain:  { weak: ['blunt', 'ice'], name: 'Coloso de dunas', side: 'enemy', hp: 175, at: 24, mg: 5, df: 20, rs: 9, vl: 6, mv: 3 },
@@ -59,15 +59,23 @@ window.TT = window.TT || {};
       var r = TT.Party.get(h.id);
       if (h.lv) r = { id: r.id, cls: r.cls, name: r.name, level: h.lv, equip: { weapon: null, armor: null }, skills: [], perks: [] };      // módulo de pruebas: nivel fijado, sin equipo
       var u = make(r.id, r.cls, r.name, 'hero', TT.Party.stats(r), [], h.x, h.y, 0, r.level);
-      if (enc.run) u.hp = Math.max(1, Math.round(u.maxHp * TT.Run.hpFrac(r.id)));       // en la run la vida pasa de una batalla a otra
+      if (enc.run) { var fr = TT.Run.hpFrac(r.id); u.hp = fr <= 0 ? 0 : Math.max(1, Math.round(u.maxHp * fr)); }   // 0 = caído en una batalla anterior: no combate hasta la hoguera       // en la run la vida pasa de una batalla a otra
       U.list.push(u);
     });
     enc.enemies.forEach(function (e) {
       var d = TT.Defs[e.type], m = e.mod || {}, s = { hp: Math.round(d.hp * (m.hp || 1)) };
       KEYS.forEach(function (k) { s[k] = Math.round(d[k] * (m[k] || 1)); });
-      U.list.push(make(e.id || e.type, e.type, d.name, 'enemy', s, d.weak || [], e.x, e.y, 2, e.lv || 1));
+      var eu = make(e.id || e.type, e.type, d.name, 'enemy', s, d.weak || [], e.x, e.y, 2, e.lv || 1); eu.trait = d.trait || ''; U.list.push(eu);
     });
   };
+  // Invoca una unidad enemiga (Nigromante): mismas proporciones de fuerza que quien la alza. Devuelve la unidad nueva.
+  U.spawn = function (type, x, y, from) {
+    var d = TT.Defs[type], k = from.maxHp / TT.Defs[from.type].hp, s = { hp: Math.max(1, Math.round(d.hp * k)) }, n = 1; KEYS.forEach(function (q) { s[q] = Math.round(d[q] * (from.st[q] / TT.Defs[from.type][q] || 1)); });
+    U.list.forEach(function (o) { if (o.type === type) n++; });
+    var u = make(type + '_c' + n + '_' + U.list.length, type, d.name, 'enemy', s, d.weak || [], x, y, from.face, from.lv); u.trait = d.trait || ''; U.list.push(u); return u;
+  };
+  // Teletransporte (Espectro): sin recorrido; no se puede deshacer.
+  U.teleport = function (u, x, y, face) { u.undo = null; u.x = x; u.y = y; u.face = face; u.moved = true; };
 
   U.at = function (x, y) {
     for (var i = 0; i < U.list.length; i++) {
@@ -101,7 +109,7 @@ window.TT = window.TT || {};
     var prev = path.length > 1 ? path[path.length - 2] : { x: u.x, y: u.y };
     u.undo = { x: u.x, y: u.y, face: u.face };
     u.face = TT.faceOf(last.x - prev.x, last.y - prev.y);
-    u.x = last.x; u.y = last.y; u.moved = true;
+    u.x = last.x; u.y = last.y; u.moved = true; u.charged = u.trait === 'charge' && path.length >= 3;   // Orco: carga si corre 3+ casillas
   };
 
   U.undoMove = function (u) {

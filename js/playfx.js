@@ -20,9 +20,11 @@ window.TT = window.TT || {};
             if (r.orient !== 'front') S.play('hit_back', 0.7);
             if (r.weak && !r.broke) S.play('shield_hit');
             if (r.weak) fx.number(p, '¡Débil!', P.dmg[r.type], false, 0.55);
+            if (r.charge) fx.number(p, '¡Carga!', P.dmg.blunt, false, 0.5);
             if (r.slowed) fx.number(p, 'Ralentizado', P.dmg.ice, false, 0.8);
             if (r.broke) { S.play('break'); TT.Impact.burst(p, 'light', true, P.state.broken); fx.number(p, '¡ROTO!', P.state.broken, true, 1.1); shake = Math.max(shake, 0.25); }
             if (r.kill) { S.play('death'); view.kill(e.u); shake = Math.max(shake, 0.18); }
+            else if (r.rearm) { fx.number(p, '¡Se rearma!', P.state.broken, true, 1.1); if (view.rearm) view.rearm(e.u); }
           } else if (e.kind === 'heal') { S.play('heal'); TT.Impact.burst(p, 'heal', false, P.state.hp); fx.number(p, '+' + e.amt, P.state.hp, true); }
           else if (e.kind === 'bless') { S.play('boost'); fx.number(p, '+1 Potenciar', P.state.boost, false); }
           else if (e.kind === 'taunt') { S.play('taunt'); fx.number(p, '¡Provoca!', P.side.select, true); }

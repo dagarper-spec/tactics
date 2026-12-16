@@ -47,10 +47,11 @@ window.TT = window.TT || {};
     var mO = orient === 'back' ? B.back : orient === 'flank' ? B.flank : 1;
     var mB = (opts.broken !== undefined ? opts.broken : tgt.broken) ? B.brk : 1;
     var mP = 1 + B.boostPer * (opts.boost || 0);
-    var raw = mH * mO * mB * mP, mult = Math.min(B.cap, raw);
+    var mC = att.charged ? B.charge : 1;                      // Orco: ¡Carga!
+    var raw = mH * mO * mB * mP * mC, mult = Math.min(B.cap, raw);
     var dmg = Math.max(B.minDmg, Math.round(base * mult));
     return {
-      dmg: dmg, base: base, mH: mH, dl: dl, orient: orient, mO: mO, mB: mB, mP: mP,
+      dmg: dmg, charge: mC > 1, base: base, mH: mH, dl: dl, orient: orient, mO: mO, mB: mB, mP: mP,
       mult: mult, capped: raw > B.cap, type: sk.type, skill: sk,
       hpAfter: Math.max(0, tgt.hp - dmg), kill: tgt.hp - dmg <= 0
     };
@@ -67,12 +68,14 @@ window.TT = window.TT || {};
     opts = opts || {};
     var r = C.calc(att, tgt, sk, { boost: opts.boost, broken: tgt.broken });
     var weak = C.hitsWeak(tgt, r.type);
+    var eff = Math.min(r.dmg, tgt.hp); att.dealt = (att.dealt || 0) + eff; tgt.taken = (tgt.taken || 0) + eff;   // estadísticas del resumen de combate
     tgt.hp = r.hpAfter;
     r.weak = weak; r.broke = false;
     if (weak && tgt.hp > 0) {
       tgt.known[r.type] = true; tgt.shield--;
       if (tgt.shield === 0) { tgt.broken = true; r.broke = true; }
     }
+    if (TT.Mech) TT.Mech.onHit(tgt, r);
     return r;
   };
 })();

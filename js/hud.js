@@ -59,7 +59,16 @@ window.TT = window.TT || {};
       o += '<div class="row">' + (u.broken ? '<b class="broken">ROTO</b> <span class="dim">sin turno · ×1,5</span>' : pic('shield', function () { return TT.LP ? TT.Icons.shieldUrl(TT.PAL.state.shield) : TT.Icons.shield(TT.PAL.state.shield, 3).toDataURL(); }) + 'Escudos <b>' + u.shield + '/' + u.shieldMax + '</b>') +
         ' · Débil: ' + u.weak.map(function (t) { return u.known[t] ? ic(t) : '<b>?</b>'; }).join(' ') + '</div>';
     }
+    if (u.trait && TT.Mech && TT.Mech.TRAITS[u.trait]) o += '<div class="row dim">✦ ' + TT.Mech.TRAITS[u.trait] + '</div>';
     return o;
+  };
+
+  // Resumen de combate: daño hecho y recibido por cada héroe y quién ha caído.
+  H.stats = function () {
+    var hs = TT.Units.list.filter(function (u) { return u.side === 'hero'; }); if (!hs.length) return '';
+    return '<table class="sum"><tr><th></th><th>Daño hecho</th><th>Recibido</th><th></th></tr>' + hs.map(function (u) {
+      return '<tr><td>' + u.name + '</td><td>' + (u.dealt || 0) + '</td><td>' + (u.taken || 0) + '</td><td>' + (u.hp > 0 ? Math.round(100 * u.hp / u.maxHp) + ' %' : '<b class="lose">Caído</b>') + '</td></tr>';
+    }).join('') + '</table>';
   };
 
   // Pantalla de fin de batalla.
@@ -68,8 +77,8 @@ window.TT = window.TT || {};
     var extra = TT.Encounters.cur.fromRun ? TT.Run.summaryHtml(TT.Run.finish(win)) : '';
     el.innerHTML = '<h2 class="' + (win ? 'win' : 'lose') + '">' + (win ? '¡Victoria!' : 'Derrota') + '</h2>' +
       '<p>' + (win ? 'Los enemigos han caído.' : 'Los héroes han caído.') + '</p>' + extra +
-      '<p>Rondas: <b>' + rounds + '</b> · Héroes en pie: <b>' + alive + '/' + TT.Encounters.cur.heroes.length + '</b></p>' +
-      '<button id="again">' + ((TT.Encounters.cur.fromStory || TT.Encounters.cur.fromRun) ? (win ? 'Continuar' : 'Volver al pueblo') : 'Jugar de nuevo') + '</button>' +
+      H.stats() + '<p>Rondas: <b>' + rounds + '</b> · Héroes en pie: <b>' + alive + '/' + TT.Encounters.cur.heroes.length + '</b></p>' +
+      '<button id="again">' + ((TT.Encounters.cur.fromStory || TT.Encounters.cur.fromRun) ? (win ? 'Continuar' : TT.Encounters.cur.fromRun ? 'Reintentar el nivel' : 'Volver al pueblo') : 'Jugar de nuevo') + '</button>' +
       (TT.Encounters.cur.test ? '<br><button id="toTitle">Volver al inicio</button>' : '');
     if ($('toTitle')) $('toTitle').addEventListener('click', function () { el.hidden = true; TT.Scenes.go('title'); });
     el.hidden = false;

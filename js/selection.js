@@ -163,6 +163,7 @@ window.TT = window.TT || {};
           hl.clear(); T.endTurn(); changed();
         }
         function act() {
+          if (plan.summon) { HUD.text(HUD.turnLine() + '<br>' + TT.AI.describe(cur, plan)); later(0.5, function () { var nu = TT.Mech.apply(cur, plan); if (nu && view.add) { view.add(nu); view.summonFx && view.summonFx(nu); } TT.QueueUI.refresh(); later(1.2, finish); }); return; }
           if (!plan.skill) { finish(); return; }
           var s = plan.skill, a = plan.aim;
           if (a) A.area(cur, s, a).forEach(function (t) { hl.add(t.x, t.y, 'area'); });
@@ -178,6 +179,7 @@ window.TT = window.TT || {};
           });
         }
         later(0.45, function () {
+          if (plan.blink) { HUD.text(HUD.turnLine() + '<br>' + TT.AI.describe(cur, plan)); var go2 = function () { TT.Mech.apply(cur, plan); view.snap(cur); view.face(cur); if (view.appear) view.appear(cur, function () { later(0.2, act); }); else later(0.2, act); }; if (view.vanish) view.vanish(cur, go2); else go2(); return; }
           if (plan.path) { U.move(cur, plan.path); view.moveAlong(cur, plan.path, function () { later(0.25, act); }); }
           else act();
         });

@@ -1,7 +1,7 @@
 // Simulador de equilibrio (sin vista): juega batallas y runs completas con la IA en ambos bandos. Uso: node tools/sim.js [tabla|run] ...
 global.window = global; var st = {}; global.localStorage = { getItem: k => k in st ? st[k] : null, setItem: (k, v) => st[k] = String(v), removeItem: k => delete st[k] };
 global.document = { getElementById: () => ({ hidden: false }) }; global.TT = {};
-['palette', 'mapdata', 'balance', 'skills', 'party', 'perks', 'relics', 'save', 'encounters', 'units', 'combat', 'actions', 'ai', 'turns', 'items', 'run', 'runmap', 'runnodes'].forEach(f => require(__dirname + '/../js/' + f + '.js'));
+['palette', 'mapdata', 'balance', 'skills', 'party', 'perks', 'relics', 'save', 'encounters', 'units', 'combat', 'actions', 'ai', 'turns', 'items', 'run', 'runmap', 'runnodes', 'mapdata_desert', 'mapdata_more', 'mech', 'runspawn'].forEach(f => require(__dirname + '/../js/' + f + '.js'));
 TT.Scenes = { go() {} }; var U = TT.Units, T = TT.Turns, A = TT.Actions, R = TT.Run, P = TT.Party;
 var CLS = ['warrior', 'archer', 'mage', 'cleric'];
 if (process.env.LVOFF) { var lo = process.env.LVOFF.split(',').map(Number); TT.Bal.lvOff = { forest: 0, road2: lo[0], grave: lo[1] }; }
@@ -31,7 +31,7 @@ function heroPlan(u) {
   return TT.AI.plan(u);
 }
 function exec(u, plan) {
-  if (plan.path) U.move(u, plan.path);
+  if (plan.summon || plan.blink) TT.Mech.apply(u, plan); else if (plan.path) U.move(u, plan.path);
   if (plan.skill) { A.resolve(u, plan.skill, plan.aim, plan.spend); T.attackDone(); }
   if (T.phase === 'over') return; if (T.phase === 'act') T.wait(); T.endTurn();
 }
@@ -42,7 +42,7 @@ function fight(enc) {                                              // devuelve {
   return { win: T.winner === 'hero', rounds: T.round, hp: hp };
 }
 function setup(ids, lv, skillsPerLv) {                              // run nueva con ese grupo y nivel (con habilidades según puntos)
-  TT.Save.fresh(); P.load(); var r = R.start(ids[1] || 'archer'); r.party = ids.slice(); r.map = TT.RunMap.gen((Math.random() * 1e9) | 0); r.level = 'forest'; r.hp = {};
+  TT.Save.fresh(); P.load(); var r = R.start(ids[1] || 'archer'); r.party = ids.slice(); r.map = TT.RunMap.gen((Math.random() * 1e9) | 0); r.level = process.env.LEVEL || 'forest'; r.hp = {};
   ids.forEach(id => { var h = P.get(id); h.level = lv; h.xp = 0; h.skills = TT.Kit[id].slice(1, 1 + Math.min(3, Math.max(0, lv - 1))); });
   return r;
 }
@@ -114,7 +114,29 @@ function journey(ids, runs) {
   }
   return out;
 }
+// Viaje de 5 niveles con las reglas actuales: los caídos siguen caídos hasta la hoguera; si todos caen se repite el nivel desde el piso 0 (cuenta de muertes). Env DIFF=easy|normal|hard, SKIP (turnos torpes: NOVICE).
+function journey2(ids, runs) {
+  TT.Save.fresh(); P.load(); var out = []; var DF = process.env.DIFF || 'normal';
+  for (var k = 0; k < runs; k++) {
+    var r = R.start(ids[1]); r.party = ids.slice(); r.level = 'forest'; r.hp = {}; R.setDiff(DF); levelAll(ids); var deaths = [0, 0, 0, 0, 0], done = 0, giveUp = false, lvAt = [];
+    for (var L = 0; L < 5 && !giveUp; L++) {
+      r.map = TT.RunMap.gen((Math.random() * 1e9) | 0, r.level); r.floor = 0; r.node = null; r.hp = {}; lvAt.push(P.get(ids[0]).level);
+      for (var f = 1; f <= (L === 4 ? 7 : 8) && !giveUp; f++) {
+        var n = pick(r, TT.RunMap.avail(r)); TT.RunMap.choose(r, n.id);
+        if (n.type === 'camp') { ids.forEach(id => r.hp[id] = 1); levelAll(ids); continue; } if (n.type !== 'battle' && n.type !== 'elite' && n.type !== 'boss') continue;
+        var rr = fight(R.makeEnc(n));
+        if (!rr.win) { deaths[L]++; if (deaths[L] >= 8) { giveUp = true; break; } r.floor = 0; r.node = null; r.hp = {}; f = 0; continue; }
+        ids.forEach(id => { var fr = rr.hp[id]; r.hp[id] = fr <= 0 ? 0 : Math.min(1, Math.max(0.4, fr + 0.4)); });
+        var xp = Math.round(R.xpFor(n) * TT.Bal.diffRew[DF]); ids.forEach(id => P.addXp(id, xp));
+        if (f === (L === 4 ? 7 : 8)) { done++; if (L < 4) { R.nextLevel(r); levelAll(ids); } }
+      }
+    }
+    out.push({ deaths: deaths, done: done, lvAt: lvAt, lvEnd: P.get(ids[0]).level }); R.end(done === 5); levelAll(ids);
+  }
+  return out;
+}
 var cmd = process.argv[2] || 'tabla';
+if (cmd === 'jour2') { var N2 = +process.argv[3] || 20, R2 = +process.argv[4] || 3, sz2 = { 2: ['warrior', 'archer'], 3: ['warrior', 'archer', 'cleric'], 4: CLS }; Object.keys(sz2).forEach(k => { var acc = []; for (var i = 0; i < N2; i++) acc.push(journey2(sz2[k], R2)); console.log(k + ' héroes · dificultad ' + (process.env.DIFF || 'normal')); for (var j = 0; j < R2; j++) { var av = [0, 1, 2, 3, 4].map(L => (acc.reduce((t, a) => t + a[j].deaths[L], 0) / N2).toFixed(1)), w = acc.filter(a => a[j].done === 5).length; console.log('  run ' + (j + 1) + ': completa ' + Math.round(100 * w / N2) + ' % · muertes medias por nivel ' + av.join(' / ') + ' · nivel al empezar ' + (acc.reduce((t, a) => t + a[j].lvAt[0], 0) / N2).toFixed(1)); } }); return; }
 if (cmd === 'jour') { var Nj = +process.argv[3] || 30, RJ = +process.argv[4] || 6, szj = { 2: ['warrior', 'archer'], 3: ['warrior', 'archer', 'cleric'] }; Object.keys(szj).forEach(k => { var acc = []; for (var i = 0; i < Nj; i++) acc.push(journey(szj[k], RJ)); console.log(k + ' héroes'); for (var j = 0; j < RJ; j++) { var w = acc.filter(a => a[j].res === 'GANA').length, d = {}; acc.forEach(a => { if (a[j].res !== 'GANA') d[a[j].res.slice(6)] = (d[a[j].res.slice(6)] || 0) + 1; }); var avg = x => (acc.reduce((s, a) => s + (x(a[j]) || 0), 0) / Nj).toFixed(1); console.log('  run ' + (j + 1) + ': nivel ' + avg(a => a.lvStart) + ' · gana ' + Math.round(100 * w / Nj) + ' % · muertes (nivel-piso) ' + JSON.stringify(d)); } }); return; }
 if (cmd === 'camp') { var Nn = +process.argv[3] || 30, RN = +process.argv[4] || 6, szs = { 2: ['warrior', 'archer'], 3: ['warrior', 'archer', 'cleric'], 4: CLS }; Object.keys(szs).forEach(k => { var acc = []; for (var i = 0; i < Nn; i++) acc.push(campaign(szs[k], RN)); console.log(k + ' héroes'); for (var j = 0; j < RN; j++) { var w = acc.filter(a => a[j].res === 'GANA').length, deaths = {}; acc.forEach(a => { if (a[j].res !== 'GANA') deaths[a[j].res.slice(-1)] = (deaths[a[j].res.slice(-1)] || 0) + 1; }); console.log('  run ' + (j + 1) + ': nivel inicio ' + (acc.reduce((s, a) => s + a[j].lvStart, 0) / Nn).toFixed(1) + ' → fin ' + (acc.reduce((s, a) => s + a[j].lvEnd, 0) / Nn).toFixed(1) + ' · gana ' + Math.round(100 * w / Nn) + ' % · muertes por piso ' + JSON.stringify(deaths)); } }); return; } if (require.main !== module) { module.exports = { fight: fight, setup: setup, NODES: NODES }; return; }
 if (cmd === 'tabla') tabla(+process.argv[3] || 40, +process.argv[4] || 0.8);

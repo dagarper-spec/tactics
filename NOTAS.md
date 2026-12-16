@@ -465,3 +465,12 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - Escenarios nuevos (`js/mapdata_more.js`, `TT.Map.sets`): nivel 2 → orcridge/glade/ravine/stump; cementerio → crypt/graves/bonehill/chapel/mausoleum.
 - Brillos: John (`johnanim.js`) luz ×0.45 y sin ondas en la lluvia de flechas; desierto: `FXTier.dim` 0.4 + `AdditiveBlending`→Normal solo en esa batalla (`scene_battle.js`, `TT.ADD` guarda el original); golems emisivo ×0.28; montón de arena de la muerte más pequeño y se hunde.
 - Pendiente (plan del usuario): más escenas de historia, jefes finales por nivel, sonido, dificultad.
+
+## v1207zf — Dificultad, mecánicas de enemigos, caídos persistentes, resumen de combate
+- **Dificultad elegible** (permanente, `meta.diff`; Taberna de Ann: Fácil/Normal/Difícil). `TT.Bal.diffOff` {easy -0.12, normal 0, hard +0.2} suma a la fuerza enemiga; `diffRew` ×1/×1/×1.25 oro y EXP. API `TT.Run.diff()/setDiff()`.
+- **Héroes caídos** (`run.hp[id] = 0`) siguen caídos tras vencer; solo la hoguera (nodo `camp`, o la de entre niveles) los levanta. En batalla empiezan con hp 0 y la vista los oculta. Vivos recuperan 40 %.
+- **Mecánicas** (`js/mech.js`, rasgo `trait` en `TT.Defs`; texto en la tarjeta de la unidad `Mech.TRAITS`): Orco `charge` (×1.5 si corre 3+, `u.charged`), Nigromante `skelmage` `summon` (alza `skelsoldier`, máx 2, recarga 3; `U.spawn`, `Turns.add`), Gólem de arena `rearm` (se levanta al 50 % y 35 %, `Mech.onHit` desde `C.apply`; vista `view.rearm` + `A.rise`), Espectro `ghostsoldier` `blink` (se esfuma y reaparece a la espalda; `U.teleport`, vista `view.vanish/appear`, `A.fadeTo`). Vista en `js/unitview_mech.js` (envuelve `UnitView3D.build`; `unitview3d.js` ahora expone `view.add(u)`).
+- **Resumen de combate** (`HUD.stats`): daño hecho/recibido y estado por héroe. En derrota el botón dice «Reintentar el nivel».
+- **Mapa**: carro en piso 3, cabaña piso 2, hoguera pisos 4 y 7 (torre: hoguera pisos 4 y 6, carro piso 1); nunca 2 estaciones en una fila.
+- **Equilibrio** (`tools/sim.js jour2 N RUNS`, env `DIFF`, `LEVEL`): `lvOff` {road2 .22, grave .35, cavern .62, tower .3}, `perHero` .15, golem soldado hp 92. Sim sin equipo/consumibles/reliquias: 3 héroes normal ≈ 0-1 muertes por nivel salvo nivel 1; fácil ≈ sin problemas; difícil muy duro.
+- Tests: `tools/mech_test.js` nuevo; `lp_test` cubre rearme/invocación en vista. Sin verificar en 3D real.

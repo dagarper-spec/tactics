@@ -32,7 +32,7 @@ window.TT = window.TT || {};
   R.enemyCount = function (f, np) { return f <= 4 ? Math.max(2, np - 1) : Math.max(2, np); };
   R.makeEnc = function (n) {
     var f = n.floor, B = TT.Bal, m = B.enemyBase + B.enemyFloor * f, np = R.party().length, list = [], lvl = R.cur() && R.cur().level, orcs = lvl === 'road2', skel = lvl === 'grave', ghost = lvl === 'cavern', tower = lvl === 'tower';   // «El camino 2»: orcos (más duros, stats algo reducidos)
-    m += (B.lvOff[lvl || 'forest'] || 0) + B.perHero * Math.max(0, np - 2);   // más héroes = enemigos algo más fuertes; if (orcs) m *= B.orcMul; if (skel) m *= B.skelMul;
+    m += (B.lvOff[lvl || 'forest'] || 0) + (B.diffOff[R.diff()] || 0) + B.perHero * Math.max(0, np - 2);   // más héroes = enemigos algo más fuertes; if (orcs) m *= B.orcMul; if (skel) m *= B.skelMul;
     if (n.type === 'boss') {                                                                              // el jefe crece con el grupo: capitán + hechicero (+ ballesteros)
       list = [['captain', sc(m, { hp: B.bossHp, at: B.bossAt })], ['sorcerer', sc(m, { hp: 1.15 })], ['crossbow', sc(m, { hp: 1.15 })], ['crossbow', sc(m, { hp: 1.15 })]].slice(0, np >= 4 ? 4 : 3);
       var up = 1 + 0.12 * Math.max(0, np - 2); list.forEach(function (e) { e[1].hp = +(e[1].hp * up).toFixed(2); });   // más héroes = jefe algo más duro
@@ -73,17 +73,17 @@ window.TT = window.TT || {};
     if (n.type === 'inn') { TT.TavernUI.open(null, { inn: true }); return 'Cabaña: elige compañero y compra consumibles.'; }       // = taberna del pueblo
     R.party().forEach(function (id) { run.hp[id] = 1; }); R.save();             // Hoguera = la casa (niveles, habilidades, dones y equipo) + cura total
     TT.HouseUI.open(null, { camp: true });
-    return 'Descansáis en la hoguera: el grupo recupera toda la vida.';
+    return 'Descansáis en la hoguera: el grupo recupera toda la vida y los caídos se levantan.';
   };
 
   // Fin de una batalla de la run (la llama HUD.end): vida que pasa a la siguiente, XP, oro y subidas. Devuelve el resumen para mostrarlo.
   R.finish = function (win) {
     var run = R.cur(), node = run.map.nodes[run.pending], res = { win: win, gold: 0, xp: 0, ups: [], boss: node.type === 'boss' };
-    TT.Units.list.forEach(function (u) { if (u.side === 'hero') { var f = u.hp > 0 ? u.hp / u.maxHp : 0; run.hp[u.id] = win ? Math.min(1, Math.max(0.4, f + 0.4 + TT.Relics.sum('heal'))) : f; } });   // al ganar se recuperan 40 % (los caídos vuelven al 40 %)
+    TT.Units.list.forEach(function (u) { if (u.side === 'hero') { var f = u.hp > 0 ? u.hp / u.maxHp : 0; run.hp[u.id] = f <= 0 ? 0 : win ? Math.min(1, Math.max(0.4, f + 0.4 + TT.Relics.sum('heal'))) : f; } });   // al ganar los vivos recuperan 40 %; los caídos siguen caídos hasta la próxima hoguera
     if (win) {
       res.gold = node.type === 'boss' ? 250 : node.type === 'elite' ? 50 + 10 * node.floor : 20 + 8 * node.floor + Math.floor(Math.random() * 10);
-      res.xp = R.xpFor(node);
-      res.gold = Math.round(res.gold * (1 + TT.Relics.sum('gold'))); res.xp = Math.round(res.xp * (1 + TT.Relics.sum('xp'))); R.addGold(res.gold);
+      res.xp = Math.round(R.xpFor(node) * (TT.Bal.diffRew[R.diff()] || 1));
+      res.gold = Math.round(res.gold * (TT.Bal.diffRew[R.diff()] || 1) * (1 + TT.Relics.sum('gold'))); res.xp = Math.round(res.xp * (1 + TT.Relics.sum('xp'))); R.addGold(res.gold);
       R.party().forEach(function (id) { if (TT.Party.addXp(id, res.xp)) res.ups.push(TT.Party.get(id).name + ' ya puede subir de nivel (en la Hoguera o en la Casa)'); });
       if (node.type === 'elite') TT.Relics.offer(run);   // la élite da a elegir 1 de 3 reliquias al continuar
       if (!res.boss) run.pending = null;

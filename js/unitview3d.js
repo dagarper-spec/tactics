@@ -25,7 +25,7 @@ window.TT = window.TT || {};
     build: function (scene) {
       var items = [], byId = {}, picks = [], selected = null;
       var shadowTex = TT.Sprites.shadow(), ringGeo = new THREE.RingGeometry(0.34, 0.46, 24), shGeo = new THREE.PlaneGeometry(0.95, 0.95), lpShGeo = TT.LPFX.shadowGeo(0.42);
-      TT.Units.list.forEach(function (u, i) {
+      function mk(u, i) {                                          // crea la vista de una unidad (también las invocadas en pleno combate)
         if (TT.LPGear) TT.LPGear.cur = u.side === 'hero' ? TT.LPGear.of(u.lv) : 1; var ch = TT.LPChar.make(u.type, true); if (TT.LPGear) TT.LPGear.cur = 1; var v = { u: u, i: i, ch: ch, path: null, t: 0, idx: 0, done: null, pos: wpos(u.x, u.y), face: u.face, yaw: 0, clock: i * 1.7 };
         v.atk = 0; v.flash = 0; v.dying = 0; v.hurt = 0; v.dmax = 1.0; v.anim = null; v.gt = 0;
         v.group = new THREE.Group(); v.model = new THREE.Group(); v.model.add(ch.g);
@@ -43,11 +43,12 @@ window.TT = window.TT || {};
         else if (ch.raw && ch.raw.sword && TT.TomAnim) { TT.TomAnim.live = true; v.tom = TT.TomAnim.make(scene, v); }   // Tom con armadura: habilidades propias (js/tomanim.js)
         else if (ch.raw && ch.raw.arma && TT.EnemyAnim && TT.EnemyAnim.has(u.type)) { v.tom = TT.EnemyAnim.make(scene, v); v.enemy = true; }   // enemigos del ejército: js/enemyanim.js
         var f0 = TT.DIR[u.face]; v.yaw = Math.atan2(f0[0], f0[1]);
-        scene.add(v.group); items.push(v); byId[u.id] = v; picks.push(v.pick);
-      });
+        scene.add(v.group); items.push(v); byId[u.id] = v; picks.push(v.pick); if (u.hp <= 0) { v.group.visible = false; v.dying = -1; }   // héroe caído en una batalla anterior: no aparece
+      }
+      TT.Units.list.forEach(mk);
 
       return {
-        picks: picks, items: items,
+        picks: picks, items: items, add: function (u) { mk(u, items.length); },
         busy: function () { return items.some(function (v) { return !!v.path || v.atk > 0; }); },
         select: function (u) { selected = u; },
         face: function (u) { byId[u.id].face = u.face; },

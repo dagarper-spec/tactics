@@ -85,7 +85,13 @@ window.TT = window.TT || {};
       // Morir: cae de espaldas y se queda en el suelo (la caída de Tom, o la propia del ejército).
       A.die = function () { var d = cfg.death || TT.TomAnim.death; fx.estela(false); if (r.ojoMat && !r.fm) r.ojoMat.color.setHex(0x151515);   // las cuencas se apagan
         charging = false; if (r.orbe) r.orbe.scale.setScalar(1); begin(d.keys, d.ev, true); };
+      // Espectros: desvanecerse / reaparecer (opacidad por material) con aviso al terminar.
+      var bf = null;
+      A.fadeTo = function (to, dur, cb) { var o0 = r.fm && r.fm[0] ? r.fm[0].opacity / (r.fm[0].userData.o0 || 1) : 1; bf = { a: ch.visible ? o0 : 0, b: to, t: 0, dur: dur, cb: cb }; if (to > 0) ch.visible = true; };
+      // Gólems: se levantan de la arena (rearmarse) desde la pose en que quedaron al morir.
+      A.rise = function () { if (!cfg.rise) return; var h0 = hold; begin(cfg.rise.keys, cfg.rise.ev || [], false); if (h0) act.from = h0; hold = null; };
       A.update = function (dt, time) {
+        if (bf) { bf.t += dt; var o = bf.a + (bf.b - bf.a) * Math.min(1, bf.t / bf.dur); fade(o); if (bf.t >= bf.dur) { var cb = bf.cb; bf = null; if (cb) cb(); } }
         if (fx.last !== time) { fx.last = time; fx.update(dt, time); }
         ex.forEach(function (e) { e.update(dt); });
         if (r.cola) {                                                    // espectros: flotan, la cola y la capa ondean, sueltan niebla
