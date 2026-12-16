@@ -15,6 +15,7 @@ window.TT = window.TT || {};
     reg: function (type, c) { CFG[type] = c; },
     has: function (type, id) { var c = CFG[type]; return !!c && (!id || c.skills.indexOf(id) >= 0); },
     delay: function (type, id) { var c = CFG[type], a = id && c.alt && c.alt[id] || c; return a.fire + (a.fly || 0); },       // cuándo se ven los números: golpe, o disparo + vuelo
+    can: function (type, id) { var c = CFG[type]; return !!(c && c.alt && c.alt[id]); },
     dur: function (type, id) { var c = CFG[type], a = id && c.alt && c.alt[id] || c; return total(a.keys) + 0.4; },
 
     make: function (scene, view) {

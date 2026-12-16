@@ -119,6 +119,10 @@ var bu = TT.Units.list[1], bv = view7.items[1]; a.ok(bv.tom && bv.enemy && bv.ch
   step7(Math.ceil(TT.EnemyAnim.dur('orcboss', sk) / 0.016) + 120); a.ok(!view7.busy(), sk + ' fin'); });
 a.ok(bv.ch.raw.arco.parent === bv.ch.raw.sockArcoEsp && bv.ch.raw.espada.visible, 'arco vuelve a la espalda');
 a.ok(TT.EnemyAnim.delay('orcboss', 'gorthrain') > TT.EnemyAnim.delay('orcboss', 'gorthcut'), 'animaciones distintas');
+// Unidad invocada en pleno combate: sus ataques terminan igual que los de una normal
+var nu7 = TT.Units.spawn('orcsoldier', 4, 3, bu); view7.add(nu7); view7.summonFx(nu7); step7(60); a.ok(!view7.busy(), 'invocación termina');
+TT.Kit.orcsoldier.forEach(sk => { view7.attack(nu7, sk, { x: 4, y: 7 }); step7(Math.ceil(TT.Anim.delay(sk, nu7) / 0.016) + 20); step7(Math.ceil(TT.EnemyAnim.dur('orcsoldier', sk) / 0.016) + 120); a.ok(!view7.busy(), 'invocado ' + sk + ' termina'); });
+view7.cast(bu) > 0 || a.ok(false, 'cast'); a.ok(view7.busy(), 'grito'); step7(Math.ceil(TT.EnemyAnim.dur('orcboss', 'gorthshout') / 0.016) + 120); a.ok(!view7.busy(), 'grito termina'); a.equal(view7.cast(nu7), 0);
 view7.kill(bu); step7(Math.ceil(TT.TomAnim.dieTime / 0.016) + 200);
 TT.Map = { N: 12, topY: () => 1 }; TT.PX = { glowTex() { return {}; } }; TT.Quality = TT.Quality || {}; require('../js/particles.js'); var psc = new THREE.Group(), pp = TT.Particles.build(psc, { fireflies: 8, mist: 1 }); for (var i = 0; i < 20; i++) pp.update(0.016, i * 0.016); a.ok(psc.children.some(c => c instanceof THREE.InstancedMesh), 'luciérnagas low poly');
 console.log('LP OK');

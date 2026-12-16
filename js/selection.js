@@ -7,7 +7,15 @@ window.TT = window.TT || {};
   TT.Selection = {
     init: function (terrain, view, fx, camera, badges, hl) {
       var endMusic = false;                                    // la música de fin se pone una vez POR batalla (antes el flag vivía en TT.Audio y solo sonaba en la primera)
-      var mode = 'move', insp = null, reach = [], sk = null, aim = null, spend = 0, timers = [];
+      var rescue = null, mode = 'move', insp = null, reach = [], sk = null, aim = null, spend = 0, timers = [];
+      // Red de seguridad: si un paso del turno enemigo lanza un error, se muestra y el turno se cierra en vez de bloquear la batalla.
+      function guard(f) {
+        try { f(); } catch (e) {
+          if (window.console) console.error(e);
+          try { HUD.text('<span class="dim">Error en el turno: ' + String(e && e.message || e).slice(0, 90) + '</span>'); } catch (e2) {}
+          if (mode === 'busy' && rescue) { var r = rescue; rescue = null; timers.push({ t: 1.2, fn: function () { guard(r); } }); }
+        }
+      }
       function later(sec, fn) { timers.push({ t: sec, fn: fn }); }
       var ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
 
@@ -155,15 +163,15 @@ window.TT = window.TT || {};
       // Turno enemigo automático, con pausas para que se pueda seguir lo que ocurre.
       function runAI() {
         var cur = T.cur, plan = TT.AI.plan(cur);
-        mode = 'busy'; hl.clear(); badges.refresh(); view.select(cur); hl.cursorShow(true);
+        mode = 'busy'; rescue = function () { finish(); }; hl.clear(); badges.refresh(); view.select(cur); hl.cursorShow(true);
         HUD.buttons([]); HUD.text(HUD.turnLine() + '<br>' + HUD.card(cur));
         function finish() {
-          cur.face = plan.face; view.face(cur);
+          rescue = null; cur.face = plan.face; view.face(cur);
           if (T.phase === 'act') T.wait();
           hl.clear(); T.endTurn(); changed();
         }
         function act() {
-          if (plan.summon) { HUD.text(HUD.turnLine() + '<br>' + TT.AI.describe(cur, plan)); later(0.5, function () { var nu = TT.Mech.apply(cur, plan); if (nu && view.add) { view.add(nu); view.summonFx && view.summonFx(nu); } TT.QueueUI.refresh(); later(1.2, finish); }); return; }
+          if (plan.summon) { HUD.text(HUD.turnLine() + '<br>' + TT.AI.describe(cur, plan)); var cw = view.cast ? view.cast(cur) : 0; later(0.5 + cw, function () { var nu = TT.Mech.apply(cur, plan); if (nu && view.add) { view.add(nu); view.summonFx && view.summonFx(nu); } TT.QueueUI.refresh(); later(1.2, finish); }); return; }
           if (!plan.skill) { finish(); return; }
           var s = plan.skill, a = plan.aim;
           if (a) A.area(cur, s, a).forEach(function (t) { hl.add(t.x, t.y, 'area'); });
@@ -192,7 +200,7 @@ window.TT = window.TT || {};
         update: function (time, dt) {
           for (var i = timers.length - 1; i >= 0; i--) {          // temporizadores por delta time
             timers[i].t -= dt;
-            if (timers[i].t <= 0) { var f = timers[i].fn; timers.splice(i, 1); f(); }
+            if (timers[i].t <= 0) { var f = timers[i].fn; timers.splice(i, 1); guard(f); }
           }
           if (mode === 'over') return;
           hl.cursorAt(view.posOf(T.cur), M.get(T.cur.x, T.cur.y).type === 'ford', time);

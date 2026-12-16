@@ -483,3 +483,7 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 
 ## v1207zh — Módulo de pruebas: jefes finales directos
 - `TT.Lab.boss(nivel)` (testlab.js): fila «Jefes finales» con un botón por nivel; crea una run en ese nivel, genera su mapa y entra directo en el combate del nodo `boss` (`Run.onNode`). Grupo = héroes activados en el módulo; niveles de los héroes = los de la partida guardada.
+
+## v1207zj — Grito del jefe, humo de invocación y red de seguridad del turno
+- Gorthak al invocar hace la animación `gorthshout` (alza la espada y la clava; `cfg.alt`, `view.cast` en `unitview_mech.js`; `EnemyAnim.can(type,id)`). La unidad invocada surge de una nube de humo con fundido (`view.summonFx`).
+- Bug reportado: batalla bloqueada tras atacar el orco invocado (no reproducido: lógica y vistas idénticas a un orco normal en tests). `selection.js` ahora tiene `guard()`: si un paso del turno enemigo lanza un error, se muestra «Error en el turno: …» en el HUD y el turno se cierra solo (`rescue`) en vez de bloquear. Si vuelve a pasar, pedir captura del mensaje.
