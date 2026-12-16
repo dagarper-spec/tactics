@@ -58,7 +58,7 @@ window.TT = window.TT || {};
           var v = byId[u.id], E = v.enemy ? TT.EnemyAnim : v.john ? TT.JohnAnim : v.helen ? TT.HelenAnim : v.martha ? TT.MarthaAnim : TT.TomAnim;
           if (v.tom && (v.enemy ? E.has(u.type, skillId) : E.has(skillId))) {   // Tom y los enemigos del ejército: animación propia (aim = objetivo para los proyectiles)
             var ap = aim ? wpos(aim.x, aim.y) : null; if (ap) ap.y += 0.9;
-            v.tom.start(skillId, ap); v.atk = v.enemy ? E.dur(u.type) : E.dur(skillId); v.adur = v.atk; v.anim = null; return;
+            v.tom.start(skillId, ap); v.atk = v.enemy ? E.dur(u.type, skillId) : E.dur(skillId); v.adur = v.atk; v.anim = null; return;
           }
           v.anim = TT.Anim.kindOf(skillId); v.adur = TT.Anim.dur(v.anim); v.atk = v.adur; v.gcol = TT.Anim.glowColor(skillId); v.gtype = TT.Skills[skillId].type || 'light';
         },

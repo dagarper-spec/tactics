@@ -6,7 +6,7 @@ window.TT = window.TT || {};
     scenarios: [{ id: 'river', name: 'El paso del río' }, { id: 'hills', name: 'El Altozano' }, { id: 'forest', name: 'El claro del bosque' }, { id: 'orcridge', name: 'La loma de los orcos' }, { id: 'crypt', name: 'La cripta olvidada' }, { id: 'graves', name: 'El camposanto' }, { id: 'cavern', name: 'La caverna' }, { id: 'hall', name: 'La sala de la torre' }, { id: 'bonehill', name: 'La colina de los huesos' }, { id: 'glade', name: 'El claro de la horda' }, { id: 'ravine', name: 'El barranco' }, { id: 'stump', name: 'El tocón gigante' }, { id: 'chapel', name: 'La capilla en ruinas' }, { id: 'mausoleum', name: 'El mausoleo' }, { id: 'dunes', name: 'Las dunas' }, { id: 'ruins', name: 'Las ruinas' }, { id: 'canyon', name: 'El cañón' }, { id: 'quarry', name: 'La cantera' }],
     armies: [
       { id: 'human', name: 'Humanos', t: { soldier: 'soldier', captain: 'captain', archer: 'crossbow', mage: 'sorcerer' } },
-      { id: 'orc', name: 'Orcos', t: { soldier: 'orcsoldier', captain: 'orccaptain', archer: 'orcarcher', mage: 'orcshaman' } },
+      { id: 'orc', name: 'Orcos', t: { soldier: 'orcsoldier', captain: 'orccaptain', boss: 'orcboss', archer: 'orcarcher', mage: 'orcshaman' } },
       { id: 'skel', name: 'Esqueletos', t: { soldier: 'skelsoldier', captain: 'skelcaptain', archer: 'skelarcher', mage: 'skelmage' } },
       { id: 'ghost', name: 'Espectros', t: { soldier: 'ghostsoldier', captain: 'ghostcaptain', archer: 'ghostarcher', mage: 'ghostmage' } },
       { id: 'golem', name: 'Gólems de arena', t: { soldier: 'golemsoldier', captain: 'golemcaptain', archer: 'golemarcher', mage: 'golemmage' } }

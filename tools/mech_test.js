@@ -12,6 +12,8 @@ g.hp=1;r=TT.Combat.apply(ar,g,TT.Combat.skill(ar));a.ok(r.rearm===2&&g.hp>0);g.h
 setup([{type:'skelmage',x:4,y:2}]);var nm=TT.Units.list[2],p=TT.AI.plan(nm);a.ok(p.summon&&p.summon.type==='skelsoldier');var len=TT.Units.list.length,nu=TT.Mech.apply(nm,p);a.equal(TT.Units.list.length,len+1);a.ok(nu.hp>0&&nu.side==='enemy'&&TT.Turns.order.indexOf(nu)>=0);a.ok(!TT.AI.plan(nm).summon);nm.cd.mech=0;nm.summons=2;a.ok(!TT.AI.plan(nm).summon);
 // Espectro: reaparece a la espalda de un héroe
 setup([{type:'ghostsoldier',x:4,y:1}]);var gs=TT.Units.list[2];p=TT.AI.plan(gs);a.ok(p.blink&&p.skill&&p.aim);TT.Mech.apply(gs,p);a.ok(Math.abs(gs.x-p.aim.x)+Math.abs(gs.y-p.aim.y)===1);a.ok(gs.cd.mech>0);
+// Gorthak: llama refuerzos al bajar del 65 % y del 35 % (máx. 2)
+setup([{type:'orcboss',x:4,y:2}]);var gk=TT.Units.list[2];a.ok(!TT.Mech.plan(gk));gk.hp=Math.floor(gk.maxHp*0.6);p=TT.Mech.plan(gk);a.ok(p&&p.summon&&p.summon.type==='orcsoldier');TT.Mech.apply(gk,p);a.ok(!TT.Mech.plan(gk));gk.cd.mech=0;a.ok(!TT.Mech.plan(gk));gk.hp=Math.floor(gk.maxHp*0.3);p=TT.Mech.plan(gk);a.ok(p&&p.summon);TT.Mech.apply(gk,p);gk.cd.mech=0;gk.hp=1;a.ok(!TT.Mech.plan(gk));
 // Héroe caído de una batalla anterior: empieza con 0 de vida
 TT.Run.start('archer');var run=TT.Run.cur();run.hp.warrior=0;var e=TT.Encounters.cur=null;TT.Units.init({id:'t2',run:true,map:'river',heroes:[{id:'warrior',x:4,y:7},{id:'archer',x:6,y:7}],enemies:[{type:'soldier',x:4,y:3}]});a.equal(TT.Units.list[0].hp,0);a.ok(TT.Units.list[1].hp>0);
 // Dificultad

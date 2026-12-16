@@ -14,15 +14,15 @@ window.TT = window.TT || {};
     live: false,                                                   // lo activa la vista 3D de batalla
     reg: function (type, c) { CFG[type] = c; },
     has: function (type, id) { var c = CFG[type]; return !!c && (!id || c.skills.indexOf(id) >= 0); },
-    delay: function (type) { return CFG[type].fire + (CFG[type].fly || 0); },       // cuándo se ven los números: golpe, o disparo + vuelo
-    dur: function (type) { return total(CFG[type].keys) + 0.4; },
+    delay: function (type, id) { var c = CFG[type], a = id && c.alt && c.alt[id] || c; return a.fire + (a.fly || 0); },       // cuándo se ven los números: golpe, o disparo + vuelo
+    dur: function (type, id) { var c = CFG[type], a = id && c.alt && c.alt[id] || c; return total(a.keys) + 0.4; },
 
     make: function (scene, view) {
       var T = THREE, V = T.Vector3, r = view.ch.raw, ks = view.ch.ks, ch = view.ch.g, type = view.u.type, cfg = CFG[type], base = cfg.base, zd = r.arma.userData.z0, k = cfg.k, sh = cfg.shot;
       TT.EnemyAnim.live = true;
       var s0 = ch.scale.x, A = { busy: false }, act = null, hold = null, P = {}, tgt = new V(), hasT = false, fl = null, ph = (view.i || 0) * 1.7, charging = false, hide = false, pw = new V();
       var fx = scene.userData.enemyFx || (scene.userData.enemyFx = TT.TomFX.make(scene, view, true));   // un solo juego de partículas compartido (los turnos son seguidos)
-      var shot = null;                                                   // proyectil propio, reutilizado en cada disparo
+      var shot = null, cur = cfg;                                                   // proyectil propio, reutilizado en cada disparo
       if (sh) { shot = new T.Mesh(sh.k === 'orb' ? new T.IcosahedronGeometry(sh.r, 0) : new T.BoxGeometry(sh.sz[0], sh.sz[1], sh.sz[2]), new T.MeshBasicMaterial({ color: sh.col })); shot.visible = false; scene.add(shot); }
       function zero() { var o = {}; CHN.forEach(function (c) { o[c] = 0; }); o.op = 1; o.esc = 1; return Object.assign(o, base); }
       function fade(o) { if (!r.fm) return; r.fm.forEach(function (m) { m.opacity = m.userData.o0 * o; }); ch.visible = o > 0.02; }   // espectros: opacidad por material
@@ -49,7 +49,7 @@ window.TT = window.TT || {};
       // Lanza el proyectil desde su soporte hasta el objetivo (o 4 casillas al frente si no hay).
       function launch(from) {
         if (!hasT) { var a = ahead(4); tgt.set(a[0], view.pos.y + 0.9, a[1]); }
-        fl = { a: from, b: tgt.clone(), t: 0, dur: cfg.fly, k: sh.k }; shot.position.copy(from); shot.lookAt(fl.b); shot.visible = true;
+        fl = { a: from, b: tgt.clone(), t: 0, dur: cur.fly || cfg.fly, k: sh.k }; shot.position.copy(from); shot.lookAt(fl.b); shot.visible = true;
       }
       var EV = {
         trailOn: function () { fx.bind(r, 'arma', cfg.trail[0], cfg.trail[1]); fx.estela(true); }, trailOff: function () { fx.estela(false); },
@@ -79,7 +79,7 @@ window.TT = window.TT || {};
       function begin(keys, ev, hold_) { P = zero(); act = { keys: keys, hold: hold_, t: 0, poses: keys.map(function (q) { return Object.assign(zero(), q.p); }), from: zero(), ev: ev.map(function (e) { return { t: e[0], fn: EV[e[1]], done: false }; }) }; A.busy = true; }
 
       // Empieza el ataque; aimPos = posición del objetivo en el mundo (opcional).
-      A.start = function (id, aimPos) { hasT = !!aimPos; if (aimPos) tgt.copy(aimPos); fx.clear(); begin(cfg.keys, cfg.ev, false); };
+      A.start = function (id, aimPos) { hasT = !!aimPos; if (aimPos) tgt.copy(aimPos); fx.clear(); cur = cfg.alt && cfg.alt[id] || cfg; begin(cur.keys, cur.ev, false); };
       A.rest = rest; A.s0 = s0; A.hurt = function () { if (EV.sandhit) EV.sandhit(); };   // golpe recibido: estallido de arena (extra 'sand')
       A.cancel = function () { act = null; A.busy = false; fx.clear(); rest(); };
       // Morir: cae de espaldas y se queda en el suelo (la caída de Tom, o la propia del ejército).

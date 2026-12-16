@@ -30,7 +30,7 @@ window.TT = window.TT || {};
       if (u && u.type === 'archer' && TT.JohnAnim && TT.JohnAnim.live && TT.JohnAnim.has(id)) return TT.JohnAnim.delay(id);   // John con ropa de batalla
       if (u && u.type === 'mage' && TT.HelenAnim && TT.HelenAnim.live && TT.HelenAnim.has(id)) return TT.HelenAnim.delay(id);   // Helen con ropa de batalla
       if (u && u.type === 'cleric' && TT.MarthaAnim && TT.MarthaAnim.live && TT.MarthaAnim.has(id)) return TT.MarthaAnim.delay(id);   // Martha con ropa de batalla
-      if (u && TT.EnemyAnim && TT.EnemyAnim.live && TT.EnemyAnim.has(u.type, id)) return TT.EnemyAnim.delay(u.type);   // enemigos del ejército
+      if (u && TT.EnemyAnim && TT.EnemyAnim.live && TT.EnemyAnim.has(u.type, id)) return TT.EnemyAnim.delay(u.type, id);   // enemigos del ejército
       var k = K[OF[id] || 'swing']; return k.dur * k.hit;
     },     // cuándo se ven los números de daño
     sample: function (kind, p) {

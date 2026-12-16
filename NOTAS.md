@@ -474,3 +474,9 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - **Mapa**: carro en piso 3, cabaña piso 2, hoguera pisos 4 y 7 (torre: hoguera pisos 4 y 6, carro piso 1); nunca 2 estaciones en una fila.
 - **Equilibrio** (`tools/sim.js jour2 N RUNS`, env `DIFF`, `LEVEL`): `lvOff` {road2 .22, grave .35, cavern .62, tower .3}, `perHero` .15, golem soldado hp 92. Sim sin equipo/consumibles/reliquias: 3 héroes normal ≈ 0-1 muertes por nivel salvo nivel 1; fácil ≈ sin problemas; difícil muy duro.
 - Tests: `tools/mech_test.js` nuevo; `lp_test` cubre rearme/invocación en vista. Sin verificar en 3D real.
+
+## v1207zg — Jefe final orco: Gorthak
+- Modelo del usuario `js/lpm_orcboss.js` (`TT.LPModels.orcboss`, sc 2.4; espada en `rig.arma`, escudo, arco a la espalda `rig.arco`). Def `orcboss` (hp 250, at 24, df 20, débil a hielo/luz/punzante), nodo `boss` de `road2` = Gorthak + chamán + ballestero(s) (`runnodes.js`).
+- Habilidades: `gorthcut` Tajo demoledor (melee, pot 1.4) y `gorthrain` Lluvia de flechas ardientes (alcance 5, área, fuego, recarga 3). Animación propia por habilidad: `cfg.alt[skillId]` en `enemyanim.js` (`EnemyAnim.delay/dur(type, id)`); `js/enemyanim_boss.js` (extras `bowOn/bowOff`: el arco pasa a la mano izquierda y la espada se oculta).
+- Mecánica `warlord` (`mech.js`): al bajar del 65 % y del 35 % de vida invoca un `orcsoldier` (recarga 3, máx. 2).
+- Sim `LEVEL=road2 node tools/sim.js jour2 20 3`: 3-4 héroes ≈ 1 muerte media en el nivel 2, 2 héroes ≈ 3-5 (muy duro). Sin ver en 3D.
