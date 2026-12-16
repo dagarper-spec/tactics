@@ -48,13 +48,21 @@ window.TT = window.TT || {};
   // Grupo para entrar a un nivel: Tom primero y los héroes activados en la configuración (máx. 4).
   L.levelParty = function (c) { var p = ['warrior']; ['archer', 'mage', 'cleric'].forEach(function (id) { if (c.heroes[id] && c.heroes[id].on && p.length < 4) p.push(id); }); if (p.length < 2) p.push('archer'); return p; };
   // Empieza una run nueva en el nivel elegido (el progreso permanente se conserva) y abre su mapa.
-  L.level = function (id, c) {
+  L.level = function (id, c, skip) {
     if (['forest', 'road2', 'grave', 'cavern', 'tower'].indexOf(id) < 0) return false;
     if (!TT.Save.exists()) { TT.Save.fresh(); TT.Party.load(); }
-    var party = L.levelParty(c), r = TT.Run.start(party[1]); r.party = party; r.level = id; party.forEach(function (h) { TT.Save.data.meta.seen[h] = true; }); TT.Save.commit(); TT.Menu.close(); TT.Scenes.go('map'); return true;
+    var party = L.levelParty(c), r = TT.Run.start(party[1]); r.party = party; r.level = id; party.forEach(function (h) { TT.Save.data.meta.seen[h] = true; }); TT.Save.commit(); TT.Menu.close(); if (!skip) TT.Scenes.go('map'); return true;
+  };
+  // Va directo al combate contra el jefe final del nivel (run nueva en ese nivel, sin pasar por el mapa).
+  L.boss = function (id, c) {
+    if (!L.level(id, c, true)) return false;
+    var run = TT.Run.cur(); run.map = TT.RunMap.gen((Math.random() * 4294967296) >>> 0, id); TT.Run.save();
+    var bn = Object.keys(run.map.nodes).map(function (k) { return run.map.nodes[k]; }).filter(function (n) { return n.type === 'boss'; })[0];
+    TT.Menu.close(); TT.Run.onNode(bn); return true;
   };
   function html(c) {
     var h = '<div class="lbh">Niveles <span class="dim">(mapa de la run)</span></div><div class="lbr">' + L.levels.map(function (l) { return '<button class="mini" data-a="lvl" data-i="' + l.id + '"' + (l.soon ? ' disabled' : '') + '>' + l.name + '</button>'; }).join('') + '</div>';
+    h += '<div class="lbh">Jefes finales <span class="dim">(batalla directa)</span></div><div class="lbr">' + L.levels.map(function (l) { return '<button class="mini" data-a="boss" data-i="' + l.id + '">' + l.name.replace(/^Nivel (\d) · /, '$1 · ') + '</button>'; }).join('') + '</div>';
     h += '<div class="lbh">Escenario</div><div><select data-s="scn">' + opts(L.scenarios.map(function (s) { return [s.id, s.name]; }), c.scn) + '</select></div>';
     h += '<div class="lbh">Héroes <span class="dim">(' + Object.keys(c.heroes).filter(function (k) { return c.heroes[k].on; }).length + ')</span> <span class="lbs">todos <button class="mini" data-a="hall" data-d="-1">−</button><button class="mini" data-a="hall" data-d="1">+</button></span></div>';
     Object.keys(HSLOT).forEach(function (id) { var x = c.heroes[id]; h += '<div class="lbr"><button class="mini' + (x.on ? ' on' : '') + '" data-a="hon" data-i="' + id + '">' + (x.on ? '✔ ' : '') + HNAME[id] + '</button>' + stepper('hlv', id, x.lv) + '</div>'; });
@@ -75,6 +83,7 @@ window.TT = window.TT || {};
       var b = ev.target.closest && ev.target.closest('[data-a]'); if (!b || b.disabled) return;
       var a = b.getAttribute('data-a'), i = b.getAttribute('data-i'), d = +b.getAttribute('data-d') || 0;
       if (a === 'lvl') { L.save(c); L.level(i, c); return; }
+      if (a === 'boss') { L.save(c); L.boss(i, c); return; }
       if (a === 'hon') c.heroes[i].on = !c.heroes[i].on;
       else if (a === 'hlv') c.heroes[i].lv = clamp(c.heroes[i].lv + d, 1, L.HLV);
       else if (a === 'hall') Object.keys(c.heroes).forEach(function (k) { c.heroes[k].lv = clamp(c.heroes[k].lv + d, 1, L.HLV); });

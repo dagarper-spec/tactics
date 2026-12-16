@@ -480,3 +480,6 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - Habilidades: `gorthcut` Tajo demoledor (melee, pot 1.4) y `gorthrain` Lluvia de flechas ardientes (alcance 5, área, fuego, recarga 3). Animación propia por habilidad: `cfg.alt[skillId]` en `enemyanim.js` (`EnemyAnim.delay/dur(type, id)`); `js/enemyanim_boss.js` (extras `bowOn/bowOff`: el arco pasa a la mano izquierda y la espada se oculta).
 - Mecánica `warlord` (`mech.js`): al bajar del 65 % y del 35 % de vida invoca un `orcsoldier` (recarga 3, máx. 2).
 - Sim `LEVEL=road2 node tools/sim.js jour2 20 3`: 3-4 héroes ≈ 1 muerte media en el nivel 2, 2 héroes ≈ 3-5 (muy duro). Sin ver en 3D.
+
+## v1207zh — Módulo de pruebas: jefes finales directos
+- `TT.Lab.boss(nivel)` (testlab.js): fila «Jefes finales» con un botón por nivel; crea una run en ese nivel, genera su mapa y entra directo en el combate del nodo `boss` (`Run.onNode`). Grupo = héroes activados en el módulo; niveles de los héroes = los de la partida guardada.
