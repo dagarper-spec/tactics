@@ -1,5 +1,5 @@
-// Escena de diálogo de la taberna (Tom y Ann): interior del usuario (js/vn_tavern_env.js), Tom y Ann con los modelos del juego y tres clientes sentados
-// (John, Helen y Martha, diseño del usuario). Solo vista: build(canvas) crea render y escena propios; quien llama los libera con dispose(). Se registra en TT.VNScenes.
+// Escena de diálogo de la taberna (Tom y Ann): interior del usuario (js/vn_tavern_env.js), Tom y Ann con los modelos del juego y dos clientes sentados
+// (Helen y Martha, diseño del usuario). Solo vista: build(canvas) crea render y escena propios; quien llama los libera con dispose(). Se registra en TT.VNScenes.
 window.TT = window.TT || {};
 TT.VNScenes = TT.VNScenes || {};
 (function () {
@@ -9,25 +9,7 @@ TT.VNScenes = TT.VNScenes || {};
   function build(canvas) {
     const T = THREE;
     // Clientes de la taberna (mismo constructor que el resto de amigos: TT.LPModels.base).
-const CFG_JOHN={
- col:{skin:0xd2a07c,hair:0x8a7a5a,shirt:0xcfc3a4,cuff:0xb9ad8c,top:0x6a5b3c,bot:0x4d4638,boot:0x3a2a1c,bootC:0x50392a,belt:0x2f2015,gold:0x6f7378,acc:0x8a3a2a,dark:0x1d1510},
- kw:1.05,lw:1,aw:1.05,sc:1.02,hipX:.09,
- poseL:[[.245,1.36,0],[.3,1.08,.1],[.14,1.05,.33]],        // mano apoyada en la mesa
- poseR:[[-.245,1.36,0],[-.3,1.1,.08],[-.16,1.18,.3]],      // jarra a la altura del pecho
- head({add,mats,M,p}){
-  const h=mats.hair,straw=M('straw',0xc9a85a);
-  add(new T.CylinderGeometry(.2,.2,.015,10),straw,0,1.72,0,p,k=>k.rotation.x=-.08);add(new T.CylinderGeometry(.11,.125,.1,8),straw,0,1.77,-.005,p);add(new T.CylinderGeometry(.126,.128,.03,8),mats.acc,0,1.735,-.005,p);   // sombrero de paja
-  [-1,1].forEach(s=>add(new T.BoxGeometry(.03,.07,.08),h,s*.12,1.62,-.01,p));add(new T.BoxGeometry(.2,.07,.04),h,0,1.63,-.115,p);
-  add(new T.IcosahedronGeometry(.06,0),M('stub',0xb08a6a),0,1.52,.075,p,k=>k.scale.set(1.25,.7,.8));                                   // barba de varios días
-  add(new T.CylinderGeometry(.008,.008,.1,5),M('pipe',0x4a3320),.035,1.555,.17,p,k=>k.rotation.x=1.2);add(new T.CylinderGeometry(.026,.02,.045,6),M('pipe',0x4a3320),.035,1.52,.215,p);   // pipa
- },
- body({add,M,rig}){
-  const hv=[.14,.08,.22].map(v=>v*1.25);
-  add(new T.CylinderGeometry(.05,.045,.11,8),M('mug',0x7a5230),hv[0],hv[1],hv[2],rig.elbowR);
-  add(new T.CylinderGeometry(.052,.052,.012,8),M('metal',0x6f7378),hv[0],hv[1]+.055,hv[2],rig.elbowR);
- }
-};
-function crearJohn(){return crearPersonaje(CFG_JOHN);}
+
 
 /* ---------- Helen: pelirroja con gafas redondas y chal ocre; lee un libro ---------- */
 const CFG_HELEN={
@@ -78,7 +60,7 @@ function crearMartha(){return crearPersonaje(CFG_MARTHA);}
     scene.background = new T.Color(0x2a1d12); scene.fog = new T.Fog(0x2a1d12, 24, 48);   // fondo oscuro: cualquier rendija deja de verse blanca
 
     // Posiciones [x, z, giro y] (0 mira a cámara, +π/2 a la derecha); los tres clientes están sentados y cada mesa se coloca delante de ellos.
-    const COL = { Tom: [-1.3, 0.3, 1.75], Ann: [1.25, -2.45, -1.0], John: [-3.0, -5.4, 0.9], Helen: [3.1, -4.8, -0.9], Martha: [-1.0, -6.0, 0.5] }, SENT = ['John', 'Helen', 'Martha'];
+    const COL = { Tom: [-1.3, 0.3, 1.75], Ann: [1.25, -2.45, -1.0], Helen: [3.1, -4.8, -0.9], Martha: [-1.0, -6.0, 0.5] }, SENT = ['Helen', 'Martha'];
     const mesas = SENT.map(n => { const [x, z, a] = COL[n]; return [x + Math.sin(a) * 0.78, z + Math.cos(a) * 0.78]; }); mesas.push([-2.6, -3.4]);
     const env = TT.VNTavern.make(mesas); scene.add(env.group);
     scene.add(new T.HemisphereLight(0xfff5e8, 0xb89a78, 1.0));
@@ -87,7 +69,7 @@ function crearMartha(){return crearPersonaje(CFG_MARTHA);}
     const luzBarra = new T.PointLight(0xffa850, 0.6, 8); luzBarra.position.set(1.2, 3.3, -1.7); scene.add(luzBarra);      // lámpara ámbar sobre la barra
     const luzSala = new T.PointLight(0xffb060, 0.4, 10); luzSala.position.set(-0.5, 3.6, -3.2); scene.add(luzSala);       // araña de velas
 
-    const P = { Tom: TT.LPModels.traveler(), Ann: TT.LPModels.posadera(), John: TT.LPModels.base(CFG_JOHN), Helen: TT.LPModels.base(CFG_HELEN), Martha: TT.LPModels.base(CFG_MARTHA) };
+    const P = { Tom: TT.LPModels.traveler(), Ann: TT.LPModels.posadera(), Helen: TT.LPModels.base(CFG_HELEN), Martha: TT.LPModels.base(CFG_MARTHA) };
     Object.keys(P).forEach(n => {
       const c = P[n], [x, z, a] = COL[n]; c.group.position.set(x, 0, z); c.group.rotation.y = a; scene.add(c.group);
       const r = n === 'Ann' ? 0.4 : 0.45, b = new T.Mesh(new T.PlaneGeometry(r * 2, r * 2), new T.MeshBasicMaterial({ map: env.blobTex, transparent: true, depthWrite: false }));
@@ -102,7 +84,7 @@ function crearMartha(){return crearPersonaje(CFG_MARTHA);}
     let camX = 0, last = 0;
     function resize(w, h) { R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); cam.userData.d = Math.max(5.8, 2.1 / (Math.tan(24 * Math.PI / 180) * cam.aspect)); }
     cam.userData = { d: 5.8 };
-    // update(t, who): velas y luces; respiración de todos; quien habla asiente; John bebe, Helen lee y Martha sigue la conversación; la cámara se ladea apenas hacia quien habla.
+    // update(t, who): velas y luces; respiración de todos; quien habla asiente; Helen lee y Martha sigue la conversación; la cámara se ladea apenas hacia quien habla.
     function update(t, who) {
       let dt = Math.min(t - last, 0.05); last = t; if (dt < 0) dt = 0;
       env.update(t, dt); luzBarra.intensity = 0.6 + 0.08 * Math.sin(t * 9); luzSala.intensity = 0.4 + 0.06 * Math.sin(t * 7 + 2);
@@ -110,7 +92,6 @@ function crearMartha(){return crearPersonaje(CFG_MARTHA);}
         const c = P[n]; c.group.position.y = SENT.includes(n) ? -0.3 : 0; c.rig.upper.position.y = Math.sin(t * 1.6 + i) * 0.004;
         if (n !== 'Helen') c.rig.head.rotation.x = who === n ? Math.sin(t * 9) * 0.05 : 0; if (n !== 'Martha') c.rig.head.rotation.y = Math.sin(t * 0.6 + i) * 0.05;
       });
-      const sip = Math.pow(Math.max(0, Math.sin(t * 0.5)), 3); P.John.rig.armR.rotation.x = -0.5 * sip; P.John.rig.elbowR.rotation.x = -0.9 * sip;
       P.Helen.rig.head.rotation.x = 0.35 + Math.sin(t * 0.8) * 0.03; P.Martha.rig.head.rotation.y = 0.35 + Math.sin(t * 0.4) * 0.35;
       camX += ((who === 'Tom' ? -0.12 : who === 'Ann' ? 0.12 : 0) - camX) * 0.05;
       const d = cam.userData.d; cam.position.set(camX, 1.45 + (d - 5.8) * 0.04, d); cam.lookAt(camX * 0.5, 1.2, -0.5);

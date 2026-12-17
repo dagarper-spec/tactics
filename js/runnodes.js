@@ -61,7 +61,9 @@ window.TT = window.TT || {};
   R.onNode = function (n) {
     var run = R.cur(), g;
     if (n.type === 'battle' || n.type === 'elite' || n.type === 'boss') {
-      run.pending = n.id; R.save(); TT.Encounters.list.run = R.makeEnc(n); TT.Scenes.go('battle', { enc: 'run', run: true }); return null;
+      var fight = function () { run.pending = n.id; R.save(); TT.Encounters.list.run = R.makeEnc(n); TT.Scenes.go('battle', { enc: 'run', run: true }); };
+      if (n.type === 'boss' && TT.Story && TT.Story.bossIntro && TT.Story.bossIntro(run.level, fight)) return null;   // escena previa al jefe
+      fight(); return null;
     }
     if (n.type === 'rest') { R.party().forEach(function (id) { run.hp[id] = 1; }); R.save(); return 'Descansáis junto al fuego: el grupo se recupera por completo.'; }
     if (n.type === 'chest') {
@@ -116,9 +118,13 @@ window.TT = window.TT || {};
     if (!win) { var rn = R.cur(), lv = R.LEVELS.filter(function (l) { return l.id === (rn.level || 'forest'); })[0]; TT.Save.data.meta.deaths++;   // derrota: se reinicia el nivel actual (no el pueblo); se conserva todo lo conseguido
       rn.floor = 0; rn.node = null; rn.pending = null; rn.hp = {}; rn.relicOffer = null; R.save(); R.toast = 'Los héroes han caído. Volvéis al inicio de ' + lv.name + '.'; return TT.Scenes.go('map'); }
     if (node && node.type === 'boss') {
+      var lvBoss = run.level, endBoss = function () {
       var nx = R.nextLevel(run);                                                                         // al vencer al jefe se sigue en el siguiente nivel (camino → bosque → torre)
       if (nx) { R.toast = 'Has llegado a ' + nx.name + '. Los héroes recuperan fuerzas.'; TT.Scenes.go('map'); setTimeout(function () { if (TT.HouseUI) TT.HouseUI.open(null, { camp: true }); }, 700); return; }   // hoguera de descanso entre niveles
       R.end(true); R.finale = true; return TT.Scenes.go('area', { id: 'village', spawn: 'x' });
+      };
+      if (TT.Story && TT.Story.afterBoss && TT.Story.afterBoss(lvBoss, endBoss)) return;   // escena tras el jefe
+      return endBoss();
     }
     var go = function () { R.toast = 'Seguís adelante. Elige tu próximo camino.'; TT.Scenes.go('map'); };
     if (run.relicOffer) return R.relicPick(go);

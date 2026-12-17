@@ -27,7 +27,7 @@ hit = null; tap(5, 5); upd(0.5);
 var root = TT.Scenes.defs.hub, find = null;
 // busca las cajas de toque en la escena para simularlas
 var sc = new Scene(); TT.R.makeScene = () => sc; upd = root.enter({}); var all = []; sc.traverse(o => { if (o.userData.hub || o.userData.person) all.push(o); });
-a.equal(all.filter(o => o.userData.hub).length, 4); a.equal(all.filter(o => o.userData.person).length, 6);
+a.equal(all.filter(o => o.userData.hub).length, 4); a.equal(all.filter(o => o.userData.person).length, 5);
 var run = n => { for (var i = 0; i < n; i++) upd(0.05); };
 all.forEach(o => { pick(o); run(120); });
 a.ok(log.indexOf('vn:forge:8:Joseph/Tom/Joseph/Joseph/Tom/Joseph/Joseph/Joseph') >= 0, 'escena de la herrería con 4 diálogos'); a.equal(log.filter(l => l.indexOf('vn:forge') === 0).length, 1, 'herrería solo una vez'); a.equal(log.filter(l => l.indexOf('vn:tavern:8:Ann/Tom') === 0).length, 1, 'taberna: Tom y Ann, una sola vez');

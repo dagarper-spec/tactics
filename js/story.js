@@ -10,6 +10,23 @@ window.TT = window.TT || {};
       ['Joseph', 'Toma, la armadura de tu padre, limpia y ajustada. Y este amuleto: si caes en la batalla, empezarás de nuevo al inicio de la zona, no desde cero.'], ['Tom', 'Gracias, Joseph. Con esto llegaré más lejos.'],
       ['Joseph', 'Cada batalla que ganes te dará EXP y monedas. Con la EXP subes de nivel, y con las monedas puedo venderte armas o mejorarlas aquí en la fragua.'],
       ['Joseph', 'Ah… y pásate por la taberna de Ann. Tiene cosas que contarte.'], ['Joseph', '¡Mucha suerte, Tom!']],
+    forest1: [['Ann', 'Aquí termina el pueblo, Tom. Desde este punto el camino es solo vuestro.'], ['Ann', 'Y tú, cuida de él, ¿vale? Tiene más valor que sentido común.'],
+      ['Tom', 'Volveré con David, Ann. Esta vez llegaré a la torre.'], ['Ann', 'Que el reloj no te robe la esperanza. Os guardaré la mesa más caliente de la taberna.'],
+      ['John', '¡Eh, vosotros! ¿Vais hacia el bosque?'], ['Tom', 'Hacia la torre del reloj. ¿Quién eres?'],
+      ['John', 'Me llamo John. Cazo por esta zona, y llevo semanas viendo humo y sombras que no son del bosque.'], ['Tom', 'Entonces conoces el camino.'],
+      ['John', 'Conozco sus peligros. Y no suelo viajar con extraños, menos aún hacia Malakor.'], ['Ann', 'Tom no es un extraño. Es de los que no se rinden: lleva meses intentándolo.'],
+      ['John', 'Mmm… Un arquero solo dura poco en estos árboles. Pero un grupo sin arquero no pasa del primer recodo.'], ['John', 'Está bien. Iré con vosotros, al menos mientras el camino lo permita.'],
+      ['Tom', 'Con tres es mucho más fácil que con dos. Bienvenido, John.'], ['Ann', 'Id con cuidado. ¡Y volved a comer!']],
+    tracks: [['John', 'Alto. Mira el barro, Tom.'], ['Tom', 'Huellas… grandes y muy pesadas.'], ['John', 'Botas con clavos y una raya de hacha arrastrada. Orcos, y no uno solo: una partida entera.'],
+      ['Tom', '¿Aquí? Los orcos nunca bajaban hasta este camino.'], ['John', 'Algo los empuja hacia el sur. Y las de en medio son más hondas: alguien muy grande los dirige.'],
+      ['John', 'Las huellas siguen camino adelante. Tienen un día, no más.'], ['Tom', 'Entonces el siguiente camino no es seguro.'],
+      ['John', 'Ni de lejos. Habrá emboscadas y no podremos confiar en el bosque.'], ['Tom', 'Primero hay que cruzar el paso. Su capitán nos espera.'],
+      ['John', 'Pues arco listo y cabeza fría. Después del paso, los orcos.'], ['Tom', 'Vamos. No pienso rendirme ahora.']],
+    clock: [['John', 'Cayó. Respira, Tom, ya está.'], ['Tom', 'Un capitán más del ejército de Malakor… Pero ¿qué es eso que brilla entre sus cosas?'],
+      ['John', 'Un reloj de arena. Está roto… y mira, la arena no cae: se queda en el aire.'], ['', 'Un susurro sale del cristal roto, como si viniera desde muy muy lejos.'],
+      ['Voz', 'Tom…'], ['Tom', 'Esa voz… ¡David!'], ['John', '¿Tu hermano? ¿Está ahí dentro?'], ['Voz', 'Tom… sigo aquí… no tardes…'],
+      ['Tom', 'Aguanta, David. Voy a por ti.'], ['', 'El cristal se deshace en arena y la voz se apaga.'],
+      ['John', 'No sé qué es esto, pero tu hermano está vivo. Eso lo cambia todo.'], ['Tom', 'Entonces no hay vuelta atrás. Vamos al siguiente camino.']],
     tavern: [['Ann', 'Siéntate antes de caerte, Tom. Joseph ya me ha dicho que vuelves a subir.'], ['Tom', 'Sí, Ann. He vuelto a caer. Cada vez llego un poco más lejos, pero el reloj de Malakor siempre gana.'],
       ['Ann', 'Malakor guarda cada alma en su arena, pero tu hermano David sigue ahí dentro. Mientras tú lo intentes, David no está perdido.'], ['Tom', 'A veces pienso que no soy suficiente. Cada vez que caigo, David se queda un poco más solo.'],
       ['Ann', 'No te rindas, Tom. Sigue intentándolo y llegarás a recuperar a tu hermano. Toma una poción y un explosivo, invita la casa: úsalos cuando el combate se ponga feo.'], ['Tom', 'Gracias, Ann. No sé qué haría sin este pueblo.'],
@@ -47,10 +64,25 @@ window.TT = window.TT || {};
     return false;
   };
 
+  // Al abrir el mapa de una run en el nivel 1: John se une al grupo (la primera vez, con su escena). done() al terminar.
+  Sy.runStart = function (done) {
+    var r = TT.Run.cur && TT.Run.cur(); done = done || function () {};
+    if (!r || (r.level || 'forest') !== 'forest' || r.floor !== 0 || r.node || r.party.indexOf('archer') >= 0) return done();
+    var join = function () { TT.Run.recruit('archer'); done(); };
+    if (!F('sForest1')) { F('sForest1', 1); TT.VN.play('forest1', SCRIPT.forest1, join); } else join();
+  };
+  // Escena previa al jefe del nivel (la primera vez). Devuelve true si empieza una escena (done se llama al acabar).
+  Sy.bossIntro = function (level, done) { if ((level || 'forest') !== 'forest' || F('sTracks')) return false; F('sTracks', 1); TT.VN.play('tracks', SCRIPT.tracks, done); return true; };
+  // Escena tras vencer al jefe del nivel (la primera vez).
+  Sy.afterBoss = function (level, done) { if ((level || 'forest') !== 'forest' || F('sClock')) return false; F('sClock', 1); TT.VN.play('clock', SCRIPT.clock, done); return true; };
+
   // Lista de escenas para el módulo de pruebas (cada una: id, nombre, play(done)). Añadir aquí las nuevas escenas.
   Sy.scenes = [
     { id: 'intro', name: 'Clip inicial', play: function (done) { if (TT.Intro && TT.Intro.available()) TT.Intro.play(done); else done(); } },
     { id: 'tavern', name: 'Taberna (Tom y Ann)', play: function (done) { TT.VN.play('tavern', SCRIPT.tavern, done); } },
+    { id: 'forest1', name: 'Bosque: despedida y John', play: function (done) { TT.VN.play('forest1', SCRIPT.forest1, done); } },
+    { id: 'tracks', name: 'Bosque: huellas de orco', play: function (done) { TT.VN.play('tracks', SCRIPT.tracks, done); } },
+    { id: 'clock', name: 'Bosque: el reloj roto', play: function (done) { TT.VN.play('clock', SCRIPT.clock, done); } },
     { id: 'forge', name: 'Herrería (Tom y Joseph)', play: function (done) { TT.VN.play('forge', SCRIPT.forge, done); } }
   ];
 

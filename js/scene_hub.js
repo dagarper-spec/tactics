@@ -31,8 +31,8 @@ window.TT = window.TT || {};
       function drop(p) { scene.remove(p.g); people.splice(people.indexOf(p), 1); picks.splice(picks.indexOf(p.pick), 1); }
       var david = person(TT.Save.flag('armor') ? 'warrior' : 'traveler', L.david, null);
       var smith = person('herrero', L.herrero, shopNpc), inn = person('posadera', L.tabernera, byName.Ann);
-      var mates = { archer: person('archer', L.helen, byName.John), mage: person('mage', L.marta, byName.Helen), cleric: person('cleric', L.clara, byName.Martha) };
-      var homes = { archer: L.helen, mage: L.marta, cleric: L.clara };
+      var mates = { mage: person('mage', L.marta, byName.Helen), cleric: person('cleric', L.clara, byName.Martha) };
+      var homes = { mage: L.marta, cleric: L.clara };
       // Brillo de la casa mientras haya mejoras pendientes: octógono dorado en el suelo y haz de luz que laten (se apagan solos al gastarlas).
       var upMat = new THREE.MeshBasicMaterial({ color: 0xffd25e, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }), upG = new THREE.Group();
       var upRing = new THREE.Mesh(new THREE.RingGeometry(1.7, 2.3, 8), upMat), upBeam = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.9, 3.2, 8, 1, true), upMat);

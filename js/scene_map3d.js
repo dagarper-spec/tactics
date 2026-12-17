@@ -12,6 +12,7 @@ window.TT = window.TT || {};
       if (!run.map) { run.map = TT.RunMap.gen((Math.random() * 4294967296) >>> 0, run.level); TT.Run.save(); }
       var note = TT.Run.toast; TT.Run.toast = '';
       if (run.pending) { return TT.Run.onNode(run.map.nodes[run.pending]); }             // batalla sin terminar (recarga): se repite
+      if (TT.Story && TT.Story.runStart) setTimeout(function () { TT.Story.runStart(); }, 500);   // nivel 1: John se une al grupo (con su escena la primera vez)
       var R = TT.R, A = TT.Audio, C = TT.Cam, F = run.map.floors, m = run.map, time = 0, busy = false, move = null, oldPan = C.pan, oldFov = C.camera.fov;
       var scene = R.makeScene(); R.use(scene); scene.fog.near = 60; scene.fog.far = 140;
       if (run.level === 'grave' || run.level === 'cavern' || run.level === 'tower') { var cvn = run.level === 'cavern', twr = run.level === 'tower';                                              // cementerio: noche fría, niebla cercana y luces tenues azuladas

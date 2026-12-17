@@ -498,3 +498,9 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 
 ## v1207zn — Diálogo de Ann
 - Nuevo guion de la taberna (8 líneas): ánimo con David, regalo de 1 poción + 1 explosivo (`gift()` en story.js, al acabar la escena la primera vez; desde el módulo de pruebas no se da) y consejo de escoger compañero.
+
+## v1207zo — Escenas del bosque (nivel 1) y John se une en el camino
+- 3 escenas 3D nuevas (mismo formato que taberna/herrería): `forest1` (despedida de Ann, llega John y duda), `tracks` (huellas de orco antes del jefe, atardecer) y `clock` (el reloj de arena roto con la voz «Tom…», de noche). Entorno `js/vn_forest_env.js` (camino, árboles instanciados, motas, huellas `opts.tracks`, reloj roto `opts.clock`), escenas `js/vn_forest.js` (modelos de combate de Tom/John/compañero elegido + Ann, John entra caminando al hablar por 1.ª vez). Guiones en `story.js` (`SCRIPT.forest1/tracks/clock`); también salen en la fila «Escenas de historia» del módulo de pruebas.
+- Ganchos (`story.js`): `Sy.runStart` (al abrir el mapa del nivel 1 con la run recién empezada: `Run.recruit('archer')`, escena solo la 1.ª vez, flag `sForest1`), `Sy.bossIntro` (en `R.onNode` antes de la batalla del jefe, flag `sTracks`) y `Sy.afterBoss` (en `R.after` tras vencer al jefe, antes del siguiente nivel, flag `sClock`). Solo nivel 1 y una vez por partida.
+- John ya no es elegible en la taberna: quitado de `areas.js`, del hub 3D (`scene_hub.js`) y de la escena de la taberna (`vn_tavern.js`). Compañeros elegibles: Helen (maga) y Martha (clériga); la cabaña del nivel 3 recluta al que falte.
+- Test nuevo `tools/story_test.js`; `vn_test`/`hub_test` actualizados. Sin ver en 3D (three no carga en la nube): posiciones, cámara y orientación del arco/modelos a ojo.

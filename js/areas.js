@@ -32,7 +32,6 @@ window.TT = window.TT || {};
       doors: { e: { to: 'village', at: 'n', out: [0, -1] } }, spawn: 'e',
       npcs: [
         { id: 'tabernera', tavern: true, type: 'posadera', x: 4, y: 1, face: 2, name: 'Ann', line: 'La mejor sidra del paso. Hoy hay poca gente, siéntete como en casa.' },
-        { type: 'archer', recruit: 'archer', role: 'Arquero: daño a distancia y mucha velocidad.', x: 2, y: 5, face: 0, name: 'John', line: 'Esta sidra no está mal. Dicen que hay bandidos en el camino del sur.' },
         { type: 'mage', recruit: 'mage', role: 'Maga: daño mágico en área, frágil.', x: 6, y: 5, face: 0, name: 'Helen', line: 'Descanso un rato. Los libros pesan más que la espada.' },
         { type: 'cleric', recruit: 'cleric', role: 'Clériga: cura y apoyo al grupo.', x: 7, y: 4, face: 3, name: 'Martha', line: 'Qué paz se respira aquí... aunque no durará mucho, me temo.' }
       ]
