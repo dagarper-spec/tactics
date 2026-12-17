@@ -10,10 +10,10 @@ window.TT = window.TT || {};
       ['Joseph', 'Toma, la armadura de tu padre, limpia y ajustada. Y este amuleto: si caes en la batalla, empezarás de nuevo al inicio de la zona, no desde cero.'], ['Tom', 'Gracias, Joseph. Con esto llegaré más lejos.'],
       ['Joseph', 'Cada batalla que ganes te dará EXP y monedas. Con la EXP subes de nivel, y con las monedas puedo venderte armas o mejorarlas aquí en la fragua.'],
       ['Joseph', 'Ah… y pásate por la taberna de Ann. Tiene cosas que contarte.'], ['Joseph', '¡Mucha suerte, Tom!']],
-    tavern: [['Ann', 'Siéntate antes de caerte, Tom. Traes cara de haber vuelto del ciclo.'], ['Tom', 'Otra vez he caído, Ann. Llegué a los muros y el reloj me trajo aquí.'],
-      ['Ann', 'Ese reloj nunca suelta nada. Malakor guarda cada alma en su arena.'], ['Tom', 'Mi hermano sigue dentro. Cada vez que muero, se vacía un poco más.'],
-      ['Ann', 'Pues vuelve con algo más cada vez. Aquí nadie lucha solo.'], ['Tom', '¿Y si no soy suficiente?'],
-      ['Ann', 'Este pueblo es tu refugio. Come, habla con Joseph y vuelve a subir.'], ['Tom', 'Lo romperé, Ann. Aunque tenga que morir mil veces.']]
+    tavern: [['Ann', 'Siéntate antes de caerte, Tom. Joseph ya me ha dicho que vuelves a subir.'], ['Tom', 'Sí, Ann. He vuelto a caer. Cada vez llego un poco más lejos, pero el reloj de Malakor siempre gana.'],
+      ['Ann', 'Malakor guarda cada alma en su arena, pero tu hermano David sigue ahí dentro. Mientras tú lo intentes, David no está perdido.'], ['Tom', 'A veces pienso que no soy suficiente. Cada vez que caigo, David se queda un poco más solo.'],
+      ['Ann', 'No te rindas, Tom. Sigue intentándolo y llegarás a recuperar a tu hermano. Toma una poción y un explosivo, invita la casa: úsalos cuando el combate se ponga feo.'], ['Tom', 'Gracias, Ann. No sé qué haría sin este pueblo.'],
+      ['Ann', 'Y no subas solo. Escoge un compañero de los que beben aquí: con alguien a tu lado la aventura será mucho más fácil.'], ['Tom', 'Lo haré. Rescataré a David, aunque tenga que intentarlo mil veces.']]
   };
 
   function F(k, v) { return TT.Save.flag(k, v); }
@@ -32,6 +32,7 @@ window.TT = window.TT || {};
 
   // Hablar con un NPC: true si el guion se encarga (si no, se usa su frase de siempre, el menú o la tienda).
   // La primera vez, el herrero (Joseph) tiene la escena de la herrería (al acabar Tom se pone la armadura y recibe el amuleto) y la tabernera (Ann) la de la taberna.
+  function gift() { var m = TT.Save.data.meta; m.cons = m.cons || {}; m.cons.potion = (m.cons.potion || 0) + 1; m.cons.bomb = (m.cons.bomb || 0) + 1; TT.Save.commit(); }
   Sy.talk = function (n, done, dress) {
     if (n.id === 'herrero' && !F('armor')) {
       F('armor', 1); F('amulet', 1);
@@ -40,7 +41,7 @@ window.TT = window.TT || {};
     }
     if (n.id === 'tabernera' && !F('tavern')) {                      // primera vez que se toca la taberna: Tom y Ann
       F('tavern', 1);
-      TT.VN.play('tavern', SCRIPT.tavern, function () { if (done) done(); });
+      TT.VN.play('tavern', SCRIPT.tavern, function () { gift(); if (done) done(); });   // Ann regala una poción y un explosivo
       return true;
     }
     return false;
