@@ -37,6 +37,8 @@ window.TT = window.TT || {};
     // Ejército orco
     chop:    { name: 'Hachazo',         type: 'slash',  stat: 'phys', pot: 1.0, range: 1, melee: true },
     warcut:  { name: 'Tajo de guerra',  type: 'slash',  stat: 'phys', pot: 1.2, range: 1, melee: true },
+    bonecut: { name: 'Tajo del Rey Huesudo', type: 'slash', stat: 'phys', pot: 1.4, range: 1, melee: true },
+    bonerain: { name: 'Lluvia de flechas de hueso', type: 'pierce', stat: 'phys', pot: 0.85, range: 5, shape: 'burst', cd: 3 },
     gorthcut: { name: 'Tajo demoledor', type: 'slash', stat: 'phys', pot: 1.4, range: 1, melee: true },
     gorthrain: { name: 'Lluvia de flechas ardientes', type: 'fire', stat: 'phys', pot: 0.85, range: 5, shape: 'burst', cd: 3 },
     arrow:   { name: 'Disparo de arco', type: 'pierce', stat: 'phys', pot: 1.0, range: 4 },
@@ -78,6 +80,7 @@ window.TT = window.TT || {};
     orccaptain: ['warcut'],
     orcarcher:  ['arrow'],
     orcboss:    ['gorthcut', 'gorthrain'],
+    skelboss:   ['bonecut', 'bonerain'],
     orcshaman:  ['curse', 'blaze'],
     skelsoldier: ['rustcut'],
     skelcaptain: ['doomcut'],

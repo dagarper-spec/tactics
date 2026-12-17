@@ -23,6 +23,7 @@ window.TT = window.TT || {};
     orcarcher:  { weak: ['slash', 'light'], name: 'Arquero orco', side: 'enemy', hp: 75, at: 19, mg: 3, df: 7, rs: 7, vl: 11, mv: 3 },
     orcshaman:  { weak: ['blunt', 'ice'], name: 'Chamán orco', side: 'enemy', hp: 70, at: 5, mg: 21, df: 6, rs: 13, vl: 9, mv: 3 },
     orccaptain: { weak: ['ice', 'light', 'pierce'], name: 'Señor de la guerra', side: 'enemy', hp: 155, at: 22, mg: 4, df: 16, rs: 8, vl: 6, mv: 3 },
+    skelboss:   { trait: 'boneking', weak: ['blunt', 'light', 'fire'], name: 'Valdrek', side: 'enemy', hp: 125, at: 19, mg: 8, df: 18, rs: 14, vl: 6, mv: 3 },
     orcboss:    { trait: 'warlord', weak: ['ice', 'light', 'pierce'], name: 'Gorthak', side: 'enemy', hp: 250, at: 24, mg: 6, df: 20, rs: 12, vl: 6, mv: 3 },
     // Ejército de esqueletos (frágiles ante lo contundente y la luz, resistentes a lo punzante)
     skelsoldier: { weak: ['blunt', 'light', 'fire'], name: 'Esqueleto', side: 'enemy', hp: 85, at: 17, mg: 3, df: 10, rs: 8, vl: 8, mv: 4 },

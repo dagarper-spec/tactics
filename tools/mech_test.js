@@ -14,6 +14,9 @@ setup([{type:'skelmage',x:4,y:2}]);var nm=TT.Units.list[2],p=TT.AI.plan(nm);a.ok
 setup([{type:'ghostsoldier',x:4,y:1}]);var gs=TT.Units.list[2];p=TT.AI.plan(gs);a.ok(p.blink&&p.skill&&p.aim);TT.Mech.apply(gs,p);a.ok(Math.abs(gs.x-p.aim.x)+Math.abs(gs.y-p.aim.y)===1);a.ok(gs.cd.mech>0);
 // Gorthak: llama refuerzos al bajar del 65 % y del 35 % (máx. 2)
 setup([{type:'orcboss',x:4,y:2}]);var gk=TT.Units.list[2];a.ok(!TT.Mech.plan(gk));gk.hp=Math.floor(gk.maxHp*0.6);p=TT.Mech.plan(gk);a.ok(p&&p.summon&&p.summon.type==='orcsoldier');TT.Mech.apply(gk,p);a.ok(!TT.Mech.plan(gk));gk.cd.mech=0;a.ok(!TT.Mech.plan(gk));gk.hp=Math.floor(gk.maxHp*0.3);p=TT.Mech.plan(gk);a.ok(p&&p.summon);TT.Mech.apply(gk,p);gk.cd.mech=0;gk.hp=1;a.ok(!TT.Mech.plan(gk));
+// Valdrek: alza esqueletos al 60 % y 35 %, y se reagrupa una vez al 30 %
+setup([{type:'skelboss',x:4,y:2}]);var vk=TT.Units.list[2];a.ok(!TT.Mech.plan(vk));vk.hp=Math.floor(vk.maxHp*0.55);p=TT.Mech.plan(vk);a.ok(p&&p.summon&&p.summon.type==='skelsoldier');TT.Mech.apply(vk,p);vk.cd.mech=0;vk.hp=Math.floor(vk.maxHp*0.3);p=TT.Mech.plan(vk);a.ok(p&&p.summon);TT.Mech.apply(vk,p);
+vk.hp=1;r=TT.Combat.apply(TT.Units.list[1],vk,TT.Combat.skill(TT.Units.list[1]));a.ok(!r.kill&&r.rearm===1&&vk.hp===Math.round(vk.maxHp*0.3));vk.hp=1;r=TT.Combat.apply(TT.Units.list[1],vk,TT.Combat.skill(TT.Units.list[1]));a.ok(r.kill);
 // Héroe caído de una batalla anterior: empieza con 0 de vida
 TT.Run.start('archer');var run=TT.Run.cur();run.hp.warrior=0;var e=TT.Encounters.cur=null;TT.Units.init({id:'t2',run:true,map:'river',heroes:[{id:'warrior',x:4,y:7},{id:'archer',x:6,y:7}],enemies:[{type:'soldier',x:4,y:3}]});a.equal(TT.Units.list[0].hp,0);a.ok(TT.Units.list[1].hp>0);
 // Dificultad

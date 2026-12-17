@@ -490,3 +490,8 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 
 ## v1207zk — Escenas en el módulo de pruebas
 - Fila «Escenas de historia» en el módulo de pruebas: un botón por cada entrada de `TT.Story.scenes` (clip inicial, taberna, herrería); al terminar la escena vuelve al módulo. Para añadir una escena nueva basta con una entrada más en `Sy.scenes` (story.js).
+
+## v1207zm — Jefe final esquelético: Valdrek, el Rey Huesudo
+- Modelo del usuario `js/lpm_skelboss.js` (`TT.LPModels.skelboss`, sc 1.5; usa `TT.LPSkel`, va tras `lpm_esqueletos2`), anims `js/enemyanim_skelboss.js` (tajo, lluvia de flechas de hueso con arco en mano vía extras `bowOn/bowOff` de `enemyanim_boss.js`, grito `alt.shout`, reagrupación `rise`). Def `skelboss` (hp 125, at 19, débil a contundente/luz/fuego), habilidades `bonecut` y `bonerain` (alcance 5, área, cd 3). Nodo `boss` de `grave` = Valdrek + nigromante + arqueros.
+- Mecánica `boneking` (`mech.js`, ahora con tablas `SUMTHR`/`REARMS` por rasgo): alza un esqueleto al bajar del 60 % y del 35 % y, al caer, se reagrupa una vez con el 30 % (`view.rearm` + `cfg.rise`). El grito de invocación es `alt.shout` en ambos jefes.
+- Sim `LEVEL=grave jour2 20 3`: 3 héroes ≈ 1,6-1,9 muertes de media en el nivel 3; 4 héroes ≈ 0,1-0,8; 2 héroes muy duro. Sin ver en 3D.

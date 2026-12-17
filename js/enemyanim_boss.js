@@ -35,6 +35,6 @@ window.TT = window.TT || {};
   TT.EnemyAnim.reg('orcboss', { base: { wx: -1.2, urx: 0.12, hdx: 0.1 }, skills: ['gorthcut', 'gorthrain'], keys: TAJO, ev: [[0.6, 'trailOn'], [0.88, 'smash'], [0.88, 'hit'], [1.2, 'trailOff']], fire: 0.88, trail: [-1.65, -0.2], k: K, dc: 0x9a8a6a, sm: [5, 60, 34], heavy: 2.2, death: DEATH,
     extra: ['bowOn', 'bowOff'], cc: 0xff8a3a, rc: F, ic: [F, 0xff6a1a, F, 0x6a5a4a],
     shot: { k: 'orb', r: 0.3, col: 0xff8a1e, tc: 0xff8a3a, ts: 0.3, from: 'flecha', at: [0, 0, 0.6] },
-    alt: { gorthshout: { keys: SHOUT, ev: [[0.62, 'smash'], [0.62, 'dust']], fire: 0.62 }, gorthrain: { keys: ARCO, ev: [[0.05, 'bowOn'], [1.6, 'shoot'], [2.2, 'bowOff']], fire: 1.6, fly: 0.7 } } });
+    alt: { shout: { keys: SHOUT, ev: [[0.62, 'smash'], [0.62, 'dust']], fire: 0.62 }, gorthrain: { keys: ARCO, ev: [[0.05, 'bowOn'], [1.6, 'shoot'], [2.2, 'bowOff']], fire: 1.6, fly: 0.7 } } });
 })();
 // FIN DE ARCHIVO

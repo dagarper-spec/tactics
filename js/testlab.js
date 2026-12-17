@@ -7,7 +7,7 @@ window.TT = window.TT || {};
     armies: [
       { id: 'human', name: 'Humanos', t: { soldier: 'soldier', captain: 'captain', archer: 'crossbow', mage: 'sorcerer' } },
       { id: 'orc', name: 'Orcos', t: { soldier: 'orcsoldier', captain: 'orccaptain', boss: 'orcboss', archer: 'orcarcher', mage: 'orcshaman' } },
-      { id: 'skel', name: 'Esqueletos', t: { soldier: 'skelsoldier', captain: 'skelcaptain', archer: 'skelarcher', mage: 'skelmage' } },
+      { id: 'skel', name: 'Esqueletos', t: { soldier: 'skelsoldier', captain: 'skelcaptain', boss: 'skelboss', archer: 'skelarcher', mage: 'skelmage' } },
       { id: 'ghost', name: 'Espectros', t: { soldier: 'ghostsoldier', captain: 'ghostcaptain', archer: 'ghostarcher', mage: 'ghostmage' } },
       { id: 'golem', name: 'Gólems de arena', t: { soldier: 'golemsoldier', captain: 'golemcaptain', archer: 'golemarcher', mage: 'golemmage' } }
     ],

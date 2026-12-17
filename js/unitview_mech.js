@@ -17,7 +17,7 @@ window.TT = window.TT || {};
       if (v.tom && v.tom.fadeTo) { v.tom.fadeTo(0, 0.01, function () { v.tom.fadeTo(1, 0.7); }); }
     };
     // Jefe: anima el grito de invocación; devuelve los segundos hasta el momento de invocar (0 si no tiene animación).
-    view.cast = function (u) { var v = V(u); if (!v || !v.tom || !TT.EnemyAnim.can(u.type, 'gorthshout')) return 0; v.tom.start('gorthshout'); v.atk = v.adur = TT.EnemyAnim.dur(u.type, 'gorthshout'); v.anim = null; return 0.8; };
+    view.cast = function (u) { var v = V(u); if (!v || !v.tom || !TT.EnemyAnim.can(u.type, 'shout')) return 0; v.tom.start('shout'); v.atk = v.adur = TT.EnemyAnim.dur(u.type, 'shout'); v.anim = null; return 0.8; };
     // Gólem: cae deshecho en arena y se levanta de nuevo (el golpe no lo mata).
     view.rearm = function (u) { var v = V(u); if (!v || !v.tom || !v.tom.rise) return; until = clock + TT.TomAnim.dieTime + 2.2; v.tom.die(); timers.push({ t: TT.TomAnim.dieTime + 0.4, fn: function () { v.tom.rise(); puff(v, 18, 0xe8c880); } }); };
     view.busy = function () { return bz() || clock < until; };           // mientras se rearma, la batalla espera

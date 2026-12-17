@@ -10,16 +10,17 @@ window.TT = window.TT || {};
     charge: 'Carga: +50 % de daño si corre 3 o más casillas antes de golpear.',
     summon: 'Alza esqueletos: invoca hasta 2 aliados.',
     rearm: 'Se rearma: tras caer se levanta con parte de su vida (hasta 2 veces).',
+    boneking: 'Rey Huesudo: alza esqueletos al bajar del 60 % y del 35 % de vida, y al caer se reagrupa una vez con el 30 %.',
     warlord: 'Grito de guerra: al bajar del 65 % y del 35 % de vida llama a un orco de refuerzo.',
     blink: 'Se desvanece y reaparece a la espalda de un héroe.'
   };
-  var REARM = [0.5, 0.35], SUMMON = { skelmage: 'skelsoldier', orcboss: 'orcsoldier' }, WAR = [0.65, 0.35];
+  var SUMMON = { skelmage: 'skelsoldier', orcboss: 'orcsoldier', skelboss: 'skelsoldier' }, SUMTHR = { warlord: [0.65, 0.35], boneking: [0.6, 0.35] }, REARMS = { rearm: [0.5, 0.35], boneking: [0.3] };
   function free(x, y) { return M.inBounds(x, y) && !U.at(x, y) && M.get(x, y).type === 'ground'; }
 
   // Al recibir un golpe mortal, el Gólem se rearma (r.kill pasa a false y r.rearm = nº de veces).
   X.onHit = function (tgt, r) {
-    if (tgt.trait !== 'rearm' || tgt.hp > 0 || (tgt.rearms || 0) >= REARM.length) return;
-    tgt.hp = Math.max(1, Math.round(tgt.maxHp * REARM[tgt.rearms || 0])); tgt.rearms = (tgt.rearms || 0) + 1;
+    var RA = REARMS[tgt.trait]; if (!RA || tgt.hp > 0 || (tgt.rearms || 0) >= RA.length) return;
+    tgt.hp = Math.max(1, Math.round(tgt.maxHp * RA[tgt.rearms || 0])); tgt.rearms = (tgt.rearms || 0) + 1;
     tgt.shield = tgt.shieldMax; tgt.broken = false; r.kill = false; r.rearm = tgt.rearms;
   };
 
@@ -27,7 +28,7 @@ window.TT = window.TT || {};
   X.plan = function (u) {
     if (!u.trait || (u.cd.mech || 0) > 0) return null;
     var foes = U.list.filter(function (t) { return t.hp > 0 && t.side !== u.side; }), i, d;
-    if ((u.trait === 'summon' && (u.summons || 0) < 2) || (u.trait === 'warlord' && (u.summons || 0) < 2 && u.hp / u.maxHp <= WAR[u.summons || 0])) {
+    if ((u.trait === 'summon' && (u.summons || 0) < 2) || (SUMTHR[u.trait] && (u.summons || 0) < SUMTHR[u.trait].length && u.hp / u.maxHp <= SUMTHR[u.trait][u.summons || 0])) {
       var cand = []; for (i = 0; i < 4; i++) { d = TT.DIR[i]; [1, 2].forEach(function (k) { var x = u.x + d[0] * k, y = u.y + d[1] * k; if (free(x, y) && M.reach(u.x, u.y, 3).some(function (c) { return c.x === x && c.y === y; })) cand.push({ x: x, y: y, c: foes.reduce(function (m, f) { return Math.min(m, Math.abs(f.x - x) + Math.abs(f.y - y)); }, 99) }); }); }
       if (!cand.length) return null; cand.sort(function (a, b) { return b.c - a.c; });          // lo más lejos posible de los héroes
       return { path: null, skill: null, aim: null, spend: 0, face: u.face, tile: { x: u.x, y: u.y }, summon: { type: SUMMON[u.type] || 'skelsoldier', x: cand[0].x, y: cand[0].y } };
