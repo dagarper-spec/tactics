@@ -63,6 +63,7 @@ window.TT = window.TT || {};
   function html(c) {
     var h = '<div class="lbh">Niveles <span class="dim">(mapa de la run)</span></div><div class="lbr">' + L.levels.map(function (l) { return '<button class="mini" data-a="lvl" data-i="' + l.id + '"' + (l.soon ? ' disabled' : '') + '>' + l.name + '</button>'; }).join('') + '</div>';
     h += '<div class="lbh">Jefes finales <span class="dim">(batalla directa)</span></div><div class="lbr">' + L.levels.map(function (l) { return '<button class="mini" data-a="boss" data-i="' + l.id + '">' + l.name.replace(/^Nivel (\d) · /, '$1 · ') + '</button>'; }).join('') + '</div>';
+    h += '<div class="lbh">Escenas de historia</div><div class="lbr">' + ((TT.Story && TT.Story.scenes) || []).map(function (s) { return '<button class="mini" data-a="scene" data-i="' + s.id + '">▶ ' + s.name + '</button>'; }).join('') + '</div>';
     h += '<div class="lbh">Escenario</div><div><select data-s="scn">' + opts(L.scenarios.map(function (s) { return [s.id, s.name]; }), c.scn) + '</select></div>';
     h += '<div class="lbh">Héroes <span class="dim">(' + Object.keys(c.heroes).filter(function (k) { return c.heroes[k].on; }).length + ')</span> <span class="lbs">todos <button class="mini" data-a="hall" data-d="-1">−</button><button class="mini" data-a="hall" data-d="1">+</button></span></div>';
     Object.keys(HSLOT).forEach(function (id) { var x = c.heroes[id]; h += '<div class="lbr"><button class="mini' + (x.on ? ' on' : '') + '" data-a="hon" data-i="' + id + '">' + (x.on ? '✔ ' : '') + HNAME[id] + '</button>' + stepper('hlv', id, x.lv) + '</div>'; });
@@ -83,6 +84,7 @@ window.TT = window.TT || {};
       var b = ev.target.closest && ev.target.closest('[data-a]'); if (!b || b.disabled) return;
       var a = b.getAttribute('data-a'), i = b.getAttribute('data-i'), d = +b.getAttribute('data-d') || 0;
       if (a === 'lvl') { L.save(c); L.level(i, c); return; }
+      if (a === 'scene') { var sc = TT.Story.scenes.filter(function (x) { return x.id === i; })[0]; if (sc) { L.save(c); TT.Menu.close(); sc.play(function () { L.open(); }); } return; }
       if (a === 'boss') { L.save(c); L.boss(i, c); return; }
       if (a === 'hon') c.heroes[i].on = !c.heroes[i].on;
       else if (a === 'hlv') c.heroes[i].lv = clamp(c.heroes[i].lv + d, 1, L.HLV);

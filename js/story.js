@@ -46,6 +46,13 @@ window.TT = window.TT || {};
     return false;
   };
 
+  // Lista de escenas para el módulo de pruebas (cada una: id, nombre, play(done)). Añadir aquí las nuevas escenas.
+  Sy.scenes = [
+    { id: 'intro', name: 'Clip inicial', play: function (done) { if (TT.Intro && TT.Intro.available()) TT.Intro.play(done); else done(); } },
+    { id: 'tavern', name: 'Taberna (Tom y Ann)', play: function (done) { TT.VN.play('tavern', SCRIPT.tavern, done); } },
+    { id: 'forge', name: 'Herrería (Tom y Joseph)', play: function (done) { TT.VN.play('forge', SCRIPT.forge, done); } }
+  ];
+
   // Objetos de la casa: de momento sin texto.
   Sy.spot = function (id, done, dress) { if (done) done(); };
 

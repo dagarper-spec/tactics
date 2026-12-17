@@ -487,3 +487,6 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 ## v1207zj — Grito del jefe, humo de invocación y red de seguridad del turno
 - Gorthak al invocar hace la animación `gorthshout` (alza la espada y la clava; `cfg.alt`, `view.cast` en `unitview_mech.js`; `EnemyAnim.can(type,id)`). La unidad invocada surge de una nube de humo con fundido (`view.summonFx`).
 - Bug reportado: batalla bloqueada tras atacar el orco invocado (no reproducido: lógica y vistas idénticas a un orco normal en tests). `selection.js` ahora tiene `guard()`: si un paso del turno enemigo lanza un error, se muestra «Error en el turno: …» en el HUD y el turno se cierra solo (`rescue`) en vez de bloquear. Si vuelve a pasar, pedir captura del mensaje.
+
+## v1207zk — Escenas en el módulo de pruebas
+- Fila «Escenas de historia» en el módulo de pruebas: un botón por cada entrada de `TT.Story.scenes` (clip inicial, taberna, herrería); al terminar la escena vuelve al módulo. Para añadir una escena nueva basta con una entrada más en `Sy.scenes` (story.js).
