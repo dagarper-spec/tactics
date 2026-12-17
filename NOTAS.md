@@ -504,3 +504,7 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - Ganchos (`story.js`): `Sy.runStart` (al abrir el mapa del nivel 1 con la run recién empezada: `Run.recruit('archer')`, escena solo la 1.ª vez, flag `sForest1`), `Sy.bossIntro` (en `R.onNode` antes de la batalla del jefe, flag `sTracks`) y `Sy.afterBoss` (en `R.after` tras vencer al jefe, antes del siguiente nivel, flag `sClock`). Solo nivel 1 y una vez por partida.
 - John ya no es elegible en la taberna: quitado de `areas.js`, del hub 3D (`scene_hub.js`) y de la escena de la taberna (`vn_tavern.js`). Compañeros elegibles: Helen (maga) y Martha (clériga); la cabaña del nivel 3 recluta al que falte.
 - Test nuevo `tools/story_test.js`; `vn_test`/`hub_test` actualizados. Sin ver en 3D (three no carga en la nube): posiciones, cámara y orientación del arco/modelos a ojo.
+
+## v1207zp — Escenas del bosque: encuadre en vertical y parpadeo del suelo
+- Causa de que «no aparecieran» el compañero y John: el juego se usa en VERTICAL y la cámara solo abarcaba ±1,3 m; ahora `vn_forest.js` junta a los personajes (factor `S` según la proporción de pantalla) y aleja la cámara lo justo para que quepan todos (horizontal sin cambios). El capitán caído también se acerca.
+- Parpadeo del suelo (z-fighting): las losas del camino estaban solapadas a la misma altura; ahora cada una está un pelo más alta (`i*.0015`) y huellas, sombras y brillo van por encima (y .06-.07).

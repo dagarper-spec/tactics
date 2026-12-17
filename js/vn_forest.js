@@ -17,27 +17,29 @@ TT.VNScenes = TT.VNScenes || {};
     scene.add(new T.HemisphereLight(env.hemi[0], env.hemi[1], env.hemi[2]));
     const sun = new T.DirectionalLight(env.sun[0], env.sun[1]); sun.position.set(-4, 7, 8); scene.add(sun);
 
+    let fallenObj = null;
     const P = {}, names = Object.keys(cfg.cast);
     names.forEach(n => {
       const d = cfg.cast[n]; let c; try { c = d.m(); } catch (e) { return; }
       P[n] = c; c.group.position.set(d.p[0], 0, d.p[1]); c.group.rotation.y = d.p[2]; scene.add(c.group);
-      const b = new T.Mesh(new T.PlaneGeometry(.9, .9), new T.MeshBasicMaterial({ map: env.blobTex, transparent: true, depthWrite: false })); b.rotation.x = -Math.PI / 2; b.position.set(d.p[0], .04, d.p[1]); scene.add(b); d.blob = b; if (d.walk) c.group.visible = b.visible = false;
+      const b = new T.Mesh(new T.PlaneGeometry(.9, .9), new T.MeshBasicMaterial({ map: env.blobTex, transparent: true, depthWrite: false })); b.rotation.x = -Math.PI / 2; b.position.set(d.p[0], .07, d.p[1]); scene.add(b); d.blob = b; if (d.walk) c.group.visible = b.visible = false;
       if (d.crouch) { [c.rig.legL, c.rig.legR].forEach(l => l.rotation.x = -1.15); [c.rig.kneeL, c.rig.kneeR].forEach(k => k.rotation.x = 2.0); c.rig.upper.rotation.x = .45; }
     });
     if (cfg.fallen && TT.LPModels.captain) {                              // el capitán caído (decorado)
-      const c = TT.LPModels.captain(); c.group.position.set(cfg.fallen[0], .22, cfg.fallen[1]); c.group.rotation.set(-Math.PI / 2, 0, cfg.fallen[2]); scene.add(c.group);
+      const c = TT.LPModels.captain(); c.group.position.set(cfg.fallen[0], .22, cfg.fallen[1]); c.group.rotation.set(-Math.PI / 2, 0, cfg.fallen[2]); scene.add(c.group); fallenObj = c.group;
     }
-    let camX = 0, last = 0, tJ = -1;
-    function resize(w, h) { R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); cam.userData.d = Math.max(cfg.cam[0], 2.6 / (Math.tan(24 * Math.PI / 180) * cam.aspect)); }
+    let camX = 0, last = 0, tJ = -1, S = 1, maxX = Math.max(.5, cfg.fallen ? Math.abs(cfg.fallen[0]) : 0); names.forEach(n => { maxX = Math.max(maxX, Math.abs(cfg.cast[n].p[0])); });
+    // En vertical los personajes se juntan (S < 1) y la cámara se aleja lo justo para que quepan todos; en horizontal S = 1.
+    function resize(w, h) { R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); S = Math.min(1, Math.max(.45, cam.aspect / 1.5)); cam.userData.d = Math.max(cfg.cam[0], (maxX * S + .9) / (Math.tan(24 * Math.PI / 180) * cam.aspect)); if (fallenObj) fallenObj.position.x = cfg.fallen[0] * S; }
     cam.userData = { d: cfg.cam[0] };
     // update(t, who): respiración; quien habla asiente; los que llegan caminan (John entra la primera vez que habla); la cámara se ladea hacia quien habla.
     function update(t, who) {
       let dt = Math.min(t - last, 0.05); last = t; if (dt < 0) dt = 0; env.update(t, dt, who);
       names.forEach((n, i) => {
-        const c = P[n], d = cfg.cast[n]; if (!c) return; let x = d.p[0], z = d.p[1], walking = false;
+        const c = P[n], d = cfg.cast[n]; if (!c) return; let x = d.p[0] * S, walking = false;
         if (d.walk) {                                                       // llega desde la derecha: invisible hasta que habla por primera vez
           if (tJ < 0 && who === n) tJ = t; c.group.visible = d.blob.visible = tJ >= 0;
-          if (tJ >= 0) { const u = Math.min(1, (t - tJ) / 2.4); x = d.p[0] + (d.walk[0] - d.p[0]) * (1 - u * (2 - u)); walking = u < 1; }
+          if (tJ >= 0) { const u = Math.min(1, (t - tJ) / 2.4); x = (d.p[0] + (d.walk[0] - d.p[0]) * (1 - u * (2 - u))) * S; walking = u < 1; }
         }
         c.group.position.x = x; d.blob.position.x = x;
         c.group.position.y = d.crouch ? -.42 : 0; c.rig.upper.position.y = (d.crouch ? 0 : 0) + Math.sin(t * 1.6 + i) * .004;

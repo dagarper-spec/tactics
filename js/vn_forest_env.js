@@ -13,9 +13,9 @@ TT.VNForest = {
     }[mood] || null;
     const g = new T.Group(), upd = [], mk = (geo, m, x, y, z, p, o) => { const k = new T.Mesh(geo, m); k.position.set(x, y, z); (p || g).add(k); if (o) o(k); return k; };
 
-    // Suelo y camino de tierra que serpentea hacia el fondo.
+    // Suelo y camino de tierra (cada losa un pelo más alta: sin superficies solapadas a la misma altura, que parpadeaban) que serpentea hacia el fondo.
     mk(BX(90, .2, 90), MS(M.ground), 0, -.1, -20);
-    for (let i = 0; i < 16; i++) { const sh = .85 + hash(i, 3) * .3, c = new T.Color(M.path).multiplyScalar(sh); mk(BX(3.1 + hash(i, 5) * .5, .05, 3.3), MS(c.getHex()), Math.sin(i * .5) * .9, 0, 9 - i * 3); }
+    for (let i = 0; i < 16; i++) { const sh = .85 + hash(i, 3) * .3, c = new T.Color(M.path).multiplyScalar(sh); mk(BX(3.1 + hash(i, 5) * .5, .05, 3.3), MS(c.getHex()), Math.sin(i * .5) * .9, i * .0015, 9 - i * 3); }
     const piedras = []; for (let i = 0; i < 40; i++) { const side = i % 2 ? 1 : -1, z = 8 - hash(i, 9) * 40, x = Math.sin((9 - z) / 3 * .5) * .9 + side * (1.7 + hash(i, 4) * .35), s = .08 + hash(i, 6) * .12; piedras.push({ p: [x, s * .4, z], s: [s * 1.4, s, s], c: [.5, .48, .45] }); }
     instanciar(piedras, IC(1), MS(0xffffff), g);
 
@@ -40,9 +40,9 @@ TT.VNForest = {
     // Huellas de orco: botas con clavos y una raya de hacha arrastrada.
     if (opts.tracks) {
       const hm = MB(0x2a1c12, { transparent: true, opacity: .85, depthWrite: false });
-      for (let i = 0; i < 12; i++) { const z = 2 - i * .8, x = (i % 2 ? .45 : -.35) + (hash(i, 21) - .5) * .3; mk(new T.CircleGeometry(.2, 8), hm, x, .035, z, g, k => { k.rotation.x = -Math.PI / 2; k.scale.set(.75, 1.4, 1); k.rotation.z = (hash(i, 22) - .5) * .5; });
-        [-1, 0, 1].forEach(d => mk(BX(.035, .01, .16), hm, x + d * .1, .04, z - .28, g, k => k.rotation.y = d * .3)); }
-      mk(BX(.07, .01, 9), hm, 1.05, .04, -2.5);
+      for (let i = 0; i < 12; i++) { const z = 2 - i * .8, x = (i % 2 ? .45 : -.35) + (hash(i, 21) - .5) * .3; mk(new T.CircleGeometry(.2, 8), hm, x, .06, z, g, k => { k.rotation.x = -Math.PI / 2; k.scale.set(.75, 1.4, 1); k.rotation.z = (hash(i, 22) - .5) * .5; });
+        [-1, 0, 1].forEach(d => mk(BX(.035, .01, .16), hm, x + d * .1, .065, z - .28, g, k => k.rotation.y = d * .3)); }
+      mk(BX(.07, .01, 9), hm, 1.05, .065, -2.5);
     }
     // Reloj de arena roto: marco, cristal con grieta, arena detenida en el aire y luz que late (más fuerte cuando habla la voz).
     let luz = null, glow = null;
@@ -58,7 +58,7 @@ TT.VNForest = {
       const sg = new T.BufferGeometry(); sg.setAttribute('position', new T.BufferAttribute(sp, 3));
       hg.add(new T.Points(sg, new T.PointsMaterial({ map: dotTex, size: .07, color: 0xf0d89a, transparent: true, depthWrite: false })));
       luz = new T.PointLight(0x7affd0, 1.3, 7); luz.position.set(0, 1.1, .6); hg.add(luz);
-      glow = mk(new T.CircleGeometry(1.3, 20), MB(0x4affc0, { map: dotTex, transparent: true, opacity: .4, depthWrite: false, blending: T.AdditiveBlending }), 0, .03, 0, hg, k => k.rotation.x = -Math.PI / 2);
+      glow = mk(new T.CircleGeometry(1.3, 20), MB(0x4affc0, { map: dotTex, transparent: true, opacity: .4, depthWrite: false, blending: T.AdditiveBlending }), 0, .06, 0, hg, k => k.rotation.x = -Math.PI / 2);
       upd.push((t) => { for (let i = 0; i < SN; i++) { const a = sa[i][0] + t * sa[i][3] * .5; sp[i * 3] = Math.sin(a) * sa[i][1]; sp[i * 3 + 1] = sa[i][2] + Math.sin(t + i) * .03; sp[i * 3 + 2] = Math.cos(a) * sa[i][1]; } sg.attributes.position.needsUpdate = true; });
     }
     return {
