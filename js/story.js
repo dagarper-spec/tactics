@@ -5,11 +5,11 @@ window.TT = window.TT || {};
   var Sy = TT.Story = {};
 
   var SCRIPT = {
-    forge: [['Joseph', 'Tom… otra vez con arena en las botas. Has vuelto del ciclo, ¿verdad?'], ['Tom', 'Otra vez, Joseph. Necesito algo con lo que volver a subir.'],
-      ['Joseph', 'Aquí tienes la armadura de tu padre, limpia y ajustada. Y este amuleto: si el grupo cae, despertaréis en el pueblo.'], ['Tom', '¿Y cómo voy a ser más fuerte que la última vez?'],
-      ['Joseph', 'Con cada batalla que ganes recibirás experiencia, EXP. Cuando se llena la barra, subes de nivel: más vida, más fuerza y puntos para aprender habilidades.'],
-      ['Joseph', 'Las monedas que encuentres también sirven. Aquí te vendo armas y armaduras, y en la fragua puedo mejorarlas.'], ['Tom', 'Entonces volveré con la bolsa llena.'],
-      ['Joseph', 'Eso espero. Y no vayas solo: en la taberna encontrarás quien quiera acompañarte.']],
+    forge: [['Joseph', 'Has vuelto a intentarlo, ¿verdad? Tienes arena hasta en las orejas.'], ['Tom', 'Sí, Joseph. Necesito algo nuevo con lo que poder vencer. Siempre que caigo acabo aquí.'],
+      ['Joseph', 'Es muy difícil llegar a la torre. Hay muchos peligros antes de subir, y más si vas solo y sin armadura.'],
+      ['Joseph', 'Toma, la armadura de tu padre, limpia y ajustada. Y este amuleto: si caes en la batalla, empezarás de nuevo al inicio de la zona, no desde cero.'], ['Tom', 'Gracias, Joseph. Con esto llegaré más lejos.'],
+      ['Joseph', 'Cada batalla que ganes te dará EXP y monedas. Con la EXP subes de nivel, y con las monedas puedo venderte armas o mejorarlas aquí en la fragua.'],
+      ['Joseph', 'Ah… y pásate por la taberna de Ann. Tiene cosas que contarte.'], ['Joseph', '¡Mucha suerte, Tom!']],
     tavern: [['Ann', 'Siéntate antes de caerte, Tom. Traes cara de haber vuelto del ciclo.'], ['Tom', 'Otra vez he caído, Ann. Llegué a los muros y el reloj me trajo aquí.'],
       ['Ann', 'Ese reloj nunca suelta nada. Malakor guarda cada alma en su arena.'], ['Tom', 'Mi hermano sigue dentro. Cada vez que muero, se vacía un poco más.'],
       ['Ann', 'Pues vuelve con algo más cada vez. Aquí nadie lucha solo.'], ['Tom', '¿Y si no soy suficiente?'],
