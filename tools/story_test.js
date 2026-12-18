@@ -1,7 +1,7 @@
 // Escenas de historia del nivel 1: John se une al empezar (escena solo la primera vez), escena antes del jefe y tras el jefe (una vez cada una).
 global.window=global;var st={};global.localStorage={getItem:k=>st[k]||null,setItem:(k,v)=>st[k]=v,removeItem:k=>delete st[k]};global.document={getElementById:()=>({})};global.THREE={};
 const a=require('assert');
-['palette','mapdata','mapdata_desert','mapdata_more','balance','skills','units','party','perks','relics','save','encounters','combat','mech','actions','turns','ai','items','run','runmap','runnodes','runspawn','story'].forEach(f=>require('../js/'+f+'.js'));
+['palette','mapdata','mapdata_desert','mapdata_more','balance','skills','units','party','perks','relics','save','encounters','combat','mech','actions','turns','ai','items','run','runmap','runnodes','runspawn','story_levels','story'].forEach(f=>require('../js/'+f+'.js'));
 TT.Save.fresh();TT.Party.load();var played=[];TT.VN={play:(id,l,done)=>{played.push(id+':'+l.length);done&&done();}};
 TT.Run.start('mage');var r=TT.Run.cur();a.deepEqual(r.party,['warrior','mage']);
 var d=0;TT.Story.runStart(()=>d++);a.equal(d,1);a.deepEqual(r.party,['warrior','mage','archer']);a.deepEqual(played,['forest1:14']);
@@ -11,8 +11,8 @@ TT.Run.start('cleric');r=TT.Run.cur();TT.Story.runStart(()=>d++);a.deepEqual(r.p
 // no en otros niveles ni a mitad de nivel
 TT.Run.start('mage');r=TT.Run.cur();r.level='road2';TT.Story.runStart();a.equal(r.party.length,2);r.level='forest';r.floor=3;TT.Story.runStart();a.equal(r.party.length,2);
 // jefe: escena previa y posterior una sola vez, solo en el nivel 1
-var n=0;a.ok(TT.Story.bossIntro('forest',()=>n++));a.equal(n,1);a.ok(!TT.Story.bossIntro('forest',()=>n++));a.ok(!TT.Story.bossIntro('road2',()=>n++));
-a.ok(TT.Story.afterBoss('forest',()=>n++));a.ok(!TT.Story.afterBoss('forest',()=>n++));a.ok(!TT.Story.afterBoss('grave',()=>n++));
-a.deepEqual(played.slice(1),['tracks:11','clock:12']);
-a.deepEqual(TT.Story.scenes.map(s=>s.id),['intro','tavern','forest1','tracks','clock','forge']);
+var n=0;a.ok(TT.Story.bossIntro('forest',()=>n++));a.equal(n,1);a.ok(!TT.Story.bossIntro('forest',()=>n++));a.ok(TT.Story.bossIntro('road2',()=>n++));a.ok(!TT.Story.bossIntro('road2',()=>n++));
+a.ok(TT.Story.afterBoss('forest',()=>n++));a.ok(!TT.Story.afterBoss('forest',()=>n++));a.ok(TT.Story.afterBoss('grave',()=>n++));var rr=TT.Run.cur();rr.flags=rr.flags||{};a.ok(TT.Story.afterBoss('tower',()=>n++));rr.flags.malakor='fighting';a.ok(TT.Story.afterBoss('tower',()=>n++));a.ok(!TT.Story.afterBoss('tower',()=>n++));
+a.deepEqual(played.slice(1),['tracks:11','orcs:9','clock:12','valdrek:8','malakor1:8','ending:10']);
+a.deepEqual(TT.Story.scenes.map(s=>s.id),['intro','tavern','forest1','tracks','clock','orcs','gorthak','graves','valdrek','cavern','ghostend','tower','malakor1','ending','forge']);
 console.log('STORY OK');

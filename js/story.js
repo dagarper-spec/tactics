@@ -4,7 +4,7 @@ window.TT = window.TT || {};
 (function () {
   var Sy = TT.Story = {};
 
-  var SCRIPT = {
+  var SCRIPT = Object.assign({}, TT.StoryLevels || {}, {
     forge: [['Joseph', 'Has vuelto a intentarlo, ¿verdad? Tienes arena hasta en las orejas.'], ['Tom', 'Sí, Joseph. Necesito algo nuevo con lo que poder vencer. Siempre que caigo acabo aquí.'],
       ['Joseph', 'Es muy difícil llegar a la torre. Hay muchos peligros antes de subir, y más si vas solo y sin armadura.'],
       ['Joseph', 'Toma, la armadura de tu padre, limpia y ajustada. Y este amuleto: si caes en la batalla, empezarás de nuevo al inicio de la zona, no desde cero.'], ['Tom', 'Gracias, Joseph. Con esto llegaré más lejos.'],
@@ -22,7 +22,7 @@ window.TT = window.TT || {};
       ['John', 'Las huellas siguen camino adelante. Tienen un día, no más.'], ['Tom', 'Entonces el siguiente camino no es seguro.'],
       ['John', 'Ni de lejos. Habrá emboscadas y no podremos confiar en el bosque.'], ['Tom', 'Primero hay que cruzar el paso. Su capitán nos espera.'],
       ['John', 'Pues arco listo y cabeza fría. Después del paso, los orcos.'], ['Tom', 'Vamos. No pienso rendirme ahora.']],
-    clock: [['John', 'Cayó. Respira, Tom, ya está.'], ['Tom', 'Un capitán más del ejército de Malakor… Pero ¿qué es eso que brilla entre sus cosas?'],
+    clock: [['John', 'Cayó. Respira, Tom, ya está.'], ['Tom', 'Un cabecilla bandido más, de los que Malakor paga… Pero ¿qué es eso que brilla entre sus cosas?'],
       ['John', 'Un reloj de arena. Está roto… y mira, la arena no cae: se queda en el aire.'], ['', 'Un susurro sale del cristal roto, como si viniera desde muy muy lejos.'],
       ['Voz', 'Tom…'], ['Tom', 'Esa voz… ¡David!'], ['John', '¿Tu hermano? ¿Está ahí dentro?'], ['Voz', 'Tom… sigo aquí… no tardes…'],
       ['Tom', 'Aguanta, David. Voy a por ti.'], ['', 'El cristal se deshace en arena y la voz se apaga.'],
@@ -31,7 +31,7 @@ window.TT = window.TT || {};
       ['Ann', 'Malakor guarda cada alma en su arena, pero tu hermano David sigue ahí dentro. Mientras tú lo intentes, David no está perdido.'], ['Tom', 'A veces pienso que no soy suficiente. Cada vez que caigo, David se queda un poco más solo.'],
       ['Ann', 'No te rindas, Tom. Sigue intentándolo y llegarás a recuperar a tu hermano. Toma una poción y un explosivo, invita la casa: úsalos cuando el combate se ponga feo.'], ['Tom', 'Gracias, Ann. No sé qué haría sin este pueblo.'],
       ['Ann', 'Y no subas solo. Escoge un compañero de los que beben aquí: con alguien a tu lado la aventura será mucho más fácil.'], ['Tom', 'Lo haré. Rescataré a David, aunque tenga que intentarlo mil veces.']]
-  };
+  });
 
   function F(k, v) { return TT.Save.flag(k, v); }
   function go(enc) { TT.Scenes.go('battle', { enc: enc, story: true }); }
@@ -72,9 +72,17 @@ window.TT = window.TT || {};
     if (!F('sForest1')) { F('sForest1', 1); TT.VN.play('forest1', SCRIPT.forest1, join); } else join();
   };
   // Escena previa al jefe del nivel (la primera vez). Devuelve true si empieza una escena (done se llama al acabar).
-  Sy.bossIntro = function (level, done) { if ((level || 'forest') !== 'forest' || F('sTracks')) return false; F('sTracks', 1); TT.VN.play('tracks', SCRIPT.tracks, done); return true; };
-  // Escena tras vencer al jefe del nivel (la primera vez).
-  Sy.afterBoss = function (level, done) { if ((level || 'forest') !== 'forest' || F('sClock')) return false; F('sClock', 1); TT.VN.play('clock', SCRIPT.clock, done); return true; };
+  // Escenas por nivel: antes del jefe (BI) y tras el jefe (AB). Cada una se ve una sola vez (flag 's'+id). Tras la torre: 'malakor1' antes de Malakor y 'ending' al vencerle.
+  var BI = { forest: 'tracks', road2: 'orcs', grave: 'graves', cavern: 'cavern', tower: 'tower' }, AB = { forest: 'clock', road2: 'gorthak', grave: 'valdrek', cavern: 'ghostend' };
+  function once(id, done) { var old = { tracks: 'sTracks', clock: 'sClock' }[id]; if (!SCRIPT[id] || F('s_' + id) || (old && F(old))) return false; F('s_' + id, 1); TT.VN.play(id, SCRIPT[id], done); return true; }
+  // Escena previa al jefe del nivel (la primera vez). Devuelve true si empieza una escena (done se llama al acabar).
+  Sy.bossIntro = function (level, done) { return once(BI[level || 'forest'], done); };
+  // Escena tras vencer al jefe del nivel (la primera vez). En la torre: 'malakor1' tras el coloso y 'ending' tras Malakor (run.flags.malakor = 'fighting' mientras se le combate).
+  Sy.afterBoss = function (level, done) {
+    level = level || 'forest';
+    if (level === 'tower') { var r = TT.Run.cur && TT.Run.cur(); return once(r && r.flags && r.flags.malakor === 'fighting' ? 'ending' : 'malakor1', done); }
+    return once(AB[level], done);
+  };
 
   // Lista de escenas para el módulo de pruebas (cada una: id, nombre, play(done)). Añadir aquí las nuevas escenas.
   Sy.scenes = [
@@ -83,6 +91,15 @@ window.TT = window.TT || {};
     { id: 'forest1', name: 'Bosque: despedida y John', play: function (done) { TT.VN.play('forest1', SCRIPT.forest1, done); } },
     { id: 'tracks', name: 'Bosque: huellas de orco', play: function (done) { TT.VN.play('tracks', SCRIPT.tracks, done); } },
     { id: 'clock', name: 'Bosque: el reloj roto', play: function (done) { TT.VN.play('clock', SCRIPT.clock, done); } },
+    { id: 'orcs', name: 'Orcos: el campamento', play: function (done) { TT.VN.play('orcs', SCRIPT.orcs, done); } },
+    { id: 'gorthak', name: 'Orcos: tras Gorthak', play: function (done) { TT.VN.play('gorthak', SCRIPT.gorthak, done); } },
+    { id: 'graves', name: 'Cementerio: la niebla', play: function (done) { TT.VN.play('graves', SCRIPT.graves, done); } },
+    { id: 'valdrek', name: 'Cementerio: tras Valdrek', play: function (done) { TT.VN.play('valdrek', SCRIPT.valdrek, done); } },
+    { id: 'cavern', name: 'Cueva: los espectros', play: function (done) { TT.VN.play('cavern', SCRIPT.cavern, done); } },
+    { id: 'ghostend', name: 'Cueva: el hijo de Malakor', play: function (done) { TT.VN.play('ghostend', SCRIPT.ghostend, done); } },
+    { id: 'tower', name: 'Torre: la puerta', play: function (done) { TT.VN.play('tower', SCRIPT.tower, done); } },
+    { id: 'malakor1', name: 'Torre: Malakor', play: function (done) { TT.VN.play('malakor1', SCRIPT.malakor1, done); } },
+    { id: 'ending', name: 'Final: David vuelve', play: function (done) { TT.VN.play('ending', SCRIPT.ending, done); } },
     { id: 'forge', name: 'Herrería (Tom y Joseph)', play: function (done) { TT.VN.play('forge', SCRIPT.forge, done); } }
   ];
 

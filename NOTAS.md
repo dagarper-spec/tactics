@@ -525,3 +525,9 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - Malakor: `lpm_malakor.js` (túnica, halo de reloj roto, bastón), skills `ashbolt`, `ashstorm` (burst, cd 3), trait `chrono` (soldados al 70/40 %, rearme único al 30 %). Anims de ambos en `js/enemyanim_finales.js`.
 - Flujo: al vencer al jefe de la torre (`R.after`, flag `run.flags.malakor`='fighting') empieza una batalla final vs Malakor + capitán + hechicero (+ballestero); al ganar → 'done' y final; al perder se resetea el flag y la torre. Lab: botón "Malakor (final)"; sim: env `MALAKOR=1 LEVEL=tower`.
 - PENDIENTE: escenas de historia previa/posterior a Malakor, ajustar la escena `clock` (menciona "capitán de Malakor" tras el jefe del nivel 1). 3D sin verificar.
+
+## v1207zt — Historia: escenas de los niveles 2-5 y final
+- Guion en `js/story_levels.js` (`TT.StoryLevels`, mezclado en `SCRIPT` de story.js); escenas visuales en `js/vn_levels.js` (reutilizan `TT.VNForest.scene`, expuesto desde vn_forest.js, con otra hora y personajes: Gorthak, Malakor, David).
+- Escenas (una vez cada una, flag `s_<id>`; tracks/clock respetan los flags antiguos sTracks/sClock): antes del jefe `tracks` (nivel 1), `orcs`, `graves`, `cavern`, `tower`; tras el jefe `clock`, `gorthak`, `valdrek`, `ghostend`, `malakor1` (tras Zahar, antes de Malakor) y `ending` (tras Malakor, run.flags.malakor='fighting'). Todas con botón en el lab ("Escenas de historia").
+- Trama: cada jefe suelta un reloj de arena roto con la voz de David; Malakor detuvo el tiempo por perder a su hijo; al vencerle David vuelve. Compañero (Helen/Martha) sin diálogo. `clock` ahora habla del cabecilla bandido.
+- Aún sin escena: hoguera/descansos. 3D de las escenas sin verificar (Gorthak/Malakor agachados, posiciones).
