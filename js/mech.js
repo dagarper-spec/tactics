@@ -10,11 +10,12 @@ window.TT = window.TT || {};
     charge: 'Carga: +50 % de daño si corre 3 o más casillas antes de golpear.',
     summon: 'Alza esqueletos: invoca hasta 2 aliados.',
     rearm: 'Se rearma: tras caer se levanta con parte de su vida (hasta 2 veces).',
+    wraithlord: 'Señor espectral: invoca un espectro al bajar del 55 % de vida y se desvanece para golpear por la espalda.',
     boneking: 'Rey Huesudo: alza esqueletos al bajar del 60 % y del 35 % de vida, y al caer se reagrupa una vez con el 30 %.',
     warlord: 'Grito de guerra: al bajar del 65 % y del 35 % de vida llama a un orco de refuerzo.',
     blink: 'Se desvanece y reaparece a la espalda de un héroe.'
   };
-  var SUMMON = { skelmage: 'skelsoldier', orcboss: 'orcsoldier', skelboss: 'skelsoldier' }, SUMTHR = { warlord: [0.65, 0.35], boneking: [0.6, 0.35] }, REARMS = { rearm: [0.5, 0.35], boneking: [0.3] };
+  var SUMMON = { skelmage: 'skelsoldier', orcboss: 'orcsoldier', skelboss: 'skelsoldier', ghostboss: 'ghostsoldier' }, SUMTHR = { wraithlord: [0.55], warlord: [0.65, 0.35], boneking: [0.6, 0.35] }, REARMS = { rearm: [0.5, 0.35], boneking: [0.3] };
   function free(x, y) { return M.inBounds(x, y) && !U.at(x, y) && M.get(x, y).type === 'ground'; }
 
   // Al recibir un golpe mortal, el Gólem se rearma (r.kill pasa a false y r.rearm = nº de veces).
@@ -33,7 +34,7 @@ window.TT = window.TT || {};
       if (!cand.length) return null; cand.sort(function (a, b) { return b.c - a.c; });          // lo más lejos posible de los héroes
       return { path: null, skill: null, aim: null, spend: 0, face: u.face, tile: { x: u.x, y: u.y }, summon: { type: SUMMON[u.type] || 'skelsoldier', x: cand[0].x, y: cand[0].y } };
     }
-    if (u.trait === 'blink') {
+    if (u.trait === 'blink' || u.trait === 'wraithlord') {
       if (foes.some(function (f) { return Math.abs(f.x - u.x) + Math.abs(f.y - u.y) <= 1; })) return null;   // ya a su lado: golpea sin más
       var best = null, sk = C.skill(u);
       foes.forEach(function (f) {

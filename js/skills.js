@@ -52,6 +52,8 @@ window.TT = window.TT || {};
     ghostcut:   { name: 'Tajo espectral', type: 'slash', stat: 'phys', pot: 1.0, range: 1, melee: true },
     knightcut:  { name: 'Tajo del caballero', type: 'slash', stat: 'phys', pot: 1.2, range: 1, melee: true },
     ghostarrow: { name: 'Flecha fantasma', type: 'pierce', stat: 'phys', pot: 1.0, range: 4 },
+    kingcut:    { name: 'Golpe del cetro', type: 'blunt', stat: 'phys', pot: 1.1, range: 1, melee: true },
+    soulwail:   { name: 'Lamento de las almas', type: 'ice', stat: 'mag', pot: 0.9, range: 5, shape: 'burst', cd: 3 },
     wail:       { name: 'Aullido espectral', type: 'ice', stat: 'mag', pot: 1.0, range: 4 },
     // Ejército de gólems de arena
     golemcut:   { name: 'Tajo de arenisca', type: 'slash', stat: 'phys', pot: 1.0, range: 1, melee: true },
@@ -90,6 +92,7 @@ window.TT = window.TT || {};
     ghostcaptain: ['knightcut'],
     ghostarcher:  ['ghostarrow'],
     ghostmage:    ['wail'],
+    ghostboss:    ['kingcut', 'soulwail'],
     golemsoldier: ['golemcut'],
     golemcaptain: ['dunehammer'],
     golemarcher:  ['sanddart'],

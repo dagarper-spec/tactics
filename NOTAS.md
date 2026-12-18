@@ -508,3 +508,9 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 ## v1207zp — Escenas del bosque: encuadre en vertical y parpadeo del suelo
 - Causa de que «no aparecieran» el compañero y John: el juego se usa en VERTICAL y la cámara solo abarcaba ±1,3 m; ahora `vn_forest.js` junta a los personajes (factor `S` según la proporción de pantalla) y aleja la cámara lo justo para que quepan todos (horizontal sin cambios). El capitán caído también se acerca.
 - Parpadeo del suelo (z-fighting): las losas del camino estaban solapadas a la misma altura; ahora cada una está un pelo más alta (`i*.0015`) y huellas, sombras y brillo van por encima (y .06-.07).
+
+## v1207zq — Jefe espectro: Señor de los espectros (diseño propio)
+- `js/lpm_ghostboss.js` (sc 1.5, corona de llamas, capa, cetro con orbe `rig.orbe`; sin arco), `js/enemyanim_ghostboss.js` (alt `shout`, `soulwail`).
+- Skills `kingcut` (melee, blunt) y `soulwail` (Lamento de las almas: burst 3x3, mag, rango 5, cd 3). Def `ghostboss` hp 130 mg 24, rasgo `wraithlord`: invoca `ghostsoldier` al 55 % y hace `blink` a la espalda (reusa plan blink).
+- Nodo jefe de `cavern` (ghost) usa `ghostboss`; botón en lab (`boss` del ejército ghost).
+- Sim cavern 3 héroes: ≈0.3-1.2 muertes en el último nivel. 3D sin verificar visualmente.
