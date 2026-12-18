@@ -12,7 +12,8 @@ window.TT = window.TT || {};
       if (!run.map) { run.map = TT.RunMap.gen((Math.random() * 4294967296) >>> 0, run.level); TT.Run.save(); }
       var note = TT.Run.toast; TT.Run.toast = '';
       if (run.pending) { return TT.Run.onNode(run.map.nodes[run.pending]); }             // batalla sin terminar (recarga): se repite
-      if (TT.Story && TT.Story.runStart) setTimeout(function () { TT.Story.runStart(); }, 500);   // nivel 1: John se une al grupo (con su escena la primera vez)
+      var hadJohn = run.party.indexOf('archer') >= 0, joiner = null;
+      if (TT.Story && TT.Story.runStart) setTimeout(function () { TT.Story.runStart(function () { if (!hadJohn && TT.Run.party().indexOf('archer') >= 0) joiner = { t: 0 }; }); }, 500);   // nivel 1: John se une al grupo (con su escena la primera vez) y llega andando
       var R = TT.R, A = TT.Audio, C = TT.Cam, F = run.map.floors, m = run.map, time = 0, busy = false, move = null, oldPan = C.pan, oldFov = C.camera.fov;
       var scene = R.makeScene(); R.use(scene); scene.fog.near = 60; scene.fog.far = 140;
       if (run.level === 'grave' || run.level === 'cavern' || run.level === 'tower') { var cvn = run.level === 'cavern', twr = run.level === 'tower';                                              // cementerio: noche fría, niebla cercana y luces tenues azuladas
@@ -23,11 +24,11 @@ window.TT = window.TT || {};
       var sun = scene.userData.sun; if (sun.castShadow) { var sc = sun.shadow.camera; sc.left = sc.bottom = -17; sc.right = sc.top = 17; sc.far = 50; sc.updateProjectionMatrix(); }
       LM.level = (TT.Run.cur() || {}).level || 'forest'; var wg = LM.world(scene, F), decoFl = (wg.userData.deco && wg.userData.deco.userData.flames) || [], decoLt = (wg.userData.deco && wg.userData.deco.userData.lights) || [], flow = (wg.userData.deco && wg.userData.deco.userData.flow) || [], water = wg.userData.water;
       var dyn = new THREE.Group(); scene.add(dyn);
-      var token = new THREE.Group(), people = []; scene.add(token);
+      var token = new THREE.Group(), people = [], groups = []; scene.add(token);
       // El grupo viaja junto: hasta 4 héroes en fila.
       var TW = LM.level === 'tower', party = TT.Run.party(); if (TW && party.length > 3) party = party.slice(0, 1);   // en la torre, si son muchos solo se ve a Tom
       party.forEach(function (id, i) {
-        var ch = TT.LPChar.make(TW && id === 'warrior' ? 'traveler' : id), g = new THREE.Group(); g.add(ch.g); g.position.set((i - (party.length - 1) / 2) * 0.55, 0, (i % 2) * 0.25); g.scale.setScalar(TW ? 1.3 : 0.85); if (TW) g.rotation.y = Math.PI; token.add(g); people.push(ch);
+        var ch = TT.LPChar.make(TW && id === 'warrior' ? 'traveler' : id), g = new THREE.Group(); g.add(ch.g); g.position.set((i - (party.length - 1) / 2) * 0.55, 0, (i % 2) * 0.25); g.scale.setScalar(TW ? 1.3 : 0.85); if (TW) g.rotation.y = Math.PI; token.add(g); people.push(ch); groups.push(g);
       });
       var here = run.node ? LM.pos(m.nodes[run.node]) : { x: 0, y: 0, z: 3 }; token.position.set(here.x, (here.y || 0) + 0.14, here.z + (run.node ? 0.9 : 0));
       var oldZ = function (z) { return Math.max(LM.zEnd(F) + 7, Math.min(3, z)); };
@@ -108,6 +109,12 @@ window.TT = window.TT || {};
 
       return function (raw) {
         time += raw;
+        if (joiner && !joiner.g) { var jc = TT.LPChar.make('archer'), jg = new THREE.Group(); jg.add(jc.g); jg.scale.setScalar(0.85); token.add(jg); joiner.g = jg; joiner.c = jc; joiner.from = [3.2, 2.6]; joiner.n = groups.length + 1; joiner.x0 = groups.map(function (g) { return g.position.x; }); people.push(jc); }
+        if (joiner && joiner.g && joiner.t < 1) {                                                   // John llega andando desde un lado y el grupo se recoloca
+          joiner.t = Math.min(1, joiner.t + raw / 2.6); var u = joiner.t, e = u * (2 - u), n3 = joiner.n, sx = (n3 - 1 - (n3 - 1) / 2) * 0.55, jx = joiner.from[0] + (sx - joiner.from[0]) * e, jz = joiner.from[1] + (0.25 - joiner.from[1]) * e;
+          joiner.g.position.set(jx, 0, jz); joiner.g.rotation.y = u < 1 ? Math.atan2(sx - joiner.from[0], 0.25 - joiner.from[1]) : 0;
+          groups.forEach(function (g, i) { g.position.x = joiner.x0[i] + ((i - (n3 - 1) / 2) * 0.55 - joiner.x0[i]) * e; });
+        }
         if (C.camera.aspect !== lastAsp) frame();
         if (move) {                                                                                  // el grupo camina hasta el nodo y entonces se resuelve
           move.d = Math.min(move.len, move.d + raw * move.speed); var rem = move.d, sg = 1; while (sg < move.pts.length - 1 && rem > move.pts[sg].distanceTo(move.pts[sg - 1])) { rem -= move.pts[sg].distanceTo(move.pts[sg - 1]); sg++; }
@@ -115,7 +122,7 @@ window.TT = window.TT || {};
           token.position.lerpVectors(move.pts[sg - 1], move.pts[sg], Math.min(1, rem / Math.max(0.001, move.pts[sg].distanceTo(move.pts[sg - 1])))); token.position.y += Math.abs(Math.sin(move.d * 4)) * 0.06; move.t = move.len ? move.d / move.len : 1;
           people.forEach(function (c, i) { var sw = Math.sin(time * 12 + i); c.P.legL.rotation.x = sw * 0.7; c.P.legR.rotation.x = -sw * 0.7; });
           if (move.t >= 1) { var n = move.n; token.position.copy(move.pts[move.pts.length - 1]); move = null; if (TW) token.children.forEach(function (c) { c.rotation.y = Math.PI; }); if (!n) { busy = false; return; } note = TT.Run.onNode(n); if (note === null) { note = ''; return; } busy = false; refresh(); }
-        } else people.forEach(function (c, i) { c.P.legL.rotation.x = c.P.legR.rotation.x = 0; c.P.body.position.y = 0.34 + Math.sin(time * 2.4 + i) * 0.012; });
+        } else people.forEach(function (c, i) { if (joiner && joiner.g && joiner.t < 1 && c === joiner.c) { var sw2 = Math.sin(time * 12); c.P.legL.rotation.x = sw2 * 0.7; c.P.legR.rotation.x = -sw2 * 0.7; return; } c.P.legL.rotation.x = c.P.legR.rotation.x = 0; c.P.body.position.y = 0.34 + Math.sin(time * 2.4 + i) * 0.012; });
         sun.target.position.set(C.target.x, 0, C.target.z); sun.position.set(C.target.x + 6, 11, C.target.z + 9);
         motes.forEach(function (o) { var a = time * 0.8 + o.ph; o.m.position.set(Math.cos(a) * o.r, 0.7 + 0.35 * Math.sin(time * 1.6 + o.ph * 2), Math.sin(a) * o.r); });
         flow.forEach(function (o, i) { o.m.position.x = ((o.x0 + time * o.sp) % 26) - 13; o.m.scale.z = 0.8 + 0.4 * Math.sin(time * 2 + i); });   // el río corre

@@ -2,6 +2,13 @@
 window.TT = window.TT || {};
 (function () {
   var O = TT.Options = {};
+  O.DF = { easy: 'Fácil', normal: 'Normal', hard: 'Difícil' };
+  O.HELP = { easy: 'Fácil: enemigos más blandos, menos oro y EXP.', normal: 'Normal: la dificultad pensada para el juego.', hard: 'Difícil: enemigos más duros, +25 % de oro y EXP.' };
+  // Elige la dificultad (al empezar partida nueva, antes del clip inicial); done() al elegir. También se cambia en Opciones.
+  O.pickDiff = function (done) {
+    TT.Menu.show({ title: 'Dificultad', html: '<p>Elige cómo quieres jugar. Podrás cambiarla después en Opciones.</p>' + ['easy', 'normal', 'hard'].map(function (d) { return '<p class="dim">' + O.HELP[d] + '</p>'; }).join(''),
+      buttons: ['easy', 'normal', 'hard'].map(function (d) { return { label: O.DF[d], main: d === 'normal', fn: function () { TT.Run.setDiff(d); if (done) done(); } }; }) });
+  };
   O.open = function () {
     var A = TT.Audio, Q = TT.Quality, cur = (TT.R && TT.R.q && TT.R.q.name) || '';
     var html = '<div id="opBtns"></div><div id="opMsg" class="dim"></div>';
@@ -14,7 +21,8 @@ window.TT = window.TT || {};
         snd(add('', function (b) { A.unlock(); A.toggle(); snd(b); if (A.enabled) A.play('ui_select'); }));
         add('Calidad de vídeo: ' + cur, function () { var o = Q.order, k = o[(o.indexOf(Q.pick()) + 1) % o.length]; Q.save(k); location.reload(); });
         add('Idioma: Español', function () { msg.textContent = 'Idioma: próximamente.'; });
-        add('Dificultad: Normal', function () { msg.textContent = 'Dificultad: próximamente.'; });
+        var dl = add('', function () { var o = ['easy', 'normal', 'hard'], d = o[(o.indexOf(TT.Run.diff()) + 1) % 3]; TT.Run.setDiff(d); dl.textContent = 'Dificultad: ' + O.DF[d]; msg.textContent = O.HELP[d]; });
+        dl.textContent = 'Dificultad: ' + O.DF[TT.Run.diff()];
       }
     });
   };

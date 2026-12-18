@@ -6,9 +6,9 @@ window.TT = window.TT || {};
   function sc(m, k) { var o = {}; ['hp', 'at', 'mg'].forEach(function (s) { o[s] = +(m * (k && k[s] || 1)).toFixed(2); }); return o; }
 
   // Encuentro de un nodo: héroes = grupo de la run; enemigos según piso y tipo (batalla / élite / jefe).
-  // Escenario de cada batalla (camino 2: siempre «La loma de los orcos»): cerca del río del mapa (pisos 4-7 del bosque) = «El paso del río»; el resto alterna El Altozano y El claro del bosque.
+  // Escenario de cada batalla (camino 2: siempre «La loma de los orcos»): tras cruzar el río del mapa (pisos 6-7 del bosque) = «El paso del río»; el resto alterna El Altozano y El claro del bosque.
   R.mapFor = function (n) {
-    var lv = R.cur() && R.cur().level, nearRiver = (!lv || lv === 'forest') && n.floor >= 4 && n.floor <= 7;
+    var lv = R.cur() && R.cur().level, nearRiver = (!lv || lv === 'forest') && n.floor >= 6 && n.floor <= 7;
     function pk(list) { var h = ((R.cur().map && R.cur().map.seed || 7) >>> 0) + n.floor * 131, s = String(n.id), k; for (k = 0; k < s.length; k++) h = (Math.imul(h ^ s.charCodeAt(k), 2654435761) + 0x9e3779b9) >>> 0; return list[(h >>> 7) % list.length]; }   // aleatorio pero estable por nodo
     if (lv === 'road2') return pk(TT.Map.sets.road2);                      // el bosque: 4 escenarios (la loma de los orcos y 3 más)
     if (lv === 'tower') {                                                    // la torre de arena: 4 escenarios de desierto, aleatorios pero estables por nodo
@@ -95,8 +95,8 @@ window.TT = window.TT || {};
     res.total = run.earned; R.save(); return res;
   };
   R.summaryHtml = function (r) {
-    return (r.win ? '<p>Botín: <b>+' + r.gold + '</b> monedas · <b>+' + r.xp + '</b> XP para todo el grupo</p>' + (r.ups.length ? '<p class="win">' + r.ups.join('<br>') + '</p><p class="dim">Sube de nivel y activa habilidades en tu Casa.</p>' : '') : '') +
-      '<p class="dim">Oro ganado en esta expedición: ' + r.total + '. Nada se pierde: nivel, equipo y monedas se conservan.</p>';
+    return (r.win ? '<p>Botín: <b>+' + r.gold + '</b> monedas · <b>+' + r.xp + '</b> XP para todo el grupo</p>' + (r.ups.length ? '<p class="win">' + r.ups.join('<br>') + '</p><p class="dim">Sube de nivel y activa habilidades en la hoguera.</p>' : '') : '') +
+      '<p class="dim">Oro ganado en esta expedición: ' + r.total + '.</p>';
   };
 
   // Menú de elección de reliquia (tras una élite): 1 de 3.

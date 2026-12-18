@@ -21,7 +21,7 @@ window.TT = window.TT || {};
         if (S.exists() && !armed) { armed = true; nw.textContent = 'Pulsa otra vez: se borra la partida'; return; }
         S.fresh(); TT.Party.load(); TT.Audio.play('ui_confirm');
         var go = function () { TT.Scenes.go('area', { id: 'house' }); };
-        if (TT.Intro && TT.Intro.available()) TT.Intro.play(go); else go();             // Escena Cero (con botón Saltar); sin WebGL pasa directo
+        TT.Options.pickDiff(function () { if (TT.Intro && TT.Intro.available()) TT.Intro.play(go); else go(); });   // dificultad y luego Escena Cero (con botón Saltar); sin WebGL pasa directo
       };
       $('hBat').onclick = function () {                                               // elegir el ejército enemigo de la batalla de prueba (TT.Encounters.tests)
         TT.Audio.unlock(); TT.Audio.play('ui_confirm');

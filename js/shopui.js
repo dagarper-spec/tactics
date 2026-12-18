@@ -36,16 +36,15 @@ window.TT = window.TT || {};
   // opts.inn = cabaña del camino (nodo del mapa): se puede cambiar de compañero aunque la expedición ya haya empezado.
   T.open = function (done, opts) {
     opts = opts || {}; var r = TT.Run.cur(), cur = r ? r.party[1] : null, can = opts.inn || TT.Run.canPick(), g = TT.Run.gold();
-    var mates = Object.keys(MATES).map(function (id) {
+    var mates = Object.keys(MATES).filter(function (id) { return opts.inn || id !== 'archer'; }).map(function (id) {
       var q = TT.Party.get(id), on = r ? r.party.indexOf(id) >= 0 : false;
       var add = opts.inn ? TT.Run.canRecruit(id) : can, full = opts.inn && !on && r && r.party.length >= TT.Run.MAXGROUP;
       return '<div class="hh-row' + (on ? ' now' : '') + '">' + K.pic(id, 52) + '<span><b>' + q.name + '</b><small>' + MATES[id] + '</small><small>Nivel ' + q.level + '</small></span>' + (on ? '<span class="hh-tag ok">Viaja contigo</span>' : full ? '<span class="hh-tag lock">Grupo completo</span>' : K.btn('mate', id, opts.inn ? 'Añadir al grupo' : 'Elegir', add, 'go')) + '</div>';
     }).join('');
     var cons = Object.keys(TT.Cons).map(function (id) { var c = TT.Cons[id], p = TT.Run.price(c.price); return '<div class="hh-row">' + (id === 'potion' ? K.ic(4, 7) : K.ic(0, 9)) + '<span><b>' + c.name + ' <em>×' + TT.Run.cons(id) + '</em></b><small>' + c.desc + '</small></span>' + K.btn('cb', id, p + ' ◎', g >= p, 'go') + '</div>'; }).join('');
-    var DF = { easy: 'Fácil', normal: 'Normal', hard: 'Difícil' }, dcur = TT.Run.diff(), diffUI = opts.inn ? '' : '<div class="hh-sec">Dificultad <span class="dim">(Difícil: enemigos más duros, +25 % de oro y EXP)</span></div><div class="hh-row">' + Object.keys(DF).map(function (d) { return K.btn('df', d, (d === dcur ? '● ' : '') + DF[d], d !== dcur, 'go'); }).join(' ') + '</div>';
-    TT.Menu.show({ title: opts.inn ? 'Cabaña del camino' : 'Taberna de Ann', cls: 'wide', html: msg() + gold() + diffUI + '<div class="hh-sec">' + (opts.inn ? 'Añadir al grupo <span class="dim">(máx. ' + TT.Run.MAXGROUP + ')</span>' : 'Compañero de la expedición') + '</div>' + mates + '<div class="hh-sec">Consumibles <span class="dim">(se usan en batalla)</span></div>' + cons,
+    TT.Menu.show({ title: opts.inn ? 'Cabaña del camino' : 'Taberna de Ann', cls: 'wide', html: msg() + gold() + '<div class="hh-sec">' + (opts.inn ? 'Añadir al grupo <span class="dim">(máx. ' + TT.Run.MAXGROUP + ')</span>' : 'Compañero de la expedición') + '</div>' + mates + '<div class="hh-sec">Consumibles <span class="dim">(se usan en batalla)</span></div>' + cons,
       buttons: [{ label: 'Salir', fn: function () { if (done) done(); } }],
-      after: function (el) { K.wire(el, { mate: function (id) { if (opts.inn) TT.Run.recruit(id); else TT.Run.begin(id); MSG = TT.Party.get(id).name + (opts.inn ? ' se une al grupo.' : ' viajará contigo.'); T.open(done, opts); }, cb: function (id) { TT.Run.buyCons(id); T.open(done, opts); }, df: function (d) { TT.Run.setDiff(d); MSG = 'Dificultad: ' + DF[d] + '.'; T.open(done, opts); } }); } });
+      after: function (el) { K.wire(el, { mate: function (id) { if (opts.inn) TT.Run.recruit(id); else TT.Run.begin(id); MSG = TT.Party.get(id).name + (opts.inn ? ' se une al grupo.' : ' viajará contigo.'); T.open(done, opts); }, cb: function (id) { TT.Run.buyCons(id); T.open(done, opts); } }); } });
   };
 })();
 // FIN DE ARCHIVO

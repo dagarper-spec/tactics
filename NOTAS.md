@@ -531,3 +531,9 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - Escenas (una vez cada una, flag `s_<id>`; tracks/clock respetan los flags antiguos sTracks/sClock): antes del jefe `tracks` (nivel 1), `orcs`, `graves`, `cavern`, `tower`; tras el jefe `clock`, `gorthak`, `valdrek`, `ghostend`, `malakor1` (tras Zahar, antes de Malakor) y `ending` (tras Malakor, run.flags.malakor='fighting'). Todas con botón en el lab ("Escenas de historia").
 - Trama: cada jefe suelta un reloj de arena roto con la voz de David; Malakor detuvo el tiempo por perder a su hijo; al vencerle David vuelve. Compañero (Helen/Martha) sin diálogo. `clock` ahora habla del cabecilla bandido.
 - Aún sin escena: hoguera/descansos. 3D de las escenas sin verificar (Gorthak/Malakor agachados, posiciones).
+
+## v1207zu — Cambios tras probar una run
+- Joseph: las monedas se gastan en cabañas y hogueras. Taberna: sin John elegible (solo en cabañas) y sin dificultad. Dificultad: se elige al empezar partida nueva (`TT.Options.pickDiff`, antes del clip) y en Opciones (botón cíclico).
+- Casa: solo salen Tom y el compañero elegido (`TT.Run.party()`; sin run solo Tom). Resumen de victoria: "en la hoguera", sin "Nada se pierde".
+- Mapa: John llega andando desde un lado y el grupo se recoloca (`joiner` en scene_map3d.js). Escenario del río solo en pisos 6-7 (tras el río, que está entre el 5 y el 6).
+- Balance: `lvOff.forest` 0 → -0.15 (sim run 1 nivel 1: ~4.5 → 1.8 muertes, 77 % completan). Idea pendiente: 1 habilidad gratis al inicio por héroe.

@@ -15,7 +15,7 @@ window.TT = window.TT || {};
   }
 
   H.open = function (done, o) {
-    o = o || {}; var ids = (o.camp || o.field) && TT.Run.active() ? TT.Run.party() : IDS;       // en la hoguera / el campo solo salen los héroes del grupo
+    o = o || {}; var ids = TT.Run.active() ? TT.Run.party() : ['warrior'];       // en la hoguera / el campo solo salen los héroes del grupo
     if (ids.indexOf(SEL) < 0) SEL = ids[0];
     var field = !!o.field, q = TT.Party.get(SEL), id = SEL, can = TT.Party.canLevel(id), max = q.level >= TT.MAXLV, need = TT.Party.need(q.level), st = TT.Party.stats(q), comp = companion();
     var tabs = '<div class="hh-tabs">' + ids.map(function (h) {

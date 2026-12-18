@@ -8,7 +8,7 @@ window.TT = window.TT || {};
     forge: [['Joseph', 'Has vuelto a intentarlo, ¿verdad? Tienes arena hasta en las orejas.'], ['Tom', 'Sí, Joseph. Necesito algo nuevo con lo que poder vencer. Siempre que caigo acabo aquí.'],
       ['Joseph', 'Es muy difícil llegar a la torre. Hay muchos peligros antes de subir, y más si vas solo y sin armadura.'],
       ['Joseph', 'Toma, la armadura de tu padre, limpia y ajustada. Y este amuleto: si caes en la batalla, empezarás de nuevo al inicio de la zona, no desde cero.'], ['Tom', 'Gracias, Joseph. Con esto llegaré más lejos.'],
-      ['Joseph', 'Cada batalla que ganes te dará EXP y monedas. Con la EXP subes de nivel, y con las monedas puedo venderte armas o mejorarlas aquí en la fragua.'],
+      ['Joseph', 'Cada batalla que ganes te dará EXP y monedas. Con la EXP subes de nivel, y las monedas las puedes gastar en las cabañas y en las hogueras que encontrarás por el camino.'],
       ['Joseph', 'Ah… y pásate por la taberna de Ann. Tiene cosas que contarte.'], ['Joseph', '¡Mucha suerte, Tom!']],
     forest1: [['Ann', 'Aquí termina el pueblo, Tom. Desde este punto el camino es solo vuestro.'], ['Ann', 'Y tú, cuida de él, ¿vale? Tiene más valor que sentido común.'],
       ['Tom', 'Volveré con David, Ann. Esta vez llegaré a la torre.'], ['Ann', 'Que el reloj no te robe la esperanza. Os guardaré la mesa más caliente de la taberna.'],
