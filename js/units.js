@@ -36,6 +36,8 @@ window.TT = window.TT || {};
     golemsoldier:  { trait: 'rearm', weak: ['blunt', 'ice'], name: 'Gólem de arena', side: 'enemy', hp: 92, at: 20, mg: 3, df: 15, rs: 6, vl: 7, mv: 3 },
     golemarcher:   { weak: ['blunt', 'ice'], name: 'Gólem arquero', side: 'enemy', hp: 85, at: 21, mg: 3, df: 9, rs: 7, vl: 9, mv: 3 },
     golemmage:     { weak: ['blunt', 'pierce'], name: 'Gólem invocador', side: 'enemy', hp: 80, at: 5, mg: 23, df: 8, rs: 13, vl: 8, mv: 3 },
+    banditboss:    { trait: 'raider', weak: ['pierce', 'ice'], name: 'Brogan, rey de los bandidos', side: 'enemy', hp: 120, at: 18, mg: 4, df: 12, rs: 8, vl: 7, mv: 3 },
+    malakor:       { trait: 'chrono', weak: ['light', 'blunt'], name: 'Malakor, Cronomante de Ceniza', side: 'enemy', hp: 190, at: 8, mg: 26, df: 12, rs: 22, vl: 7, mv: 3 },
     golemboss:     { trait: 'titan', weak: ['blunt', 'ice'], name: 'Zahar, Coloso eterno', side: 'enemy', hp: 135, at: 21, mg: 6, df: 16, rs: 10, vl: 6, mv: 3 },
     golemcaptain:  { weak: ['blunt', 'ice'], name: 'Coloso de dunas', side: 'enemy', hp: 175, at: 24, mg: 5, df: 20, rs: 9, vl: 6, mv: 3 },
     ghostboss:     { trait: 'wraithlord', weak: ['light', 'fire'], name: 'Señor de los espectros', side: 'enemy', hp: 130, at: 16, mg: 24, df: 8, rs: 20, vl: 7, mv: 3 },

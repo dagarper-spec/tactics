@@ -5,14 +5,14 @@ window.TT = window.TT || {};
   var L = TT.Lab = {
     scenarios: [{ id: 'river', name: 'El paso del río' }, { id: 'hills', name: 'El Altozano' }, { id: 'forest', name: 'El claro del bosque' }, { id: 'orcridge', name: 'La loma de los orcos' }, { id: 'crypt', name: 'La cripta olvidada' }, { id: 'graves', name: 'El camposanto' }, { id: 'cavern', name: 'La caverna' }, { id: 'hall', name: 'La sala de la torre' }, { id: 'bonehill', name: 'La colina de los huesos' }, { id: 'glade', name: 'El claro de la horda' }, { id: 'ravine', name: 'El barranco' }, { id: 'stump', name: 'El tocón gigante' }, { id: 'chapel', name: 'La capilla en ruinas' }, { id: 'mausoleum', name: 'El mausoleo' }, { id: 'dunes', name: 'Las dunas' }, { id: 'ruins', name: 'Las ruinas' }, { id: 'canyon', name: 'El cañón' }, { id: 'quarry', name: 'La cantera' }],
     armies: [
-      { id: 'human', name: 'Humanos', t: { soldier: 'soldier', captain: 'captain', archer: 'crossbow', mage: 'sorcerer' } },
+      { id: 'human', name: 'Humanos', t: { boss: 'banditboss', final: 'malakor', soldier: 'soldier', captain: 'captain', archer: 'crossbow', mage: 'sorcerer' } },
       { id: 'orc', name: 'Orcos', t: { soldier: 'orcsoldier', captain: 'orccaptain', boss: 'orcboss', archer: 'orcarcher', mage: 'orcshaman' } },
       { id: 'skel', name: 'Esqueletos', t: { soldier: 'skelsoldier', captain: 'skelcaptain', boss: 'skelboss', archer: 'skelarcher', mage: 'skelmage' } },
       { id: 'ghost', name: 'Espectros', t: { soldier: 'ghostsoldier', captain: 'ghostcaptain', boss: 'ghostboss', archer: 'ghostarcher', mage: 'ghostmage' } },
       { id: 'golem', name: 'Gólems de arena', t: { soldier: 'golemsoldier', captain: 'golemcaptain', boss: 'golemboss', archer: 'golemarcher', mage: 'golemmage' } }
     ],
     levels: [{ id: 'forest', name: 'Nivel 1 · El camino' }, { id: 'road2', name: 'Nivel 2 · El bosque (orcos)' }, { id: 'grave', name: 'Nivel 3 · El cementerio (esqueletos)' }, { id: 'cavern', name: 'Nivel 4 · La caverna (espectros)' }, { id: 'tower', name: 'Nivel 5 · La torre (golems, provisional)' }],   // niveles de la run; los de la torre vendrán después
-    arch: [['soldier', 'Soldado'], ['captain', 'Capitán'], ['archer', 'Arquero'], ['mage', 'Mago']],
+    arch: [['boss', 'Jefe'], ['final', 'Malakor'], ['soldier', 'Soldado'], ['captain', 'Capitán'], ['archer', 'Arquero'], ['mage', 'Mago']],
     HLV: 8, ELV: 10, MAXE: 8
   };
   var HSLOT = { warrior: [4, 7], archer: [2, 7], mage: [3, 8], cleric: [5, 8] }, HNAME = { warrior: 'Tom', archer: 'John', mage: 'Helen', cleric: 'Martha' };
@@ -55,13 +55,15 @@ window.TT = window.TT || {};
   };
   // Va directo al combate contra el jefe final del nivel (run nueva en ese nivel, sin pasar por el mapa).
   L.boss = function (id, c) {
+    var mal = id === 'malakor'; if (mal) id = 'tower';
     if (!L.level(id, c, true)) return false;
+    TT.Run.cur().flags = TT.Run.cur().flags || {}; TT.Run.cur().flags.malakor = mal ? 'fighting' : null;
     var run = TT.Run.cur(); run.map = TT.RunMap.gen((Math.random() * 4294967296) >>> 0, id); TT.Run.save();
     var bn = Object.keys(run.map.nodes).map(function (k) { return run.map.nodes[k]; }).filter(function (n) { return n.type === 'boss'; })[0];
     TT.Menu.close(); TT.Run.onNode(bn); return true;
   };
   function html(c) {
-    var h = '<div class="lbh">Niveles <span class="dim">(mapa de la run)</span></div><div class="lbr">' + L.levels.map(function (l) { return '<button class="mini" data-a="lvl" data-i="' + l.id + '"' + (l.soon ? ' disabled' : '') + '>' + l.name + '</button>'; }).join('') + '</div>';
+    var h = '<div class="lbh">Niveles <span class="dim">(mapa de la run)</span></div><div class="lbr">' + L.levels.map(function (l) { return '<button class="mini" data-a="lvl" data-i="' + l.id + '"' + (l.soon ? ' disabled' : '') + '>' + l.name + '</button>'; }).join('') + '<button class="mini" data-a="boss" data-i="malakor">Malakor (final)</button></div>';
     h += '<div class="lbh">Jefes finales <span class="dim">(batalla directa)</span></div><div class="lbr">' + L.levels.map(function (l) { return '<button class="mini" data-a="boss" data-i="' + l.id + '">' + l.name.replace(/^Nivel (\d) · /, '$1 · ') + '</button>'; }).join('') + '</div>';
     h += '<div class="lbh">Escenas de historia</div><div class="lbr">' + ((TT.Story && TT.Story.scenes) || []).map(function (s) { return '<button class="mini" data-a="scene" data-i="' + s.id + '">▶ ' + s.name + '</button>'; }).join('') + '</div>';
     h += '<div class="lbh">Escenario</div><div><select data-s="scn">' + opts(L.scenarios.map(function (s) { return [s.id, s.name]; }), c.scn) + '</select></div>';

@@ -519,3 +519,9 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - `js/lpm_golemboss.js` (sc 1.65, corona alta, núcleo dorado, fragmentos flotando, martillo rúnico), `js/enemyanim_golemboss.js` (usa `TT.EnemyAnim.GK` expuesto por enemyanim_golems.js; alt `quake`, `shout`).
 - Skills `titanhammer` (melee 1.4) y `quake` (Temblor: shape 'around', cd 3). Def `golemboss` hp 135 at 21 df 16, rasgo `titan`: invoca `golemsoldier` al 60 % y se rearma una vez al 30 %.
 - Nodo jefe de `tower` usa `golemboss`; lab `boss` del ejército golem. Sim tower 3 héroes: último nivel ≈1.4-2.9 muertes (algo duro, vigilar). 3D sin verificar.
+
+## v1207zs — Jefe bandido (Brogan) y súper jefe Malakor
+- Nivel 1 (forest): jefe `banditboss` (Brogan; `lpm_banditboss.js`, hacha doble; skills `bandaxe`, `knives` cross cd3; trait `raider` invoca soldado al 55 %). Nodo jefe: nombre "El rey de los bandidos".
+- Malakor: `lpm_malakor.js` (túnica, halo de reloj roto, bastón), skills `ashbolt`, `ashstorm` (burst, cd 3), trait `chrono` (soldados al 70/40 %, rearme único al 30 %). Anims de ambos en `js/enemyanim_finales.js`.
+- Flujo: al vencer al jefe de la torre (`R.after`, flag `run.flags.malakor`='fighting') empieza una batalla final vs Malakor + capitán + hechicero (+ballestero); al ganar → 'done' y final; al perder se resetea el flag y la torre. Lab: botón "Malakor (final)"; sim: env `MALAKOR=1 LEVEL=tower`.
+- PENDIENTE: escenas de historia previa/posterior a Malakor, ajustar la escena `clock` (menciona "capitán de Malakor" tras el jefe del nivel 1). 3D sin verificar.

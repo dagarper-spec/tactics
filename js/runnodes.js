@@ -31,6 +31,7 @@ window.TT = window.TT || {};
   // Cuántos enemigos: depende del tamaño del grupo (con 2 héroes no se juega contra 4). Pisos 1-4: 2 (3 con 4 héroes); pisos 5+: uno por héroe. La élite cambia un enemigo normal por un capitán.
   R.enemyCount = function (f, np) { return f <= 4 ? Math.max(2, np - 1) : Math.max(2, np); };
   R.makeEnc = function (n) {
+    var run0 = function () { return R.cur() || { flags: {} }; };
     var f = n.floor, B = TT.Bal, m = B.enemyBase + B.enemyFloor * f, np = R.party().length, list = [], lvl = R.cur() && R.cur().level, orcs = lvl === 'road2', skel = lvl === 'grave', ghost = lvl === 'cavern', tower = lvl === 'tower';   // «El camino 2»: orcos (más duros, stats algo reducidos)
     m += (B.lvOff[lvl || 'forest'] || 0) + (B.diffOff[R.diff()] || 0) + B.perHero * Math.max(0, np - 2);   // más héroes = enemigos algo más fuertes; if (orcs) m *= B.orcMul; if (skel) m *= B.skelMul;
     if (n.type === 'boss') {                                                                              // el jefe crece con el grupo: capitán + hechicero (+ ballesteros)
@@ -43,13 +44,14 @@ window.TT = window.TT || {};
       if (n.type === 'elite') list.push(['captain', sc(m, { hp: 1.1 })]);
     }
     if (skel) { var SM = { soldier: 'skelsoldier', crossbow: 'skelarcher', sorcerer: 'skelmage', captain: 'skelcaptain' }; list.forEach(function (e) { e[0] = SM[e[0]]; }); if (n.type === 'boss') list[0][0] = 'skelboss'; }
-    if (tower) { var GL = { soldier: 'golemsoldier', crossbow: 'golemarcher', sorcerer: 'golemmage', captain: 'golemcaptain' }; list.forEach(function (e) { e[0] = GL[e[0]]; }); if (n.type === 'boss') list[0][0] = 'golemboss'; }
+    if (tower) { var GL = { soldier: 'golemsoldier', crossbow: 'golemarcher', sorcerer: 'golemmage', captain: 'golemcaptain' }; list.forEach(function (e) { e[0] = GL[e[0]]; }); if (n.type === 'boss') list[0][0] = 'golemboss'; if (n.type === 'boss' && run0().flags.malakor === 'fighting') list.forEach(function (e, i) { e[0] = ['malakor', 'captain', 'sorcerer', 'crossbow'][i]; }); }   // Malakor con su propio ejército
     if (ghost) { var GM = { soldier: 'ghostsoldier', crossbow: 'ghostarcher', sorcerer: 'ghostmage', captain: 'ghostcaptain' }; list.forEach(function (e) { e[0] = GM[e[0]]; }); if (n.type === 'boss') list[0][0] = 'ghostboss'; }
     if (orcs) { var OM = { soldier: 'orcsoldier', crossbow: 'orcarcher', sorcerer: 'orcshaman', captain: 'orccaptain' }; list.forEach(function (e) { e[0] = OM[e[0]]; }); if (n.type === 'boss') list[0][0] = 'orcboss'; }
+    if (!orcs && !skel && !ghost && !tower && n.type === 'boss') list[0][0] = 'banditboss';   // nivel 1: jefe bandido
     var cnt = {}, tot = {}; list.forEach(function (e) { tot[e[0]] = (tot[e[0]] || 0) + 1; });
     var mp = R.mapFor(n), sp = R.spawn && R.spawn(mp, list.length, n.id + ':' + (R.cur().map && R.cur().map.seed) + ':' + (R.cur().deaths || 0) + ':' + Math.floor(Math.random() * 1e6));
     return {
-      id: 'run' + n.id, map: mp, name: n.type === 'boss' ? (orcs ? 'El señor de la horda' : skel ? 'El rey de los huesos' : ghost ? 'El señor de los espectros' : tower ? 'El coloso de la torre' : 'El jefe del paso') : n.type === 'elite' ? 'Emboscada de élite' : 'Combate en el camino', run: true,
+      id: 'run' + n.id, map: mp, name: n.type === 'boss' ? (orcs ? 'El señor de la horda' : skel ? 'El rey de los huesos' : ghost ? 'El señor de los espectros' : tower ? (run0().flags.malakor === 'fighting' ? 'Malakor, el Cronomante' : 'El coloso de la torre') : run0().flags.malakor === 'fighting' ? 'Malakor, el Cronomante' : 'El rey de los bandidos') : n.type === 'elite' ? 'Emboscada de élite' : 'Combate en el camino', run: true,
       heroes: R.party().map(function (id, i) { return { id: id, x: HSLOT[i][0], y: HSLOT[i][1] }; }),
       enemies: list.map(function (e, i) { cnt[e[0]] = (cnt[e[0]] || 0) + 1; return { type: e[0], id: tot[e[0]] > 1 ? e[0] + cnt[e[0]] : undefined, x: (sp || ESLOT)[i][0], y: (sp || ESLOT)[i][1], mod: e[1] }; })
     };
@@ -116,12 +118,13 @@ window.TT = window.TT || {};
     var run = R.cur(), node = run.map.nodes[run.pending];
     document.getElementById('end').hidden = true;
     if (!win) { var rn = R.cur(), lv = R.LEVELS.filter(function (l) { return l.id === (rn.level || 'forest'); })[0]; TT.Save.data.meta.deaths++;   // derrota: se reinicia el nivel actual (no el pueblo); se conserva todo lo conseguido
-      rn.floor = 0; rn.node = null; rn.pending = null; rn.hp = {}; rn.relicOffer = null; R.save(); R.toast = 'Los héroes han caído. Volvéis al inicio de ' + lv.name + '.'; return TT.Scenes.go('map'); }
+      rn.flags.malakor = null; rn.floor = 0; rn.node = null; rn.pending = null; rn.hp = {}; rn.relicOffer = null; R.save(); R.toast = 'Los héroes han caído. Volvéis al inicio de ' + lv.name + '.'; return TT.Scenes.go('map'); }
     if (node && node.type === 'boss') {
       var lvBoss = run.level, endBoss = function () {
       var nx = R.nextLevel(run);                                                                         // al vencer al jefe se sigue en el siguiente nivel (camino → bosque → torre)
       if (nx) { R.toast = 'Has llegado a ' + nx.name + '. Los héroes recuperan fuerzas.'; TT.Scenes.go('map'); setTimeout(function () { if (TT.HouseUI) TT.HouseUI.open(null, { camp: true }); }, 700); return; }   // hoguera de descanso entre niveles
-      R.end(true); R.finale = true; return TT.Scenes.go('area', { id: 'village', spawn: 'x' });
+      if (lvBoss === 'tower' && run.flags.malakor !== 'fighting') { run.flags.malakor = 'fighting'; R.save(); R.toast = 'Malakor aguarda en lo alto del reloj…'; TT.Encounters.list.run = R.makeEnc(node); return TT.Scenes.go('battle', { enc: 'run', run: true }); }   // súper jefe final
+      run.flags.malakor = 'done'; R.end(true); R.finale = true; return TT.Scenes.go('area', { id: 'village', spawn: 'x' });
       };
       if (TT.Story && TT.Story.afterBoss && TT.Story.afterBoss(lvBoss, endBoss)) return;   // escena tras el jefe
       return endBoss();

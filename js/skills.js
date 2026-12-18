@@ -57,6 +57,10 @@ window.TT = window.TT || {};
     wail:       { name: 'Aullido espectral', type: 'ice', stat: 'mag', pot: 1.0, range: 4 },
     // Ejército de gólems de arena
     golemcut:   { name: 'Tajo de arenisca', type: 'slash', stat: 'phys', pot: 1.0, range: 1, melee: true },
+    bandaxe:    { name: 'Hachazo del bandido', type: 'slash', stat: 'phys', pot: 1.3, range: 1, melee: true },
+    knives:     { name: 'Lluvia de cuchillos', type: 'pierce', stat: 'phys', pot: 0.8, range: 4, shape: 'cross', cd: 3 },
+    ashbolt:    { name: 'Bola de ceniza', type: 'fire', stat: 'mag', pot: 1.1, range: 4 },
+    ashstorm:   { name: 'Tormenta de ceniza', type: 'fire', stat: 'mag', pot: 0.9, range: 5, shape: 'burst', cd: 3 },
     titanhammer: { name: 'Puño del Coloso', type: 'blunt', stat: 'phys', pot: 1.4, range: 1, melee: true },
     quake:      { name: 'Temblor', type: 'blunt', stat: 'phys', pot: 0.85, range: 1, melee: true, shape: 'around', cd: 3 },
     dunehammer: { name: 'Martillo de duna', type: 'blunt', stat: 'phys', pot: 1.25, range: 1, melee: true },
@@ -98,6 +102,8 @@ window.TT = window.TT || {};
     golemsoldier: ['golemcut'],
     golemcaptain: ['dunehammer'],
     golemboss:    ['titanhammer', 'quake'],
+    banditboss:   ['bandaxe', 'knives'],
+    malakor:      ['ashbolt', 'ashstorm'],
     golemarcher:  ['sanddart'],
     golemmage:    ['sandstorm']
   };

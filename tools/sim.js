@@ -42,7 +42,7 @@ function fight(enc) {                                              // devuelve {
   return { win: T.winner === 'hero', rounds: T.round, hp: hp };
 }
 function setup(ids, lv, skillsPerLv) {                              // run nueva con ese grupo y nivel (con habilidades según puntos)
-  TT.Save.fresh(); P.load(); var r = R.start(ids[1] || 'archer'); r.party = ids.slice(); r.map = TT.RunMap.gen((Math.random() * 1e9) | 0); r.level = process.env.LEVEL || 'forest'; r.hp = {};
+  TT.Save.fresh(); P.load(); var r = R.start(ids[1] || 'archer'); r.party = ids.slice(); r.map = TT.RunMap.gen((Math.random() * 1e9) | 0); r.level = process.env.LEVEL || 'forest'; if (process.env.MALAKOR) r.flags.malakor = 'fighting'; r.hp = {};
   ids.forEach(id => { var h = P.get(id); h.level = lv; h.xp = 0; h.skills = TT.Kit[id].slice(1, 1 + Math.min(3, Math.max(0, lv - 1))); });
   return r;
 }
