@@ -57,6 +57,8 @@ window.TT = window.TT || {};
     wail:       { name: 'Aullido espectral', type: 'ice', stat: 'mag', pot: 1.0, range: 4 },
     // Ejército de gólems de arena
     golemcut:   { name: 'Tajo de arenisca', type: 'slash', stat: 'phys', pot: 1.0, range: 1, melee: true },
+    titanhammer: { name: 'Puño del Coloso', type: 'blunt', stat: 'phys', pot: 1.4, range: 1, melee: true },
+    quake:      { name: 'Temblor', type: 'blunt', stat: 'phys', pot: 0.85, range: 1, melee: true, shape: 'around', cd: 3 },
     dunehammer: { name: 'Martillo de duna', type: 'blunt', stat: 'phys', pot: 1.25, range: 1, melee: true },
     sanddart:   { name: 'Dardo de arena', type: 'pierce', stat: 'phys', pot: 1.0, range: 4 },
     sandstorm:  { name: 'Tormenta de arena', type: 'blunt', stat: 'mag', pot: 1.0, range: 4 }
@@ -95,6 +97,7 @@ window.TT = window.TT || {};
     ghostboss:    ['kingcut', 'soulwail'],
     golemsoldier: ['golemcut'],
     golemcaptain: ['dunehammer'],
+    golemboss:    ['titanhammer', 'quake'],
     golemarcher:  ['sanddart'],
     golemmage:    ['sandstorm']
   };

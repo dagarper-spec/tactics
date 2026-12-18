@@ -11,11 +11,12 @@ window.TT = window.TT || {};
     summon: 'Alza esqueletos: invoca hasta 2 aliados.',
     rearm: 'Se rearma: tras caer se levanta con parte de su vida (hasta 2 veces).',
     wraithlord: 'Señor espectral: invoca un espectro al bajar del 55 % de vida y se desvanece para golpear por la espalda.',
+    titan: 'Coloso eterno: invoca un gólem al bajar del 60 % de vida y, al caer, se rearma una vez con el 30 %. Su Temblor golpea a todos los adyacentes.',
     boneking: 'Rey Huesudo: alza esqueletos al bajar del 60 % y del 35 % de vida, y al caer se reagrupa una vez con el 30 %.',
     warlord: 'Grito de guerra: al bajar del 65 % y del 35 % de vida llama a un orco de refuerzo.',
     blink: 'Se desvanece y reaparece a la espalda de un héroe.'
   };
-  var SUMMON = { skelmage: 'skelsoldier', orcboss: 'orcsoldier', skelboss: 'skelsoldier', ghostboss: 'ghostsoldier' }, SUMTHR = { wraithlord: [0.55], warlord: [0.65, 0.35], boneking: [0.6, 0.35] }, REARMS = { rearm: [0.5, 0.35], boneking: [0.3] };
+  var SUMMON = { skelmage: 'skelsoldier', orcboss: 'orcsoldier', skelboss: 'skelsoldier', ghostboss: 'ghostsoldier', golemboss: 'golemsoldier' }, SUMTHR = { titan: [0.6], wraithlord: [0.55], warlord: [0.65, 0.35], boneking: [0.6, 0.35] }, REARMS = { titan: [0.3], rearm: [0.5, 0.35], boneking: [0.3] };
   function free(x, y) { return M.inBounds(x, y) && !U.at(x, y) && M.get(x, y).type === 'ground'; }
 
   // Al recibir un golpe mortal, el Gólem se rearma (r.kill pasa a false y r.rearm = nº de veces).

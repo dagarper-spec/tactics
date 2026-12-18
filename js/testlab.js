@@ -9,7 +9,7 @@ window.TT = window.TT || {};
       { id: 'orc', name: 'Orcos', t: { soldier: 'orcsoldier', captain: 'orccaptain', boss: 'orcboss', archer: 'orcarcher', mage: 'orcshaman' } },
       { id: 'skel', name: 'Esqueletos', t: { soldier: 'skelsoldier', captain: 'skelcaptain', boss: 'skelboss', archer: 'skelarcher', mage: 'skelmage' } },
       { id: 'ghost', name: 'Espectros', t: { soldier: 'ghostsoldier', captain: 'ghostcaptain', boss: 'ghostboss', archer: 'ghostarcher', mage: 'ghostmage' } },
-      { id: 'golem', name: 'Gólems de arena', t: { soldier: 'golemsoldier', captain: 'golemcaptain', archer: 'golemarcher', mage: 'golemmage' } }
+      { id: 'golem', name: 'Gólems de arena', t: { soldier: 'golemsoldier', captain: 'golemcaptain', boss: 'golemboss', archer: 'golemarcher', mage: 'golemmage' } }
     ],
     levels: [{ id: 'forest', name: 'Nivel 1 · El camino' }, { id: 'road2', name: 'Nivel 2 · El bosque (orcos)' }, { id: 'grave', name: 'Nivel 3 · El cementerio (esqueletos)' }, { id: 'cavern', name: 'Nivel 4 · La caverna (espectros)' }, { id: 'tower', name: 'Nivel 5 · La torre (golems, provisional)' }],   // niveles de la run; los de la torre vendrán después
     arch: [['soldier', 'Soldado'], ['captain', 'Capitán'], ['archer', 'Arquero'], ['mage', 'Mago']],

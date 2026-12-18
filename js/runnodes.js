@@ -43,7 +43,7 @@ window.TT = window.TT || {};
       if (n.type === 'elite') list.push(['captain', sc(m, { hp: 1.1 })]);
     }
     if (skel) { var SM = { soldier: 'skelsoldier', crossbow: 'skelarcher', sorcerer: 'skelmage', captain: 'skelcaptain' }; list.forEach(function (e) { e[0] = SM[e[0]]; }); if (n.type === 'boss') list[0][0] = 'skelboss'; }
-    if (tower) { var GL = { soldier: 'golemsoldier', crossbow: 'golemarcher', sorcerer: 'golemmage', captain: 'golemcaptain' }; list.forEach(function (e) { e[0] = GL[e[0]]; }); }
+    if (tower) { var GL = { soldier: 'golemsoldier', crossbow: 'golemarcher', sorcerer: 'golemmage', captain: 'golemcaptain' }; list.forEach(function (e) { e[0] = GL[e[0]]; }); if (n.type === 'boss') list[0][0] = 'golemboss'; }
     if (ghost) { var GM = { soldier: 'ghostsoldier', crossbow: 'ghostarcher', sorcerer: 'ghostmage', captain: 'ghostcaptain' }; list.forEach(function (e) { e[0] = GM[e[0]]; }); if (n.type === 'boss') list[0][0] = 'ghostboss'; }
     if (orcs) { var OM = { soldier: 'orcsoldier', crossbow: 'orcarcher', sorcerer: 'orcshaman', captain: 'orccaptain' }; list.forEach(function (e) { e[0] = OM[e[0]]; }); if (n.type === 'boss') list[0][0] = 'orcboss'; }
     var cnt = {}, tot = {}; list.forEach(function (e) { tot[e[0]] = (tot[e[0]] || 0) + 1; });

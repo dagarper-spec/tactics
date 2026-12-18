@@ -514,3 +514,8 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - Skills `kingcut` (melee, blunt) y `soulwail` (Lamento de las almas: burst 3x3, mag, rango 5, cd 3). Def `ghostboss` hp 130 mg 24, rasgo `wraithlord`: invoca `ghostsoldier` al 55 % y hace `blink` a la espalda (reusa plan blink).
 - Nodo jefe de `cavern` (ghost) usa `ghostboss`; botón en lab (`boss` del ejército ghost).
 - Sim cavern 3 héroes: ≈0.3-1.2 muertes en el último nivel. 3D sin verificar visualmente.
+
+## v1207zr — Jefe gólem: Zahar, Coloso eterno (diseño propio)
+- `js/lpm_golemboss.js` (sc 1.65, corona alta, núcleo dorado, fragmentos flotando, martillo rúnico), `js/enemyanim_golemboss.js` (usa `TT.EnemyAnim.GK` expuesto por enemyanim_golems.js; alt `quake`, `shout`).
+- Skills `titanhammer` (melee 1.4) y `quake` (Temblor: shape 'around', cd 3). Def `golemboss` hp 135 at 21 df 16, rasgo `titan`: invoca `golemsoldier` al 60 % y se rearma una vez al 30 %.
+- Nodo jefe de `tower` usa `golemboss`; lab `boss` del ejército golem. Sim tower 3 héroes: último nivel ≈1.4-2.9 muertes (algo duro, vigilar). 3D sin verificar.
