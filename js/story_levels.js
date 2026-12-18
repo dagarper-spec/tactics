@@ -1,6 +1,13 @@
 // Guion de las escenas de los niveles 2 a 5 y del final (antes y después de cada jefe). Se mezcla en TT.Story (js/story.js). Cada escena: [['Quién', 'texto'], ...]; '' = narración.
 window.TT = window.TT || {};
 TT.StoryLevels = {
+    fourthM: [['Helen', 'Perdonad… ¿sois los que suben a la torre del reloj?'], ['Tom', 'Eso intentamos. ¿Y tú quién eres?'],
+      ['Helen', 'Helen. Estudio la magia del tiempo, la que lleva años saliendo mal por esta zona. Mis maestros desaparecieron cerca de la torre.'], ['John', 'Otra que busca a alguien.'],
+      ['Helen', 'Os vi pelear desde aquel risco. Vais a necesitar a quien entienda ese reloj roto.'], ['Tom', 'Una voz sale de él. Es la de mi hermano, David.'],
+      ['Helen', 'Entonces no es solo magia: es una llamada. Contad conmigo.'], ['Tom', 'Bienvenida, Helen. Ya somos cuatro.']],
+    fourthC: [['Martha', 'Quieto. Estás sangrando. Dejadme ver esas heridas.'], ['Tom', 'No es nada, de verdad.'], ['John', 'Eso mismo dijo la última vez.'],
+      ['Martha', 'Soy Martha. Llevo semanas curando a quienes vuelven de la torre. A los que vuelven… muchos no lo hacen.'], ['Tom', 'Yo sí pienso volver. Y con mi hermano.'],
+      ['Martha', 'Nadie debería subir sin alguien que le cure. Dejadme acompañaros.'], ['Tom', 'Con gusto. Bienvenida, Martha.'], ['John', 'Cuatro. Ahora sí parece un grupo.']],
     orcs: [['John', 'Fuego y tambores. El campamento está ahí delante, tras la colina.'], ['Tom', 'Cuento cuarenta orcos. Y jaulas… hay gente en las jaulas.'],
       ['John', 'Aldeanos del camino. Los usan de carga y de escudo. Esto no es una incursión: es una guarnición.'], ['Tom', '¿Orcos a las órdenes de alguien? Nunca vi algo así.'],
       ['John', 'Mira ese estandarte: un reloj de arena. Obedecen a Malakor, no al hambre ni a la rabia.'], ['Tom', 'Entonces su jefe es otro capitán más de su cadena.'],

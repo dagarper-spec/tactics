@@ -74,7 +74,7 @@ window.TT = window.TT || {};
   // Escena previa al jefe del nivel (la primera vez). Devuelve true si empieza una escena (done se llama al acabar).
   // Escenas por nivel: antes del jefe (BI) y tras el jefe (AB). Cada una se ve una sola vez (flag 's'+id). Tras la torre: 'malakor1' antes de Malakor y 'ending' al vencerle.
   var BI = { forest: 'tracks', road2: 'orcs', grave: 'graves', cavern: 'cavern', tower: 'tower' }, AB = { forest: 'clock', road2: 'gorthak', grave: 'valdrek', cavern: 'ghostend' };
-  function once(id, done) { var old = { tracks: 'sTracks', clock: 'sClock' }[id]; if (!SCRIPT[id] || F('s_' + id) || (old && F(old))) return false; F('s_' + id, 1); TT.VN.play(id, SCRIPT[id], done); return true; }
+  function once(id, done) { var old = { tracks: 'sTracks', clock: 'sClock' }[id]; if (!SCRIPT[id] || F('s_' + (id.indexOf('fourth') === 0 ? 'fourth' : id)) || (old && F(old))) return false; F('s_' + (id.indexOf('fourth') === 0 ? 'fourth' : id), 1); TT.VN.play(id, SCRIPT[id], done); return true; }
   // Escena previa al jefe del nivel (la primera vez). Devuelve true si empieza una escena (done se llama al acabar).
   Sy.bossIntro = function (level, done) { return once(BI[level || 'forest'], done); };
   // Escena tras vencer al jefe del nivel (la primera vez). En la torre: 'malakor1' tras el coloso y 'ending' tras Malakor (run.flags.malakor = 'fighting' mientras se le combate).
@@ -83,6 +83,9 @@ window.TT = window.TT || {};
     if (level === 'tower') { var r = TT.Run.cur && TT.Run.cur(); return once(r && r.flags && r.flags.malakor === 'fighting' ? 'ending' : 'malakor1', done); }
     return once(AB[level], done);
   };
+
+  // Al unirse el cuarto héroe (Helen o Martha, en una cabaña): escena de bienvenida la primera vez. Devuelve true si empieza una escena.
+  Sy.fourth = function (id, done) { var r = TT.Run.cur && TT.Run.cur(); return !!(r && r.party.length >= 4) && once(id === 'mage' ? 'fourthM' : 'fourthC', done); };
 
   // Lista de escenas para el módulo de pruebas (cada una: id, nombre, play(done)). Añadir aquí las nuevas escenas.
   Sy.scenes = [
@@ -100,6 +103,8 @@ window.TT = window.TT || {};
     { id: 'tower', name: 'Torre: la puerta', play: function (done) { TT.VN.play('tower', SCRIPT.tower, done); } },
     { id: 'malakor1', name: 'Torre: Malakor', play: function (done) { TT.VN.play('malakor1', SCRIPT.malakor1, done); } },
     { id: 'ending', name: 'Final: David vuelve', play: function (done) { TT.VN.play('ending', SCRIPT.ending, done); } },
+    { id: 'fourthM', name: 'Helen se une', play: function (done) { TT.VN.play('fourthM', SCRIPT.fourthM, done); } },
+    { id: 'fourthC', name: 'Martha se une', play: function (done) { TT.VN.play('fourthC', SCRIPT.fourthC, done); } },
     { id: 'forge', name: 'Herrería (Tom y Joseph)', play: function (done) { TT.VN.play('forge', SCRIPT.forge, done); } }
   ];
 

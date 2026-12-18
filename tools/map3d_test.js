@@ -26,6 +26,9 @@ var cand = []; sc.traverse(o => { if (o.userData.node) cand.push(o); });
 hit = null; tap(1, 1); hit = cand.filter(o => o.userData.node === '1.0')[0]; tap(1, 1);
 for (var i = 0; i < 80; i++) upd(0.016);
 a.equal(goes.pop(), 'battle'); def.leave(); 
+// Nivel 2 · el camino de los orcos: la escena se construye
+TT.LPMap.level = 'road2'; run.level = 'road2'; run.map = null; run.pending = null; run.node = null; run.floor = 0; TT.Scenes.go = function () { return true; };
+var up0 = def.enter({}); up0(0.016); up0(0.016); def.leave(); TT.LPMap.level = 'forest'; run.level = 'forest';
 // Nivel 3 · el cementerio: la escena se construye y se libera
 TT.LPMap.level = 'grave'; run.level = 'grave'; run.map = null; run.pending = null; run.node = null; run.floor = 0; TT.Scenes.go = function () { return true; };
 var up2 = def.enter({}); up2(0.016); var pk2 = []; sc.traverse(o => { if (o.userData.node) pk2.push(o); }); a.ok(pk2.length >= 3); up2(0.016); def.leave(); TT.LPMap.level = 'forest'; run.level = 'forest';

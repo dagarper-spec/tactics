@@ -18,7 +18,8 @@ window.TT = window.TT || {};
       if (Sc.cur && Sc.cur.leave) Sc.cur.leave();
       Sc.cur = def; Sc.name = name; Sc.upd = null;
       document.body.className = 'scene-' + name;
-      var r = def.enter ? def.enter(arg) : null;
+      var r = null;
+      try { r = def.enter ? def.enter(arg) : null; } catch (e) { Sc.fail(name, e); }   // si la escena falla al cargar: se avisa en pantalla (antes quedaba el fundido negro para siempre)
       Sc.upd = typeof r === 'function' ? r : null;
     }
     if (instant) { swap(); return true; }
@@ -30,6 +31,13 @@ window.TT = window.TT || {};
     return true;
   };
 
+  // Muestra el error de carga de una escena y libera el fundido, para poder enviar el texto del fallo.
+  Sc.fail = function (name, e) {
+    var d = document.getElementById('sceneErr') || document.body.appendChild(document.createElement('div')); d.id = 'sceneErr';
+    d.style.cssText = 'position:fixed;left:8px;right:8px;top:8px;z-index:99999;background:#400;color:#fff;font:12px monospace;padding:8px;border-radius:6px;white-space:pre-wrap';
+    d.textContent = 'Error al cargar «' + name + '»: ' + (e && (e.stack || e.message) || e).toString().slice(0, 600) + '\n(toca para cerrar)'; d.onclick = function () { d.remove(); };
+    if (window.console) console.error(e); document.getElementById('fade').classList.remove('on'); Sc.busy = false;
+  };
   Sc.update = function (raw, now) { if (Sc.upd) Sc.upd(raw, now); };
   Sc.is3d = function () { return !!(Sc.cur && Sc.cur.three); };
 })();

@@ -44,7 +44,7 @@ window.TT = window.TT || {};
     var cons = Object.keys(TT.Cons).map(function (id) { var c = TT.Cons[id], p = TT.Run.price(c.price); return '<div class="hh-row">' + (id === 'potion' ? K.ic(4, 7) : K.ic(0, 9)) + '<span><b>' + c.name + ' <em>×' + TT.Run.cons(id) + '</em></b><small>' + c.desc + '</small></span>' + K.btn('cb', id, p + ' ◎', g >= p, 'go') + '</div>'; }).join('');
     TT.Menu.show({ title: opts.inn ? 'Cabaña del camino' : 'Taberna de Ann', cls: 'wide', html: msg() + gold() + '<div class="hh-sec">' + (opts.inn ? 'Añadir al grupo <span class="dim">(máx. ' + TT.Run.MAXGROUP + ')</span>' : 'Compañero de la expedición') + '</div>' + mates + '<div class="hh-sec">Consumibles <span class="dim">(se usan en batalla)</span></div>' + cons,
       buttons: [{ label: 'Salir', fn: function () { if (done) done(); } }],
-      after: function (el) { K.wire(el, { mate: function (id) { if (opts.inn) TT.Run.recruit(id); else TT.Run.begin(id); MSG = TT.Party.get(id).name + (opts.inn ? ' se une al grupo.' : ' viajará contigo.'); T.open(done, opts); }, cb: function (id) { TT.Run.buyCons(id); T.open(done, opts); } }); } });
+      after: function (el) { K.wire(el, { mate: function (id) { if (opts.inn) TT.Run.recruit(id); else TT.Run.begin(id); MSG = TT.Party.get(id).name + (opts.inn ? ' se une al grupo.' : ' viajará contigo.'); if (opts.inn && TT.Story && TT.Story.fourth && TT.Story.fourth(id, function () { T.open(done, opts); })) return; T.open(done, opts); }, cb: function (id) { TT.Run.buyCons(id); T.open(done, opts); } }); } });
   };
 })();
 // FIN DE ARCHIVO

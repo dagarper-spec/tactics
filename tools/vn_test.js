@@ -46,7 +46,7 @@ const S2 = Tv.build({}); S2.resize(390, 780); for (let t = 0; t < 5; t += 0.1) {
 // Escenas del bosque (nivel 1): se construyen, animan (John entra al hablar por primera vez) y liberan con los modelos simulados.
 const m2 = () => ({ group: { position: { set() {}, x: 0, y: 0 }, rotation: { set() {}, y: 0 }, visible: true }, mats: {}, rig: { upper: { position: { y: 0 }, rotation: {} }, head: { rotation: {} }, legL: { rotation: {} }, legR: { rotation: {} }, kneeL: { rotation: {} }, kneeR: { rotation: {} } } });
 TT.LPModels = { warrior: m2, archer: m2, posadera: m2, cleric: m2, mage: m2, captain: m2 };
-['forest1', 'tracks', 'clock', 'orcs', 'gorthak', 'graves', 'valdrek', 'cavern', 'ghostend', 'tower', 'malakor1', 'ending'].forEach(id => { const Sc = TT.VNScenes[id]; a.ok(Sc && Sc.cast.Tom && Sc.cast.John && Sc.cast.Voz, id + ' registrada'); a.equal(Sc.cast.Voz.type, undefined);
+['forest1', 'tracks', 'clock', 'orcs', 'gorthak', 'graves', 'valdrek', 'cavern', 'ghostend', 'tower', 'malakor1', 'ending', 'fourthM', 'fourthC'].forEach(id => { const Sc = TT.VNScenes[id]; a.ok(Sc && Sc.cast.Tom && Sc.cast.John && Sc.cast.Voz, id + ' registrada'); a.equal(Sc.cast.Voz.type, undefined);
   const Sf = Sc.build({}); Sf.resize(844, 390); ['Ann', 'Tom', 'John', 'Voz', 'Tom'].forEach((w, i) => { for (let t = 0; t < 1; t += 0.1) { Sf.update(i + t, w); Sf.render(); } }); Sf.resize(390, 780); Sf.update(9, 'John'); Sf.update(10, 'Tom'); Sf.dispose(); });
 // Historia: la primera vez que se habla con la tabernera sale la escena (una sola vez); el guion tiene 8 líneas Tom/Ann.
 ['save', 'story'].forEach(f => { try { new Function(fs.readFileSync(__dirname + '/../js/' + f + '.js', 'utf8')).call(global); } catch (e) {} });

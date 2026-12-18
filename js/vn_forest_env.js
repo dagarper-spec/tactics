@@ -47,7 +47,7 @@ TT.VNForest = {
     // Reloj de arena roto: marco, cristal con grieta, arena detenida en el aire y luz que late (más fuerte cuando habla la voz).
     let luz = null, glow = null;
     if (opts.clock) {
-      const [hx, hz] = opts.clock, hg = new T.Group(); hg.position.set(hx, 0, hz); g.add(hg);
+      const [hx, hz] = opts.clock, hg = new T.Group(); hg.position.set(hx, 0, hz); hg.scale.setScalar(.45); g.add(hg);   // reloj pequeño, como un objeto del suelo
       const fr = MS(0x4a3a2a), gl = new T.MeshStandardMaterial({ color: 0x9affd8, emissive: 0x2affb0, emissiveIntensity: .7, transparent: true, opacity: .45, flatShading: true });
       mk(CY(.5, .55, .08, 10), fr, 0, .04, 0, hg); mk(CY(.55, .5, .08, 10), fr, 0, 1.56, 0, hg);
       for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + .4; mk(CY(.035, .035, 1.5, 6), fr, Math.sin(a) * .43, .8, Math.cos(a) * .43, hg); }

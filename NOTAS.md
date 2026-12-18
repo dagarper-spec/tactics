@@ -537,3 +537,8 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - Casa: solo salen Tom y el compañero elegido (`TT.Run.party()`; sin run solo Tom). Resumen de victoria: "en la hoguera", sin "Nada se pierde".
 - Mapa: John llega andando desde un lado y el grupo se recoloca (`joiner` en scene_map3d.js). Escenario del río solo en pisos 6-7 (tras el río, que está entre el 5 y el 6).
 - Balance: `lvOff.forest` 0 → -0.15 (sim run 1 nivel 1: ~4.5 → 1.8 muertes, 77 % completan). Idea pendiente: 1 habilidad gratis al inicio por héroe.
+
+## v1207zv
+- Escena de bienvenida del 4º héroe (`fourthM` Helen / `fourthC` Martha, guion en story_levels.js, visual en vn_levels.js; hook `Story.fourth` desde la cabaña en shopui.js; una sola vez).
+- `tracks` solo con Tom y John (sin compañero). Reloj de arena de las escenas a escala .45.
+- Pantalla negra al cargar: `Scenes.go` dejaba el fundido puesto para siempre si `enter()` lanzaba una excepción. Ahora `Sc.fail` muestra el error en un cuadro rojo (tocar para cerrar) y libera el fundido. Causa de fondo aún sin identificar (el nivel de orcos): pedir el texto del error. map3d_test cubre ya road2 (OK con THREE falso).
