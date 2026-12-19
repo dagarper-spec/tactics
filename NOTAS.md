@@ -542,3 +542,13 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - Escena de bienvenida del 4º héroe (`fourthM` Helen / `fourthC` Martha, guion en story_levels.js, visual en vn_levels.js; hook `Story.fourth` desde la cabaña en shopui.js; una sola vez).
 - `tracks` solo con Tom y John (sin compañero). Reloj de arena de las escenas a escala .45.
 - Pantalla negra al cargar: `Scenes.go` dejaba el fundido puesto para siempre si `enter()` lanzaba una excepción. Ahora `Sc.fail` muestra el error en un cuadro rojo (tocar para cerrar) y libera el fundido. Causa de fondo aún sin identificar (el nivel de orcos): pedir el texto del error. map3d_test cubre ya road2 (OK con THREE falso).
+
+## v1207zw — Cambios tras otra run
+- Hoguera/cabaña/carro de la estación actual se pueden reabrir tocándolos (scene_map3d `pick`). Carro: título «Carro del herrero». Carteles de victoria: sin «o en la Casa».
+- Marcos de la cola de turnos más gruesos y saturados (azul héroes / rojo enemigos, css/lowpoly.css). Cresta roja de Tom quitada (lpchar.js, retrato/mapa).
+- Elixir de vida (`TT.Cons.elixir`, 160 ◎, skill `elixir` kind 'revive'): revive a un héroe caído (casilla libre, rango 2) con el 50 % de PV; `view.revive` (unitview_mech.js) anula la pose de muerte vía `tom.cancel()`. Cabaña/carro muestran «Tienes: N».
+- Iconos: arco (k6-8), bastón (k7-8), elixir (k6-7) en css/lowpoly3.css; `K.slotIc/K.wIc` según objeto/héroe. «Hacha pesada» → «Espadón de guerra».
+- Invocaciones: aparecen poco a poco (materiales clonados con fundido de 1,8 s) y con humo repetido.
+- Escenas: con 4 héroes salen los dos compañeros (`mate2()` en vn_forest.js). Brillos de luz de los efectos por nivel (FXTier pulse/hold) a la mitad.
+- Freeze del cementerio: `runAI` ahora va dentro de `guard()` y captura fallos de `AI.plan` (muestra «Error de IA (nombre · tipo)» y salta el turno). Causa no reproducida: pedir el texto del error si vuelve a pasar.
+- Vendas: la reliquia es «Vendas benditas» (+20 % de vida tras cada victoria).

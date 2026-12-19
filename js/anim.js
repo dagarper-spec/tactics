@@ -41,7 +41,7 @@ window.TT = window.TT || {};
     // Color del brillo según la habilidad (tipo de daño, curación o apoyo).
     glowColor: function (id) {
       var s = TT.Skills[id], P = TT.PAL;
-      return s.kind === 'heal' ? P.state.hp : s.kind === 'bless' ? P.state.boost : s.type ? P.dmg[s.type] : '#F5D060';
+      return s.kind === 'heal' || s.kind === 'revive' ? P.state.hp : s.kind === 'bless' ? P.state.boost : s.type ? P.dmg[s.type] : '#F5D060';
     }
   };
 })();

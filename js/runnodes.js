@@ -73,7 +73,7 @@ window.TT = window.TT || {};
       if (Math.random() < 0.6) { var ids = Object.keys(TT.Items), it = rnd(ids); R.addItem(it); return 'El cofre guarda: ' + TT.Items[it].name + ' (a la mochila).'; }
       g = 40 + 10 * n.floor; R.addGold(g); return 'El cofre guarda ' + g + ' monedas.';
     }
-    if (n.type === 'shop') { TT.ShopUI.open(null); return 'Carro del herrero: compra y mejora armas y armaduras.'; }                   // = herrería del pueblo
+    if (n.type === 'shop') { TT.ShopUI.open(null, { cart: true }); return 'Carro del herrero: compra y mejora armas y armaduras.'; }                   // = herrería del pueblo
     if (n.type === 'inn') { TT.TavernUI.open(null, { inn: true }); return 'Cabaña: elige compañero y compra consumibles.'; }       // = taberna del pueblo
     R.party().forEach(function (id) { run.hp[id] = 1; }); R.save();             // Hoguera = la casa (niveles, habilidades, dones y equipo) + cura total
     TT.HouseUI.open(null, { camp: true });
@@ -88,7 +88,7 @@ window.TT = window.TT || {};
       res.gold = node.type === 'boss' ? 250 : node.type === 'elite' ? 50 + 10 * node.floor : 20 + 8 * node.floor + Math.floor(Math.random() * 10);
       res.xp = Math.round(R.xpFor(node) * (TT.Bal.diffRew[R.diff()] || 1));
       res.gold = Math.round(res.gold * (TT.Bal.diffRew[R.diff()] || 1) * (1 + TT.Relics.sum('gold'))); res.xp = Math.round(res.xp * (1 + TT.Relics.sum('xp'))); R.addGold(res.gold);
-      R.party().forEach(function (id) { if (TT.Party.addXp(id, res.xp)) res.ups.push(TT.Party.get(id).name + ' ya puede subir de nivel (en la Hoguera o en la Casa)'); });
+      R.party().forEach(function (id) { if (TT.Party.addXp(id, res.xp)) res.ups.push(TT.Party.get(id).name + ' ya puede subir de nivel (en la hoguera)'); });
       if (node.type === 'elite') TT.Relics.offer(run);   // la élite da a elegir 1 de 3 reliquias al continuar
       if (!res.boss) run.pending = null;
     }

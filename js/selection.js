@@ -37,7 +37,7 @@ window.TT = window.TT || {};
         T.skipped.forEach(function (u) { S.play('recover'); fx.number(view.posOf(u), 'Recupera', P.state.shield, false); });
         var p = view.posOf(T.cur); camera.focus(p.x, p.y, p.z);
         TT.QueueUI.refresh();
-        if (T.cur.side === 'enemy') runAI(); else { S.play('ui_turn'); refresh(); }
+        if (T.cur.side === 'enemy') guard(runAI); else { S.play('ui_turn'); refresh(); }
       }
 
       function refresh() {
@@ -162,8 +162,14 @@ window.TT = window.TT || {};
 
       // Turno enemigo automático, con pausas para que se pueda seguir lo que ocurre.
       function runAI() {
-        var cur = T.cur, plan = TT.AI.plan(cur);
-        mode = 'busy'; rescue = function () { finish(); }; hl.clear(); badges.refresh(); view.select(cur); hl.cursorShow(true);
+        var cur = T.cur, plan;
+        mode = 'busy'; rescue = function () { if (T.phase === 'act') T.wait(); hl.clear(); T.endTurn(); changed(); };   // red de seguridad si la IA falla antes de empezar: se salta el turno
+        try { plan = TT.AI.plan(cur); } catch (e) {
+          if (window.console) console.error(e);
+          HUD.text('<span class="dim">Error de IA (' + cur.name + ' · ' + cur.type + '): ' + String(e && e.message || e).slice(0, 80) + '</span>');
+          plan = { path: null, skill: null, aim: null, spend: 0, face: cur.face, tile: { x: cur.x, y: cur.y } };
+        }
+        rescue = function () { finish(); }; hl.clear(); badges.refresh(); view.select(cur); hl.cursorShow(true);
         HUD.buttons([]); HUD.text(HUD.turnLine() + '<br>' + HUD.card(cur));
         function finish() {
           rescue = null; cur.face = plan.face; view.face(cur);

@@ -29,7 +29,7 @@ window.TT = window.TT || {};
     var stats = '<div class="hh-stats">' + KEYS.map(function (k) { var b = bonus(q, k); return '<div><small>' + K.N[k] + '</small><b>' + st[k] + '</b>' + (b ? '<em class="' + (b > 0 ? 'up' : 'dn') + '">' + (b > 0 ? '+' : '') + b + '</em>' : '') + '</div>'; }).join('') + '</div>';
     var slots = '<div class="hh-slots">' + ['weapon', 'armor'].map(function (sl) {
       var s = q.equip[sl], it = s && TT.Item(s);
-      return '<button class="hh-slot" data-sl="' + id + ':' + sl + '">' + (sl === 'armor' ? K.ic(5, 6) : K.ic(0, 8)) + '<span><small>' + K.SL[sl] + '</small><b>' + (it ? it.name : 'Sin equipar') + '</b><small>' + (it ? K.mods(it.mod) : 'Toca para elegir') + '</small></span></button>';
+      return '<button class="hh-slot" data-sl="' + id + ':' + sl + '">' + (it ? K.slotIc(it) : sl === 'armor' ? K.ic(5, 6) : K.wIc(id)) + '<span><small>' + K.SL[sl] + '</small><b>' + (it ? it.name : 'Sin equipar') + '</b><small>' + (it ? K.mods(it.mod) : 'Toca para elegir') + '</small></span></button>';
     }).join('') + '</div>';
     var pk = q.pk || 0, PD = TT.Perks.pool, sp = q.sp || 0;
     var pts = '<div class="hh-pts"><span class="' + (sp ? 'on' : '') + '">★ ' + sp + ' punto' + (sp === 1 ? '' : 's') + ' de habilidad</span><span class="' + (pk ? 'on' : '') + '">✦ ' + pk + ' don' + (pk === 1 ? '' : 'es') + '</span></div>';
@@ -57,7 +57,7 @@ window.TT = window.TT || {};
     var rows = TT.Run.bag().filter(function (s) { return TT.Item(s).slot === sl; }).map(function (s) {
       var it = TT.Item(s); return '<div class="hh-row">' + K.slotIc(it) + '<span><b>' + it.name + '</b><small>' + K.mods(it.mod) + '</small><small>' + diff(it) + '</small></span>' + K.btn('eq', s, 'Equipar', true, 'go') + '</div>';
     }).join('') || '<p class="dim">No tienes nada para esta ranura en la mochila. Compra equipo en la herrería de Joseph.</p>';
-    TT.Menu.show({ title: q.name + ' · ' + K.SL[sl], cls: 'wide', html: '<div class="hh-row now">' + (cur ? K.slotIc(cur) : K.ic(0, 8, 'dimic')) + '<span><small>Equipado ahora</small><b>' + (cur ? cur.name : 'Nada') + '</b><small>' + (cur ? K.mods(cur.mod) : '') + '</small></span>' + (cur ? K.btn('un', 1, 'Quitar') : '') + '</div><div class="hh-sec">En la mochila</div>' + rows,
+    TT.Menu.show({ title: q.name + ' · ' + K.SL[sl], cls: 'wide', html: '<div class="hh-row now">' + (cur ? K.slotIc(cur) : (sl === 'armor' ? K.ic(5, 6, 'dimic') : K.ic(0, 8, 'dimic'))) + '<span><small>Equipado ahora</small><b>' + (cur ? cur.name : 'Nada') + '</b><small>' + (cur ? K.mods(cur.mod) : '') + '</small></span>' + (cur ? K.btn('un', 1, 'Quitar') : '') + '</div><div class="hh-sec">En la mochila</div>' + rows,
       buttons: [{ label: 'Volver', fn: function () { H.open(done, o); return false; } }],
       after: function (el) { K.wire(el, { eq: function (s) { TT.Run.equip(hero, s); H.slot(hero, sl, done, o); }, un: function () { TT.Run.unequip(hero, sl); H.slot(hero, sl, done, o); } }); } });
   };

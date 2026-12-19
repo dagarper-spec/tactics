@@ -13,3 +13,8 @@ html.lp #home .sub { color: #3e2f22; font-weight: 700; }
 html.lp #home .plank { min-height: 54px; } html.lp #home .menu { gap: 10px; }
 html.lp #home .dim { color: #fff; text-shadow: 0 1px 2px #000; }
 /* FIN DE ARCHIVO */
+
+/* Iconos de arco (k6-8), bastón (k7-8) y elixir de vida (k6-7) */
+html.lp .kic.k6-8 { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='none' stroke='%238a5a30' stroke-width='3' stroke-linecap='round' d='M10 3Q27 16 10 29'/%3E%3Cpath fill='none' stroke='%23d8c89a' stroke-width='1' d='M10 3L10 29'/%3E%3Cpath fill='%23e4e8ee' d='M5 16L18 15L18 17Z'/%3E%3Cpath fill='%23c85a4a' d='M3 14L6 16L3 18Z'/%3E%3C/svg%3E") !important; }
+html.lp .kic.k7-8 { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%237a5232' d='M14 10L18 10L19 30L13 30Z' transform='rotate%2835 16 16%29'/%3E%3Ccircle cx='9' cy='9' r='5' fill='%237ad8ff'/%3E%3Ccircle cx='7.5' cy='7.5' r='1.8' fill='%23ffffff'/%3E%3Cpath fill='%23e8bd5a' d='M4 14L9 11L10 15Z' opacity='.9'/%3E%3C/svg%3E") !important; }
+html.lp .kic.k6-7 { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e4e8ee' d='M12 3H20V9H12Z'/%3E%3Cpath fill='%237a5232' d='M13 1H19V4H13Z'/%3E%3Cpath fill='%23ffd24a' d='M12 9H20L26 22Q27 29 20 29H12Q5 29 6 22Z'/%3E%3Cpath fill='%23fff3b0' d='M10 20H22L24 24Q24 27 20 27H12Q8 27 8 24Z'/%3E%3Cpath fill='%23ffffff' d='M16 12L18 16H14Z' opacity='.8'/%3E%3C/svg%3E") !important; }

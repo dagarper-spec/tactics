@@ -26,9 +26,9 @@ html.lp .hp i { border: 0; border-radius: 0; background: #4a3a2c; transform: ske
 html.lp .hp i b { border-radius: 0; background: linear-gradient(#9ad06a 50%, #6fa845 50%); }
 html.lp .hp i b.low { background: linear-gradient(#ee7a5a 50%, #c04a36 50%); }
 html.lp .chips span, html.lp .tag, html.lp #info .pot { border: 0; border-radius: 0; box-shadow: none; background: #ddd0b4; clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px); }
-html.lp .qi { border: 0; border-radius: 0; padding: 2px; background: #8fa0a8; clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 0 100%, 0 7px); }
-html.lp .qi.hero { background: linear-gradient(135deg, #8cc4f0 50%, #3f78b8 50%); }
-html.lp .qi.enemy { background: linear-gradient(135deg, #f08a74 50%, #b23a2e 50%); }
+html.lp .qi { border: 0; border-radius: 0; padding: 4px; background: #8fa0a8; clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 0 100%, 0 7px); }
+html.lp .qi.hero { background: linear-gradient(135deg, #4aa8ff 50%, #1f62d6 50%); }
+html.lp .qi.enemy { background: linear-gradient(135deg, #ff5a48 50%, #c8180c 50%); }
 html.lp .qi.cur { background: linear-gradient(135deg, #fff0b0 50%, #e8a93a 50%); box-shadow: none; }
 html.lp .qi canvas { background: #3e2f22; }
 html.lp .ql { color: #ffd978; font-weight: 700; }

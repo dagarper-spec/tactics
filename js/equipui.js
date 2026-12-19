@@ -14,7 +14,8 @@ window.TT = window.TT || {};
   };
   // Icono del kit (hoja 16 px, ampliada x2): [columna, fila].
   K.ic = function (c, r, cls) { return '<span class="kic k' + c + '-' + r + ' ' + (cls || '') + '" style="background-position:-' + c * 32 + 'px -' + r * 32 + 'px"></span>'; };
-  K.slotIc = function (it) { return it.slot === 'armor' ? K.ic(5, 6) : K.ic(0, 8); };
+  K.slotIc = function (it) { return it.slot === 'armor' ? K.ic(5, 6) : /^bow/.test(it.id) ? K.ic(6, 8) : /^staff/.test(it.id) ? K.ic(7, 8) : K.ic(0, 8); };
+  K.wIc = function (hero) { return hero === 'archer' ? K.ic(6, 8) : hero === 'mage' || hero === 'cleric' ? K.ic(7, 8) : K.ic(0, 8); };   // icono del arma por defecto de cada héroe
   K.skIcon = function (id) { var k = TT.Skills[id] || {}; var c = k.kind === 'taunt' || id === 'shield' ? [1, 8] : k.heal || k.kind === 'heal' ? [4, 7] : k.type === 'pierce' ? [3, 8] : k.stat === 'mag' || k.type === 'fire' || k.type === 'ice' ? [4, 8] : [0, 8]; return K.ic(c[0], c[1]); };
   // Descripción corta de una habilidad a partir de sus datos.
   var TY = { slash: 'cortante', blunt: 'contundente', pierce: 'perforante', fire: 'fuego', ice: 'hielo', light: 'luz' }, SH = { burst: 'área 3×3', cross: 'en cruz', line: 'en línea', around: 'alrededor', self: 'sobre sí' };

@@ -5,10 +5,13 @@ TT.VNScenes = TT.VNScenes || {};
 (function () {
   var CAST = { Tom: { type: 'warrior', side: 'L' }, Ann: { type: 'posadera', side: 'R' }, John: { type: 'archer', side: 'R' }, Voz: { side: 'R' } };
   // Compañero elegido en la taberna (maga o clériga); si no hay partida activa, la clériga.
-  function mate() { var r = TT.Run && TT.Run.active && TT.Run.active() && TT.Run.cur ? TT.Run.cur() : null, id = r && r.party && r.party[1]; return id === 'mage' || id === 'cleric' ? id : 'cleric'; }
+  function mate() { var r = TT.Run && TT.Run.active && TT.Run.active() && TT.Run.cur ? TT.Run.cur() : null, id = r && r.party && r.party.filter(function (x) { return x === 'mage' || x === 'cleric'; })[0]; return id || 'cleric'; }
 
   // cfg: mood, env (opciones del entorno), cam [dist, altura, mirada y], cast {nombre: {m: modelo, p: [x,z,giro], crouch, late, walk}}
+  // Segundo compañero (mago/clériga) cuando el grupo ya es de 4: también sale en la escena, junto al primero.
+  function mate2() { var r = TT.Run && TT.Run.active && TT.Run.active() && TT.Run.cur ? TT.Run.cur() : null, ms = r && r.party ? r.party.filter(function (id) { return id === 'mage' || id === 'cleric'; }) : []; return ms.length > 1 ? ms[1] : null; }
   function build(canvas, cfg) {
+    if (cfg.cast.Mate && !cfg.noM2 && mate2()) { var q = cfg.cast.Mate.p; cfg = Object.assign({}, cfg, { cast: Object.assign({}, cfg.cast, { Mate2: { m: function () { return TT.LPModels[mate2()](true); }, p: [q[0] - 1.3, q[1] + 0.5, q[2]] } }) }); }
     const T = THREE;
     const R = new T.WebGLRenderer({ canvas: canvas, antialias: true }), scene = new T.Scene(), cam = new T.PerspectiveCamera(48, 1, 0.1, 80);
     R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));

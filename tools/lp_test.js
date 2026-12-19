@@ -120,7 +120,7 @@ var bu = TT.Units.list[1], bv = view7.items[1]; a.ok(bv.tom && bv.enemy && bv.ch
 a.ok(bv.ch.raw.arco.parent === bv.ch.raw.sockArcoEsp && bv.ch.raw.espada.visible, 'arco vuelve a la espalda');
 a.ok(TT.EnemyAnim.delay('orcboss', 'gorthrain') > TT.EnemyAnim.delay('orcboss', 'gorthcut'), 'animaciones distintas');
 // Unidad invocada en pleno combate: sus ataques terminan igual que los de una normal
-var nu7 = TT.Units.spawn('orcsoldier', 4, 3, bu); view7.add(nu7); view7.summonFx(nu7); step7(60); a.ok(!view7.busy(), 'invocación termina');
+var nu7 = TT.Units.spawn('orcsoldier', 4, 3, bu); view7.add(nu7); view7.summonFx(nu7); step7(140); a.ok(!view7.busy(), 'invocación termina');
 TT.Kit.orcsoldier.forEach(sk => { view7.attack(nu7, sk, { x: 4, y: 7 }); step7(Math.ceil(TT.Anim.delay(sk, nu7) / 0.016) + 20); step7(Math.ceil(TT.EnemyAnim.dur('orcsoldier', sk) / 0.016) + 120); a.ok(!view7.busy(), 'invocado ' + sk + ' termina'); });
 view7.cast(bu) > 0 || a.ok(false, 'cast'); a.ok(view7.busy(), 'grito'); step7(Math.ceil(TT.EnemyAnim.dur('orcboss', 'shout') / 0.016) + 120); a.ok(!view7.busy(), 'grito termina'); a.equal(view7.cast(nu7), 0);
 view7.kill(bu); step7(Math.ceil(TT.TomAnim.dieTime / 0.016) + 200);

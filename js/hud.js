@@ -106,6 +106,7 @@ window.TT = window.TT || {};
   function line(e, att) {
     var u = e.u, n = '<b>' + u.name + '</b>: ';
     if (e.kind === 'heal') return n + '+' + e.amt + ' (' + u.hp + '→' + Math.min(u.maxHp, u.hp + e.amt) + ')';
+    if (e.kind === 'revive') return n + 'revive con ' + e.amt + ' PV';
     if (e.kind === 'bless') return n + '+1 Potenciar';
     var r = e.r, m = [];
     if (r.dl !== 0) m.push('Altura ' + pct(r.mH - 1));

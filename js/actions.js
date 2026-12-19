@@ -13,7 +13,7 @@ window.TT = window.TT || {};
   };
   A.cd = function (u, sk) { return u.cd[sk.id] || 0; };
   A.needsAim = function (sk) { return sk.shape !== 'self' && sk.shape !== 'around'; };
-  A.isAlly = function (sk) { return sk.kind === 'heal' || sk.kind === 'bless'; };
+  A.isAlly = function (sk) { return sk.kind === 'heal' || sk.kind === 'bless' || sk.kind === 'revive'; };
 
   function dist(a, x, y) { return Math.abs(a.x - x) + Math.abs(a.y - y); }
   function rangeTo(att, sk, x, y) {          // alcance efectivo (+1 por nivel de ventaja si no es cuerpo a cuerpo)
@@ -26,7 +26,7 @@ window.TT = window.TT || {};
     if (!A.needsAim(sk)) return out;
     if (sk.shape === 'single') {
       U.list.forEach(function (t) {
-        if (t.hp <= 0) return;
+        if (sk.kind === 'revive' ? (t.hp > 0 || t.side !== 'hero' || U.list.some(function (o) { return o.hp > 0 && o.x === t.x && o.y === t.y; })) : t.hp <= 0) return;   // el elixir apunta a héroes caídos (con la casilla libre)
         var ok = A.isAlly(sk) ? t.side === att.side : t.side !== att.side;
         if (ok && dist(att, t.x, t.y) <= rangeTo(att, sk, t.x, t.y)) out.push({ x: t.x, y: t.y });
       });
@@ -76,6 +76,7 @@ window.TT = window.TT || {};
     var out = [];
     if (sk.kind === 'taunt') return out;
     var tiles = A.area(att, sk, aim);
+    if (sk.kind === 'revive') { U.list.forEach(function (u) { if (u.hp <= 0 && u.side === att.side && tiles.some(function (t) { return t.x === u.x && t.y === u.y; })) out.push({ u: u, kind: 'revive', amt: Math.max(1, Math.round(u.maxHp * 0.5)) }); }); return out; }
     U.list.forEach(function (u) {
       if (u.hp <= 0 || !tiles.some(function (t) { return t.x === u.x && t.y === u.y; })) return;
       var foe = u.side !== att.side;
@@ -98,7 +99,8 @@ window.TT = window.TT || {};
         var r = C.apply(att, u, sk, { boost: spend });
         if (sk.slow && u.hp > 0) { u.slow = 1; r.slowed = true; }
         res.push({ u: u, kind: 'dmg', r: r });
-      } else if (e.kind === 'heal') { u.hp += e.amt; res.push({ u: u, kind: 'heal', amt: e.amt }); }
+      } else if (e.kind === 'revive') { u.hp = e.amt; res.push({ u: u, kind: 'revive', amt: e.amt }); }
+      else if (e.kind === 'heal') { u.hp += e.amt; res.push({ u: u, kind: 'heal', amt: e.amt }); }
       else { u.boost = Math.min(B.boostMax, u.boost + 1); res.push({ u: u, kind: 'bless' }); }
     });
     if (sk.kind === 'taunt') { att.taunt = sk.turns; res.push({ u: att, kind: 'taunt', n: A.tauntTargets(att, sk).length }); }

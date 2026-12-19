@@ -5,10 +5,10 @@ TT.VNScenes = TT.VNScenes || {};
   var F = TT.VNForest, C = F.cast, CAST = Object.assign({}, C.CAST, { Helen: { type: 'mage', side: 'R' }, Martha: { type: 'cleric', side: 'R' }, Gorthak: { type: 'orcboss', side: 'R' }, Malakor: { type: 'malakor', side: 'R' }, David: { type: 'traveler', side: 'R' } });
   var gorthak = function () { return TT.LPModels.orcboss(); }, malakor = function () { return TT.LPModels.malakor(); }, david = function () { return TT.LPModels.traveler(); };
   var trio = function (extra) { return Object.assign({ Tom: { m: C.tom, p: [-1.8, 0.4, 0.9] }, Mate: { m: C.friend, p: [-3.2, 0.9, 0.8] }, John: { m: C.john, p: [0.3, 0.2, -0.6] } }, extra || {}); };
-  function def(id, mood, env, extra, cam, fallen) { TT.VNScenes[id] = { cast: CAST, build: function (cv) { return F.scene(cv, { mood: mood, env: env, cam: cam || [6.0, 1.6, 1.0], cast: trio(extra) }); } }; }
+  function def(id, mood, env, extra, cam, noM2) { TT.VNScenes[id] = { cast: CAST, build: function (cv) { return F.scene(cv, { mood: mood, env: env, cam: cam || [6.0, 1.6, 1.0], cast: trio(extra), noM2: noM2 }); } }; }
   var newM = function () { return TT.LPModels.mage(true); }, newC = function () { return TT.LPModels.cleric(true); };
-  def('fourthM', 'dusk', null, { Helen: { m: newM, p: [2.8, 0.3, -1.2], walk: [9.5, 0], late: true } });
-  def('fourthC', 'dusk', null, { Martha: { m: newC, p: [2.8, 0.3, -1.2], walk: [9.5, 0], late: true } });
+  def('fourthM', 'dusk', null, { Helen: { m: newM, p: [2.8, 0.3, -1.2], walk: [9.5, 0], late: true } }, null, true);
+  def('fourthC', 'dusk', null, { Martha: { m: newC, p: [2.8, 0.3, -1.2], walk: [9.5, 0], late: true } }, null, true);
   def('orcs', 'dusk', null);
   def('gorthak', 'night', { clock: [0.2, -0.9] }, { Gorthak: { m: gorthak, p: [2.6, -1.0, -1.0], crouch: true } });
   def('graves', 'night', null);

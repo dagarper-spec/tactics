@@ -3,7 +3,7 @@ window.TT = window.TT || {};
 (function () {
   var I = TT.Items = TT.Items || {};
   I.sword1 = { slot: 'weapon', name: 'Espada de hierro', mod: { at: 3 }, price: 40 };
-  I.axe1   = { slot: 'weapon', name: 'Hacha pesada', mod: { at: 5, vl: -1 }, price: 80 };
+  I.axe1   = { slot: 'weapon', name: 'Espadón de guerra', mod: { at: 5, vl: -1 }, price: 80 };
   I.bow1   = { slot: 'weapon', name: 'Arco largo', mod: { at: 3, vl: 1 }, price: 60 };
   I.staff1 = { slot: 'weapon', name: 'Bastón de roble', mod: { mg: 4 }, price: 50 };
   I.leath1 = { slot: 'armor', name: 'Cuero curtido', mod: { df: 2, hp: 10 }, price: 35 };

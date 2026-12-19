@@ -25,6 +25,7 @@ window.TT = window.TT || {};
             if (r.broke) { S.play('break'); TT.Impact.burst(p, 'light', true, P.state.broken); fx.number(p, '¡ROTO!', P.state.broken, true, 1.1); shake = Math.max(shake, 0.25); }
             if (r.kill) { S.play('death'); view.kill(e.u); shake = Math.max(shake, 0.18); }
             else if (r.rearm) { fx.number(p, '¡Se rearma!', P.state.broken, true, 1.1); if (view.rearm) view.rearm(e.u); }
+          } else if (e.kind === 'revive') { S.play('heal'); if (view.revive) view.revive(e.u); TT.Impact.burst(p, 'heal', true, P.state.hp); fx.number(p, '¡Revive! +' + e.amt, P.state.hp, true, 1.1);
           } else if (e.kind === 'heal') { S.play('heal'); TT.Impact.burst(p, 'heal', false, P.state.hp); fx.number(p, '+' + e.amt, P.state.hp, true); }
           else if (e.kind === 'bless') { S.play('boost'); fx.number(p, '+1 Potenciar', P.state.boost, false); }
           else if (e.kind === 'taunt') { S.play('taunt'); fx.number(p, '¡Provoca!', P.side.select, true); }

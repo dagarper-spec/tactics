@@ -12,8 +12,8 @@ window.TT = window.TT || {};
       var L = new THREE.PointLight(0xffffff, 0, 11, 2), P = { t: 0, dur: 1, i: 0 }, H = { i: 0 }, last = -1;
       scene.add(L);
       return (s.fxLight = {
-        pulse: function (x, y, z, col, i, dur) { L.position.set(x, y, z); L.color.setHex(col); P.t = 0; P.dur = dur || 0.5; P.i = i * (TT.FXTier.dim || 1); },   // dim: <1 en el desierto (el fondo claro quemaba los efectos)
-        hold: function (x, y, z, col, i) { L.position.set(x, y, z); L.color.setHex(col); H.i = i * (TT.FXTier.dim || 1); },
+        pulse: function (x, y, z, col, i, dur) { L.position.set(x, y, z); L.color.setHex(col); P.t = 0; P.dur = dur || 0.5; P.i = i * (TT.FXTier.dim || 1) * 0.5; },   // dim: <1 en el desierto (el fondo claro quemaba los efectos)
+        hold: function (x, y, z, col, i) { L.position.set(x, y, z); L.color.setHex(col); H.i = i * (TT.FXTier.dim || 1) * 0.5; },
         update: function (dt, time) { if (time === last) return; last = time; P.t += dt; var p = P.t < P.dur ? P.i * (1 - P.t / P.dur) : 0; L.intensity = Math.max(p, H.i); H.i = 0; }
       });
     }

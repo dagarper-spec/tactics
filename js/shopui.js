@@ -14,7 +14,7 @@ window.TT = window.TT || {};
         var it = TT.Item(id), p = TT.Run.price(it.price);
         return '<div class="hh-row">' + K.slotIc(it) + '<span><b>' + it.name + '</b><small>' + K.mods(it.mod) + '</small></span>' + K.btn('buy', id, p + ' ◎', g >= p, 'go') + '</div>';
       }).join('');
-      if (opts.cons) body += '<div class="hh-sec">Consumibles</div>' + Object.keys(TT.Cons).map(function (id) { var c = TT.Cons[id], p = TT.Run.price(c.price); return '<div class="hh-row">' + (id === 'potion' ? K.ic(4, 7) : K.ic(0, 9)) + '<span><b>' + c.name + ' ×' + TT.Run.cons(id) + '</b><small>' + c.desc + '</small></span>' + K.btn('cb', id, p + ' ◎', g >= p, 'go') + '</div>'; }).join('');
+      if (opts.cons) body += '<div class="hh-sec">Consumibles</div>' + Object.keys(TT.Cons).map(function (id) { var c = TT.Cons[id], p = TT.Run.price(c.price); return '<div class="hh-row">' + (id === 'bomb' ? K.ic(0, 9) : id === 'elixir' ? K.ic(6, 7) : K.ic(4, 7)) + '<span><b>' + c.name + '</b><small>Tienes: <b>' + TT.Run.cons(id) + '</b> · ' + c.desc + '</small></span>' + K.btn('cb', id, p + ' ◎', g >= p, 'go') + '</div>'; }).join('');
     } else {
       var own = []; ['warrior', 'archer', 'mage', 'cleric'].forEach(function (id) { ['weapon', 'armor'].forEach(function (sl) { var s = TT.Party.get(id).equip[sl]; if (s) own.push([TT.Party.get(id).name + ' · ', s, id + ':' + sl]); }); });
       TT.Run.bag().forEach(function (s, i) { own.push(['Mochila · ', s, 'bag:' + i]); });
@@ -23,7 +23,7 @@ window.TT = window.TT || {};
         return '<div class="hh-row">' + K.slotIc(it) + '<span><small>' + o[0].replace(' · ', '') + '</small><b>' + it.name + '</b><small>' + K.mods(it.mod) + '</small></span>' + (c ? K.btn('up', o[2], 'Mejorar ' + c + ' ◎', g >= c, 'go') : '<span class="hh-tag ok">Al máximo</span>') + '</div>';
       }).join('') || '<p class="dim">Aún no tienes objetos que mejorar. Cada mejora (+1 a +3) sube un 30 % sus bonos.</p>';
     }
-    TT.Menu.show({ title: 'Herrería de Joseph', cls: 'wide', html: msg() + gold() + tabs + body, buttons: [{ label: 'Salir', fn: function () { if (done) done(); } }],
+    TT.Menu.show({ title: opts.cart ? 'Carro del herrero' : 'Herrería de Joseph', cls: 'wide', html: msg() + gold() + tabs + body, buttons: [{ label: 'Salir', fn: function () { if (done) done(); } }],
       after: function (el) {
         K.wire(el, { tab: function (v) { TAB = v; S.open(done, opts); }, buy: function (id) { if (TT.Run.buy(id)) MSG = 'Comprado: ' + TT.Item(id).name + ' (está en tu mochila; equípalo en la casa).'; S.open(done, opts); },
           cb: function (id) { TT.Run.buyCons(id); S.open(done, opts); },
@@ -41,7 +41,7 @@ window.TT = window.TT || {};
       var add = opts.inn ? TT.Run.canRecruit(id) : can, full = opts.inn && !on && r && r.party.length >= TT.Run.MAXGROUP;
       return '<div class="hh-row' + (on ? ' now' : '') + '">' + K.pic(id, 52) + '<span><b>' + q.name + '</b><small>' + MATES[id] + '</small><small>Nivel ' + q.level + '</small></span>' + (on ? '<span class="hh-tag ok">Viaja contigo</span>' : full ? '<span class="hh-tag lock">Grupo completo</span>' : K.btn('mate', id, opts.inn ? 'Añadir al grupo' : 'Elegir', add, 'go')) + '</div>';
     }).join('');
-    var cons = Object.keys(TT.Cons).map(function (id) { var c = TT.Cons[id], p = TT.Run.price(c.price); return '<div class="hh-row">' + (id === 'potion' ? K.ic(4, 7) : K.ic(0, 9)) + '<span><b>' + c.name + ' <em>×' + TT.Run.cons(id) + '</em></b><small>' + c.desc + '</small></span>' + K.btn('cb', id, p + ' ◎', g >= p, 'go') + '</div>'; }).join('');
+    var cons = Object.keys(TT.Cons).map(function (id) { var c = TT.Cons[id], p = TT.Run.price(c.price); return '<div class="hh-row">' + (id === 'bomb' ? K.ic(0, 9) : id === 'elixir' ? K.ic(6, 7) : K.ic(4, 7)) + '<span><b>' + c.name + '</b><small>Tienes: <b>' + TT.Run.cons(id) + '</b> · ' + c.desc + '</small></span>' + K.btn('cb', id, p + ' ◎', g >= p, 'go') + '</div>'; }).join('');
     TT.Menu.show({ title: opts.inn ? 'Cabaña del camino' : 'Taberna de Ann', cls: 'wide', html: msg() + gold() + '<div class="hh-sec">' + (opts.inn ? 'Añadir al grupo <span class="dim">(máx. ' + TT.Run.MAXGROUP + ')</span>' : 'Compañero de la expedición') + '</div>' + mates + '<div class="hh-sec">Consumibles <span class="dim">(se usan en batalla)</span></div>' + cons,
       buttons: [{ label: 'Salir', fn: function () { if (done) done(); } }],
       after: function (el) { K.wire(el, { mate: function (id) { if (opts.inn) TT.Run.recruit(id); else TT.Run.begin(id); MSG = TT.Party.get(id).name + (opts.inn ? ' se une al grupo.' : ' viajará contigo.'); if (opts.inn && TT.Story && TT.Story.fourth && TT.Story.fourth(id, function () { T.open(done, opts); })) return; T.open(done, opts); }, cb: function (id) { TT.Run.buyCons(id); T.open(done, opts); } }); } });

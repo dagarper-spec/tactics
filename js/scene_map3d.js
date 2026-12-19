@@ -79,6 +79,7 @@ window.TT = window.TT || {};
           var big = n.type === 'boss', pr = LM.prop(n.type, isAv ? 'av' : past ? 'past' : '', n); pr.g.position.set(q.x, q.y || 0, q.z); pr.g.rotation.y = q.ry || 0; if (past && !TW) pr.p.scale.setScalar(0.85); dyn.add(pr.g);
           if (pr.flame) flames.push(pr.flame); if (pr.flames) pr.flames.forEach(function (f) { flames.push(f); }); if (pr.smoke) smokes.push(pr.smoke);
           var pk = new THREE.Mesh(new THREE.BoxGeometry(TW ? 2.2 : 1.8, TW ? 3 : 1.6, 1.8), new THREE.MeshBasicMaterial({ visible: false })); pk.position.set(q.x, (q.y || 0) + (TW ? 1.4 : 0.8), q.z); pk.rotation.y = q.ry || 0; pk.userData.node = id; dyn.add(pk);
+          if (!isAv && run.node === id && /^(camp|inn|shop)$/.test(n.type)) picks.push(pk);   // la estación donde estás se puede volver a abrir (hoguera, cabaña, carro)
           if (isAv) {
             picks.push(pk);
             for (var mi = 0; mi < 4; mi++) { var mo = K.put(pr.g, K.geo('mote', function () { return new THREE.IcosahedronGeometry(0.045, 0); }), 0xffe08a, 0, 1, 0, 0xffc040); mo.castShadow = false; motes.push({ m: mo, ph: mi * 1.57 + n.floor, r: (big ? 1.5 : 0.85) + (mi % 2) * 0.25 }); }   // luciérnagas: marca discreta de «disponible»
@@ -90,6 +91,7 @@ window.TT = window.TT || {};
         $('m3Sub').textContent = TT.Run.gold() + ' monedas · ' + TT.Run.party().map(function (i) { return TT.Party.get(i).name; }).join(' · ');
       }
       function pick(id) {
+        if (id === run.node && /^(camp|inn|shop)$/.test(m.nodes[id].type)) { A.play('ui_confirm'); TT.Run.onNode(m.nodes[id]); return; }
         var n = TT.RunMap.choose(run, id); if (!n) return;
         A.play('ui_confirm'); busy = true; var q = LM.pos(n);
         var pts = [token.position.clone(), TW ? LM.towerFront(n) : new THREE.Vector3(q.x, (q.y || 0) + 0.14, q.z + 0.9)], len = 0, k;

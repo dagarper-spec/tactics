@@ -49,7 +49,7 @@ window.TT = window.TT || {};
       function disc(col, x, y, z, r) { var s = mesh(Cy(r, r, 0.05, 8), M(col), x, y, z); s.rotation.z = Math.PI / 2; return s; }
       if (type === 'warrior') {
         head.add(mesh(geo('hm', function () { return new THREE.SphereGeometry(0.2, 7, 5, 0, Math.PI * 2, 0, Math.PI * 0.55); }), M(0xc9c9d6), 0, 0.02, 0));
-        head.add(mesh(B(0.05, 0.16, 0.3), M(0xd94a3a), 0, 0.2, -0.02)); armL.add(disc(c.trim, -0.09, -0.2, 0.06, 0.2));
+        armL.add(disc(c.trim, -0.09, -0.2, 0.06, 0.2));
         hold.add(mesh(B(0.05, 0.52, 0.02), M(0xdfe4ee), 0, 0.26, 0.1), mesh(B(0.2, 0.04, 0.05), M(c.trim), 0, 0.02, 0.1));
       } else if (type === 'archer') {
         head.add(mesh(Co(0.22, 0.3, 6), M(0x3a7a48), 0, 0.12, -0.03));
