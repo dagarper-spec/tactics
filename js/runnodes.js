@@ -104,8 +104,13 @@ window.TT = window.TT || {};
   // Menú de elección de reliquia (tras una élite): 1 de 3.
   R.relicPick = function (next) {
     var run = R.cur(), D = TT.Relics.defs;
+    var offer = TT.Relics.offer(run);
+    if (!offer.length) {                                    // ya tienes todas las reliquias: botín en monedas (antes el menú salía vacío y bloqueaba el juego)
+      R.addGold(120); run.relicOffer = null; R.save();
+      TT.Menu.show({ title: 'Botín de élite', html: '<p>Ya tenéis todas las reliquias. Entre los restos encontráis <b>120</b> monedas.</p>', buttons: [{ label: 'Continuar', fn: function () { next(); } }] }); return;
+    }
     TT.Menu.show({ title: 'Botín de élite', html: '<p>Entre los restos encontráis reliquias. Elige <b>una</b>:</p><p class="dim">Duran toda la run.</p>',
-      buttons: TT.Relics.offer(run).map(function (id) { return { label: D[id].name + ' — ' + D[id].desc, fn: function () { TT.Relics.take(run, id); R.save(); next(); } }; }) });
+      buttons: offer.map(function (id) { return { label: D[id].name + ' — ' + D[id].desc, fn: function () { TT.Relics.take(run, id); R.save(); next(); } }; }) });
   };
 
   // Botón del panel de fin de batalla en la run.
