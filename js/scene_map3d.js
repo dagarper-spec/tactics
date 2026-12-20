@@ -57,7 +57,7 @@ window.TT = window.TT || {};
       // Interfaz DOM: mensaje, oro y grupo arriba; rótulos sobre los nodos disponibles.
       var hud = document.createElement('div'); hud.id = 'm3'; hud.innerHTML = '<div id="m3Msg"></div><div id="m3Sub"></div>'; document.body.appendChild(hud);
       var lbl = document.createElement('div'); lbl.id = 'hubLbl'; document.body.appendChild(lbl);
-      $('title').textContent = { road2: 'El bosque', grave: 'El cementerio', cavern: 'La caverna', tower: 'La torre' }[LM.level] || 'El camino'; TT.HUD.buttons([]); A.list = false; A.playMusic('music_town', true); if (A.preloadLevel) A.preloadLevel();
+      $('title').textContent = { road2: 'El bosque', grave: 'El cementerio', cavern: 'La caverna', tower: 'La torre' }[LM.level] || 'El camino'; TT.HUD.buttons([]); A.list = false; A.playMusic('music_town', true); if (A.preloadLevel) A.preloadLevel(); if (A.levelAmbient) A.levelAmbient();
       var labels = [], motes = [], flames = [], smokes = [], v = new THREE.Vector3(), picks = [];
 
       // Reconstruye caminos y maquetas según el estado actual de la run.

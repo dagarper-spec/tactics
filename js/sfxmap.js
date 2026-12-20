@@ -10,6 +10,24 @@ window.TT = window.TT || {};
     bandaxe: [['chop', 1], ['slice', 0.5]], knives: [['slice', 0.8], ['slice', 0.6]], ashbolt: [['zap', 0.8]], ashstorm: [['zap', 0.7], ['rumble', 0.9]]
   };
   Object.keys(ALIAS).forEach(function (k) { ALIAS[k].forEach(function (n) { if (A.NAMES.indexOf(n) < 0) A.NAMES.push(n); }); });
+  // Ambiente de fondo (viento, goteo…) en bucle bajo la música, por nivel. Se carga al hacer falta; se corta al volver al pueblo o al acabar la batalla.
+  var AMB = { forest: 'amb_forest', road2: 'amb_forest', grave: 'amb_grave', cavern: 'amb_cavern', tower: 'amb_tower' }, amb = null;
+  A.stopAmbient = function () {
+    A.ambWant = null; if (!amb || !A.ctx) { amb = null; return; }
+    var c = amb, t = A.ctx.currentTime; amb = null; c.g.gain.cancelScheduledValues(t); c.g.gain.setValueAtTime(c.g.gain.value, t); c.g.gain.linearRampToValueAtTime(0, t + 0.8);
+    try { c.s.stop(t + 0.85); } catch (e) {}
+  };
+  A.ambient = function (name, vol) {
+    A.ambWant = name; A.ambVol = vol === undefined ? 0.4 : vol; if (!A.ctx || !A.enabled) return;
+    if (amb && amb.n === name) return;
+    var b = A.bufs[name]; if (!b) { A.load(name); return; }
+    if (amb) { var o = amb; amb = null; o.g.gain.linearRampToValueAtTime(0, A.ctx.currentTime + 0.8); try { o.s.stop(A.ctx.currentTime + 0.85); } catch (e) {} }
+    var s = A.ctx.createBufferSource(), g = A.ctx.createGain(); s.buffer = b; s.loop = true;
+    g.gain.value = 0; g.gain.linearRampToValueAtTime(A.ambVol, A.ctx.currentTime + 1.5); s.connect(g); g.connect(A.gS); s.start(); amb = { s: s, g: g, n: name };
+  };
+  A.levelAmbient = function () { var r = TT.Save && TT.Save.data && TT.Save.data.run, n = r && AMB[r.level || 'forest']; if (n) A.ambient(n, 0.4); else A.stopAmbient(); };
+  var pm = A.playMusic;
+  A.playMusic = function (name, loop) { if (/town|victory|defeat/.test(name)) A.stopAmbient(); return pm.call(A, name, loop); };
   var base = A.play;
   A.play = function (name, vol) { var al = ALIAS[name]; base.call(A, al ? al[Math.floor(Math.random() * al.length)] : name, vol); };
   // Suena al lanzar la habilidad; dl = retardo de su animación (el sonido sale a mitad, cuando se suelta el golpe o el disparo).

@@ -35,11 +35,13 @@ window.TT = window.TT || {};
         A.ctx.decodeAudioData(b, function (buf) {
           A.bufs[name] = buf;
           if (A.want === name) A.playMusic(name, A.wantLoop);
+          if (A.ambWant === name && A.ambient) A.ambient(name, A.ambVol);
         }, function () { next(i + 1); });
       }).catch(function () { next(i + 1); });
     })(0);
   }
 
+  A.load = load;
   A.unlock = function () {
     if (A.ctx) { if (A.ctx.state === 'suspended') A.ctx.resume(); return; }
     var C = window.AudioContext || window.webkitAudioContext;
