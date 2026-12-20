@@ -15,7 +15,7 @@ var n=0;a.ok(TT.Story.bossIntro('forest',()=>n++));a.equal(n,1);a.ok(!TT.Story.b
 a.ok(TT.Story.afterBoss('forest',()=>n++));a.ok(!TT.Story.afterBoss('forest',()=>n++));a.ok(TT.Story.afterBoss('grave',()=>n++));var rr=TT.Run.cur();rr.flags=rr.flags||{};a.ok(TT.Story.afterBoss('tower',()=>n++));rr.flags.malakor='fighting';a.ok(TT.Story.afterBoss('tower',()=>n++));a.ok(!TT.Story.afterBoss('tower',()=>n++));
 a.deepEqual(played.slice(1),['tracks:11','orcs:9','clock:12','valdrek:8','malakor1:8','ending:10']);
 TT.Run.cur().party=['warrior','mage','archer'];a.ok(!TT.Story.fourth('cleric',()=>0),'con 3 no');TT.Run.cur().party=['warrior','mage','archer','cleric'];a.ok(TT.Story.fourth('cleric',()=>0));a.ok(!TT.Story.fourth('mage',()=>0),'una sola vez');
-a.deepEqual(TT.Story.scenes.map(s=>s.id),['intro','tavern','forest1','tracks','clock','orcs','gorthak','graves','valdrek','cavern','ghostend','tower','malakor1','ending','fourthM','fourthC','forge','camp1','camp2','camp3','camp4','camp5']);
+a.deepEqual(TT.Story.scenes.map(s=>s.id),['intro','tavern','forest1','tracks','clock','orcs','gorthak','graves','valdrek','cavern','ghostend','tower','malakor1','ending','fourthM','fourthC','forge','endclip','camp1','camp2','camp3','camp4','camp5']);
 // Hoguera: la siguiente escena sin ver según el grupo (Tom+John → camp1; con maga camp2; con clériga camp3; camp5 solo con los cuatro)
 TT.Run.start('mage');var rc=TT.Run.cur();rc.party=['warrior','archer'];played.length=0;a.equal(TT.Story.camp(()=>{}),true);a.equal(played[0].split(':')[0],'camp1');
 a.equal(TT.Story.camp(()=>{}),true);a.equal(played[1].split(':')[0],'camp4');a.equal(TT.Story.camp(()=>{}),false);

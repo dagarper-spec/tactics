@@ -80,7 +80,7 @@ window.TT = window.TT || {};
   // Escena tras vencer al jefe del nivel (la primera vez). En la torre: 'malakor1' tras el coloso y 'ending' tras Malakor (run.flags.malakor = 'fighting' mientras se le combate).
   Sy.afterBoss = function (level, done) {
     level = level || 'forest';
-    if (level === 'tower') { var r = TT.Run.cur && TT.Run.cur(); return once(r && r.flags && r.flags.malakor === 'fighting' ? 'ending' : 'malakor1', done); }
+    if (level === 'tower') { var r = TT.Run.cur && TT.Run.cur(); var fin = !!(r && r.flags && r.flags.malakor === 'fighting'); return once(fin ? 'ending' : 'malakor1', fin && TT.Ending ? function () { TT.Ending.play(done); } : done); }
     return once(AB[level], done);
   };
 
@@ -110,6 +110,7 @@ window.TT = window.TT || {};
     { id: 'fourthC', name: 'Martha se une', play: function (done) { TT.VN.play('fourthC', SCRIPT.fourthC, done); } },
     { id: 'forge', name: 'Herrería (Tom y Joseph)', play: function (done) { TT.VN.play('forge', SCRIPT.forge, done); } }
   ];
+  Sy.scenes.push({ id: 'endclip', name: 'Clip final', play: function (done) { if (TT.Ending) TT.Ending.play(done); else done(); } });
   ['camp1', 'camp2', 'camp3', 'camp4', 'camp5'].forEach(function (id) { Sy.scenes.push({ id: id, name: 'Hoguera ' + id.slice(4), play: function (done) { TT.VN.play(id, SCRIPT[id], done); } }); });
 
   // Objetos de la casa: de momento sin texto.
