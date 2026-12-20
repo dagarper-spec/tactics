@@ -72,7 +72,7 @@ TT.VNScenes = TT.VNScenes || {};
   TT.VNScenes.tracks = { cast: CAST, build: function (cv) { return build(cv, { mood: 'dusk', env: { tracks: true }, cam: [5.8, 1.5, 1.0], cast: {
     Tom: { m: tom, p: [-1.8, 0.4, 0.9] }, John: { m: john, p: [0.6, 0.0, -0.4], crouch: true } } }); } };
   // 3) Tras el jefe (noche): el reloj de arena roto brilla entre las cosas del capitán caído.
-  TT.VNScenes.clock = { cast: CAST, build: function (cv) { return build(cv, { mood: 'night', env: { clock: [0.2, -0.9] }, fallen: [2.8, -1.6, 0.4], cam: [6.0, 1.6, 1.0], cast: {
+  TT.VNScenes.clock = { cast: CAST, build: function (cv) { return build(cv, { mood: 'night', env: { clock: [0.3, 1.9] }, fallen: [2.8, -1.6, 0.4], cam: [6.0, 1.6, 1.0], cast: {
     Tom: { m: tom, p: [-1.9, 0.4, 0.9] }, Mate: { m: friend, p: [-3.3, 0.9, 0.8] }, John: { m: john, p: [2.0, 0.6, -0.9] } } }); } };
   TT.VNForest.scene = build; TT.VNForest.cast = { tom: tom, john: john, friend: friend, CAST: CAST };   // para js/vn_levels.js
 })();
