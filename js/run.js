@@ -57,7 +57,7 @@ window.TT = window.TT || {};
     if (where === 'bag') m.bag[key] = t; else TT.Party.get(key).equip[where.split(':')[1]] = t;
     TT.Party.commit(); R.save(); return true;
   };
-  R.buy = function (id) { var p = TT.Items[id] && R.price(TT.Items[id].price); if (!p || !R.spend(p)) return false; R.addItem(id); return true; };
+  R.buy = function (id) { var p = TT.Items[id] && R.price(TT.Items[id].price); if (!p || !R.spend(p)) return false; R.addItem(id); if (TT.Audio) TT.Audio.play('coin', 0.9); return true; };
 
   // Consumibles de la run (pociones, explosivos): cantidades por id de TT.Cons.
   R.cons = function (id) { return inv().cons[id] || 0; };

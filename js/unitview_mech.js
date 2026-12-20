@@ -13,6 +13,7 @@ window.TT = window.TT || {};
     // El orco/esqueleto invocado surge de una nube de humo (aparece con fundido).
     view.summonFx = function (u) {
       var v = V(u); if (!v) return; var fx = scene.userData.enemyFx;
+      if (TT.Audio) { TT.Audio.play('summon', 0.9); TT.Audio.play('bell', 0.4); }
       puff(v, 40, 0x7a7a6e); if (fx) { fx.dust(v.pos.x, v.pos.z, 22, 3, 0x6a6a5e, 0.7); fx.dust(v.pos.x, v.pos.z, 10, 1.5, 0xc8b898, 0.5); }
       if (v.tom && v.tom.fadeTo) { v.tom.fadeTo(0, 0.01, function () { v.tom.fadeTo(1, 1.6); }); }
       else { var ms = []; v.group.traverse(function (o) { if (!o.isMesh || !o.material) return; var one = function (m) { var c = m.clone(); ms.push({ m: c, tr: m.transparent, op: m.opacity }); return c; }; o.material = Array.isArray(o.material) ? o.material.map(one) : one(o.material); });

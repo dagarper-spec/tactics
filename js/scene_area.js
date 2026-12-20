@@ -40,7 +40,7 @@ window.TT = window.TT || {};
       function arrive(cell) {
         var d = Ar.doorAt(a, cell.x, cell.y);
         if (!d) return;
-        if (d.def.to) { entering = true; A.play('ui_confirm'); TT.Scenes.go('area', { id: d.def.to, spawn: d.def.at }); }
+        if (d.def.to) { entering = true; A.play('ui_confirm'); A.play('door_open', 0.8); TT.Scenes.go('area', { id: d.def.to, spawn: d.def.at }); }
         else if (d.def.story) { var m = TT.Story.exit(); if (m) say('<b>' + a.name + '</b><br>' + m); }
         else say('<b>' + a.name + '</b><br>' + d.def.msg);
       }
