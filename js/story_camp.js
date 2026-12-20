@@ -6,9 +6,9 @@ TT.StoryLevels = Object.assign(TT.StoryLevels || {}, {
   camp1: [['John', 'Hacía tiempo que no oía solo el fuego y nada más. Ni pasos, ni tambores.'], ['Tom', 'Siempre vas con un ojo abierto, ¿no?'],
     ['John', 'Costumbre. Mi aldea estaba en el linde del bosque. Cuando las sombras empezaron a bajar de la torre, en una semana se quedó vacía.'], ['John', 'Unos huyeron. Otros se durmieron una noche y ya no despertaron. Desde entonces cazo solo.'],
     ['Tom', 'Lo siento, John.'], ['John', 'No lo cuento para que lo sientas. Lo cuento para que sepas por qué no me rindo contigo. ¿Y tú? Nunca has dicho cómo empezó lo tuyo.'],
-    ['Tom', 'Con mi hermano David. Desde niño soñaba con ver una feria de caballos. Nuestro padre nos dejó su armadura y poco más, así que ahorramos años para el viaje.'],
-    ['Tom', 'Pasamos cerca de la torre del reloj. Sonó una campana, el aire se quedó quieto… y cuando volvió a correr, David ya no estaba.'], ['John', 'Y llevas la armadura de tu padre para traerlo de vuelta.'],
-    ['Tom', 'Para eso y para enseñarle esa feria. Se lo debo.'], ['John', 'Entonces dormiremos por turnos. Yo primero.']],
+    ['Tom', 'Con mi hermano David. Nuestro padre nos dejó su armadura y poco más, así que desde pequeños nos teníamos el uno al otro.'],
+    ['Tom', 'Un día pasamos cerca de la torre del reloj. Sonó una campana, el aire se quedó quieto… y cuando volvió a correr, David ya no estaba.'], ['John', 'Y llevas la armadura de tu padre para traerlo de vuelta.'],
+    ['Tom', 'Para eso. No pienso volver a quedarme solo.'], ['John', 'Entonces dormiremos por turnos. Yo primero.']],
   camp2: [['Helen', 'Mirad el humo del fuego: sube recto. Aquí el aire todavía respeta el tiempo.'], ['Tom', '¿El tiempo? Hablas de él como si fuera un animal.'],
     ['Helen', 'Es casi eso. Mis maestros me enseñaron que no es una línea, es una cuerda. Se puede tensar, aflojar… o romper.'], ['Helen', 'Subieron a la torre hace años para frenar lo que Malakor había empezado. Dejaron una nota: «Si la arena se queda quieta en el aire, el reloj se está rompiendo».'],
     ['Tom', 'La vimos. En el reloj roto del capitán bandido. Y salió la voz de mi hermano.'], ['Helen', 'Entonces David no está muerto: está atrapado entre dos instantes. Y a quien está así se le puede llamar.'],
@@ -22,7 +22,7 @@ TT.StoryLevels = Object.assign(TT.StoryLevels || {}, {
     ['Tom', 'Tienes razón. Mañana, un poco más cerca.'], ['John', 'Eso siempre. Ahora duerme: el fuego se apaga solo, pero yo no.']],
   camp5: [['Martha', 'Una última cosa antes de dormir: ¿qué haréis cuando todo esto termine?'], ['John', 'Colgar el arco una semana entera. Y comer sin mirar de reojo el bosque.'],
     ['Helen', 'Abrir una escuela de magia sin torres. Y enseñar que el tiempo se cuida, no se doblega.'], ['Martha', 'Yo dormiré un día entero. Y luego curaré a quien llame a la puerta, como siempre.'],
-    ['Tom', 'Yo llevaré a David a la feria de caballos. Y os invitaré a todos.'], ['John', 'Pagas tú.'], ['Tom', 'Pago yo.'], ['Helen', 'Entonces brindo con esta agua: por David, por la feria… y porque lleguemos todos.'],
+    ['Tom', 'Yo recuperaré con David todo el tiempo perdido. Y os invitaré a todos a comer.'], ['John', 'Pagas tú.'], ['Tom', 'Pago yo.'], ['Helen', 'Entonces brindo con esta agua: por David… y porque lleguemos todos.'],
     ['Martha', 'Por llegar todos.']]
 });
 (function () {
