@@ -36,7 +36,7 @@ window.TT = window.TT || {};
       var sel = TT.Selection.init(terrain, view, fx, TT.Cam, badges, hl);
       TT.Cam.bind($('game'), sel.onTap);
 
-      A.playList(['music_battle', 'music_battle2']);
+      A.playList(A.battleList());
       return function (raw) {                                  // delta time (con parada de golpe)
         var dt = raw * TT.Impact.scale(raw); time += dt;
         TT.Impact.update(raw);

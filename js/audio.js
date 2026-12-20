@@ -86,9 +86,16 @@ window.TT = window.TT || {};
   // Lista de pistas de batalla: empieza por una al azar y van alternando sin cortes bruscos.
   A.playList = function (names) {
     if (names) { A.names = names; A.k = Math.floor(Math.random() * names.length) - 1; }
-    A.k = (A.k + 1) % A.names.length; A.list = true;
+    A.k = (A.k + 1) % A.names.length; A.list = A.names.length > 1;   // una sola pista: bucle continuo sin cortes
     A.playMusic(A.names[A.k], true);
   };
+  // Música de batalla propia de cada nivel (archivos audio/music_<clave>.mp3, se cargan solo al hacer falta). Sin clave → pistas generales.
+  A.LEVEL_MUSIC = { road2: 'music_orcs', grave: 'music_grave', cavern: 'music_cavern', tower: 'music_tower', malakor: 'music_malakor' };
+  A.battleList = function () {
+    var r = TT.Save && TT.Save.data && TT.Save.data.run, k = r && r.flags && r.flags.malakor === 'fighting' ? 'malakor' : r && r.level;
+    var n = A.LEVEL_MUSIC[k]; return n ? [n] : ['music_battle', 'music_battle2'];
+  };
+  A.preloadLevel = function () { var n = A.battleList()[0]; if (A.LEVEL_MUSIC && n.indexOf('music_battle') !== 0) load(n); };
   A.stopMusic = function (keepWant) {
     if (!keepWant) { A.want = null; A.list = false; }
     if (!A.cur || !A.ctx) return;

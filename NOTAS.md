@@ -552,3 +552,6 @@ Audio: hit_light (music_victory y music_defeat ya incluidas). Sprites: NPC famil
 - Escenas: con 4 héroes salen los dos compañeros (`mate2()` en vn_forest.js). Brillos de luz de los efectos por nivel (FXTier pulse/hold) a la mitad.
 - Freeze del cementerio: `runAI` ahora va dentro de `guard()` y captura fallos de `AI.plan` (muestra «Error de IA (nombre · tipo)» y salta el turno). Causa no reproducida: pedir el texto del error si vuelve a pasar.
 - Vendas: la reliquia es «Vendas benditas» (+20 % de vida tras cada victoria).
+
+## Música por nivel (v1207zx, 20-dic)
+El usuario aporta 5 canciones (audio/music_orcs, music_grave, music_cavern, music_tower, music_malakor.mp3). `TT.Audio.LEVEL_MUSIC` las asocia a run.level road2/grave/cavern/tower y a la pelea final de Malakor (flags.malakor==='fighting'); `A.battleList()` decide la lista de batalla (un solo tema = bucle continuo; forest sigue con music_battle/battle2). Se cargan bajo demanda (`A.preloadLevel()` al entrar al mapa), no en `A.NAMES`. Pendiente verificar en el móvil que suenan y enlazan bien en bucle.
