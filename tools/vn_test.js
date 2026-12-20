@@ -10,7 +10,7 @@ let clock = 0, q = null; global.performance = { now: () => clock };
 global.requestAnimationFrame = f => { q = f; return 1; }; global.cancelAnimationFrame = () => { q = null; };
 const timers = []; global.setTimeout = (f, ms) => timers.push([clock + ms, f]);
 const a = require('assert'), fs = require('fs');
-['vn', 'vn_kit', 'vn_forge_env', 'vn_forge', 'vn_tavern_env', 'vn_tavern', 'vn_forest_env', 'vn_forest', 'vn_levels'].forEach(f => new Function(fs.readFileSync(__dirname + '/../js/' + f + '.js', 'utf8')).call(global));
+['vn', 'vn_kit', 'vn_forge_env', 'vn_forge', 'vn_tavern_env', 'vn_tavern', 'vn_forest_env', 'vn_forest', 'vn_levels', 'story_camp'].forEach(f => new Function(fs.readFileSync(__dirname + '/../js/' + f + '.js', 'utf8')).call(global));
 ['vn', 'vnCv', 'vnPic', 'vnPicCv', 'vnRow', 'vnName', 'vnText', 'vnFade', 'vnAuto', 'vnSkip'].forEach(el);
 TT.VN.init();
 const tick = ms => { for (let t = 0; t < ms; t += 33) { clock += 33; if (q) { const f = q; q = null; f(clock); } timers.filter(x => x[0] <= clock).forEach(x => { timers.splice(timers.indexOf(x), 1); x[1](); }); } };
@@ -48,6 +48,9 @@ const m2 = () => ({ group: { position: { set() {}, x: 0, y: 0 }, rotation: { set
 TT.LPModels = { warrior: m2, archer: m2, posadera: m2, cleric: m2, mage: m2, captain: m2 };
 ['forest1', 'tracks', 'clock', 'orcs', 'gorthak', 'graves', 'valdrek', 'cavern', 'ghostend', 'tower', 'malakor1', 'ending', 'fourthM', 'fourthC'].forEach(id => { const Sc = TT.VNScenes[id]; a.ok(Sc && Sc.cast.Tom && Sc.cast.John && Sc.cast.Voz, id + ' registrada'); a.equal(Sc.cast.Voz.type, undefined);
   const Sf = Sc.build({}); Sf.resize(844, 390); ['Ann', 'Tom', 'John', 'Voz', 'Tom'].forEach((w, i) => { for (let t = 0; t < 1; t += 0.1) { Sf.update(i + t, w); Sf.render(); } }); Sf.resize(390, 780); Sf.update(9, 'John'); Sf.update(10, 'Tom'); Sf.dispose(); });
+// Hoguera: las 5 escenas se crean (con hoguera 3D y solo los héroes del grupo) y se dibujan sin error.
+TT.Run = { cur: () => ({ party: ['warrior', 'archer', 'mage', 'cleric'] }) };
+['camp1', 'camp2', 'camp3', 'camp4', 'camp5'].forEach(id => { const Sc = TT.VNScenes[id]; a.ok(Sc && Sc.cast.Tom && Sc.cast.Helen && Sc.cast.Martha, id); const Sf = Sc.build({}); Sf.resize(390, 780); for (let t = 0; t < 2; t += 0.2) { Sf.update(t, 'Tom'); Sf.render(); } Sf.dispose(); });
 // Historia: la primera vez que se habla con la tabernera sale la escena (una sola vez); el guion tiene 8 líneas Tom/Ann.
 ['save', 'story'].forEach(f => { try { new Function(fs.readFileSync(__dirname + '/../js/' + f + '.js', 'utf8')).call(global); } catch (e) {} });
 console.log('VN OK');

@@ -76,7 +76,9 @@ window.TT = window.TT || {};
     if (n.type === 'shop') { TT.ShopUI.open(null, { cart: true }); return 'Carro del herrero: compra y mejora armas y armaduras.'; }                   // = herrería del pueblo
     if (n.type === 'inn') { TT.TavernUI.open(null, { inn: true }); return 'Cabaña: elige compañero y compra consumibles.'; }       // = taberna del pueblo
     R.party().forEach(function (id) { run.hp[id] = 1; }); R.save();             // Hoguera = la casa (niveles, habilidades, dones y equipo) + cura total
-    TT.HouseUI.open(null, { camp: true });
+    var openCamp = function () { TT.HouseUI.open(null, { camp: true }); };
+    run.flags = run.flags || {}; var cf = 'c' + n.id, told = run.flags[cf]; run.flags[cf] = 1;      // la charla de hoguera, solo la primera vez en cada hoguera
+    if (told || !(TT.Story && TT.Story.camp && TT.Story.camp(openCamp))) openCamp();
     return 'Descansáis en la hoguera: el grupo recupera toda la vida y los caídos se levantan.';
   };
 

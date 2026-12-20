@@ -61,6 +61,21 @@ TT.VNForest = {
       glow = mk(new T.CircleGeometry(1.3, 20), MB(0x4affc0, { map: dotTex, transparent: true, opacity: .4, depthWrite: false, blending: T.AdditiveBlending }), 0, .06, 0, hg, k => k.rotation.x = -Math.PI / 2);
       upd.push((t) => { for (let i = 0; i < SN; i++) { const a = sa[i][0] + t * sa[i][3] * .5; sp[i * 3] = Math.sin(a) * sa[i][1]; sp[i * 3 + 1] = sa[i][2] + Math.sin(t + i) * .03; sp[i * 3 + 2] = Math.cos(a) * sa[i][1]; } sg.attributes.position.needsUpdate = true; });
     }
+    // Hoguera de campamento (opts.fire = [x, z]): piedras, troncos, llamas que bailan, luz cálida que parpadea y chispas que suben.
+    let fl = null, flame = [];
+    if (opts.fire) {
+      const [fx, fz] = opts.fire, fg = new T.Group(); fg.position.set(fx, 0, fz); g.add(fg);
+      const st = MS(0x6a665c), wd = MS(0x4a3220), c1 = MB(0xff7a18), c2 = MB(0xffd060);
+      for (let i = 0; i < 9; i++) { const a = i * .7; mk(BX(.24, .17, .2), st, Math.sin(a) * .62, .08, Math.cos(a) * .62, fg, k => k.rotation.y = a); }
+      for (let i = 0; i < 3; i++) mk(CY(.07, .07, .8, 6), wd, 0, .14, 0, fg, k => { k.rotation.z = Math.PI / 2; k.rotation.y = i * 1.05; });
+      [[0, .55, c1], [.14, .38, c1], [-.12, .34, c2]].forEach((f, i) => { const m = mk(CY(0, .2 - i * .03, f[1], 6), f[2], f[0], .1 + f[1] / 2, 0, fg); flame.push(m); });
+      fl = new T.PointLight(0xff8a3a, 2.2, 10); fl.position.set(0, .8, 0); fg.add(fl);
+      mk(new T.CircleGeometry(1.5, 20), MB(0xff7a20, { map: dotTex, transparent: true, opacity: .45, depthWrite: false, blending: T.AdditiveBlending }), 0, .06, 0, fg, k => k.rotation.x = -Math.PI / 2);
+      const N = 30, sp = new Float32Array(N * 3), sg = new T.BufferGeometry(); sg.setAttribute('position', new T.BufferAttribute(sp, 3));
+      fg.add(new T.Points(sg, new T.PointsMaterial({ map: dotTex, size: .06, color: 0xffb040, transparent: true, depthWrite: false, blending: T.AdditiveBlending })));
+      upd.push(t => { flame.forEach((m, i) => { m.scale.y = 1 + .25 * Math.sin(t * 9 + i * 2) + .1 * Math.sin(t * 17 + i); m.rotation.y = t * 2 + i; }); fl.intensity = 2 + .5 * Math.sin(t * 11) + .3 * Math.sin(t * 23);
+        for (let i = 0; i < N; i++) { const k = (t * .5 + hash(i, 41)) % 1; sp[i * 3] = Math.sin(i * 2.3 + t) * .2 * k + (hash(i, 42) - .5) * .3; sp[i * 3 + 1] = .3 + k * 1.8; sp[i * 3 + 2] = (hash(i, 43) - .5) * .3; } sg.attributes.position.needsUpdate = true; });
+    }
     return {
       group: g, bg: M.bg, fog: M.fog, hemi: M.hemi, sun: M.sun, blobTex: blobTex,
       update: function (t, dt, who) {

@@ -87,6 +87,9 @@ window.TT = window.TT || {};
   // Al unirse el cuarto héroe (Helen o Martha, en una cabaña): escena de bienvenida la primera vez. Devuelve true si empieza una escena.
   Sy.fourth = function (id, done) { var r = TT.Run.cur && TT.Run.cur(); return !!(r && r.party.length >= 4) && once(id === 'mage' ? 'fourthM' : 'fourthC', done); };
 
+  // Escena de hoguera al descansar (la siguiente sin ver, según quién viaje en el grupo). Devuelve true si empieza una escena.
+  Sy.camp = function (done) { var id = TT.StoryCamp && TT.StoryCamp.pick(function (k) { return F('s_' + k); }); return id ? once(id, done) : false; };
+
   // Lista de escenas para el módulo de pruebas (cada una: id, nombre, play(done)). Añadir aquí las nuevas escenas.
   Sy.scenes = [
     { id: 'intro', name: 'Clip inicial', play: function (done) { if (TT.Intro && TT.Intro.available()) TT.Intro.play(done); else done(); } },
@@ -107,6 +110,7 @@ window.TT = window.TT || {};
     { id: 'fourthC', name: 'Martha se une', play: function (done) { TT.VN.play('fourthC', SCRIPT.fourthC, done); } },
     { id: 'forge', name: 'Herrería (Tom y Joseph)', play: function (done) { TT.VN.play('forge', SCRIPT.forge, done); } }
   ];
+  ['camp1', 'camp2', 'camp3', 'camp4', 'camp5'].forEach(function (id) { Sy.scenes.push({ id: id, name: 'Hoguera ' + id.slice(4), play: function (done) { TT.VN.play(id, SCRIPT[id], done); } }); });
 
   // Objetos de la casa: de momento sin texto.
   Sy.spot = function (id, done, dress) { if (done) done(); };
