@@ -5,6 +5,7 @@ global.document = { getElementById: () => ({ hidden: false }) }; global.TT = {};
 TT.Scenes = { go() {} }; var U = TT.Units, T = TT.Turns, A = TT.Actions, R = TT.Run, P = TT.Party;
 var CLS = ['warrior', 'archer', 'mage', 'cleric'];
 if (process.env.LVOFF) { var lo = process.env.LVOFF.split(',').map(Number); TT.Bal.lvOff = { forest: 0, road2: lo[0], grave: lo[1] }; }
+if (process.env.PERLV) TT.Bal.perLv = +process.env.PERLV;   // prueba: fuerza extra por nivel del grupo
 var NOV = +process.env.NOVICE || 0;                                 // jugador torpe: con esa probabilidad el héroe hace una jugada al azar (casilla y habilidad aleatorias)
 function randomPlan(u) {
   var kit = A.kit(u).filter(s => (s.kind === 'dmg' || s.kind === 'mix') && A.available(u, s)), reach = U.reach(u), tries = 0;

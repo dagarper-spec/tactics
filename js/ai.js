@@ -23,6 +23,7 @@ window.TT = window.TT || {};
       if (r.kill) s += 60;                                // rematar
       s += (1 - t.hp / t.maxHp) * 30;                     // prefiere al más débil
       if (C.hitsWeak(t, r.type)) s += 20;                 // avanza hacia la Rotura
+      if (t.type === 'cleric') s += 18; else if (t.type === 'mage') s += 10;   // el apoyo y los frágiles, primero
       if (taunters.indexOf(t) >= 0) s += 100;             // Provocar manda
     });
     return s;
@@ -57,7 +58,8 @@ window.TT = window.TT || {};
         aims.forEach(function (aim) {
           var fx = dmgFx(u, sk, aim, 0);
           if (!fx.length) return;
-          var s = score(fx, taunters) + 4 * C.levelAt(r.x, r.y) - 0.3 * r.c + (u.trait === 'charge' && r.c >= 3 ? 14 : 0);   // altura sí, caminar poco
+          var s = score(fx, taunters) + 4 * C.levelAt(r.x, r.y) - 0.3 * r.c + (u.trait === 'charge' && r.c >= 3 ? 14 : 0);
+          if (sk.range >= 2) foes.forEach(function (f) { if (dist(r, f) <= 1) s -= 11; });   // los de distancia disparan sin pegarse al enemigo   // altura sí, caminar poco
           if (!best || s > best.score) best = { score: s, tile: r, skill: sk, aim: aim };
         });
       });

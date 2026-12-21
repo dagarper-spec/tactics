@@ -13,6 +13,7 @@ TT.Bal = {
   friendlyFire: false,  // el área no daña a aliados (Hito 4); cambiable
   // Ritmo de la run (ajustado con tools/sim.js): fuerza de los enemigos, EXP por batalla y EXP necesaria por nivel.
   enemyBase: 0.5, enemyFloor: 0.04, perHero: 0.15, orcMul: 1, skelMul: 1, lvOff: { forest: -0.15, road2: 0.22, grave: 0.35, cavern: 0.62, tower: 0.3 },   // lvOff = fuerza extra de los enemigos por nivel de la run
+  perLv: 0.02, lvRef: 2,   // los enemigos siguen el nivel medio del grupo: +perLv de fuerza por cada nivel por encima de lvRef (así no se vuelve trivial al subir)
   charge: 1.5,          // Orco: multiplicador de daño si se mueve 3+ casillas antes de golpear
   diffOff: { easy: -0.12, normal: 0, hard: 0.2 }, diffRew: { easy: 1, normal: 1, hard: 1.25 },   // dificultad elegible: fuerza extra de enemigos y multiplicador de oro/EXP
   bossHp: 1.25, bossAt: 1.1,

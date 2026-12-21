@@ -30,10 +30,13 @@ window.TT = window.TT || {};
   R.xpFor = function (n) { var B = TT.Bal; return n.type === 'elite' ? B.xpElite : B.xpBase + B.xpFloor * n.floor; };
   // Cuántos enemigos: depende del tamaño del grupo (con 2 héroes no se juega contra 4). Pisos 1-4: 2 (3 con 4 héroes); pisos 5+: uno por héroe. La élite cambia un enemigo normal por un capitán.
   R.enemyCount = function (f, np) { return f <= 4 ? Math.max(2, np - 1) : Math.max(2, np); };
+  // Nivel medio de los héroes del grupo (para que los enemigos escalen con él).
+  function avgLv() { var p = R.party(), s = 0; p.forEach(function (id) { var r = TT.Party && TT.Party.get(id); s += r && r.level || 1; }); return p.length ? s / p.length : 1; }
+  R.avgLv = avgLv;
   R.makeEnc = function (n) {
     var run0 = function () { return R.cur() || { flags: {} }; };
     var f = n.floor, B = TT.Bal, m = B.enemyBase + B.enemyFloor * f, np = R.party().length, list = [], lvl = R.cur() && R.cur().level, orcs = lvl === 'road2', skel = lvl === 'grave', ghost = lvl === 'cavern', tower = lvl === 'tower';   // «El camino 2»: orcos (más duros, stats algo reducidos)
-    m += (B.lvOff[lvl || 'forest'] || 0) + (B.diffOff[R.diff()] || 0) + B.perHero * Math.max(0, np - 2);   // más héroes = enemigos algo más fuertes; if (orcs) m *= B.orcMul; if (skel) m *= B.skelMul;
+    m += (B.lvOff[lvl || 'forest'] || 0) + (B.diffOff[R.diff()] || 0) + B.perHero * Math.max(0, np - 2) + B.perLv * Math.max(0, avgLv() - B.lvRef);   // más héroes = enemigos algo más fuertes; if (orcs) m *= B.orcMul; if (skel) m *= B.skelMul;
     if (n.type === 'boss') {                                                                              // el jefe crece con el grupo: capitán + hechicero (+ ballesteros)
       list = [['captain', sc(m, { hp: B.bossHp, at: B.bossAt })], ['sorcerer', sc(m, { hp: 1.15 })], ['crossbow', sc(m, { hp: 1.15 })], ['crossbow', sc(m, { hp: 1.15 })]].slice(0, np >= 4 ? 4 : 3);
       var up = 1 + 0.12 * Math.max(0, np - 2); list.forEach(function (e) { e[1].hp = +(e[1].hp * up).toFixed(2); });   // más héroes = jefe algo más duro
