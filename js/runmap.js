@@ -19,7 +19,7 @@ window.TT = window.TT || {};
   }
   // Nivel 5 (la torre): 7 rellanos con 2-3 puertas cada uno (col 0/1/2 = izquierda/centro/derecha); el último es la puerta del jefe.
   function genTower(seed) {
-    var r = rng(seed), plan = [shuffle(r, ['shop', 'battle', 'battle']), shuffle(r, ['battle', 'battle', 'inn']), shuffle(r, ['battle', 'elite']), shuffle(r, ['camp', 'battle', 'battle']), shuffle(r, ['battle', 'elite']), shuffle(r, ['camp', 'elite', 'battle']), ['boss']], nodes = {}, rows = [];
+    var r = rng(seed), plan = [shuffle(r, ['shop', 'battle', 'battle']), shuffle(r, ['battle', 'battle', 'inn']), shuffle(r, ['battle', 'elite']), ['camp'], shuffle(r, ['battle', 'elite']), shuffle(r, ['camp', 'elite', 'battle']), ['boss']], nodes = {}, rows = [];
     plan.forEach(function (ty, i) {
       var f = i + 1, row = ty.map(function (t, c) { var nd = { id: f + '.' + c, floor: f, col: ty.length === 1 ? 1 : ty.length === 2 ? c * 2 : c, type: t, next: [] }; nodes[nd.id] = nd; return nd; }); rows.push(row);
     });

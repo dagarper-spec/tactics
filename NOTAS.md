@@ -574,3 +574,6 @@ Las escenas de historia ya no usan siempre el camino del bosque: `js/vn_env_x.js
 
 ## Dificultad v1 (v1208g, 21-dic)
 Queja: desde el nivel 2 con 4 héroes y subiendo de nivel todo se gana fácil. Cambios: (1) `Bal.perLv 0.02 / lvRef 2`: la fuerza de los enemigos suma `perLv × (nivel medio del grupo − lvRef)` (`R.avgLv` en runnodes.js; nivel 8 ≈ +0.12). (2) IA (`ai.js`): +18 de prioridad al clérigo y +10 al mago, y los de distancia (rango ≥ 2) penalizan acabar pegados a un héroe (−11 por héroe adyacente). Sim (`PERLV=x LEVEL=… node tools/sim.js jour2 6 8`): con 0.03 la finalización cae a 17–33 %, con 0.02 ≈ 50–67 %; muy ruidoso, la IA del simulador es peor que el jugador real: ajustar con el feedback del usuario. Siguientes pasos acordados: 2) cobertura y terreno que reacciona, 3) combos y elegir habilidad al subir, 4) altura/sigilo; objetivos distintos a "matar a todos" y refuerzos.
+
+## Hoguera obligatoria (v1208h, 22-dic)
+Feedback de run: murió Martha, el usuario eligió el camino sin hoguera (la del piso 4 era opcional: una de 3 casillas), no podía subir de nivel ni revivir hasta el piso 7 y el tramo se hizo "imposible"; tras la hoguera, trivial. Cambio: `Run.CAMP = 4` → el piso 4 es una única hoguera obligatoria en niveles normales; en la torre el 4.º rellano también. La 2.ª hoguera (piso 7 / rellano 6) sigue opcional. map3d_test: 16 nodos (antes 18).
