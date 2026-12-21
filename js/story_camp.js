@@ -32,7 +32,7 @@ TT.StoryLevels = Object.assign(TT.StoryLevels || {}, {
     var L = TT.LPModels, p = party(), cast = { Tom: { m: function () { return L.warrior(true); }, p: [-1.9, 0.5, 0.8] }, John: { m: function () { return L.archer(true); }, p: [1.8, 0.4, -0.7] } };
     if (p.indexOf('mage') >= 0) cast.Helen = { m: function () { return L.mage(true); }, p: [-0.2, -0.2, 0.2] };
     if (p.indexOf('cleric') >= 0) cast.Martha = { m: function () { return L.cleric(true); }, p: [3.4, 0.9, -1.0] };
-    return TT.VNForest.scene(cv, { mood: 'night', env: { fire: [0.3, 1.7] }, cam: [6.0, 1.6, 1.0], cast: cast, noM2: true });
+    return TT.VNForest.scene(cv, { mood: 'night', env: { fire: [0.3, 1.7], kind: { road2: 'orcs', grave: 'grave', cavern: 'cavern', tower: 'tower' }[(TT.Run.cur() || {}).level] }, cam: [6.0, 1.6, 1.0], cast: cast, noM2: true });
   }
   ['camp1', 'camp2', 'camp3', 'camp4', 'camp5'].forEach(function (id) { TT.VNScenes[id] = { cast: CAST, build: build }; });
   // Siguiente escena de hoguera sin ver (seen(id) -> true si ya se vio) según quién viaja con Tom.

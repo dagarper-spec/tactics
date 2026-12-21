@@ -13,6 +13,9 @@ TT.VNForest = {
     }[mood] || null;
     const g = new T.Group(), upd = [], mk = (geo, m, x, y, z, p, o) => { const k = new T.Mesh(geo, m); k.position.set(x, y, z); (p || g).add(k); if (o) o(k); return k; };
 
+    // opts.kind (orcs, grave, cavern, tower) cambia el camino del bosque por otro fondo (js/vn_env_x.js); sin kind, el bosque de siempre.
+    const X = opts.kind && TT.VNEnvX && TT.VNEnvX[opts.kind];
+    if (X) Object.assign(M, X({ T, g, mk, upd, M, hash, MS, MB, BX, CY, IC, instanciar }) || {}); else {
     // Suelo y camino de tierra (cada losa un pelo más alta: sin superficies solapadas a la misma altura, que parpadeaban) que serpentea hacia el fondo.
     mk(BX(90, .2, 90), MS(M.ground), 0, -.1, -20);
     for (let i = 0; i < 16; i++) { const sh = .85 + hash(i, 3) * .3, c = new T.Color(M.path).multiplyScalar(sh); mk(BX(3.1 + hash(i, 5) * .5, .05, 3.3), MS(c.getHex()), Math.sin(i * .5) * .9, i * .0015, 9 - i * 3); }
@@ -30,6 +33,7 @@ TT.VNForest = {
     }
     instanciar(tr, CY(.5, .7, 1, 6), MS(0xffffff), g); [c1, c2, c3].forEach(l => instanciar(l, CY(0, 1, 1, 7), MS(0xffffff), g));
     instanciar(bu, IC(1), MS(0xffffff), g); instanciar(ro, IC(1), MS(0xffffff), g);
+    }
 
     // Motas de luz / luciérnagas que flotan.
     const N = 70, pos = new Float32Array(N * 3), ph = []; for (let i = 0; i < N; i++) { pos[i * 3] = (hash(i, 11) - .5) * 14; pos[i * 3 + 1] = .3 + hash(i, 12) * 3; pos[i * 3 + 2] = 4 - hash(i, 13) * 16; ph.push(hash(i, 14) * 6.28); }
