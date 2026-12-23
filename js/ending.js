@@ -17,7 +17,7 @@ window.TT = window.TT || {};
       make: forest({ mood: 'dusk', cam: [6.5, 1.5, 1.0], cast: { John: { m: john, p: [-2.4, 0.3, 0.8] }, Helen: { m: helen, p: [0, 0.3, 0] }, Martha: { m: martha, p: [2.4, 0.3, -0.8], crouch: true } } }) },
     { d: 9, who: [[0, 'Ann'], [4, 'Tom']], sub: [[1, 8, 'Y brindaron por los que llegaron.']], make: function (cv) { return TT.VNScenes.tavern.build(cv); } },
     { d: 8, sub: [], fin: true, make: forest({ mood: 'night', env: { clock: [0, 0.6] }, cam: [5.0, 1.2, 0.8], cast: {} }) },
-    { d: 5, credits: ['TACTICS', 'Tom · David · John · Helen · Martha', 'Gracias por jugar'] },
+    { d: 5, credits: ['CENIZA Y ARENA', 'Tom · David · John · Helen · Martha', 'Gracias por jugar'] },
     { d: 6, sub: [], make: forest({ mood: 'night', env: { clock: [0, 0.6] }, cam: [4.6, 1.1, 0.7], cast: {} }) }
   ];
 

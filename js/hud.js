@@ -21,6 +21,7 @@ window.TT = window.TT || {};
       var el = document.createElement('button');
       el.innerHTML = b.label + (b.sub ? '<small>' + b.sub + '</small>' : ''); el.disabled = !!b.off;
       if (b.main) el.className = 'main';
+      if (!b.sys) el.setAttribute('data-k', String(g.children.length + 1));   // número de atajo (solo se ve en PC)
       el.addEventListener('click', b.fn);
       (b.sys ? y : g).appendChild(el);
     });

@@ -82,3 +82,7 @@ body.scene-title #top { justify-content: flex-end; z-index: 6; }
 
 .qi canvas.lp { image-rendering: auto; }
 #cfg { flex-wrap: wrap; justify-content: flex-end; max-width: min(92vw, 340px); }
+#home .keys { display: none; font-size: 12px; margin-top: 6px; }
+html.pc #home .keys { display: block; }
+html.pc #actions .grid button[data-k]::before { content: attr(data-k); display: inline-block; min-width: 16px; margin-right: 6px; padding: 0 3px; border: 1px solid rgba(255,255,255,.35); border-radius: 3px; font-size: 11px; opacity: .8; }
+#home h1 { font-size: min(54px, 9vw); text-align: center; }
