@@ -24,3 +24,4 @@ body.scene-map #top { justify-content: flex-end; z-index: 6; }
 @keyframes hotf { to { stroke-dashoffset: -20; } }
 .mn { background: #2c2740; color: #cfc6e0; opacity: .8; box-shadow: 0 2px 4px rgba(0,0,0,.5); }
 .mn.past { opacity: .5; }
+body.scene-map #objBar, body.scene-map #objIntro { display: none !important; }

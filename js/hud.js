@@ -28,6 +28,25 @@ window.TT = window.TT || {};
     if (y.children.length) box.appendChild(y);
   };
 
+
+  // Objetivo de misión (cruzar / aguantar): barra fija con contador de rondas + aviso grande al empezar.
+  function objEl(id, css) { var e = document.getElementById(id); if (!e) { e = document.createElement('div'); e.id = id; e.style.cssText = css; document.body.appendChild(e); } return e; }
+  H.objBar = function () {
+    var T = TT.Turns, ob = TT.Encounters.cur && TT.Encounters.cur.objective, e = objEl('objBar', 'position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 46px);z-index:20;background:rgba(40,24,12,.92);color:#ffd978;border:2px solid #c9a24a;border-radius:8px;padding:5px 12px;font:700 14px sans-serif;text-align:center;pointer-events:none;max-width:92vw');
+    if (!ob || T.phase === 'over') { e.style.display = 'none'; return; }
+    var left = Math.max(0, ob.rounds - T.round), hs = TT.Units.list.filter(function (u) { return u.side === 'hero' && u.hp > 0; }), n = hs.filter(function (u) { return u.y <= ob.line; }).length;
+    e.style.display = 'block'; e.style.borderColor = left === 0 ? '#e0533a' : '#c9a24a';
+    e.innerHTML = (ob.type === 'cross' ? 'Cruzar el río' : 'Aguantar el cruce') + ' · Ronda ' + Math.min(T.round, ob.rounds) + '/' + ob.rounds + (left === 0 ? ' · ¡ÚLTIMA RONDA!' : ' · quedan ' + left) + '<br><span style="font-weight:400;font-size:12px">' + (ob.type === 'cross' ? 'Héroes en la orilla norte: ' + n + '/' + hs.length : 'Que ningún enemigo llegue a la orilla norte') + '</span>';
+  };
+  H.objIntro = function () {
+    var ob = TT.Encounters.cur && TT.Encounters.cur.objective; if (!ob) return;
+    var e = objEl('objIntro', 'position:fixed;left:50%;top:30%;transform:translateX(-50%);z-index:30;background:rgba(30,18,8,.96);color:#f3e2b0;border:3px solid #c9a24a;border-radius:10px;padding:16px 20px;font:15px/1.4 sans-serif;text-align:center;width:min(86vw,360px)');
+    e.innerHTML = '<div style="color:#ffd978;font-weight:700;font-size:18px;margin-bottom:6px">' + (ob.type === 'cross' ? 'Misión: cruzar el río' : 'Misión: aguantar') + '</div>' +
+      (ob.type === 'cross' ? 'Llevad a <b>todos los héroes vivos</b> a la orilla norte antes de que acabe la <b>ronda ' + ob.rounds + '</b>. Si no, es derrota. (También ganáis si derrotáis a todos los enemigos.)' : 'Resistid hasta que acabe la <b>ronda ' + ob.rounds + '</b> sin que <b>ningún enemigo</b> cruce a vuestra orilla norte.') +
+      '<br><button id="objOk" style="margin-top:10px;padding:8px 22px;font:700 15px sans-serif;border-radius:6px;border:2px solid #c9a24a;background:#6a4a2c;color:#ffd978">Entendido</button>';
+    e.style.display = 'block'; var go = function () { e.style.display = 'none'; }; document.getElementById('objOk').onclick = go; setTimeout(go, 9000);
+  };
+
   H.turnLine = function () {
     var T = TT.Turns, u = T.cur;
     var ob = TT.Encounters.cur && TT.Encounters.cur.objective, tag = ob ? ' <i class="obj">' + (ob.type === 'cross' ? 'Cruzar' : 'Aguantar') + ' ' + Math.min(T.round, ob.rounds) + '/' + ob.rounds + '</i> ' : '';

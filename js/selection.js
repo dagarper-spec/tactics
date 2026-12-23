@@ -41,7 +41,7 @@ window.TT = window.TT || {};
       }
 
       function refresh() {
-        hl.clear(); badges.refresh();
+        hl.clear(); badges.refresh(); HUD.objBar();
         var cur = T.cur, btn = [], kit = A.kit(cur), head = HUD.turnLine();
         if (mode === 'over') {
           hl.cursorShow(false); view.select(null);
@@ -199,7 +199,7 @@ window.TT = window.TT || {};
         });
       }
 
-      T.init(); startTurn();
+      T.init(); HUD.objIntro(); startTurn();
 
       return {
         onTap: onTap,
