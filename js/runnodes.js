@@ -53,7 +53,7 @@ window.TT = window.TT || {};
     if (!orcs && !skel && !ghost && !tower && n.type === 'boss') list[0][0] = 'banditboss';   // nivel 1: jefe bandido
     var cnt = {}, tot = {}; list.forEach(function (e) { tot[e[0]] = (tot[e[0]] || 0) + 1; });
     var mp = R.mapFor(n), sp = R.spawn && R.spawn(mp, list.length, n.id + ':' + (R.cur().map && R.cur().map.seed) + ':' + (R.cur().deaths || 0) + ':' + Math.floor(Math.random() * 1e6));
-    var rv = mp === 'river' && (!lvl || lvl === 'forest') && n.type === 'battle', ob = rv && n.floor === 5 ? { type: 'cross', rounds: 5, line: 3 } : rv && n.floor === 6 ? { type: 'hold', rounds: 5, line: 3 } : null;   // misión del río: A (piso 5) cruzar; B (piso 6) aguantar con los héroes ya en la orilla norte
+    var rv = mp === 'river' && (!lvl || lvl === 'forest') && n.type !== 'boss', ob = rv && n.floor === 5 ? { type: 'cross', rounds: 5, line: 3 } : rv && n.floor === 6 ? { type: 'hold', rounds: 5, line: 3 } : null;   // misión del río: A (piso 5) cruzar; B (piso 6) aguantar con los héroes ya en la orilla norte
     var hsl = ob && ob.type === 'hold' ? HNORTH : HSLOT, esl = ob && ob.type === 'hold' ? ESOUTH : (sp || ESLOT);
     return {
       objective: ob,

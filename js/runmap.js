@@ -13,8 +13,8 @@ window.TT = window.TT || {};
     if (f === 3) return shuffle(r, ['shop', 'battle', 'battle']);                 // carro en el piso 3
     if (f === 4) return shuffle(r, ['camp', 'battle', 'elite']);                  // la hoguera ocupa el sitio del primer carro
     if (f === 7) return shuffle(r, ['camp', 'battle', 'battle']);                 // 2.ª hoguera antes del jefe (los caídos solo vuelven en una hoguera)                 // nunca dos estaciones en la misma fila: elegir una haría perder la otra
-    if (f === 5) return [r() < 0.5 ? 'elite' : 'battle'];
-    if (f === 6) return ['elite'];
+    if (f === 5) return ['battle'];                                      // misión del río A (cruzar)
+    if (f === 6) return ['battle'];                                      // misión del río B (aguantar)
     return ['battle', 'elite', 'battle'].slice(0, n);
   }
   // Nivel 5 (la torre): 7 rellanos con 2-3 puertas cada uno (col 0/1/2 = izquierda/centro/derecha); el último es la puerta del jefe.
