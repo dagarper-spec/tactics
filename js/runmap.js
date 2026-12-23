@@ -6,10 +6,13 @@ window.TT = window.TT || {};
   function rng(seed) { var s = seed >>> 0; return function () { s = (s + 0x6D2B79F5) >>> 0; var t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   // Nivel 1 (bosque), por pisos: 1 batallas · 2 cabaña / batalla / batalla · 3 hoguera · 4 carro / batalla / élite · 5 batalla o élite · 6 élite (guarda el puente) · 7 hoguera / carro / batalla · 8 jefe.
   // Estaciones: camp = hoguera (como la casa + cura total), shop = carro (como la herrería), inn = cabaña (como la taberna). Los demás nodos no delatan qué son.
+  // Con el grupo completo ya no hay cabaña (reclutar era lo único que daba): ese sitio pasa a ser una batalla y los consumibles se compran en el carro.
+  function full() { var c = TT.Run && TT.Run.cur && TT.Run.cur(); return !!(c && c.party && c.party.length >= (TT.Run.MAXGROUP || 4)); }
+  function noInn(a) { return full() ? a.map(function (t) { return t === 'inn' ? 'battle' : t; }) : a; }
   function shuffle(r, a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function types(r, f, n, lv) {
     if (f === 1) return ['battle', 'battle', 'battle'];
-    if (f === 2) return shuffle(r, ['inn', 'battle', 'battle']);                   // cabaña en todos los niveles (en el 3 permite reclutar al último miembro)
+    if (f === 2) return shuffle(r, noInn(['inn', 'battle', 'battle']));                   // cabaña en todos los niveles (en el 3 permite reclutar al último miembro)
     if (f === 3) return shuffle(r, ['shop', 'battle', 'battle']);                 // carro en el piso 3
     if (f === 4) return shuffle(r, ['camp', 'battle', 'elite']);                  // la hoguera ocupa el sitio del primer carro
     if (f === 7) return shuffle(r, ['camp', 'battle', 'battle']);                 // 2.ª hoguera antes del jefe (los caídos solo vuelven en una hoguera)                 // nunca dos estaciones en la misma fila: elegir una haría perder la otra
@@ -19,7 +22,7 @@ window.TT = window.TT || {};
   }
   // Nivel 5 (la torre): 7 rellanos con 2-3 puertas cada uno (col 0/1/2 = izquierda/centro/derecha); el último es la puerta del jefe.
   function genTower(seed) {
-    var r = rng(seed), plan = [shuffle(r, ['shop', 'battle', 'battle']), shuffle(r, ['battle', 'battle', 'inn']), shuffle(r, ['battle', 'elite']), ['camp'], shuffle(r, ['battle', 'elite']), shuffle(r, ['camp', 'elite', 'battle']), ['boss']], nodes = {}, rows = [];
+    var r = rng(seed), plan = [shuffle(r, ['shop', 'battle', 'battle']), shuffle(r, noInn(['battle', 'battle', 'inn'])), shuffle(r, ['battle', 'elite']), ['camp'], shuffle(r, ['battle', 'elite']), shuffle(r, ['camp', 'elite', 'battle']), ['boss']], nodes = {}, rows = [];
     plan.forEach(function (ty, i) {
       var f = i + 1, row = ty.map(function (t, c) { var nd = { id: f + '.' + c, floor: f, col: ty.length === 1 ? 1 : ty.length === 2 ? c * 2 : c, type: t, next: [] }; nodes[nd.id] = nd; return nd; }); rows.push(row);
     });

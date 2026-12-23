@@ -586,3 +586,4 @@ Feedback de run: murió Martha, el usuario eligió el camino sin hoguera (la del
 - v1208o: misión del río: aviso grande al empezar (HUD.objIntro, «Entendido») y barra fija con contador de rondas y héroes al norte (HUD.objBar); oculta en el mapa por css/map.css.
 - v1208p: BUG: los pisos 5/6 eran élite (50 % / 100 %) y la élite no llevaba objetivo → no salía el aviso. Ahora pisos 5 y 6 son siempre batalla; el objetivo del río se aplica a cualquier nodo no-jefe de esos pisos (también en runs ya guardadas). Floor 6 ya no es élite.
 - v1208q: misión B (aguantar): héroes miran al sur y enemigos al norte al empezar (units.js, face según objective.type==='hold').
+- v1208r: con el grupo completo (4 héroes) al generar el mapa ya no hay cabaña (runmap.js noInn: ese hueco pasa a batalla; también en la torre). El carro del herrero ahora vende también consumibles (cart+cons, con «Tienes: N»). Mapas ya generados no cambian.

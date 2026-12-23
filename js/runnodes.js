@@ -79,7 +79,7 @@ window.TT = window.TT || {};
       if (Math.random() < 0.6) { var ids = Object.keys(TT.Items), it = rnd(ids); R.addItem(it); return 'El cofre guarda: ' + TT.Items[it].name + ' (a la mochila).'; }
       g = 40 + 10 * n.floor; R.addGold(g); return 'El cofre guarda ' + g + ' monedas.';
     }
-    if (n.type === 'shop') { TT.ShopUI.open(null, { cart: true }); return 'Carro del herrero: compra y mejora armas y armaduras.'; }                   // = herrería del pueblo
+    if (n.type === 'shop') { TT.ShopUI.open(null, { cart: true, cons: true }); return 'Carro del herrero: armas, armaduras, mejoras y consumibles.'; }                   // = herrería del pueblo
     if (n.type === 'inn') { TT.TavernUI.open(null, { inn: true }); return 'Cabaña: elige compañero y compra consumibles.'; }       // = taberna del pueblo
     R.party().forEach(function (id) { run.hp[id] = 1; }); R.save();             // Hoguera = la casa (niveles, habilidades, dones y equipo) + cura total
     var openCamp = function () { TT.HouseUI.open(null, { camp: true }); };
