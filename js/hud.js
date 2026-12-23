@@ -30,7 +30,8 @@ window.TT = window.TT || {};
 
   H.turnLine = function () {
     var T = TT.Turns, u = T.cur;
-    return '<span class="rd">R' + T.round + '</span><b class="' + u.side + '">' + u.name + '</b>';
+    var ob = TT.Encounters.cur && TT.Encounters.cur.objective, tag = ob ? ' <i class="obj">' + (ob.type === 'cross' ? 'Cruzar' : 'Aguantar') + ' ' + Math.min(T.round, ob.rounds) + '/' + ob.rounds + '</i> ' : '';
+    return '<span class="rd">R' + T.round + '</span>' + tag + '<b class="' + u.side + '">' + u.name + '</b>';
   };
 
   var icoCache = {};
@@ -76,7 +77,7 @@ window.TT = window.TT || {};
     var el = $('end'), win = winner === 'hero';
     var extra = TT.Encounters.cur.fromRun ? TT.Run.summaryHtml(TT.Run.finish(win)) : '';
     el.innerHTML = '<h2 class="' + (win ? 'win' : 'lose') + '">' + (win ? '¡Victoria!' : 'Derrota') + '</h2>' +
-      '<p>' + (win ? 'Los enemigos han caído.' : 'Los héroes han caído.') + '</p>' + extra +
+      '<p>' + (TT.Encounters.cur.objective ? (win ? (TT.Encounters.cur.objective.type === 'cross' ? 'Habéis cruzado el río.' : 'Habéis resistido: nadie ha cruzado.') : (TT.Encounters.cur.objective.type === 'cross' ? 'No habéis cruzado a tiempo.' : 'Los enemigos han cruzado el río.')) : (win ? 'Los enemigos han caído.' : 'Los héroes han caído.')) + '</p>' + extra +
       H.stats() + '<p>Rondas: <b>' + rounds + '</b> · Héroes en pie: <b>' + alive + '/' + TT.Encounters.cur.heroes.length + '</b></p>' +
       '<button id="again">' + ((TT.Encounters.cur.fromStory || TT.Encounters.cur.fromRun) ? (win ? 'Continuar' : TT.Encounters.cur.fromRun ? 'Reintentar el nivel' : 'Volver al pueblo') : 'Jugar de nuevo') + '</button>' +
       (TT.Encounters.cur.test ? '<br><button id="toTitle">Volver al inicio</button>' : '');

@@ -1,14 +1,14 @@
 // Qué ocurre en cada nodo del mapa: batallas generadas por piso, descanso, cofre, botín y vuelta al pueblo. Sin vista (usa Scenes para cambiar de pantalla).
 window.TT = window.TT || {};
 (function () {
-  var R = TT.Run, HSLOT = [[4, 7], [2, 7], [3, 8], [5, 8]], ESLOT = [[3, 2], [5, 2], [4, 1], [2, 1], [5, 1], [4, 2]];
+  var R = TT.Run, HSLOT = [[4, 7], [2, 7], [3, 8], [5, 8]], HNORTH = [[4, 2], [3, 2], [5, 2], [2, 2]], ESOUTH = [[3, 7], [5, 7], [4, 8], [2, 8], [5, 8], [4, 7]], ESLOT = [[3, 2], [5, 2], [4, 1], [2, 1], [5, 1], [4, 2]];
   function rnd(a) { return a[Math.floor(Math.random() * a.length)]; }
   function sc(m, k) { var o = {}; ['hp', 'at', 'mg'].forEach(function (s) { o[s] = +(m * (k && k[s] || 1)).toFixed(2); }); return o; }
 
   // Encuentro de un nodo: héroes = grupo de la run; enemigos según piso y tipo (batalla / élite / jefe).
   // Escenario de cada batalla (camino 2: siempre «La loma de los orcos»): tras cruzar el río del mapa (pisos 6-7 del bosque) = «El paso del río»; el resto alterna El Altozano y El claro del bosque.
   R.mapFor = function (n) {
-    var lv = R.cur() && R.cur().level, nearRiver = (!lv || lv === 'forest') && n.floor >= 6 && n.floor <= 7;
+    var lv = R.cur() && R.cur().level, nearRiver = (!lv || lv === 'forest') && n.floor >= 5 && n.floor <= 7;
     function pk(list) { var h = ((R.cur().map && R.cur().map.seed || 7) >>> 0) + n.floor * 131, s = String(n.id), k; for (k = 0; k < s.length; k++) h = (Math.imul(h ^ s.charCodeAt(k), 2654435761) + 0x9e3779b9) >>> 0; return list[(h >>> 7) % list.length]; }   // aleatorio pero estable por nodo
     if (lv === 'road2') return pk(TT.Map.sets.road2);                      // el bosque: 4 escenarios (la loma de los orcos y 3 más)
     if (lv === 'tower') {                                                    // la torre de arena: 4 escenarios de desierto, aleatorios pero estables por nodo
@@ -53,10 +53,13 @@ window.TT = window.TT || {};
     if (!orcs && !skel && !ghost && !tower && n.type === 'boss') list[0][0] = 'banditboss';   // nivel 1: jefe bandido
     var cnt = {}, tot = {}; list.forEach(function (e) { tot[e[0]] = (tot[e[0]] || 0) + 1; });
     var mp = R.mapFor(n), sp = R.spawn && R.spawn(mp, list.length, n.id + ':' + (R.cur().map && R.cur().map.seed) + ':' + (R.cur().deaths || 0) + ':' + Math.floor(Math.random() * 1e6));
+    var rv = mp === 'river' && (!lvl || lvl === 'forest') && n.type === 'battle', ob = rv && n.floor === 5 ? { type: 'cross', rounds: 5, line: 3 } : rv && n.floor === 6 ? { type: 'hold', rounds: 5, line: 3 } : null;   // misión del río: A (piso 5) cruzar; B (piso 6) aguantar con los héroes ya en la orilla norte
+    var hsl = ob && ob.type === 'hold' ? HNORTH : HSLOT, esl = ob && ob.type === 'hold' ? ESOUTH : (sp || ESLOT);
     return {
+      objective: ob,
       id: 'run' + n.id, map: mp, name: n.type === 'boss' ? (orcs ? 'El señor de la horda' : skel ? 'El rey de los huesos' : ghost ? 'El señor de los espectros' : tower ? (run0().flags.malakor === 'fighting' ? 'Malakor, el Cronomante' : 'El coloso de la torre') : run0().flags.malakor === 'fighting' ? 'Malakor, el Cronomante' : 'El rey de los bandidos') : n.type === 'elite' ? 'Emboscada de élite' : 'Combate en el camino', run: true,
-      heroes: R.party().map(function (id, i) { return { id: id, x: HSLOT[i][0], y: HSLOT[i][1] }; }),
-      enemies: list.map(function (e, i) { cnt[e[0]] = (cnt[e[0]] || 0) + 1; return { type: e[0], id: tot[e[0]] > 1 ? e[0] + cnt[e[0]] : undefined, x: (sp || ESLOT)[i][0], y: (sp || ESLOT)[i][1], mod: e[1] }; })
+      heroes: R.party().map(function (id, i) { return { id: id, x: hsl[i][0], y: hsl[i][1] }; }),
+      enemies: list.map(function (e, i) { cnt[e[0]] = (cnt[e[0]] || 0) + 1; return { type: e[0], id: tot[e[0]] > 1 ? e[0] + cnt[e[0]] : undefined, x: esl[i][0], y: esl[i][1], mod: e[1] }; })
     };
   };
   R.hpFrac = function (id) { var r = R.cur(); return r && r.hp && r.hp[id] !== undefined ? r.hp[id] : 1; };

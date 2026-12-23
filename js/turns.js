@@ -19,11 +19,19 @@ window.TT = window.TT || {};
 
   T.init = function () { T.round = 1; T.order = order(); T.idx = -1; T.winner = null; T.next(); };
 
+  // Fin de batalla. Objetivo opcional en el encuentro: {type:'cross'|'hold', rounds, line}. Sin objetivo = matar a todos.
+  // cross: todos los héroes vivos con y <= line antes de acabar la ronda `rounds`; si no, derrota. hold: ningún enemigo en y <= line hasta acabar la ronda `rounds`.
   T.checkOver = function () {
-    var h = alive().some(function (u) { return u.side === 'hero'; });
-    var e = alive().some(function (u) { return u.side === 'enemy'; });
-    if (h && e) return false;
-    T.phase = 'over'; T.winner = h ? 'hero' : 'enemy';
+    var hs = alive().filter(function (u) { return u.side === 'hero'; }), es = alive().filter(function (u) { return u.side === 'enemy'; });
+    var ob = TT.Encounters.cur && TT.Encounters.cur.objective, w = null;
+    if (!hs.length) w = 'enemy'; else if (!es.length) w = 'hero';
+    else if (ob) {
+      var past = T.round > ob.rounds, far = function (u) { return u.y <= ob.line; };
+      if (ob.type === 'cross') w = hs.every(far) ? 'hero' : past ? 'enemy' : null;
+      else if (ob.type === 'hold') w = es.some(far) ? 'enemy' : past ? 'hero' : null;
+    }
+    if (!w) return false;
+    T.phase = 'over'; T.winner = w;
     return true;
   };
 
@@ -37,6 +45,7 @@ window.TT = window.TT || {};
         if (T.idx >= T.order.length) {
           T.round++; T.order = order(); T.idx = 0;
           alive().forEach(function (x) { if (x.slow > 0) x.slow--; });   // la ralentización dura una ronda
+          if (T.checkOver()) return;                                      // objetivo por rondas (cruzar / aguantar)
         }
       } while (T.order[T.idx].hp <= 0);
       var u = T.order[T.idx];
