@@ -64,14 +64,14 @@ window.TT = window.TT || {};
     enc.heroes.forEach(function (h) {
       var r = TT.Party.get(h.id);
       if (h.lv) r = { id: r.id, cls: r.cls, name: r.name, level: h.lv, equip: { weapon: null, armor: null }, skills: [], perks: [] };      // módulo de pruebas: nivel fijado, sin equipo
-      var u = make(r.id, r.cls, r.name, 'hero', TT.Party.stats(r), [], h.x, h.y, 0, r.level);
+      var u = make(r.id, r.cls, r.name, 'hero', TT.Party.stats(r), [], h.x, h.y, enc.objective && enc.objective.type === 'hold' ? 2 : 0, r.level);
       if (enc.run) { var fr = TT.Run.hpFrac(r.id); u.hp = fr <= 0 ? 0 : Math.max(1, Math.round(u.maxHp * fr)); }   // 0 = caído en una batalla anterior: no combate hasta la hoguera       // en la run la vida pasa de una batalla a otra
       U.list.push(u);
     });
     enc.enemies.forEach(function (e) {
       var d = TT.Defs[e.type], m = e.mod || {}, s = { hp: Math.round(d.hp * (m.hp || 1)) };
       KEYS.forEach(function (k) { s[k] = Math.round(d[k] * (m[k] || 1)); });
-      var eu = make(e.id || e.type, e.type, d.name, 'enemy', s, d.weak || [], e.x, e.y, 2, e.lv || 1); eu.trait = d.trait || ''; U.list.push(eu);
+      var eu = make(e.id || e.type, e.type, d.name, 'enemy', s, d.weak || [], e.x, e.y, enc.objective && enc.objective.type === 'hold' ? 0 : 2, e.lv || 1); eu.trait = d.trait || ''; U.list.push(eu);
     });
   };
   // Invoca una unidad enemiga (Nigromante): mismas proporciones de fuerza que quien la alza. Devuelve la unidad nueva.
