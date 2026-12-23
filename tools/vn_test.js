@@ -10,7 +10,7 @@ let clock = 0, q = null; global.performance = { now: () => clock };
 global.requestAnimationFrame = f => { q = f; return 1; }; global.cancelAnimationFrame = () => { q = null; };
 const timers = []; global.setTimeout = (f, ms) => timers.push([clock + ms, f]);
 const a = require('assert'), fs = require('fs');
-['vn', 'vn_kit', 'vn_forge_env', 'vn_forge', 'vn_tavern_env', 'vn_tavern', 'vn_env_x', 'vn_forest_env', 'vn_forest', 'vn_levels', 'story_camp', 'ending'].forEach(f => new Function(fs.readFileSync(__dirname + '/../js/' + f + '.js', 'utf8')).call(global));
+['vn', 'vn_kit', 'vn_forge_env', 'vn_forge', 'vn_tavern_env', 'vn_tavern', 'vn_env_x', 'vn_env_y', 'vn_forest_env', 'vn_forest', 'vn_levels', 'story_camp', 'ending'].forEach(f => new Function(fs.readFileSync(__dirname + '/../js/' + f + '.js', 'utf8')).call(global));
 ['vn', 'vnCv', 'vnPic', 'vnPicCv', 'vnRow', 'vnName', 'vnText', 'vnFade', 'vnAuto', 'vnSkip'].forEach(el);
 TT.VN.init();
 const tick = ms => { for (let t = 0; t < ms; t += 33) { clock += 33; if (q) { const f = q; q = null; f(clock); } timers.filter(x => x[0] <= clock).forEach(x => { timers.splice(timers.indexOf(x), 1); x[1](); }); } };
