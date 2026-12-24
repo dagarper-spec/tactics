@@ -97,3 +97,9 @@ html.pc #actions .grid button[data-k]::before { content: attr(data-k); display: 
 #home > :not(#tbg):not(#tbe) { position: relative; z-index: 1; }
 #home .sub { text-shadow: 0 2px 6px rgba(20,10,40,.8); }
 #home .dim { text-shadow: 0 1px 4px rgba(20,10,40,.9); }
+/* botón de subir de nivel: dorado, grande y con pulso */
+.mini.go.big[data-lv] { background: linear-gradient(#ffe27a, #e0a02a); color: #3a2208; border: 2px solid #fff3b0; font-weight: 700; font-size: 1.15em; padding: 10px 18px; box-shadow: 0 0 14px 3px rgba(255,210,90,.75); animation: lvPulse 1.2s ease-in-out infinite; }
+@keyframes lvPulse { 50% { box-shadow: 0 0 22px 7px rgba(255,225,120,.95); transform: scale(1.05); } }
+/* PC: la cola de retratos no ocupa todo el ancho */
+@media (min-width: 900px) { #queue { right: auto; max-width: min(520px, 45vw); } .qi { width: 30px; height: 34px; } }
+#home .sub { color: #ffe9a8; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; text-shadow: 0 0 10px rgba(255,170,70,.9), 0 2px 4px #000; }

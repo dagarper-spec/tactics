@@ -70,7 +70,7 @@ TT.VNScenes = TT.VNScenes || {};
     Tom: { m: tom, p: [-1.5, 0.2, 1.2] }, Mate: { m: friend, p: [-3.0, 0.5, 1.0] }, Ann: { m: ann, p: [0.9, 0, -1.25] }, John: { m: john, p: [2.9, 0.3, -1.35], walk: [9.5, 0], late: true } } }); } };
   // 2) Huellas de orco en el camino (atardecer): John agachado junto a las huellas.
   TT.VNScenes.tracks = { cast: CAST, build: function (cv) { return build(cv, { mood: 'dusk', env: { tracks: true }, cam: [5.8, 1.5, 1.0], cast: {
-    Tom: { m: tom, p: [-1.8, 0.4, 0.9] }, John: { m: john, p: [0.6, 0.0, -0.4], crouch: true } } }); } };
+    Tom: { m: tom, p: [-1.8, 0.4, 0.9] }, John: { m: john, p: [0.6, 0.0, -0.4] } } }); } };
   // 3) Tras el jefe (noche): el reloj de arena roto brilla entre las cosas del capitán caído.
   TT.VNScenes.clock = { cast: CAST, build: function (cv) { return build(cv, { mood: 'night', env: { clock: [0.3, 1.9] }, fallen: [2.8, -1.6, 0.4], cam: [6.0, 1.6, 1.0], cast: {
     Tom: { m: tom, p: [-1.9, 0.4, 0.9] }, Mate: { m: friend, p: [-3.3, 0.9, 0.8] }, John: { m: john, p: [2.0, 0.6, -0.9] } } }); } };

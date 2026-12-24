@@ -29,7 +29,7 @@ window.TT = window.TT || {};
       ['John', 'No sé qué es esto, pero tu hermano está vivo. Eso lo cambia todo.'], ['Tom', 'Entonces no hay vuelta atrás. Vamos al siguiente camino.']],
     tavern: [['Ann', 'Siéntate antes de caerte, Tom. Joseph ya me ha dicho que vuelves a subir.'], ['Tom', 'Sí, Ann. He vuelto a caer. Cada vez llego un poco más lejos, pero el reloj de Malakor siempre gana.'],
       ['Ann', 'Malakor guarda cada alma en su arena, pero tu hermano David sigue ahí dentro. Mientras tú lo intentes, David no está perdido.'], ['Tom', 'A veces pienso que no soy suficiente. Cada vez que caigo, David se queda un poco más solo.'],
-      ['Ann', 'No te rindas, Tom. Sigue intentándolo y llegarás a recuperar a tu hermano. Toma una poción y un explosivo, invita la casa: úsalos cuando el combate se ponga feo.'], ['Tom', 'Gracias, Ann. No sé qué haría sin este pueblo.'],
+      ['Ann', 'No te rindas, Tom. Sigue intentándolo y llegarás a recuperar a tu hermano. Toma una poción y un explosivo, invita la casa: úsalos cuando el combate se ponga feo.'], ['Tom', 'Gracias, Ann. No sé qué haría sin ti ni sin este pueblo.'],
       ['Ann', 'Y no subas solo. Escoge un compañero de los que beben aquí: con alguien a tu lado la aventura será mucho más fácil.'], ['Tom', 'Lo haré. Rescataré a David, aunque tenga que intentarlo mil veces.']]
   });
 

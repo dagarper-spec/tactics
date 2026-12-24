@@ -22,6 +22,7 @@ window.TT = window.TT || {};
     function back() { TT.Scenes.go(TT.Run.active() ? 'map' : 'area', { id: TT.Save.flag('area') || 'village' }); }
     function gear() {                                                // menú de la rueda dentada
       TT.Menu.show({ title: 'Menú', cls: 'gear', buttons: [
+        { label: 'Pausa', fn: function () { TT.paused = true; if (TT.Audio.ctx && TT.Audio.ctx.suspend) try { TT.Audio.ctx.suspend(); } catch (e) {} TT.Menu.show({ title: 'Pausa', html: 'El juego está en pausa.', buttons: [{ label: 'Reanudar', main: true, fn: function () { TT.paused = false; if (TT.Audio.ctx && TT.Audio.ctx.resume) try { TT.Audio.ctx.resume(); } catch (e) {} } }] }); return false; } },
         { label: 'Guardar', fn: function () { TT.Slots.openSave(); return false; } },
         { label: 'Cargar', fn: function () { TT.Slots.openLoad(back); return false; } },
         { label: 'Opciones', fn: function () { TT.Options.open(); return false; } },
@@ -58,6 +59,7 @@ window.TT = window.TT || {};
     function frameLoop(now) {
       requestAnimationFrame(frameLoop);
       var raw = Math.max(0, Math.min(0.1, (now - last) / 1000)); last = now;
+      if (TT.paused) { last = now; if (TT.Scenes.is3d()) R.render(); return; }   // pausa: congela la lógica y las animaciones
       TT.Scenes.update(raw, now);
       if (TT.Scenes.is3d()) R.render();
     }

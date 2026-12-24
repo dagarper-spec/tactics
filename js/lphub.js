@@ -59,7 +59,7 @@ window.TT = window.TT || {};
       var pl = cyl(root, 1.45, 1.5, 0.1, 10, 0xa8a8b4, P.x, 0.05, P.z); pl.rotation.y = 0.3;
       for (i = 0; i < 6; i++) { var a = i * 1.05; box(root, 0.3, 0.02, 0.3, 0x8a8a96, P.x + Math.cos(a) * 0.95, 0.11, P.z + Math.sin(a) * 0.95).rotation.y = a; }
       // Pozo.
-      cyl(root, 0.5, 0.56, 0.5, 8, 0x8a8d99, P.x, 0.35, P.z); cyl(root, 0.38, 0.38, 0.04, 8, 0x4a8ad0, P.x, 0.58, P.z, 0x1a4a90);
+      cyl(root, 0.5, 0.56, 0.5, 8, 0x8a8d99, P.x, 0.35, P.z); cyl(root, 0.38, 0.38, 0.04, 8, 0x4a8ad0, P.x, 0.63, P.z, 0x1a4a90);
       box(root, 0.07, 0.9, 0.07, 0x6b4a2a, P.x - 0.48, 0.95, P.z); box(root, 0.07, 0.9, 0.07, 0x6b4a2a, P.x + 0.48, 0.95, P.z); cone(root, 0.72, 0.4, 4, 0xa0472f, P.x, 1.6, P.z).rotation.y = Math.PI / 4;
       // Casa de David.
       var H = building({ w: 2.2, d: 1.8, h: 1.1, wall: 0xe8d9b8, beam: 0x7a5232, roof: 0xb4503c, roofH: 0.95, wins: [-0.7, 0.7], chX: 0.6 }); H.g.position.set(L.house.x, 0, L.house.z); root.add(H.g);

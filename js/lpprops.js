@@ -13,6 +13,7 @@ window.TT = window.TT || {};
       var g = new THREE.Group(), r = (Math.sin(seed * 12.9898) * 43758.5453) % 1, k = 0.85 + Math.abs(r) * 0.4, tone = Math.abs(r) > 0.5 ? 0 : 1;
       g.add(part(geo('tt', function () { return new THREE.CylinderGeometry(0.07, 0.1, 0.4, 5); }), mat(0x6b4a2a), 0, 0.2, 0));
       var cols = tone ? [0x2f7a4a, 0x3b8f55, 0x4aa664] : [0x3a7a3a, 0x4c8a3a, 0x6aa84a];
+      if ((TT.Run && TT.Run.cur && TT.Run.cur() && TT.Run.cur().level === 'road2') && Math.floor(seed) % 2) cols = Math.floor(seed) % 4 === 1 ? [0xa8642a, 0xc08a3a, 0xd89a3a] : [0x8a4a22, 0xb8782a, 0xc89a40];   // nivel de los orcos: árboles otoñales intercalados con verdes
       g.add(part(geo('t1', function () { return new THREE.ConeGeometry(0.46, 0.62, 6); }), mat(cols[0]), 0, 0.62, 0), part(geo('t2', function () { return new THREE.ConeGeometry(0.36, 0.55, 6); }), mat(cols[1]), 0, 1.04, 0), part(geo('t3', function () { return new THREE.ConeGeometry(0.24, 0.45, 6); }), mat(cols[2]), 0, 1.4, 0));
       g.scale.set(k, k, k); g.rotation.y = seed * 1.7; return g;
     },

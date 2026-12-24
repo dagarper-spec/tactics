@@ -71,11 +71,11 @@ window.TT = window.TT || {};
       var T = THREE, R = rng(o.seed || 7), hard = hardIn || new Bake(), i, j;
       var cone6 = geo('c6', function () { return new T.ConeGeometry(1, 1, 6); }), cyl = geo('y', function () { return new T.CylinderGeometry(1, 1, 1, 5); });
       function pick(a) { return a[Math.floor(R() * a.length)]; }
-      var gnd = new T.Mesh(new T.CircleGeometry(34, 10), new T.MeshStandardMaterial({ color: o.dark ? 0x1b2127 : 0x3a6a30, flatShading: true, roughness: 1 })); gnd.rotation.x = -Math.PI / 2; gnd.position.set(o.cx, o.y, o.cz); gnd.receiveShadow = true; group.add(gnd);
+      var gnd = new T.Mesh(new T.CircleGeometry(34, 10), new T.MeshStandardMaterial({ color: o.dark ? 0x1b2127 : (TT.Run && TT.Run.cur && TT.Run.cur() && TT.Run.cur().level === 'road2') ? 0x6a7a38 : 0x3a6a30, flatShading: true, roughness: 1 })); gnd.rotation.x = -Math.PI / 2; gnd.position.set(o.cx, o.y, o.cz); gnd.receiveShadow = true; group.add(gnd);
       for (i = 0; i < (o.bare ? 0 : 150); i++) {
         var a = R() * 6.2832, r = (o.r0 || 8.5) + R() * 20, px = o.cx + Math.cos(a) * r, pz = o.cz + Math.sin(a) * r;
         if (Math.abs(px - o.cx) < o.ex && Math.abs(pz - o.cz) < o.ez) continue;
-        var s = 0.8 + R() * 1.0 + r * 0.03, gc = pick([0x2c6e46, 0x378553, 0x3a7a3a]), y0 = o.y + 0.12;
+        var s = 0.8 + R() * 1.0 + r * 0.03, gc = (TT.Run && TT.Run.cur && TT.Run.cur() && TT.Run.cur().level === 'road2') ? pick([0xc08a3a, 0xd89a3a, 0xa8642a, 0x8a9a3a, 0x2c6e46, 0x378553, 0xb8782a]) : pick([0x2c6e46, 0x378553, 0x3a7a3a]), y0 = o.y + 0.12;
         if (o.dark) { hard.add(cyl, col(0x2a2622, 1), px, y0 + 0.7 * s, pz, 0.07 * s, 1.5 * s, 0.07 * s); for (j = 0; j < 3; j++) hard.add(cyl, col(0x2a2622, 1), px + Math.cos(j * 2.1) * 0.2 * s, y0 + (0.9 + j * 0.25) * s, pz + Math.sin(j * 2.1) * 0.2 * s, 0.025 * s, 0.7 * s, 0.025 * s, Math.sin(j * 2.1) * 0.9, 0, -Math.cos(j * 2.1) * 0.9); continue; }
         hard.add(cyl, col(0x6b4a2a, 1), px, y0 + 0.15 * s, pz, 0.08 * s, 0.5 * s, 0.08 * s);
         for (j = 0; j < 3; j++) hard.add(cone6, col(gc, 0.9 + j * 0.1), px, y0 + 0.2 + s * (0.55 + j * 0.42), pz, (0.55 - j * 0.12) * s, 0.8 * s, (0.55 - j * 0.12) * s, 0, R() * 3);

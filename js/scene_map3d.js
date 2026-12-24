@@ -11,7 +11,7 @@ window.TT = window.TT || {};
       var run = TT.Run.cur(); if (!run) return TT.Scenes.go('area', { id: 'village' }, true);
       if (!run.map) { run.map = TT.RunMap.gen((Math.random() * 4294967296) >>> 0, run.level); TT.Run.save(); }
       var note = TT.Run.toast; TT.Run.toast = '';
-      if (run.pending) { return TT.Run.onNode(run.map.nodes[run.pending]); }             // batalla sin terminar (recarga): se repite
+      if (run.pending) { run.pending = null; TT.Run.save(); }                            // batalla sin terminar (recarga): se sigue en el mapa tras la última batalla
       var hadJohn = run.party.indexOf('archer') >= 0, joiner = null;
       if (TT.Story && TT.Story.runStart) setTimeout(function () { TT.Story.runStart(function () { if (!hadJohn && TT.Run.party().indexOf('archer') >= 0) joiner = { t: 0 }; }); }, 500);   // nivel 1: John se une al grupo (con su escena la primera vez) y llega andando
       var R = TT.R, A = TT.Audio, C = TT.Cam, F = run.map.floors, m = run.map, time = 0, busy = false, move = null, oldPan = C.pan, oldFov = C.camera.fov;
@@ -37,7 +37,7 @@ window.TT = window.TT || {};
       C.camera.fov = TW ? 66 : 40; C.camera.updateProjectionMatrix(); C.noPan = true; C.pitch = TW ? 0.25 : 1.0; C.yaw = C.yawGoal = 0; C.step = 0;
       var lastAsp = 0;
       function frame() {
-        var asp = Math.max(0.3, C.camera.aspect || 0.6), tf = Math.tan((TW ? 33 : 20) * Math.PI / 180), fit = (TW ? 7.9 : 8.6) / (2 * tf * asp);
+        var asp = Math.max(0.3, C.camera.aspect || 0.6), tf = Math.tan((TW ? 33 : 20) * Math.PI / 180), fit = Math.max((TW ? 7.9 : 8.6) / (2 * tf * asp), (TW ? 9 : 16) / (2 * tf));   // en pantallas anchas (PC) se encuadra también por altura
         C.minDist = fit * 0.6; C.maxDist = fit * 1.3; C.distGoal = Math.min(C.maxDist, Math.max(C.minDist, fit)); lastAsp = C.camera.aspect;
       }
       frame(); C.dist = C.distGoal;

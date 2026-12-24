@@ -10,8 +10,8 @@ window.TT = window.TT || {};
       if (TT.TitleBG) TT.TitleBG.build();
       var cvr = $('cover'); if (!TT.coverDone) {                                   // portada con botón «Comenzar» (una vez por carga)
         var im = $('coverImg'); im.src = innerWidth / innerHeight >= 1.25 ? 'img/cover-l' + (TT.lang === 'en' ? '-en' : '') + '.jpg' : 'img/cover-p' + (TT.lang === 'en' ? '-en' : '') + '.jpg'; cvr.hidden = false;
-        $('coverGo').onclick = function () { TT.Audio.unlock(); TT.Audio.play('ui_confirm'); TT.coverDone = true; cvr.hidden = true; };
-      } else cvr.hidden = true;
+        $('coverGo').onclick = function () { TT.Audio.unlock(); TT.Audio.play('ui_confirm'); TT.coverDone = true; cvr.hidden = true; TT.Audio.playMusic('music_town', true); };
+      } else { cvr.hidden = true; TT.Audio.playMusic('music_town', true); }
       var S = TT.Save; S.load(); TT.Party.load(); armed = false;
       if (TT.Intro) TT.Intro.preload();
       var cont = $('hCont'), nw = $('hNew');
