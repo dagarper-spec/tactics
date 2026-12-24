@@ -11,7 +11,7 @@ window.TT = window.TT || {};
   };
   Object.keys(ALIAS).forEach(function (k) { ALIAS[k].forEach(function (n) { if (A.NAMES.indexOf(n) < 0) A.NAMES.push(n); }); });
   // Ambiente de fondo (viento, goteo…) en bucle bajo la música, por nivel. Se carga al hacer falta; se corta al volver al pueblo o al acabar la batalla.
-  var AMB = { grave: 'amb_grave', cavern: 'amb_cavern', tower: 'amb_tower' }, amb = null;
+  var AMB = { grave: 'amb_grave', tower: 'amb_tower' }, amb = null;
   A.stopAmbient = function () {
     A.ambWant = null; if (!amb || !A.ctx) { amb = null; return; }
     var c = amb, t = A.ctx.currentTime; amb = null; c.g.gain.cancelScheduledValues(t); c.g.gain.setValueAtTime(c.g.gain.value, t); c.g.gain.linearRampToValueAtTime(0, t + 0.8);

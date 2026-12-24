@@ -7,12 +7,13 @@ window.TT = window.TT || {};
   function msg() { var m = MSG; MSG = ''; return m ? '<div class="hh-msg">' + m + '</div>' : ''; }
 
   // HERRERÍA. opts.cons = también vende consumibles (el mercader ambulante del mapa).
+  function owned(id) { var n = 0, base = function (x) { return String(x).split(':')[0]; }; TT.Run.bag().forEach(function (x) { if (base(x) === id) n++; }); ['warrior', 'archer', 'mage', 'cleric'].forEach(function (h) { var q = TT.Party.get(h); if (q) ['weapon', 'armor'].forEach(function (sl) { if (q.equip[sl] && base(q.equip[sl]) === id) n++; }); }); return n; }   // copias en mochila + equipadas
   S.open = function (done, opts) {
     opts = opts || {}; var g = TT.Run.gold(), tabs = '<div class="hh-tabs two"><button class="hh-tab' + (TAB === 'buy' ? ' on' : '') + '" data-tab="buy"><b>Comprar</b></button><button class="hh-tab' + (TAB === 'up' ? ' on' : '') + '" data-tab="up"><b>Mejorar</b></button></div>', body;
     if (TAB === 'buy') {
       body = Object.keys(TT.Items).map(function (id) {
         var it = TT.Item(id), p = TT.Run.price(it.price);
-        return '<div class="hh-row">' + K.slotIc(it) + '<span><b>' + it.name + '</b><small>' + K.mods(it.mod) + '</small></span>' + K.btn('buy', id, p + ' ◎', g >= p, 'go') + '</div>';
+        return '<div class="hh-row">' + K.slotIc(it) + '<span><b>' + it.name + '</b><small>' + K.mods(it.mod) + ' · Tienes: <b>' + owned(id) + '</b></small></span>' + K.btn('buy', id, p + ' ◎', g >= p, 'go') + '</div>';
       }).join('');
       if (opts.cons) body += '<div class="hh-sec">Consumibles</div>' + Object.keys(TT.Cons).map(function (id) { var c = TT.Cons[id], p = TT.Run.price(c.price); return '<div class="hh-row">' + (id === 'bomb' ? K.ic(0, 9) : id === 'elixir' ? K.ic(6, 7) : K.ic(4, 7)) + '<span><b>' + c.name + '</b><small>Tienes: <b>' + TT.Run.cons(id) + '</b> · ' + c.desc + '</small></span>' + K.btn('cb', id, p + ' ◎', g >= p, 'go') + '</div>'; }).join('');
     } else {
