@@ -20,6 +20,7 @@ window.TT = window.TT || {};
         function snd(b) { b.textContent = (A.enabled ? '♪ ' : '✕ ') + 'Sonido: ' + (A.enabled ? 'Sí' : 'No'); }
         snd(add('', function (b) { A.unlock(); A.toggle(); snd(b); if (A.enabled) A.play('ui_select'); }));
         add('Calidad de vídeo: ' + cur, function () { var o = Q.order, k = o[(o.indexOf(Q.pick()) + 1) % o.length]; Q.save(k); location.reload(); });
+        add(TT.lang === 'en' ? 'Credits' : 'Créditos', function () { var en = TT.lang === 'en'; TT.Menu.show({ title: en ? 'Credits' : 'Créditos', html: '<p><b>Ceniza y arena / Ash and Sand</b></p><p>' + (en ? 'Game design and development with Claude (Anthropic).' : 'Diseño y desarrollo con Claude (Anthropic).') + '</p><p>' + (en ? 'Sound effects: Kenney (kenney.nl), CC0.' : 'Efectos de sonido: Kenney (kenney.nl), CC0.') + '</p><p>' + (en ? 'Built with three.js.' : 'Hecho con three.js.') + '</p>', buttons: [{ label: en ? 'Close' : 'Cerrar' }] }); });
         add('Language: ' + (TT.lang === 'en' ? 'English' : 'Español'), function () { TT.setLang(TT.lang === 'en' ? 'es' : 'en'); });
         var dl = add('', function () { var o = ['easy', 'normal', 'hard'], d = o[(o.indexOf(TT.Run.diff()) + 1) % 3]; TT.Run.setDiff(d); dl.textContent = 'Dificultad: ' + O.DF[d]; msg.textContent = O.HELP[d]; });
         dl.textContent = 'Dificultad: ' + O.DF[TT.Run.diff()];
