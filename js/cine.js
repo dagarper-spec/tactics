@@ -14,7 +14,7 @@ window.TT = window.TT || {};
   }
   function stopType() { if (typing) { clearInterval(typing.t); typing = null; } }
   function typeText(s) {
-    var el = $('cineText'), n = 0; stopType(); el.textContent = '';
+    s = TT.T ? TT.T(s) : s; var el = $('cineText'), n = 0; stopType(); el.textContent = '';
     typing = { s: s, t: setInterval(function () { n++; el.textContent = s.slice(0, n); if (n >= s.length) stopType(); }, SPEED) };
   }
 

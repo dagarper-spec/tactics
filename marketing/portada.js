@@ -1,5 +1,5 @@
 // Genera la portada de «Ceniza y arena» (SVG -> PNG con Playwright). Uso: node portada.js [salida_dir]
-var fs = require('fs'), out = process.argv[2] || '.';
+var fs = require('fs'), out = process.argv[2] || '.', EN = process.argv[3] === 'en', TITLE = EN ? 'ASH AND SAND' : 'CENIZA Y ARENA', SUB = EN ? 'TURN-BASED TACTICS · ROGUELIKE' : 'TÁCTICA POR TURNOS · ROGUELIKE', SUF = EN ? '-en' : '';
 var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
 function dune(y0, amp, step, x0, x1, ph) { var p = 'M' + x0 + ' 2600 L' + x0 + ' ' + y0; for (var x = x0; x <= x1; x += step) { var y = y0 + Math.sin(x * 0.006 + ph) * amp + Math.sin(x * 0.017 + ph * 2) * amp * 0.35; p += ' L' + x + ' ' + y.toFixed(1); } return p + ' L' + x1 + ' 2600 Z'; }
 function ridge(y0, amp, step, x0, x1, ph) { var p = ''; for (var x = x0; x <= x1; x += step) { var y = y0 + Math.sin(x * 0.006 + ph) * amp + Math.sin(x * 0.017 + ph * 2) * amp * 0.35; p += (p ? ' L' : 'M') + x + ' ' + y.toFixed(1); } return p; }
@@ -66,15 +66,15 @@ function scene(W, H, vx, vy) {
   for (i = 0; i < 160; i++) { var ex = -250 + rnd() * 1760, ey = rnd() * 900, er = 0.8 + rnd() * 2.6, hot = rnd() < 0.55; s.push('<circle cx="' + ex.toFixed(0) + '" cy="' + ey.toFixed(0) + '" r="' + er.toFixed(1) + '" fill="' + (hot ? '#ffb050' : '#cfc0b8') + '" opacity="' + (hot ? 0.5 + rnd() * 0.5 : 0.2 + rnd() * 0.3).toFixed(2) + '"' + (er > 2.2 ? ' filter="url(#bl1)"' : '') + '/>'); }
   // título
   var T = 'font-family="Cardo,Crimson Text,Georgia,serif" font-weight="700" text-anchor="middle"';
-  s.push('<text x="' + cx + '" y="898" ' + T + ' font-size="104" letter-spacing="7" fill="#ff7a28" opacity=".55" filter="url(#bl12)">CENIZA Y ARENA</text>');
-  s.push('<text x="' + cx + '" y="898" ' + T + ' font-size="104" letter-spacing="7" fill="#1a0a06" stroke="#1a0a06" stroke-width="14" stroke-linejoin="round">CENIZA Y ARENA</text>');
-  s.push('<text x="' + cx + '" y="898" ' + T + ' font-size="104" letter-spacing="7" fill="url(#gold)" stroke="#5a2c0e" stroke-width="2">CENIZA Y ARENA</text>');
-  s.push('<text x="' + cx + '" y="898" ' + T + ' font-size="104" letter-spacing="7" fill="none" stroke="#fff3c0" stroke-width="1" opacity=".55" transform="translate(0 -2)">CENIZA Y ARENA</text>');
+  s.push('<text x="' + cx + '" y="898" ' + T + ' font-size="104" letter-spacing="7" fill="#ff7a28" opacity=".55" filter="url(#bl12)">' + TITLE + '</text>');
+  s.push('<text x="' + cx + '" y="898" ' + T + ' font-size="104" letter-spacing="7" fill="#1a0a06" stroke="#1a0a06" stroke-width="14" stroke-linejoin="round">' + TITLE + '</text>');
+  s.push('<text x="' + cx + '" y="898" ' + T + ' font-size="104" letter-spacing="7" fill="url(#gold)" stroke="#5a2c0e" stroke-width="2">' + TITLE + '</text>');
+  s.push('<text x="' + cx + '" y="898" ' + T + ' font-size="104" letter-spacing="7" fill="none" stroke="#fff3c0" stroke-width="1" opacity=".55" transform="translate(0 -2)">' + TITLE + '</text>');
   s.push('<line x1="70" y1="958" x2="190" y2="958" stroke="#e9b860" stroke-width="2" opacity=".8"/><line x1="1070" y1="958" x2="1190" y2="958" stroke="#e9b860" stroke-width="2" opacity=".8"/><path d="M206 958 l10-8 l10 8 l-10 8Z M1034 958 l10-8 l10 8 l-10 8Z" fill="#e9b860"/>');
-  s.push('<text x="' + cx + '" y="968" ' + T + ' font-size="29" letter-spacing="6" fill="#f3d79a" font-weight="400">TÁCTICA POR TURNOS · ROGUELIKE</text>');
+  s.push('<text x="' + cx + '" y="968" ' + T + ' font-size="29" letter-spacing="6" fill="#f3d79a" font-weight="400">' + SUB + '</text>');
   s.push('<rect x="-900" y="-900" width="3200" height="4200" fill="url(#vig)"/></svg>');
   return s.join('');
 }
-fs.writeFileSync(out + '/portada.svg', scene(1260, 1000, 0, 0));
-fs.writeFileSync(out + '/banner.svg', scene(1920, 1080, -330, -40));
-fs.writeFileSync(out + '/vertical.svg', scene(1260, 2240, 0, -560));
+fs.writeFileSync(out + '/portada' + SUF + '.svg', scene(1260, 1000, 0, 0));
+fs.writeFileSync(out + '/banner' + SUF + '.svg', scene(1920, 1080, -330, -40));
+fs.writeFileSync(out + '/vertical' + SUF + '.svg', scene(1260, 2240, 0, -560));

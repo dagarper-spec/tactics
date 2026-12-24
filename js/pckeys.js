@@ -14,8 +14,8 @@ window.TT = window.TT || {};
     var box = document.getElementById('actions'); if (!box) return;
     var grid = [].slice.call(box.querySelectorAll('.grid button')), sys = [].slice.call(box.querySelectorAll('.sys button')), k = e.key, b = null;
     if (/^[1-9]$/.test(k)) b = grid[+k - 1];
-    else if (k === ' ' || k === 'Enter') b = box.querySelector('button.main') || grid.filter(function (x) { return /^(Confirmar|Terminar turno|Quedarse)/.test(x.textContent); })[0];
-    else if (k === 'Escape' || k === 'Backspace') b = sys.filter(function (x) { return /^(Cancelar|Atrás|Deshacer)/.test(x.textContent); })[0];
+    else if (k === ' ' || k === 'Enter') b = box.querySelector('button.main') || grid.filter(function (x) { return /^(Confirmar|Terminar turno|Quedarse|Confirm|End turn|Stay)/.test(x.textContent); })[0];
+    else if (k === 'Escape' || k === 'Backspace') b = sys.filter(function (x) { return /^(Cancelar|Atrás|Deshacer|Cancel|Back|Undo)/.test(x.textContent); })[0];
     if (b && !b.disabled) { e.preventDefault(); b.click(); }
   });
 })();

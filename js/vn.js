@@ -17,7 +17,7 @@ window.TT = window.TT || {};
   // Muestra la línea actual: nombre, retrato, lado del cuadro y salto (solo si cambia quien habla).
   function show() {
     var l = st.lines[st.i], c = st.cast[l.w] || {}, row = $('vnRow'), same = st.prev === l.w;
-    st.who = l.w || null; st.prev = l.w; st.text = l.s || ''; st.t0 = performance.now(); st.full = false; st.fullAt = 0;
+    st.who = l.w || null; st.prev = l.w; st.text = TT.T ? TT.T(l.s || '') : (l.s || ''); st.t0 = performance.now(); st.full = false; st.fullAt = 0;
     row.className = (l.w ? 'side' + (c.side || 'L') : 'narr') + (st.i === 0 || !same ? ' pop' : '');
     $('vnName').textContent = l.w || ''; $('vnText').textContent = ''; $('vn').classList.remove('full');
     portrait(l.w ? c.type : null);
