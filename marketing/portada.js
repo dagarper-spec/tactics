@@ -1,7 +1,7 @@
 // Genera la portada de «Ceniza y arena» (SVG -> PNG con Playwright). Uso: node portada.js [salida_dir]
 var fs = require('fs'), out = process.argv[2] || '.';
 var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
-function dune(y0, amp, step, x0, x1, ph) { var p = 'M' + x0 + ' 1400 L' + x0 + ' ' + y0; for (var x = x0; x <= x1; x += step) { var y = y0 + Math.sin(x * 0.006 + ph) * amp + Math.sin(x * 0.017 + ph * 2) * amp * 0.35; p += ' L' + x + ' ' + y.toFixed(1); } return p + ' L' + x1 + ' 1400 Z'; }
+function dune(y0, amp, step, x0, x1, ph) { var p = 'M' + x0 + ' 2600 L' + x0 + ' ' + y0; for (var x = x0; x <= x1; x += step) { var y = y0 + Math.sin(x * 0.006 + ph) * amp + Math.sin(x * 0.017 + ph * 2) * amp * 0.35; p += ' L' + x + ' ' + y.toFixed(1); } return p + ' L' + x1 + ' 2600 Z'; }
 function ridge(y0, amp, step, x0, x1, ph) { var p = ''; for (var x = x0; x <= x1; x += step) { var y = y0 + Math.sin(x * 0.006 + ph) * amp + Math.sin(x * 0.017 + ph * 2) * amp * 0.35; p += (p ? ' L' : 'M') + x + ' ' + y.toFixed(1); } return p; }
 function scene(W, H, vx, vy) {
   var cx = 630, s = [], i, a;
@@ -18,7 +18,7 @@ function scene(W, H, vx, vy) {
     '<clipPath id="up"><path d="M520 130 C520 225 600 275 621 330 L639 330 C660 275 740 225 740 130 Z"/></clipPath>' +
     '<clipPath id="lo"><path d="M621 330 C600 385 520 435 520 530 L740 530 C740 435 660 385 639 330 Z"/></clipPath>' +
     '</defs>');
-  s.push('<rect x="-900" y="-400" width="3200" height="2200" fill="url(#sky)"/>');
+  s.push('<rect x="-900" y="-900" width="3200" height="4200" fill="url(#sky)"/>');
   for (i = 0; i < 70; i++) s.push('<circle cx="' + (-300 + rnd() * 1900).toFixed(0) + '" cy="' + (rnd() * 330).toFixed(0) + '" r="' + (0.5 + rnd() * 1.3).toFixed(1) + '" fill="#ffe9c8" opacity="' + (0.25 + rnd() * 0.6).toFixed(2) + '"/>');
   // sol eclipsado
   s.push('<circle cx="' + cx + '" cy="340" r="470" fill="url(#sun)" opacity=".9" filter="url(#bl30)"/>');
@@ -72,8 +72,9 @@ function scene(W, H, vx, vy) {
   s.push('<text x="' + cx + '" y="898" ' + T + ' font-size="104" letter-spacing="7" fill="none" stroke="#fff3c0" stroke-width="1" opacity=".55" transform="translate(0 -2)">CENIZA Y ARENA</text>');
   s.push('<line x1="70" y1="958" x2="190" y2="958" stroke="#e9b860" stroke-width="2" opacity=".8"/><line x1="1070" y1="958" x2="1190" y2="958" stroke="#e9b860" stroke-width="2" opacity=".8"/><path d="M206 958 l10-8 l10 8 l-10 8Z M1034 958 l10-8 l10 8 l-10 8Z" fill="#e9b860"/>');
   s.push('<text x="' + cx + '" y="968" ' + T + ' font-size="29" letter-spacing="6" fill="#f3d79a" font-weight="400">TÁCTICA POR TURNOS · ROGUELIKE</text>');
-  s.push('<rect x="-900" y="-400" width="3200" height="2200" fill="url(#vig)"/></svg>');
+  s.push('<rect x="-900" y="-900" width="3200" height="4200" fill="url(#vig)"/></svg>');
   return s.join('');
 }
 fs.writeFileSync(out + '/portada.svg', scene(1260, 1000, 0, 0));
 fs.writeFileSync(out + '/banner.svg', scene(1920, 1080, -330, -40));
+fs.writeFileSync(out + '/vertical.svg', scene(1260, 2240, 0, -560));

@@ -7,6 +7,11 @@ window.TT = window.TT || {};
   TT.Scenes.add('title', {
     three: false,
     enter: function () {
+      if (TT.TitleBG) TT.TitleBG.build();
+      var cvr = $('cover'); if (!TT.coverDone) {                                   // portada con botón «Comenzar» (una vez por carga)
+        var im = $('coverImg'); im.src = innerWidth / innerHeight >= 1.25 ? 'img/cover-l.jpg' : 'img/cover-p.jpg'; cvr.hidden = false;
+        $('coverGo').onclick = function () { TT.Audio.unlock(); TT.Audio.play('ui_confirm'); TT.coverDone = true; cvr.hidden = true; };
+      } else cvr.hidden = true;
       var S = TT.Save; S.load(); TT.Party.load(); armed = false;
       if (TT.Intro) TT.Intro.preload();
       var cont = $('hCont'), nw = $('hNew');
@@ -22,10 +27,6 @@ window.TT = window.TT || {};
         S.fresh(); TT.Party.load(); TT.Audio.play('ui_confirm');
         var go = function () { TT.Scenes.go('area', { id: 'house' }); };
         TT.Options.pickDiff(function () { if (TT.Intro && TT.Intro.available()) TT.Intro.play(go); else go(); });   // dificultad y luego Escena Cero (con botón Saltar); sin WebGL pasa directo
-      };
-      $('hBat').onclick = function () {                                               // elegir el ejército enemigo de la batalla de prueba (TT.Encounters.tests)
-        TT.Audio.unlock(); TT.Audio.play('ui_confirm');
-        TT.Lab.open();
       };
     }
   });

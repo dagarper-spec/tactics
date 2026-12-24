@@ -14,7 +14,7 @@ window.TT = window.TT || {};
     { d: 11, who: [[0, 'Ann'], [4, 'David'], [7, 'Joseph']], sub: [[1.5, 10, 'Ann y Joseph los esperaban con la puerta abierta.']],
       make: forest({ mood: 'dawn', cam: [6.5, 1.6, 1.0], cast: { Ann: { m: ann, p: [-3.0, 0.3, 1.0] }, Tom: { m: tom, p: [-0.7, 0.5, 0.5] }, David: { m: david, p: [0.6, 0.5, -0.5] }, Joseph: { m: joseph, p: [2.8, 0.2, -1.0] } } }) },
     { d: 13, who: [[0, 'John'], [4.3, 'Helen'], [8.6, 'Martha']], sub: [[0.5, 4, 'John colgó el arco.'], [4.5, 8.5, 'Helen enseñó a los niños a ver la luz.'], [8.9, 12.5, 'Martha durmió un día entero.']],
-      make: forest({ mood: 'dusk', cam: [6.5, 1.5, 1.0], cast: { John: { m: john, p: [-2.4, 0.3, 0.8] }, Helen: { m: helen, p: [0, 0.3, 0] }, Martha: { m: martha, p: [2.4, 0.3, -0.8], crouch: true } } }) },
+      make: forest({ mood: 'dusk', cam: [6.5, 1.5, 1.0], cast: { John: { m: john, p: [-2.4, 0.3, 0.8] }, Helen: { m: helen, p: [0, 0.3, 0] }, Martha: { m: martha, p: [2.4, 0.3, -0.8] } } }) },
     { d: 9, who: [[0, 'Ann'], [4, 'Tom']], sub: [[1, 8, 'Y brindaron por los que llegaron.']], make: function (cv) { return TT.VNScenes.tavern.build(cv); } },
     { d: 8, sub: [], fin: true, make: forest({ mood: 'night', env: { clock: [0, 0.6] }, cam: [5.0, 1.2, 0.8], cast: {} }) },
     { d: 5, credits: ['CENIZA Y ARENA', 'Tom · David · John · Helen · Martha', 'Gracias por jugar'] },

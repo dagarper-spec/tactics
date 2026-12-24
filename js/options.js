@@ -20,7 +20,6 @@ window.TT = window.TT || {};
         function snd(b) { b.textContent = (A.enabled ? '♪ ' : '✕ ') + 'Sonido: ' + (A.enabled ? 'Sí' : 'No'); }
         snd(add('', function (b) { A.unlock(); A.toggle(); snd(b); if (A.enabled) A.play('ui_select'); }));
         add('Calidad de vídeo: ' + cur, function () { var o = Q.order, k = o[(o.indexOf(Q.pick()) + 1) % o.length]; Q.save(k); location.reload(); });
-        add('Enviar comentarios', function () { TT.Menu.close(); TT.Feedback.open(); });
         add('Idioma: Español', function () { msg.textContent = 'Idioma: próximamente.'; });
         var dl = add('', function () { var o = ['easy', 'normal', 'hard'], d = o[(o.indexOf(TT.Run.diff()) + 1) % 3]; TT.Run.setDiff(d); dl.textContent = 'Dificultad: ' + O.DF[d]; msg.textContent = O.HELP[d]; });
         dl.textContent = 'Dificultad: ' + O.DF[TT.Run.diff()];

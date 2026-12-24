@@ -137,7 +137,7 @@ window.TT = window.TT || {};
       var nx = R.nextLevel(run);                                                                         // al vencer al jefe se sigue en el siguiente nivel (camino → bosque → torre)
       if (nx) { R.toast = 'Has llegado a ' + nx.name + '. Los héroes recuperan fuerzas.'; TT.Scenes.go('map'); setTimeout(function () { if (TT.HouseUI) TT.HouseUI.open(null, { camp: true }); }, 700); return; }   // hoguera de descanso entre niveles
       if (lvBoss === 'tower' && run.flags.malakor !== 'fighting') { run.flags.malakor = 'fighting'; R.save(); R.toast = 'Malakor aguarda en lo alto del reloj…'; TT.Encounters.list.run = R.makeEnc(node); return TT.Scenes.go('battle', { enc: 'run', run: true }); }   // súper jefe final
-      run.flags.malakor = 'done'; R.end(true); R.finale = true; return TT.Scenes.go('area', { id: 'village', spawn: 'x' });
+      run.flags.malakor = 'done'; R.end(true); return TT.Scenes.go('title');   // fin del juego: vuelta a la pantalla de inicio
       };
       if (TT.Story && TT.Story.afterBoss && TT.Story.afterBoss(lvBoss, endBoss)) return;   // escena tras el jefe
       return endBoss();

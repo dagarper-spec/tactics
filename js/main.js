@@ -54,14 +54,12 @@ window.TT = window.TT || {};
     pb.addEventListener('click', function () { TT.Quality.savePix((pv + 1) % TT.Quality.pixLevels.length); location.reload(); });
 
     // Bucle con delta time (limitado para no dar saltos tras una pausa).
-    var last = performance.now(), fpsAcc = 0, fpsN = 0, fpsEl = $('fps');
+    var last = performance.now();
     function frameLoop(now) {
       requestAnimationFrame(frameLoop);
       var raw = Math.max(0, Math.min(0.1, (now - last) / 1000)); last = now;
       TT.Scenes.update(raw, now);
       if (TT.Scenes.is3d()) R.render();
-      fpsAcc += raw; fpsN++;
-      if (fpsAcc >= 0.5) { fpsEl.textContent = Math.round(fpsN / fpsAcc) + ' FPS'; fpsAcc = 0; fpsN = 0; }
     }
     requestAnimationFrame(frameLoop);
 
